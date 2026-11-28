@@ -158,14 +158,28 @@ export function choices(page: PageData, nav: Navigation, selected: {release?: st
     }),
   };
 }
-// Search prefers results for the reference being read. Current references have
-// release-independent addresses, so their release comes from the build's
-// record of each target's current release, never from a URL segment.
-export function searchFilters(pathname: string, current: Record<string, Record<string, string>> | undefined): string[] | undefined {
+// Search prefers results for the reference being read while keeping the
+// canonical MP catalog alongside it so broad command queries do not fill the
+// navbar modal with one API family. Current references have release-independent
+// addresses, so their release comes from the build's record of each target's
+// current release, never from a URL segment.
+export type SearchOptionalFilters = (string | string[])[];
+export function searchFilters(pathname: string, current: Record<string, Record<string, string>> | undefined): SearchOptionalFilters | undefined {
   const match = pathname.match(/^\/api\/(grpc|dotnet|python|javascript)(?:\/sa-([^/]+)(?:\/(\d+\.\d+\.\d+)(?=\/|$))?)?(?:\/|$)/);
   if (!match) return undefined;
-  const [, family, target, release = target ? current?.[family]?.[target] : undefined] = match;
-  return [`api_family:${family}`, target && `sa_target:${target}`, release && `api_release:${release}`].filter((filter): filter is string => Boolean(filter));
+  const [, family, target, explicitRelease] = match;
+  const currentRelease = target ? current?.[family]?.[target] : undefined;
+  if (!target) {
+    const currentTags = [...new Set(Object.values(current?.[family] ?? {}))].map((release) => `docusaurus_tag:docs-${family}-${release}`);
+    return [[...(currentTags.length ? currentTags : [`api_family:${family}`]), 'docusaurus_tag:docs-catalog-current']];
+  }
+  if (explicitRelease) {
+    return [[`api_family_release:${family}-${explicitRelease}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];
+  }
+  if (currentRelease) {
+    return [[`docusaurus_tag:docs-${family}-${currentRelease}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];
+  }
+  return [[`api_family:${family}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];
 }
 // Links and anchors in pre-rendered reference HTML, for the build's link checker.
 export function htmlReferences(html: string): {links: string[]; anchors: string[]} {

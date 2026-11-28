@@ -14,7 +14,8 @@ export default function SearchBar(): React.JSX.Element | null {
 
   return (
     <OriginalSearchBar
-      searchParameters={filters ? {optionalFilters: filters} : undefined}
+      maxResultsPerGroup={6}
+      searchParameters={{hitsPerPage: 40, ...(filters ? {optionalFilters: filters} : {})}}
       getMissingResultsUrl={({query}: {query: string}) =>
         `/mp-command-catalog/commands?q=${encodeURIComponent(query)}`
       }
