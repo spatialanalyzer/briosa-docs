@@ -48,10 +48,20 @@ export default {
       redirect: 'manual',
     });
 
+    // Prevent Cloudflare proxy HTML transformations (such as Web Analytics
+    // beacon injection) from altering signed or verified download bytes.
+    const responseHeaders = new Headers(upstream.headers);
+    const cacheControl = responseHeaders.get('cache-control');
+    if (!cacheControl) {
+      responseHeaders.set('cache-control', 'no-transform');
+    } else if (!/\bno-transform\b/i.test(cacheControl)) {
+      responseHeaders.set('cache-control', `${cacheControl}, no-transform`);
+    }
+
     return new Response(request.method === 'HEAD' ? null : upstream.body, {
       status: upstream.status,
       statusText: upstream.statusText,
-      headers: upstream.headers,
+      headers: responseHeaders,
     });
   },
 };

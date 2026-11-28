@@ -1,3 +1,2 @@
-# Exclude GitHub Pages dotfiles and local OS metadata from Workers Static Assets.
-.nojekyll
+# Exclude local OS metadata from Cloudflare Workers Static Assets uploads.
 .DS_Store
