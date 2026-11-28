@@ -100,8 +100,9 @@ The crawler uses the standard Docusaurus DocSearch helper for product guides
 and landing pages. Static API method pages produce one primary contract record
 per SA target (plus a secondary `First Call Walkthrough` record where present),
 excluding repeated group-level `Execution Notes` boilerplate and decorative code
-language bars, with explicit `api_family`, `api_release`, `sa_target`, and
-`command_id` metadata alongside `language`, `version`, and `docusaurus_tag`. API
+language bars, with explicit `api_family`, `api_release`, `api_family_release`,
+`sa_target`, and `command_id` metadata alongside `language`, `version`, and
+`docusaurus_tag`. API
 guide pages index the page overview ahead of its sections, and `MP Value Types`
 keeps individual type headings independently discoverable. API group indexes,
 unavailable views, and legacy aliases do not create competing search records.

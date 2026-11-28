@@ -169,9 +169,12 @@ export function searchFilters(pathname: string, current: Record<string, Record<s
   if (!match) return undefined;
   const [, family, target, explicitRelease] = match;
   const currentRelease = target ? current?.[family]?.[target] : undefined;
-  if (!target) return [[`api_family:${family}`, 'docusaurus_tag:docs-catalog-current']];
+  if (!target) {
+    const currentTags = [...new Set(Object.values(current?.[family] ?? {}))].map((release) => `docusaurus_tag:docs-${family}-${release}`);
+    return [[...(currentTags.length ? currentTags : [`api_family:${family}`]), 'docusaurus_tag:docs-catalog-current']];
+  }
   if (explicitRelease) {
-    return [`api_release:${explicitRelease}`, [`api_family:${family}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];
+    return [[`api_family_release:${family}-${explicitRelease}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];
   }
   if (currentRelease) {
     return [[`docusaurus_tag:docs-${family}-${currentRelease}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`];

@@ -109,9 +109,11 @@ new Crawler({
           const prev = full.charCodeAt(mid - 1);
           if (prev >= 0xd800 && prev <= 0xdbff && mid < full.length) {
             const next = full.charCodeAt(mid);
-            if (next >= 0xdc00 && next <= 0xdfff) mid--;
+            if (next >= 0xdc00 && next <= 0xdfff) {
+              mid = mid - 1 > low ? mid - 1 : mid + 1;
+            }
           }
-          if (mid <= low) break;
+          if (mid > high || mid <= low) break;
           record.content = full.slice(0, mid);
           if (utf8ByteLength(JSON.stringify(record)) <= limit) low = mid;
           else high = mid - 1;
@@ -301,7 +303,8 @@ new Crawler({
               content: nodeText(revision.find('.api-revision-pairs').add(revision.find('.api-revision-contract'))),
               search_terms: [...new Set([title].concat(codeIds).flatMap(spellings))],
               language: 'en', lang: 'en', version: releases[0], docusaurus_tag: 'docs-' + apiFamily + '-history',
-              api_family: apiFamily, api_release: releases, sa_target: [...new Set(pairs.map((pair) => pair[2]))], command_id: command,
+              api_family: apiFamily, api_release: releases, api_family_release: releases.map((r) => apiFamily + '-' + r),
+              sa_target: [...new Set(pairs.map((pair) => pair[2]))], command_id: command,
               weight: {pageRank: 0, level: 20, position},
             }));
           });
@@ -354,7 +357,7 @@ new Crawler({
             content: bodyText,
             search_terms: [...new Set([title].concat(codeIds).flatMap(spellings))],
             language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
-            api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
+            api_family: apiFamily, api_release: release, api_family_release: apiFamily + '-' + release, sa_target: target, command_id: command,
             weight: {pageRank: 15, level: 80, position: title.length},
           }));
           const walkthrough = contract.find('h2#first-call-walkthrough');
@@ -368,7 +371,7 @@ new Crawler({
               content: nodeText(walkthrough.nextAll()),
               search_terms: [],
               language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
-              api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
+              api_family: apiFamily, api_release: release, api_family_release: apiFamily + '-' + release, sa_target: target, command_id: command,
               weight: {pageRank: 10, level: 60, position: 1},
             }));
           }
@@ -389,7 +392,7 @@ new Crawler({
           content: leadText || title,
           search_terms: [...new Set(spellings(title))],
           language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
-          api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
+          api_family: apiFamily, api_release: release, api_family_release: apiFamily + '-' + release, sa_target: target, command_id: command,
           weight: {pageRank: 20, level: 90, position: title.length},
         }));
         const isValueTypes = command === 'value-types';
@@ -408,7 +411,7 @@ new Crawler({
             content: nodeText(heading.nextUntil('h2')),
             search_terms: [...new Set(spellings(sectionTitle))],
             language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
-            api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
+            api_family: apiFamily, api_release: release, api_family_release: apiFamily + '-' + release, sa_target: target, command_id: command,
             weight: isValueTypes
               ? {pageRank: 15, level: 70, position: sectionTitle.length}
               : {pageRank: 10, level: 60, position: i + 1},
@@ -455,7 +458,7 @@ new Crawler({
   }],
   initialIndexSettings: {
     'YOUR_INDEX_NAME': {
-      attributesForFaceting: ['type', 'lang', 'language', 'version', 'docusaurus_tag', 'api_family', 'api_release', 'sa_target'],
+      attributesForFaceting: ['type', 'lang', 'language', 'version', 'docusaurus_tag', 'api_family', 'api_release', 'api_family_release', 'sa_target'],
       attributesToRetrieve: ['hierarchy', 'content', 'anchor', 'url', 'url_without_anchor', 'type'],
       attributesToHighlight: ['hierarchy', 'content'],
       attributesToSnippet: ['content:20'],

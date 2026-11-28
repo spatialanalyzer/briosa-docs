@@ -23,6 +23,7 @@ test('crawler template stays compatible with the hosted Algolia editor and ranki
   assert.doesNotMatch(crawlerSource, /\?\?/, 'hosted crawler parser rejects nullish coalescing');
   assert.equal(settings.attributeForDistinct, 'distinct_key');
   assert.equal(settings.searchableAttributes[0], 'title,search_terms');
+  assert.ok(settings.attributesForFaceting.includes('api_family_release'));
   assert.ok(settings.ranking.indexOf('exact') < settings.ranking.indexOf('filters'));
   assert.ok(settings.ranking.indexOf('filters') < settings.ranking.indexOf('custom'));
   assert.equal(settings.separatorsToIndex, '#');
@@ -224,6 +225,7 @@ test('API methods emit one clean contract record per target with real code spell
       assert.equal(record.sa_target, target);
       assert.equal(record.api_release, release);
       assert.equal(record.api_family, family);
+      assert.equal(record.api_family_release, `${family}-${release}`);
       assert.equal(record.url, `https://briosa.dev/${route}`);
       assert.equal(record.weight.pageRank, 15);
       assert.equal(record.weight.level, 80);
@@ -291,7 +293,7 @@ test('API history records stay findable by release and SA target while ranking s
     assert.ok(record.weight.level < currentMethod.weight.level);
     assert.ok(Buffer.byteLength(JSON.stringify(record)) < 10000);
   }
-  assert.ok(records.some((record) => record.sa_target.includes('2024.1.0508.5') && record.api_release.includes('0.7.0')));
+  assert.ok(records.some((record) => record.sa_target.includes('2024.1.0508.5') && record.api_release.includes('0.7.0') && record.api_family_release.includes('grpc-0.7.0')));
   const ids = records.map((record) => record.objectID);
   assert.equal(new Set(ids).size, ids.length);
 });
@@ -369,21 +371,41 @@ test('UTF-8 byte-budget trimming keeps full searchable contracts under 10 KB and
   const longest = run('api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-model-link-parameters')[0];
   assert.ok(Buffer.byteLength(JSON.stringify(longest), 'utf8') < 10000);
 
-  const multibyte = extract({
+  const multibyteBmp = extract({
     $: load(`<html><head>
       <meta name="briosa:api-family" content="grpc">
       <meta name="briosa:api-release" content="0.10.2">
       <meta name="briosa:sa-target" content="2026.1.0529.7">
-      <meta name="briosa:command-id" content="file-operations/multibyte-test">
+      <meta name="briosa:command-id" content="file-operations/multibyte-bmp-test">
       <meta name="briosa:page-kind" content="method">
-    </head><body><article><h1>Multibyte Test</h1><div class="api-contract">
-      <p>${'—'.repeat(3500)} ${'😀'.repeat(1200)}</p>
+    </head><body><article><h1>Multibyte BMP Test</h1><div class="api-contract">
+      <p>${'—'.repeat(3500)}</p>
     </div></article></body></html>`),
-    url: new URL('https://briosa.dev/api/grpc/sa-2026.1.0529.7/file-operations/multibyte-test'),
+    url: new URL('https://briosa.dev/api/grpc/sa-2026.1.0529.7/file-operations/multibyte-bmp-test'),
   })[0];
-  const bytes = Buffer.byteLength(JSON.stringify(multibyte), 'utf8');
-  assert.ok(bytes < 10000, `multibyte record exceeded 10 KB: ${bytes}`);
-  const withoutPairs = multibyte.content.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '');
+  const bmpBytes = Buffer.byteLength(JSON.stringify(multibyteBmp), 'utf8');
+  assert.ok(bmpBytes < 10000, `multibyte BMP record exceeded 10 KB: ${bmpBytes}`);
+  assert.ok(multibyteBmp.content.length < 3500);
+
+  const emojiPayload = `x${'😀'.repeat(3000)}`;
+  const multibyteEmoji = extract({
+    $: load(`<html><head>
+      <meta name="briosa:api-family" content="grpc">
+      <meta name="briosa:api-release" content="0.10.2">
+      <meta name="briosa:sa-target" content="2026.1.0529.7">
+      <meta name="briosa:command-id" content="file-operations/multibyte-emoji-test">
+      <meta name="briosa:page-kind" content="method">
+    </head><body><article><h1>Multibyte Emoji Test</h1><div class="api-contract">
+      <p>${emojiPayload}</p>
+    </div></article></body></html>`),
+    url: new URL('https://briosa.dev/api/grpc/sa-2026.1.0529.7/file-operations/multibyte-emoji-test'),
+  })[0];
+  const emojiBytes = Buffer.byteLength(JSON.stringify(multibyteEmoji), 'utf8');
+  assert.ok(emojiBytes < 10000, `multibyte emoji record exceeded 10 KB: ${emojiBytes}`);
+  assert.ok(emojiBytes > 8000, `expected emoji cutoff near byte budget, got ${emojiBytes}`);
+  assert.ok(multibyteEmoji.content.length < emojiPayload.length);
+  assert.ok(multibyteEmoji.content.endsWith('😀'), 'cutoff should end on a complete emoji surrogate pair');
+  const withoutPairs = multibyteEmoji.content.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '');
   assert.doesNotMatch(withoutPairs, /[\uD800-\uDFFF]/, 'trimmed content must not contain lone surrogates');
 });
 
@@ -488,11 +510,36 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
   }
 
   const grpcHistory = modalGroups('/api/grpc/file-operations/direct-cad-access');
-  assert.ok(grpcHistory.has('MP Catalog') && grpcHistory.has('gRPC API'));
+  assert.equal([...grpcHistory.keys()][0], 'MP Catalog');
+  assert.ok(grpcHistory.has('gRPC API'));
+  assert.ok(grpcHistory.size >= 3, 'history/family route should keep sibling current APIs visible');
   for (const records of grpcHistory.values()) {
     assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')));
   }
 
   const grpcEarlier = modalGroups('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations');
-  assert.ok(grpcEarlier.has('gRPC API') && grpcEarlier.has('MP Catalog'));
+  assert.equal([...grpcEarlier.keys()][0], 'gRPC API');
+  assert.ok(grpcEarlier.get('gRPC API').every((r) => r.api_release.includes('0.7.0') && r.sa_target.includes('2024.1.0508.5')));
+  assert.ok(grpcEarlier.has('MP Catalog') && grpcEarlier.get('MP Catalog').length === maxResultsPerGroup);
+  assert.ok(grpcEarlier.size >= 3, 'earlier server release route should keep sibling current APIs visible');
+  for (const [group, records] of grpcEarlier.entries()) {
+    if (group !== 'gRPC API') {
+      assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')), `${group} leaked Release History`);
+    }
+  }
+
+  const dotnetEarlier = modalGroups('/api/dotnet/sa-2024.1.0508.5/0.4.0/file-operations');
+  assert.equal([...dotnetEarlier.keys()][0], '.NET API');
+  assert.equal(dotnetEarlier.get('.NET API').length, maxResultsPerGroup);
+  assert.ok(dotnetEarlier.get('.NET API').every((r) => r.api_family_release.includes('dotnet-0.4.0') && r.sa_target.includes('2024.1.0508.5')));
+  assert.ok(dotnetEarlier.has('MP Catalog'), 'earlier client release route must surface MP Catalog');
+  assert.equal(dotnetEarlier.get('MP Catalog').length, maxResultsPerGroup);
+  assert.ok(dotnetEarlier.get('MP Catalog').some((r) => r.title === 'Construct a Point in Working Coordinates'));
+  assert.ok(dotnetEarlier.get('MP Catalog').some((r) => r.title === 'Construct a Point at line MidPoint'));
+  assert.ok(dotnetEarlier.size >= 3, 'earlier client release route should keep sibling current APIs visible');
+  for (const [group, records] of dotnetEarlier.entries()) {
+    if (group !== '.NET API') {
+      assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')), `${group} leaked 0.4.0 Release History`);
+    }
+  }
 });
