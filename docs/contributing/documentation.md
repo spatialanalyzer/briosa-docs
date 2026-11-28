@@ -143,7 +143,7 @@ Current defaults are Server **0.10.2**, .NET and Python clients **0.5.1**, and J
 
 ## Keep the Build Within the Hosted Runner
 
-Pull-request CI and the Pages deploy build the site on a standard
+Pull-request CI and the Cloudflare Workers deploy build the site on a standard
 `ubuntu-latest` runner with 16 GB of memory. Each build job's summary reports
 the peak resident memory of the build's Node processes against a 10 GiB
 budget, plus the runner's total in use, and warns when the build exceeds the

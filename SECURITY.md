@@ -9,4 +9,4 @@ the [Briosa server repository](https://github.com/spatialanalyzer/briosa/securit
 
 The documentation site is static and receives no credentials. Pull-request
 workflows are read-only, use GitHub-hosted runners, and receive no deployment
-permissions. Only the protected `main` branch may deploy to GitHub Pages.
+permissions. Only the protected `main` branch may deploy to Cloudflare Workers.

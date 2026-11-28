@@ -207,9 +207,14 @@ for (const [label, path, headers] of notFoundChecks) {
 
 // 6. Downloads byte parity & headers
 if (!values['skip-downloads']) {
+const publisherHeaders = {
+  'Accept-Encoding': 'identity',
+  'User-Agent': 'Briosa-Release-Publisher/1.0 (+https://github.com/spatialanalyzer/briosa)',
+};
 const downloadChecks = [
   ['/downloads', '/index.html', true],
   ['/downloads/', '/index.html', true],
+  ['/downloads/index.html', '/index.html', true],
   ['/downloads/catalog.json', '/catalog.json', true],
   ['/downloads/catalog.json.signature.json', '/catalog.json.signature.json', true],
   ['/downloads/installer-setups.json', '/installer-setups.json', true],
@@ -220,16 +225,18 @@ const downloadChecks = [
 
 let samplePkg = null;
 for (const [pubPath, r2Path, expectNoStore] of downloadChecks) {
-  const pub = await req(`${origin}${pubPath}`);
-  const r2 = await req(`${r2Origin}${r2Path}`);
+  const pub = await req(`${origin}${pubPath}`, {headers: publisherHeaders});
+  const r2 = await req(`${r2Origin}${r2Path}`, {headers: publisherHeaders});
   const noStoreOk = !expectNoStore || (pub.cacheControl ?? '').includes('no-store');
+  const noTransformOk = mode !== 'workers' || /\bno-transform\b/i.test(pub.cacheControl ?? '');
   results.push(
     check(
       `downloads:${pubPath}`,
-      pub.status === 200 && r2.status === 200 && pub.sha256 === r2.sha256 && noStoreOk,
+      pub.status === 200 && r2.status === 200 && pub.sha256 === r2.sha256 && noStoreOk && noTransformOk,
       {
         status: pub.status,
         bytes: pub.bytes,
+        r2Bytes: r2.bytes,
         bytesMatch: pub.sha256 === r2.sha256,
         cacheControl: pub.cacheControl,
       },
