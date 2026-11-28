@@ -16,7 +16,7 @@ npm ci
 npm start
 ```
 
-Build the same static output used by GitHub Pages:
+Build the same static output published to Cloudflare Workers Static Assets:
 
 ```powershell
 npm run check
@@ -193,46 +193,49 @@ Open Graph URLs, and the generated sitemap use the domain root.
 `static/robots.txt` advertises `https://briosa.dev/sitemap.xml`.
 
 The domain is registered through Porkbun, DNS is managed through Cloudflare,
-and GitHub Pages hosts the site. The repository's Pages settings hold the
-`briosa.dev` custom domain with HTTPS enforcement enabled. The
-[`deploy-pages.yml`](.github/workflows/deploy-pages.yml) workflow publishes
-`build/` when changes reach `main`. This uses a custom GitHub Actions workflow;
-[GitHub does not require or use a `CNAME` file for this publishing method](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+and **Cloudflare Workers Static Assets** (`briosa-docs`, configured in
+[`wrangler.jsonc`](wrangler.jsonc)) hosts the site with a Cloudflare-managed
+Custom Domain certificate. A minimal read-only `GET`/`HEAD` Worker script
+([`workers/downloads-proxy.js`](workers/downloads-proxy.js)) handles
+`/downloads` and `/downloads/*` against `https://objects.briosa.dev`, keeping
+all documentation pages on the static asset path and adding `no-transform` so
+edge HTML rewrites cannot alter verified download files.
 
-On September 14, 2026, HTTPS checks confirmed that GitHub Pages returns a `301`
-from `https://spatialanalyzer.github.io/briosa-docs/` to `https://briosa.dev/`,
-and from the old `/briosa-docs/docs/getting-started/prerequisites` URL to
-`https://briosa.dev/docs/getting-started/prerequisites`. `https://www.briosa.dev/`
-also returns a `301` to the apex domain. These redirects are supplied by
-GitHub Pages. Recheck them after changes to DNS or Pages settings; Docusaurus
-does not control redirects on the old hostname.
+A Cloudflare Single Redirect rule returns `301` from `https://www.briosa.dev/`
+to `https://briosa.dev/`, preserving path and query string, backed by a proxied
+`AAAA 100::` placeholder record.
+
+The [`deploy-workers.yml`](.github/workflows/deploy-workers.yml) workflow
+builds `build/` on Node.js 24 and deploys it to `briosa-docs` when changes
+reach `main`, using a `main`-restricted `cloudflare-workers` GitHub environment
+and an account-owned `Individual Workers Editor` token scoped strictly to
+`briosa-docs`. Custom domains stay managed in Cloudflare (omitted from
+`wrangler.jsonc`) so CI deploys require no Zone permissions and cannot overwrite
+hostnames.
 
 After deployment, verify the homepage, a documentation article, API reference,
-and MP catalog, including their assets and canonical URLs. Check
-`/sitemap.xml`, `/robots.txt`, and the old-host redirects as well.
+MP catalog, `/sitemap.xml`, `/robots.txt`, `www` redirect, and `/downloads`
+endpoints with `node scripts/verify-hosting.mjs --mode workers`.
 
 ### Site Size
 
-Docs CI and the Pages deploy report the built site's size in the job summary
-with `node scripts/report-build-size.mjs build`. The report follows the Pages
-upload rules by excluding dotfiles and files in dot-directories. The whole
-artifact is measured against GitHub Pages' 1 GB limit for a published site.
-The 800 MB budget in [issue #113](https://github.com/spatialanalyzer/briosa-docs/issues/113)
-excludes the frozen redirect documents. The report uses decimal units and
-warns above either limit without failing the build. Run the same command after
-`npm run build` to measure locally. The shared stylesheet carries the theme
-toggle artwork so it can paint with the page.
+Docs CI and the Cloudflare Workers deploy report the built site's manifest size
+and path-collision checks in the job summary with
+`node scripts/report-build-size.mjs build`. The report excludes Wrangler
+control files and `.assetsignore` entries so the count matches the uploaded
+asset manifest. It measures total manifest files against Cloudflare Workers
+Paid's 100,000-file limit (80,000-file warning budget), largest file against
+the 25 MiB per-file limit (20 MiB warning budget), and total size against a
+1,500 MB project warning budget ([issue #146](https://github.com/spatialanalyzer/briosa-docs/issues/146)).
+Run the same command after `npm run build` to measure locally. The shared
+stylesheet carries the theme toggle artwork so it can paint with the page.
 
 ### Rollback
 
-To restore `https://spatialanalyzer.github.io/briosa-docs/`, revert the custom
-domain change through a pull request. Restore `url` to
-`https://spatialanalyzer.github.io`, `baseUrl` and the footer home link to
-`/briosa-docs/`, and update or remove the custom-domain robots file. Run
-`npm ci` and `npm run check` with Node.js 24, then coordinate deployment with
-removing the custom domain in the repository's Pages settings. Verify the
-restored project URL and its assets. Retain domain ownership and GitHub
-organization verification; review the Cloudflare records that point at Pages.
+Cloudflare Workers retains recent Worker versions, so a bad deployment can be
+reverted immediately with `npx wrangler rollback --env=""` (or from the
+Cloudflare dashboard under **Workers & Pages → `briosa-docs` → Deployments**),
+followed by a revert PR on `main`.
 
 Domain ownership, renewal, recovery, and monitoring work is tracked separately
 in [issue #9](https://github.com/spatialanalyzer/briosa-docs/issues/9).
