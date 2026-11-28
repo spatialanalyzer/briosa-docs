@@ -96,20 +96,45 @@ existing index's settings.
 ### Indexing Rules
 
 The crawler uses the standard Docusaurus DocSearch helper for product guides
-and landing pages. Static API pages produce method and section records with
-explicit `api_family`, `api_release`, `sa_target`, and `command_id` metadata,
-alongside `language`, `version`, and `docusaurus_tag`. Result URLs pin both
-release and SA target. API group indexes, history entry points, unavailable
-views, and legacy aliases do not create competing search records. Historical
-contracts remain searchable even when a newer target has no released API.
+and landing pages. Static API method pages produce one primary contract record
+per SA target (plus a secondary `First Call Walkthrough` record where present),
+excluding repeated group-level `Execution Notes` boilerplate and decorative code
+language bars, with explicit `api_family`, `api_release`, `sa_target`, and
+`command_id` metadata alongside `language`, `version`, and `docusaurus_tag`. API
+guide pages index the page overview ahead of its sections, and `MP Value Types`
+keeps individual type headings independently discoverable. API group indexes,
+unavailable views, and legacy aliases do not create competing search records.
+Historical contracts on method history pages remain indexed and faceted by
+every release and SA target, ranked strictly below current documentation and
+current API references.
 
-When deploying the API redesign, update the hosted extractor and add
-`api_family`, `api_release`, and `sa_target` to the existing index's
-`attributesForFaceting`. Then run a full recrawl and verify a target-only method
-such as Run Crib Sheet, both Angle Between Line and Plane contracts, and
-Direct CAD Access's different defaults. Local tests do not apply these hosted
-changes. The sitemap already supplies the canonical routes; JavaScript
-rendering is not required to extract their contracts.
+Result tiers use DocSearch's descending `weight.pageRank` and `weight.level`
+ordering: product guides and landing pages lead title matches, followed by
+implemented (`Current`) MP catalog entries and API guides, current API method
+pages (with earlier SA targets weighted equally to the latest target),
+non-current catalog dispositions, and finally release history. Within a tier,
+shorter titles rank ahead of longer variants rather than depending on DOM
+heading order. `ranking` places `filters` after `exact` so API contextual
+`optionalFilters` prefer the active API family, SA target, and release on
+equally strong matches without letting body-text mentions outrank exact-title
+product guides. `attributeForDistinct` uses `distinct_key` so multi-command
+catalog pages and `MP Value Types` retain distinct entries per anchor while
+guides, API methods, and history pages deduplicate to one hit per page.
+
+When updating an existing hosted Algolia index for these crawler changes
+([issue #159](https://github.com/spatialanalyzer/briosa-docs/issues/159)),
+apply the updated [`search/algolia-crawler.cjs`](search/algolia-crawler.cjs)
+extractor **and** update the existing index's settings in the Algolia Dashboard
+(`searchableAttributes`, `ranking`, `attributeForDistinct: "distinct_key"`,
+`camelCaseAttributes`, `separatorsToIndex: "#"`, and `attributesForFaceting`),
+because `initialIndexSettings` only initializes a new index. Then trigger a
+full recrawl. Dropping redundant API method sub-section records reduces total
+index records by roughly 40% (from ~41k to ~24k), which can trip the crawler's
+`maxLostRecordsPercentage` safety check on the first run; verify the new record
+count and approve or temporarily raise the threshold for that recrawl, then
+restore the safety check. Local tests do not apply hosted changes. The sitemap
+already supplies the canonical routes; JavaScript rendering is not required to
+extract their contracts.
 
 Canonical catalog sections produce one DocSearch record per existing command
 anchor. The exact MP label is retained; breadcrumbs include the reviewed status,
@@ -119,24 +144,35 @@ summary table. Those values supply context only; table rows and exact-target
 navigation pages never become additional command results. Missing or ambiguous
 command context fails extraction instead of inventing a support claim.
 
-The extractor removes duplicate command tables, filters, navigation, and page
-chrome. It excludes exact-target indexes, the aggregate Command Index, query
-URLs, redirects, and noindex pages. Matching tokens derived from labels allow
-`GetWorkingDirectory` and `get_working_directory` to find `Get Working Directory`.
+The extractor removes duplicate command tables, filters, code-bar labels,
+navigation, and page chrome. It excludes exact-target indexes, the aggregate
+Command Index, query URLs, redirects, and noindex pages. Matching tokens
+derived from MP labels and released API code identifiers allow
+`GetWorkingDirectory`, `get_working_directory`, `ConstructPointInWorkingCoordinates`,
+and `ConstructPointInWorkingCoordinatesAsync` to find their documented pages.
 They do not merge lineages or create API identifiers. The hosted index is a
 disposable search artifact, not a maintained catalog schema or protocol source.
 
 `npm run check:search` checks the crawler against the built HTML, including
 canonical-anchor coverage, duplicate results, status/target context, record size,
-exclusions, and selectors across all documentation instances. It runs within
-`npm run check` and both CI build jobs. It does not call Algolia and cannot
-establish hosted ranking, typo tolerance, crawler scheduling, or service availability.
+ranking tiers, code-identifier extraction, exclusions, and selectors across all
+documentation instances. It runs within `npm run check` and both CI build jobs.
+It does not call Algolia and cannot establish hosted ranking, typo tolerance,
+crawler scheduling, or service availability.
 
 ### Live Verification
 
-- Search for `install`, `readiness`, `GetWorkingDirectory`,
-  `Get Working Directory`, `get_working_directory`, `Get i-th Collection Name`,
-  and a punctuation-heavy label such as `Get GD&T Options`.
+- Search for `construct a`, `construct a point`, `ConstructPointInWorkingCoordinates`,
+  `ConstructPointInWorkingCoordinatesAsync`, `install`, `readiness`, `control center`,
+  `GetWorkingDirectory`, `Get Working Directory`, `get_working_directory`,
+  `Get i-th Collection Name`, `Value Types`, `PointName`, `C#`, and a
+  punctuation-heavy label such as `Get GD&T Options`.
+- Verify `construct a` surfaces multiple MP Catalog commands (including
+  `Construct a Point in Working Coordinates` and `Construct a Point at line MidPoint`)
+  and current API method pages rather than Release History revisions.
+- Verify browsing an API reference prefers that API family, SA target, and
+  current release on command searches while `install`, `readiness`, and
+  `control center` still rank their product guides first.
 - Verify all four API references and guides appear, and that command results
   open canonical anchors with accurate status and target context.
 - Check the desktop and mobile Search controls, Ctrl/Cmd+K, arrows, Enter,

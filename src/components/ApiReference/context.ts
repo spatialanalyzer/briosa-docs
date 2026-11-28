@@ -164,8 +164,11 @@ export function choices(page: PageData, nav: Navigation, selected: {release?: st
 export function searchFilters(pathname: string, current: Record<string, Record<string, string>> | undefined): string[] | undefined {
   const match = pathname.match(/^\/api\/(grpc|dotnet|python|javascript)(?:\/sa-([^/]+)(?:\/(\d+\.\d+\.\d+)(?=\/|$))?)?(?:\/|$)/);
   if (!match) return undefined;
-  const [, family, target, release = target ? current?.[family]?.[target] : undefined] = match;
-  return [`api_family:${family}`, target && `sa_target:${target}`, release && `api_release:${release}`].filter((filter): filter is string => Boolean(filter));
+  const [, family, target, explicitRelease] = match;
+  const currentRelease = target ? current?.[family]?.[target] : undefined;
+  const release = explicitRelease ?? currentRelease;
+  const currentTag = !explicitRelease && currentRelease ? `docusaurus_tag:docs-${family}-${currentRelease}` : undefined;
+  return [`api_family:${family}`, target && `sa_target:${target}`, release && `api_release:${release}`, currentTag].filter((filter): filter is string => Boolean(filter));
 }
 // Links and anchors in pre-rendered reference HTML, for the build's link checker.
 export function htmlReferences(html: string): {links: string[]; anchors: string[]} {

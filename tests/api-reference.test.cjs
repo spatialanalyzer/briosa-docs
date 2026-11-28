@@ -258,8 +258,8 @@ test('remembered history pairs stay within their API family; only the SA target 
 test('search prefers the release of the reference being read, including release-independent addresses', async () => {
   const {searchFilters} = await import('../src/components/ApiReference/context.ts');
   const current = {grpc: {'2024.1.0508.5': '0.9.0', '2026.1.0529.7': '0.9.0'}};
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0']);
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0']);
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0', 'docusaurus_tag:docs-grpc-0.9.0']);
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0', 'docusaurus_tag:docs-grpc-0.9.0']);
   assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.7.0']);
   assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), ['api_family:grpc']);
   assert.equal(searchFilters('/docs/intro', current), undefined);
