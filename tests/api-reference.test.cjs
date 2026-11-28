@@ -258,10 +258,10 @@ test('remembered history pairs stay within their API family; only the SA target 
 test('search prefers the release of the reference being read, including release-independent addresses', async () => {
   const {searchFilters} = await import('../src/components/ApiReference/context.ts');
   const current = {grpc: {'2024.1.0508.5': '0.9.0', '2026.1.0529.7': '0.9.0'}};
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0', 'docusaurus_tag:docs-grpc-0.9.0']);
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.9.0', 'docusaurus_tag:docs-grpc-0.9.0']);
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), ['api_family:grpc', 'sa_target:2024.1.0508.5', 'api_release:0.7.0']);
-  assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), ['api_family:grpc']);
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), ['api_release:0.7.0', ['api_family:grpc', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
+  assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['api_family:grpc', 'docusaurus_tag:docs-catalog-current']]);
   assert.equal(searchFilters('/docs/intro', current), undefined);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
   for (const [family, release] of Object.entries({grpc: '0.10.2', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'})) {

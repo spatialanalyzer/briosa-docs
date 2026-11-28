@@ -22,10 +22,16 @@ test('crawler template stays compatible with the hosted Algolia editor and ranki
   assert.doesNotMatch(crawlerSource, /\?\./, 'hosted crawler parser rejects optional chaining');
   assert.doesNotMatch(crawlerSource, /\?\?/, 'hosted crawler parser rejects nullish coalescing');
   assert.equal(settings.attributeForDistinct, 'distinct_key');
-  assert.equal(settings.searchableAttributes[0], 'unordered(title),unordered(search_terms)');
+  assert.equal(settings.searchableAttributes[0], 'title,search_terms');
   assert.ok(settings.ranking.indexOf('exact') < settings.ranking.indexOf('filters'));
   assert.ok(settings.ranking.indexOf('filters') < settings.ranking.indexOf('custom'));
   assert.equal(settings.separatorsToIndex, '#');
+  let substituted;
+  vm.runInNewContext(crawlerSource.replaceAll('YOUR_INDEX_NAME', 'Briosa Documentation Website'), {
+    Crawler: function (value) { substituted = value; },
+  });
+  assert.equal(substituted.actions[0].indexName, 'Briosa Documentation Website');
+  assert.ok(substituted.initialIndexSettings['Briosa Documentation Website']);
 });
 
 test('each published canonical command produces one anchored record with reviewed context', () => {
@@ -288,4 +294,205 @@ test('API history records stay findable by release and SA target while ranking s
   assert.ok(records.some((record) => record.sa_target.includes('2024.1.0508.5') && record.api_release.includes('0.7.0')));
   const ids = records.map((record) => record.objectID);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('language-scoped identifier extraction covers declare functions, nested C# generics, and avoids Python call noise', () => {
+  const jsCurrent = run('api/javascript/sa-2026.1.0529.7/view-control/set-sas-window-state')[0];
+  assert.ok(jsCurrent.search_terms.includes('setsawindowstate'), 'current JS export declare function missing');
+  assert.ok(jsCurrent.search_terms.includes('set_sa_window_state'));
+  const jsHistory = run('api/javascript/view-control/set-sas-window-state');
+  assert.ok(jsHistory.length >= 2);
+  for (const rev of jsHistory) {
+    assert.ok(rev.search_terms.includes('setsawindowstate'), `${rev.anchor} missing setSaWindowState`);
+    assert.ok(jsCurrent.weight.pageRank > rev.weight.pageRank);
+  }
+
+  const dotnetCurrent = run('api/dotnet/sa-2026.1.0529.7/construction-operations-bsplines/construct-b-splines-from-surfaces')[0];
+  assert.ok(dotnetCurrent.search_terms.includes('constructbsplinesfromsurfacesasync'), 'nested generic Task return type missing');
+  assert.ok(dotnetCurrent.search_terms.includes('constructbsplinesfromsurfaces'));
+  const dotnetHistory = run('api/dotnet/construction-operations-bsplines/construct-b-splines-from-surfaces');
+  assert.ok(dotnetHistory.length >= 1);
+  assert.ok(dotnetHistory.every((rev) => rev.search_terms.includes('constructbsplinesfromsurfacesasync')));
+
+  const pythonExampleHistory = run('api/python/construction-operations-points-and-groups/example');
+  assert.ok(pythonExampleHistory.length >= 1);
+  assert.ok(pythonExampleHistory.every((rev) => !rev.search_terms.includes('print')));
+
+  const syntheticPython = extract({
+    $: load(`<html><head>
+      <meta name="briosa:api-family" content="python">
+      <meta name="briosa:api-release" content="0.5.1">
+      <meta name="briosa:sa-target" content="2026.1.0529.7">
+      <meta name="briosa:command-id" content="utility-operations/sample-op">
+      <meta name="briosa:page-kind" content="method">
+    </head><body><article><h1>Sample Op</h1><div class="api-contract">
+      <h2 id="signature">Signature</h2>
+      <div class="api-code" data-language="python"><pre><code class="language-python">async def sample_op():
+    print("debug")
+</code></pre></div>
+    </div></article></body></html>`),
+    url: new URL('https://briosa.dev/api/python/sa-2026.1.0529.7/utility-operations/sample-op'),
+  })[0];
+  assert.ok(syntheticPython.search_terms.includes('sample_op'));
+  assert.ok(!syntheticPython.search_terms.includes('print'), 'Python body call must not enter search_terms');
+
+  const syntheticTs = extract({
+    $: load(`<html><head>
+      <meta name="briosa:api-family" content="javascript">
+      <meta name="briosa:api-release" content="0.5.2">
+      <meta name="briosa:sa-target" content="2026.1.0529.7">
+      <meta name="briosa:command-id" content="utility-operations/sample-ts">
+      <meta name="briosa:page-kind" content="method">
+    </head><body><article><h1>Sample TS</h1><div class="api-contract">
+      <h2 id="signature">Signature</h2>
+      <div class="api-code" data-language="ts"><pre><code class="language-ts">export interface SampleOps {
+  firstCall(opts?: { timeoutMs?: number }): Promise&lt;void&gt;;
+  secondCall(): Promise&lt;void&gt;;
+}
+helperCall();
+</code></pre></div>
+    </div></article></body></html>`),
+    url: new URL('https://briosa.dev/api/javascript/sa-2026.1.0529.7/utility-operations/sample-ts'),
+  })[0];
+  assert.ok(syntheticTs.search_terms.includes('firstcall'));
+  assert.ok(syntheticTs.search_terms.includes('secondcall'));
+  assert.ok(!syntheticTs.search_terms.includes('helpercall'), 'top-level call outside interface must not enter search_terms');
+});
+
+test('UTF-8 byte-budget trimming keeps full searchable contracts under 10 KB and caps multibyte records safely', () => {
+  const directCad = run('api/grpc/sa-2026.1.0529.7/file-operations/direct-cad-access')[0];
+  assert.ok(directCad.content.includes('surface_normals_mode'));
+  assert.ok(directCad.content.includes('MP qualifier: 1 or 2.'));
+  assert.ok(directCad.content.includes('cad_file_units'));
+  assert.ok(Buffer.byteLength(JSON.stringify(directCad), 'utf8') < 10000);
+
+  const longest = run('api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-model-link-parameters')[0];
+  assert.ok(Buffer.byteLength(JSON.stringify(longest), 'utf8') < 10000);
+
+  const multibyte = extract({
+    $: load(`<html><head>
+      <meta name="briosa:api-family" content="grpc">
+      <meta name="briosa:api-release" content="0.10.2">
+      <meta name="briosa:sa-target" content="2026.1.0529.7">
+      <meta name="briosa:command-id" content="file-operations/multibyte-test">
+      <meta name="briosa:page-kind" content="method">
+    </head><body><article><h1>Multibyte Test</h1><div class="api-contract">
+      <p>${'—'.repeat(3500)} ${'😀'.repeat(1200)}</p>
+    </div></article></body></html>`),
+    url: new URL('https://briosa.dev/api/grpc/sa-2026.1.0529.7/file-operations/multibyte-test'),
+  })[0];
+  const bytes = Buffer.byteLength(JSON.stringify(multibyte), 'utf8');
+  assert.ok(bytes < 10000, `multibyte record exceeded 10 KB: ${bytes}`);
+  const withoutPairs = multibyte.content.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '');
+  assert.doesNotMatch(withoutPairs, /[\uD800-\uDFFF]/, 'trimmed content must not contain lone surrogates');
+});
+
+test('modal grouping for "construct a" surfaces MP Catalog and current APIs from both / and API routes', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const searchBarSource = readFileSync(join(__dirname, '..', 'src', 'theme', 'SearchBar', 'index.tsx'), 'utf8');
+  const hitsPerPage = Number(searchBarSource.match(/hitsPerPage:\s*(\d+)/)[1]);
+  const maxResultsPerGroup = Number(searchBarSource.match(/maxResultsPerGroup=\{(\d+)\}/)[1]);
+  const builtCurrent = JSON.parse(
+    readFileSync(join(__dirname, '..', '.docusaurus', 'globalData.json'), 'utf8'),
+  )['briosa-api-reference'].default.current;
+
+  const catalogRoutes = [
+    'mp-command-catalog/commands/construction-operations-points-and-groups',
+    'mp-command-catalog/commands/construction-operations-vectors-and-vector-groups',
+  ];
+  const allRecords = [];
+  const constructSlugs = [];
+  for (const route of catalogRoutes) {
+    const group = route.split('/').pop();
+    for (const record of run(route)) {
+      if (record.title.toLowerCase().startsWith('construct a ')) {
+        allRecords.push(record);
+        constructSlugs.push(`${group}/${record.anchor}`);
+      }
+    }
+  }
+  assert.equal(constructSlugs.length, 10);
+  for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
+    for (const slug of constructSlugs) {
+      for (const target of ['2026.1.0529.7', '2024.1.0508.5']) {
+        allRecords.push(...run(`api/${family}/sa-${target}/${slug}`));
+      }
+      allRecords.push(...run(`api/${family}/${slug}`));
+    }
+  }
+
+  const filterScore = (record, optionalFilters) => {
+    if (!optionalFilters) return 0;
+    const matchesOne = (expr) => {
+      const [attr, val] = expr.split(':');
+      const v = record[attr];
+      return Array.isArray(v) ? v.includes(val) : v === val;
+    };
+    let score = 0;
+    for (const clause of optionalFilters) {
+      if (Array.isArray(clause)) score += clause.some(matchesOne) ? 1 : 0;
+      else score += matchesOne(clause) ? 1 : 0;
+    }
+    return score;
+  };
+
+  const modalGroups = (pathname) => {
+    const optionalFilters = searchFilters(pathname, builtCurrent);
+    const ranked = allRecords
+      .map((record, index) => ({record, score: filterScore(record, optionalFilters), index}))
+      .sort((a, b) =>
+        (b.score - a.score) ||
+        (b.record.weight.pageRank - a.record.weight.pageRank) ||
+        (b.record.weight.level - a.record.weight.level) ||
+        (a.record.weight.position - b.record.weight.position) ||
+        (a.index - b.index),
+      );
+    const seen = new Set();
+    const page = [];
+    for (const entry of ranked) {
+      if (seen.has(entry.record.distinct_key)) continue;
+      seen.add(entry.record.distinct_key);
+      page.push(entry.record);
+      if (page.length === hitsPerPage) break;
+    }
+    const groups = new Map();
+    for (const record of page) {
+      const group = record.hierarchy.lvl0;
+      if (!groups.has(group)) groups.set(group, []);
+      if (groups.get(group).length < maxResultsPerGroup) groups.get(group).push(record);
+    }
+    return groups;
+  };
+
+  const home = modalGroups('/');
+  assert.equal([...home.keys()][0], 'MP Catalog');
+  assert.equal(home.get('MP Catalog').length, maxResultsPerGroup);
+  assert.ok(home.get('MP Catalog').some((r) => r.title === 'Construct a Point in Working Coordinates'));
+  assert.ok(home.get('MP Catalog').some((r) => r.title === 'Construct a Point at line MidPoint'));
+  assert.ok(home.size >= 3, 'homepage modal should include catalog and current API groups');
+  for (const records of home.values()) {
+    assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')));
+  }
+
+  const grpc2026 = modalGroups('/api/grpc/sa-2026.1.0529.7/file-operations/direct-cad-access');
+  assert.equal([...grpc2026.keys()][0], 'gRPC API');
+  assert.equal(grpc2026.get('gRPC API').length, maxResultsPerGroup);
+  assert.ok(grpc2026.get('gRPC API').every((r) => r.sa_target === '2026.1.0529.7' && r.api_release === '0.10.2'));
+  assert.ok(grpc2026.has('MP Catalog'), 'current API route must still surface MP Catalog in modal');
+  assert.equal(grpc2026.get('MP Catalog').length, maxResultsPerGroup);
+  assert.ok(grpc2026.get('MP Catalog').some((r) => r.title === 'Construct a Point in Working Coordinates'));
+  assert.ok(grpc2026.get('MP Catalog').some((r) => r.title === 'Construct a Point at line MidPoint'));
+  assert.ok(grpc2026.size >= 3, 'current API route should surface gRPC, MP Catalog, and sibling APIs');
+  for (const records of grpc2026.values()) {
+    assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')));
+  }
+
+  const grpcHistory = modalGroups('/api/grpc/file-operations/direct-cad-access');
+  assert.ok(grpcHistory.has('MP Catalog') && grpcHistory.has('gRPC API'));
+  for (const records of grpcHistory.values()) {
+    assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')));
+  }
+
+  const grpcEarlier = modalGroups('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations');
+  assert.ok(grpcEarlier.has('gRPC API') && grpcEarlier.has('MP Catalog'));
 });

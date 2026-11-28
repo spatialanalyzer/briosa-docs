@@ -78,35 +78,124 @@ new Crawler({
         }
         return terms;
       };
-      const extractCodeIdentifiers = (rootNode) => {
+      const utf8ByteLength = (value) => {
+        let bytes = 0;
+        for (let i = 0; i < value.length; i++) {
+          const code = value.charCodeAt(i);
+          if (code <= 0x7f) bytes += 1;
+          else if (code <= 0x7ff) bytes += 2;
+          else if (code >= 0xd800 && code <= 0xdbff && i + 1 < value.length) {
+            const next = value.charCodeAt(i + 1);
+            if (next >= 0xdc00 && next <= 0xdfff) {
+              bytes += 4;
+              i++;
+              continue;
+            }
+            bytes += 3;
+          } else {
+            bytes += 3;
+          }
+        }
+        return bytes;
+      };
+      const fitRecord = (record, maxBytes) => {
+        const limit = maxBytes || 9500;
+        if (!record.content || utf8ByteLength(JSON.stringify(record)) <= limit) return record;
+        const full = record.content;
+        let low = 0;
+        let high = full.length;
+        while (low < high) {
+          let mid = (low + high + 1) >> 1;
+          const prev = full.charCodeAt(mid - 1);
+          if (prev >= 0xd800 && prev <= 0xdbff && mid < full.length) {
+            const next = full.charCodeAt(mid);
+            if (next >= 0xdc00 && next <= 0xdfff) mid--;
+          }
+          if (mid <= low) break;
+          record.content = full.slice(0, mid);
+          if (utf8ByteLength(JSON.stringify(record)) <= limit) low = mid;
+          else high = mid - 1;
+        }
+        let end = low;
+        if (end > 0 && end < full.length) {
+          const prev = full.charCodeAt(end - 1);
+          if (prev >= 0xd800 && prev <= 0xdbff) end--;
+        }
+        const cut = full.slice(0, end);
+        const space = cut.lastIndexOf(' ');
+        record.content = space > end - 80 && space > 0 ? cut.slice(0, space) : cut;
+        while (record.content && utf8ByteLength(JSON.stringify(record)) > limit) {
+          let nextEnd = record.content.length - 1;
+          if (nextEnd > 0) {
+            const prev = record.content.charCodeAt(nextEnd - 1);
+            if (prev >= 0xd800 && prev <= 0xdbff) nextEnd--;
+          }
+          record.content = record.content.slice(0, nextEnd);
+        }
+        return record;
+      };
+      const extractCodeIdentifiers = (rootNode, family) => {
         const ids = [];
-        const rpcPath = text(rootNode.find('.api-rpc-path').first().text());
-        if (rpcPath) {
-          const parts = rpcPath.split('/');
-          const rpcName = parts[parts.length - 1];
-          if (rpcName) ids.push(rpcName);
+        if (family === 'grpc') {
+          const rpcPath = text(rootNode.find('.api-rpc-path').first().text());
+          if (rpcPath) {
+            const parts = rpcPath.split('/');
+            const rpcName = parts[parts.length - 1];
+            if (rpcName) ids.push(rpcName);
+          }
+          const opId = text(rootNode.find('.api-rpc-id code').first().text());
+          if (opId) {
+            ids.push(opId);
+            const opParts = opId.split('.');
+            if (opParts.length > 1) ids.push(opParts[opParts.length - 1]);
+          }
         }
-        const opId = text(rootNode.find('.api-rpc-id code').first().text());
-        if (opId) {
-          ids.push(opId);
-          const opParts = opId.split('.');
-          if (opParts.length > 1) ids.push(opParts[opParts.length - 1]);
-        }
-        const sigCode = rootNode.find('[id$="signature"]').nextUntil('h2, h3').find('code').first().text()
-          || rootNode.find('pre code').first().text();
+        const sigCodeEl = rootNode.find('[id$="signature"]').nextUntil('h2, h3').find('code').first();
+        const codeEl = sigCodeEl.length ? sigCodeEl : rootNode.find('pre code').first();
+        const sigCode = codeEl.text();
         if (sigCode) {
-          const patterns = [
-            /\brpc\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g,
-            /\b(?:async\s+)?def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g,
-            /\bpublic\s+(?:static\s+)?Task(?:<[^>]+>)?\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g,
-            /^\s*(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/gm,
-            /^\s*([a-z][A-Za-z0-9_]*)\s*\(/gm,
-          ];
-          const ignored = /^(?:if|for|while|switch|catch|return|super|typeof)$/;
-          for (let i = 0; i < patterns.length; i++) {
-            let match;
-            while ((match = patterns[i].exec(sigCode)) !== null) {
+          const blockLang = (codeEl.closest('.api-code').attr('data-language') || '').toLowerCase();
+          const classMatch = (codeEl.attr('class') || '').match(/\blanguage-([A-Za-z0-9#+-]+)/i);
+          const lang = blockLang || (classMatch ? classMatch[1].toLowerCase() : '')
+            || ({grpc: 'proto', dotnet: 'csharp', python: 'python', javascript: 'ts'}[family] || '');
+          const ignored = /^(?:if|for|while|switch|catch|return|super|typeof|constructor)$/;
+          let match;
+          if (lang === 'proto' || lang === 'protobuf') {
+            const re = /\brpc\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g;
+            while ((match = re.exec(sigCode)) !== null) ids.push(match[1]);
+          } else if (lang === 'python' || lang === 'py') {
+            const re = /\b(?:async\s+)?def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g;
+            while ((match = re.exec(sigCode)) !== null) ids.push(match[1]);
+          } else if (lang === 'csharp' || lang === 'cs' || lang === 'c#') {
+            const re = /\bpublic\s+(?:static\s+)?(?:(?:Value)?Task(?:<[^\n(]+>)?|IAsyncEnumerable<[^\n(]+>)\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(/g;
+            while ((match = re.exec(sigCode)) !== null) ids.push(match[1]);
+          } else if (lang === 'ts' || lang === 'typescript' || lang === 'js' || lang === 'javascript') {
+            const fnRe = /^\s*(?:export\s+)?(?:declare\s+)?(?:async\s+)?function\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^\n(]+>)?\s*\(/gm;
+            while ((match = fnRe.exec(sigCode)) !== null) {
               if (!ignored.test(match[1])) ids.push(match[1]);
+            }
+            const lines = sigCode.split(/\r?\n/);
+            let inInterface = false;
+            let depth = 0;
+            for (let i = 0; i < lines.length; i++) {
+              const line = lines[i];
+              if (!inInterface) {
+                if (/\binterface\s+[A-Za-z_][A-Za-z0-9_]*/.test(line) && line.indexOf('{') !== -1) {
+                  inInterface = true;
+                  depth = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length;
+                  if (depth <= 0) inInterface = false;
+                }
+                continue;
+              }
+              if (depth === 1) {
+                const member = line.match(/^\s*(?:readonly\s+)?([a-z][A-Za-z0-9_]*)\s*(?:<[^\n(]+>)?\s*\(/);
+                if (member && !ignored.test(member[1])) ids.push(member[1]);
+              }
+              depth += (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length;
+              if (depth <= 0) {
+                inInterface = false;
+                depth = 0;
+              }
             }
           }
         }
@@ -155,7 +244,7 @@ new Crawler({
           const pageRank = statuses.indexOf('current') !== -1 ? 20
             : (statuses.indexOf('next') !== -1 || statuses.indexOf('uncommitted') !== -1 || statuses.indexOf('undecided') !== -1) ? 12
             : 10;
-          records.push({
+          records.push(fitRecord({
             objectID: `${pageUrl}#${anchor}`,
             url: `${pageUrl}#${anchor}`,
             url_without_anchor: pageUrl,
@@ -167,14 +256,14 @@ new Crawler({
               lvl0: 'MP Catalog', lvl1: context, lvl2: label,
               lvl3: null, lvl4: null, lvl5: null, lvl6: null,
             },
-            content: text(`${context}. ${nodeText(body)}`).slice(0, 3500),
+            content: text(`${context}. ${nodeText(body)}`),
             search_terms: [...new Set(spellings(label))],
             language: meta('language') || 'en',
             lang: meta('language') || 'en',
             version: meta('version') || 'current',
             docusaurus_tag: meta('docusaurus_tag') || 'docs-catalog-current',
             weight: {pageRank, level: 85, position: label.length},
-          });
+          }));
         });
         return records;
       }
@@ -204,17 +293,17 @@ new Crawler({
             if (!heading.length || !pairs.length || !command) throw new Error('Incomplete API history: ' + path);
             const releases = [...new Set(pairs.map((pair) => pair[1]))];
             const anchor = heading.attr('id');
-            const codeIds = extractCodeIdentifiers(revision);
-            records.push({
+            const codeIds = extractCodeIdentifiers(revision, apiFamily);
+            records.push(fitRecord({
               objectID: root + '#' + anchor, url: root + '#' + anchor, url_without_anchor: root, distinct_key: root, anchor, type: 'lvl2',
               title,
               hierarchy: {lvl0: sections[apiFamily], lvl1: title + ' · Release History', lvl2: text(heading.text()), lvl3: null, lvl4: null, lvl5: null, lvl6: null},
-              content: nodeText(revision.find('.api-revision-pairs').add(revision.find('.api-revision-contract'))).slice(0, 3500),
+              content: nodeText(revision.find('.api-revision-pairs').add(revision.find('.api-revision-contract'))),
               search_terms: [...new Set([title].concat(codeIds).flatMap(spellings))],
               language: 'en', lang: 'en', version: releases[0], docusaurus_tag: 'docs-' + apiFamily + '-history',
               api_family: apiFamily, api_release: releases, sa_target: [...new Set(pairs.map((pair) => pair[2]))], command_id: command,
               weight: {pageRank: 0, level: 20, position},
-            });
+            }));
           });
           return records;
         }
@@ -224,7 +313,7 @@ new Crawler({
         const contract = $('article .api-contract');
         const records = [];
         if (kind === 'method') {
-          const codeIds = extractCodeIdentifiers(contract);
+          const codeIds = extractCodeIdentifiers(contract, apiFamily);
           const contractCopy = contract.clone();
           contractCopy.find('.api-op-links').remove();
           const execHeading = contractCopy.find('h2#execution-notes');
@@ -239,39 +328,49 @@ new Crawler({
           }
           const rpcText = nodeText(contractCopy.find('.api-rpc'));
           const sigHeading = contractCopy.find('h2#signature');
+          const sigRawCode = sigHeading.length ? sigHeading.nextUntil('h2').find('pre code').first().text() : '';
           const sigCodeText = sigHeading.length ? nodeText(sigHeading.nextUntil('h2').find('pre')) : '';
+          let sigLead = sigCodeText;
+          let sigTail = '';
+          if (apiFamily === 'grpc' && sigRawCode) {
+            const rpcMatch = sigRawCode.match(/^\s*rpc\s+[^\r\n;]+;?/m);
+            if (rpcMatch) {
+              sigLead = text(rpcMatch[0]);
+              sigTail = text(sigRawCode.slice(rpcMatch.index + rpcMatch[0].length));
+            }
+          }
           contractCopy.find('.api-rpc').remove();
           if (sigHeading.length) {
             sigHeading.nextUntil('h2').find('pre').remove();
           }
           const restText = nodeText(contractCopy);
-          const bodyText = text([rpcText, sigCodeText, restText].filter(Boolean).join(' · ')) || title;
-          records.push({
+          const bodyText = text([rpcText, sigLead, restText, sigTail].filter(Boolean).join(' · ')) || title;
+          records.push(fitRecord({
             objectID: root,
             url: root, url_without_anchor: root, distinct_key: root, anchor: '',
             type: 'lvl1',
             title,
             hierarchy: {lvl0: sections[apiFamily], lvl1: title + ' · ' + release + ' · SA ' + target, lvl2: null, lvl3: null, lvl4: null, lvl5: null, lvl6: null},
-            content: bodyText.slice(0, 4500),
+            content: bodyText,
             search_terms: [...new Set([title].concat(codeIds).flatMap(spellings))],
             language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
             api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
             weight: {pageRank: 15, level: 80, position: title.length},
-          });
+          }));
           const walkthrough = contract.find('h2#first-call-walkthrough');
           if (walkthrough.length) {
-            records.push({
+            records.push(fitRecord({
               objectID: root + '#first-call-walkthrough',
               url: root + '#first-call-walkthrough', url_without_anchor: root, distinct_key: root, anchor: 'first-call-walkthrough',
               type: 'lvl2',
               title: 'First Call Walkthrough',
               hierarchy: {lvl0: sections[apiFamily], lvl1: title + ' · ' + release + ' · SA ' + target, lvl2: 'First Call Walkthrough', lvl3: null, lvl4: null, lvl5: null, lvl6: null},
-              content: nodeText(walkthrough.nextAll()).slice(0, 3500),
+              content: nodeText(walkthrough.nextAll()),
               search_terms: [],
               language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
               api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
               weight: {pageRank: 10, level: 60, position: 1},
-            });
+            }));
           }
           return records;
         }
@@ -281,24 +380,24 @@ new Crawler({
           leadNodes.push(node);
         });
         const leadText = leadNodes.length ? nodeText($(leadNodes)) : '';
-        records.push({
+        records.push(fitRecord({
           objectID: root,
           url: root, url_without_anchor: root, distinct_key: root, anchor: '',
           type: 'lvl1',
           title,
           hierarchy: {lvl0: sections[apiFamily], lvl1: title + ' · ' + release + ' · SA ' + target, lvl2: null, lvl3: null, lvl4: null, lvl5: null, lvl6: null},
-          content: (leadText || title).slice(0, 3500),
+          content: leadText || title,
           search_terms: [...new Set(spellings(title))],
           language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
           api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
           weight: {pageRank: 20, level: 90, position: title.length},
-        });
+        }));
         const isValueTypes = command === 'value-types';
         contract.find('h2[id]').each((i, element) => {
           const heading = $(element);
           const anchor = heading.attr('id');
           const sectionTitle = text(heading.text());
-          records.push({
+          records.push(fitRecord({
             objectID: root + '#' + anchor,
             url: root + '#' + anchor, url_without_anchor: root,
             distinct_key: isValueTypes ? root + '#' + anchor : root,
@@ -306,14 +405,14 @@ new Crawler({
             type: 'lvl2',
             title: sectionTitle,
             hierarchy: {lvl0: sections[apiFamily], lvl1: title + ' · ' + release + ' · SA ' + target, lvl2: sectionTitle, lvl3: null, lvl4: null, lvl5: null, lvl6: null},
-            content: nodeText(heading.nextUntil('h2')).slice(0, 3500),
+            content: nodeText(heading.nextUntil('h2')),
             search_terms: [...new Set(spellings(sectionTitle))],
             language: 'en', lang: 'en', version: release, docusaurus_tag: 'docs-' + apiFamily + '-' + release,
             api_family: apiFamily, api_release: release, sa_target: target, command_id: command,
             weight: isValueTypes
               ? {pageRank: 15, level: 70, position: sectionTitle.length}
               : {pageRank: 10, level: 60, position: i + 1},
-          });
+          }));
         });
         return records;
       }
@@ -355,14 +454,14 @@ new Crawler({
     },
   }],
   initialIndexSettings: {
-    YOUR_INDEX_NAME: {
+    'YOUR_INDEX_NAME': {
       attributesForFaceting: ['type', 'lang', 'language', 'version', 'docusaurus_tag', 'api_family', 'api_release', 'sa_target'],
       attributesToRetrieve: ['hierarchy', 'content', 'anchor', 'url', 'url_without_anchor', 'type'],
       attributesToHighlight: ['hierarchy', 'content'],
       attributesToSnippet: ['content:20'],
       camelCaseAttributes: ['hierarchy', 'content', 'title'],
       searchableAttributes: [
-        'unordered(title),unordered(search_terms)',
+        'title,search_terms',
         'unordered(hierarchy.lvl1)',
         'unordered(hierarchy.lvl2)',
         'unordered(hierarchy.lvl3)',

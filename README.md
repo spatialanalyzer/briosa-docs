@@ -84,7 +84,8 @@ configuration. A production preview uses `npm run build` followed by
    only public `briosa.dev` HTML is indexed. Use the crawler's schedule and
    trigger a recrawl after significant documentation changes.
 4. Configure the index-restricted public search-only key and set the three
-   repository variables. Rebuild and deploy through the normal Pages workflow.
+   repository variables. Rebuild and deploy through the Cloudflare Workers
+   deployment workflow (`deploy-workers.yml`).
 5. Verify real queries and keyboard navigation on the deployed site before
    closing [issue #46](https://github.com/spatialanalyzer/briosa-docs/issues/46).
 
