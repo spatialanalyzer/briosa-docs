@@ -9,23 +9,25 @@ import TabItem from '@theme/TabItem';
 
 # Run Your First MP Command
 
-This example calls SpatialAnalyzer's `Get Working Directory` MP command and
-returns the result through a Briosa client library. The default startup call
-prepares the server, SDK, and a fresh SpatialAnalyzer application before the MP
-command runs.
+This example calls SpatialAnalyzer's `Get Working Directory` Measurement Plan
+(MP) command and returns the result through a Briosa client library. The default
+startup call prepares the server, software development kit (SDK), and a fresh
+SpatialAnalyzer (SA) application before the MP command runs.
 
 Before continuing, install and license the supported SpatialAnalyzer release,
 close competing SA and SDK instances, and complete the
 [startup prerequisites](./prerequisites).
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.10.2]
+:::note[Clients 0.5.1 and 0.5.2 with Server 0.11.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
 Install the package matching your exact SA release: .NET or Python 0.5.1, or
 JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.10.2 for that target, Client 0.4.0 works with Server 0.9.x, and
+0.10.0 through 0.11.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
-0.10.2 for new installations. Before launch, client 0.5.x checks that
+0.11.0 for new installations; on SA `2026.1.0529.7`, you can also inspect a
+running server from the command line or a local Model Context Protocol (MCP)
+host with [`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp). Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,

@@ -11,7 +11,7 @@ files as direct launches.
 
 :::note Availability
 These controls are included in Server **0.10.0** and later and first-party clients **0.5.0** and later for both exact targets.
-They do not add a logging RPC or change SpatialAnalyzer's **Set Logging State** MP.
+They do not add a logging RPC or change SpatialAnalyzer's **Set Logging State** Measurement Plan (MP) command.
 :::
 
 ## Find the Logs
@@ -78,7 +78,7 @@ directory, or give independent policies separate directories.
 
 ## Interpret Execution Records
 
-An RPC response and the eventual SDK outcome are separate observations. After
+An RPC response and the eventual software development kit (SDK) outcome are separate observations. After
 client cancellation, `RpcFailed` can report an unknown execution outcome while a
 later `ExecutionResolved` records a retrieved MP result. Correlate by
 `CorrelationId`, `ServerInstanceId`, and `Generation`.
@@ -125,4 +125,4 @@ Collector failure does not change command results.
 
 For complete configuration keys, event IDs, metric names, limits, and measured
 performance evidence, see the
-[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.10.2/targets/2026.1.0529.7/docs/operations/server-observability.md).
+[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/server-observability.md).

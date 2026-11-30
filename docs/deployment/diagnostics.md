@@ -12,7 +12,7 @@ startup controls, retention limits, and interpretation of execution records.
 
 | Observed State | Meaning | Action |
 | --- | --- | --- |
-| Liveness serves; no SDK or SA application is active | A manually started Briosa server is control-ready | Start the SDK, optionally launch SA, and then connect |
+| Liveness serves; no software development kit (SDK) or SpatialAnalyzer (SA) application is active | A manually started Briosa server is control-ready | Start the SDK, optionally launch SA, and then connect |
 | SA is running; SDK state is `STOPPED` | No SDK generation is active | Start the SDK generation |
 | SDK is `RUNNING` and `DISCONNECTED` | The SDK is healthy but not attached to SpatialAnalyzer | Start or locate one eligible exact-target application, then connect |
 | SDK state is `STARTING`, `CONNECTING`, `VERIFYING`, or `RECOVERING` | A lifecycle transition is still in progress | Wait within the documented bound, then refresh SDK state |
@@ -31,7 +31,7 @@ source/match states, execution disposition, replay-safety classification, and
 timestamp.
 
 Do not include hostnames, process IDs, SDK status codes, local paths,
-credentials, license information, evidence contents, raw MP arguments, returned
+credentials, license information, evidence contents, raw Measurement Plan (MP) arguments, returned
 values, or complete logs.
 
 ## Client Installation Selection Failures
@@ -42,7 +42,7 @@ Client 0.5.x checks installation evidence before starting SA. Use its inert disc
 | --- | --- |
 | `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or provide an explicit validated path. |
 | `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. |
-| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers 0.10.0 through 0.10.2; Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. |
+| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (Clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, work with Servers 0.10.0 through 0.11.0; Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. |
 | `server-installation-ambiguous` | Resolve conflicting installation identities or constrain the application to one valid installation. |
 | `server-installation-changed` | The selected files changed before launch. Finish installation or repair, then start a new session and resolve again. |
 | `server-installation-identity-mismatch` | The live server does not match selected installation evidence. Stop it, verify the package and launch path, and resolve a fresh session. |

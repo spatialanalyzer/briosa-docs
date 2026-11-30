@@ -19,7 +19,7 @@ contracts in an explicitly reviewed implementation issue;
 - Add server and protobuf reference material to `api/grpc/`
 - Add client-specific reference material to `api/dotnet/`, `api/python/`, or
   `api/javascript/`
-- Add SpatialAnalyzer command coverage, support status, rationale, and
+- Add SpatialAnalyzer (SA) command coverage, support status, rationale, and
   alternatives to `mp-command-catalog/`
 
 Supported catalog entries should link to the API reference instead of
@@ -37,7 +37,7 @@ Markdown cannot express.
 ### Plain Markdown
 
 Use plain Markdown for guides, concepts, deployment instructions, release notes,
-API snapshots, and MP command catalog pages. Use Markdown for headings, lists,
+API snapshots, and Measurement Plan (MP) command catalog pages. Use Markdown for headings, lists,
 fenced code blocks, and links. The site also supports pipe tables and
 Docusaurus admonitions (`:::note`, `:::tip`, `:::warning`, and `:::caution`).
 
@@ -101,7 +101,7 @@ widget requires:
   browser APIs such as `ResizeObserver`, `IntersectionObserver`, `localStorage`,
   or clipboard access.
 
-Keep reusable UI logic in TypeScript under `src/components/` rather than
+Keep reusable user interface (UI) logic in TypeScript under `src/components/` rather than
 defining components inline in Markdown.
 
 - **Example:** `src/pages/api/index.tsx` is a standalone React page that imports
@@ -139,7 +139,7 @@ remain the source of truth. No check compares the copy with them, so update
 
 ## Draft and Release API Contracts
 
-Current defaults are Server **0.10.2**, .NET and Python clients **0.5.1**, and JavaScript client **0.5.2**. Servers 0.9.1 and 0.9.2 are schema-identical to 0.9.0 and have no separate API snapshot. JavaScript client 0.5.1 has the same public API as 0.5.2 and has no separate snapshot; the JavaScript reference says so. Working `api/` content is not published until snapshotted. Within each product version, existing source describes SA 2026; `sa-2024.1.0508.5/` contains SA 2024. Product versions and exact targets are independent. The published reference for each SA target, such as `/api/grpc/sa-2024.1.0508.5/`, shows the newest release that documents that target. Each method's history page, such as `/api/grpc/analysis-operations/angle-between-line-and-plane`, shows every distinct contract that earlier releases published. Earlier releases keep their guide and group pages at `/api/<family>/sa-<target>/<release>/`. Release-qualified method addresses redirect to the current page or to the matching history revision.
+Current defaults are Server **0.10.2** (same gRPC contract in Server **0.11.0**), .NET and Python clients **0.5.1**, and JavaScript client **0.5.2**. Server 0.11.0 is schema-identical to 0.10.2, and Servers 0.9.1 and 0.9.2 are schema-identical to 0.9.0; none of them has a separate API snapshot. JavaScript client 0.5.1 has the same public API as 0.5.2 and has no separate snapshot; the JavaScript reference says so. Working `api/` content is not published until snapshotted. Within each product version, existing source describes SA 2026; `sa-2024.1.0508.5/` contains SA 2024. Product versions and exact targets are independent. The published reference for each SA target, such as `/api/grpc/sa-2024.1.0508.5/`, shows the newest release that documents that target. Each method's history page, such as `/api/grpc/analysis-operations/angle-between-line-and-plane`, shows every distinct contract that earlier releases published. Earlier releases keep their guide and group pages at `/api/<family>/sa-<target>/<release>/`. Release-qualified method addresses redirect to the current page or to the matching history revision.
 
 ## Keep the Build Within the Hosted Runner
 

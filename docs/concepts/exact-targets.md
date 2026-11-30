@@ -11,14 +11,14 @@ rule when setting up Briosa.
 
 :::tip[The Simple Rule]
 
-Your Briosa server, SA SDK, and running SpatialAnalyzer application must all
-match the same exact release.
+Your Briosa server, SpatialAnalyzer (SA) software development kit (SDK), and
+running SpatialAnalyzer application must all match the same exact release.
 
 :::
 
 ## Why Exact Matching Matters
 
-SpatialAnalyzer MP commands and their SDK bindings can change between releases.
+SpatialAnalyzer Measurement Plan (MP) commands and their SDK bindings can change between releases.
 A command may gain an input, return a different value, move to another group,
 or behave differently even when its name stays familiar.
 
@@ -107,9 +107,18 @@ before reconnecting.
 
 ## What Happens When Something Does Not Match?
 
-Briosa verifies compatibility before it makes MP commands available. When the
-loaded SA SDK or connected SpatialAnalyzer application does not match the
-server's exact target:
+Briosa checks version evidence before it makes MP commands available. In Server
+0.11.0, the server reads the activated SA SDK's version itself at run time,
+while the version of the connected SpatialAnalyzer application is confirmed by
+the operator and compared with the server's exact target. The
+[Control Center's Connection setup](../deployment/control-center#set-up-version-evidence)
+saves that evidence for servers Control Center launches; a server started by a
+client library or by hand needs the same evidence in its own configuration (see
+the
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+
+When the activated SA SDK version or the operator-supplied connected
+SpatialAnalyzer version is missing or does not match the server's exact target:
 
 - Briosa remains available for status and diagnostic information
 - MP commands remain unavailable
@@ -117,8 +126,9 @@ server's exact target:
 - No command is sent merely to test whether the mismatched combination happens
   to work
 
-Select the correct Briosa distribution or application, correct the SDK
-registration when necessary, replace the SDK if required, and then connect it.
+Select the correct Briosa distribution or application, supply accurate version
+evidence when needed, correct the SDK registration when necessary, replace the
+SDK if required, and then connect it.
 
 ## Why the Version Stays Out of Your Command Calls
 
@@ -131,7 +141,7 @@ the release-specific implementation behind the client library.
 
 ## Released Targets
 
-Server 0.10.2 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
+Server 0.11.0 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
 [version-specific MP Command Catalog](/mp-command-catalog/2026.1.0529.7/overview)
 shows the commands identified for that release and which ones Briosa currently
 supports.
@@ -139,4 +149,4 @@ supports.
 For the underlying readiness checks, see
 [Readiness is more than connection](./readiness). The authoritative target
 implementation lives in the
-[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.10.2/targets).
+[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.11.0/targets).

@@ -10,21 +10,21 @@ Briosa keeps three resources independently manageable:
 | Resource | What It Provides | What Stopping It Does Not Do |
 | --- | --- | --- |
 | Briosa server | The local API and lifecycle control plane | It does not close SpatialAnalyzer |
-| SpatialAnalyzer application | The desktop application that owns your SA data and MP environment | It does not automatically start the SA SDK |
+| SpatialAnalyzer (SA) application | The desktop application that owns your SA data and Measurement Plan (MP) environment | It does not automatically start the SA software development kit (SDK) |
 | SpatialAnalyzer SDK | Briosa's isolated path for executing MP commands | It does not close SpatialAnalyzer or stop the public server |
 
 This separation lets you keep the control plane available without starting SA,
 restart a failed SDK without restarting Briosa, and leave SpatialAnalyzer open
 when your client exits.
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.10.2]
+:::note[Clients 0.5.1 and 0.5.2 with Server 0.11.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
 Install the package matching your exact SA release: .NET or Python 0.5.1, or
 JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.10.2 for that target, Client 0.4.0 works with Server 0.9.x, and
+0.10.0 through 0.11.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
-0.10.2 for new installations. Before launch, client 0.5.x checks that
+0.11.0 for new installations. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,

@@ -37,6 +37,7 @@ const sidebars: SidebarsConfig = {
         'deployment/protocol-artifacts',
         'deployment/installation-selection',
         'deployment/control-center',
+        'deployment/cli-and-mcp',
         'deployment/health-and-discovery',
         'deployment/logging',
         'deployment/diagnostics',
