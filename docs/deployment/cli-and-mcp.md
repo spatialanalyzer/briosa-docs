@@ -80,8 +80,9 @@ What works depends on what is running on your computer:
   and tool calls that fail local pre-send checks—such as invalid arguments, a
   non-loopback endpoint, a malformed operation ID, an unreadable input file, or
   raw JSON input over the 262,144-byte limit—return a local error without
-  contacting a server, even when none is running. (Schema checks and the
-  65,536-byte encoded request limit run only after discovery, once
+  contacting a server, even when none is running. (Checks against the MP
+  operation's request schema and the 65,536-byte encoded request limit run
+  only after discovery, once
   `GetServerInfo` and `ListCapabilities` are answered, without submitting the
   MP request.) Commands that pass the pre-send checks report that the server
   could not be reached.

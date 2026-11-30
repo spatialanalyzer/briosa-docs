@@ -16,8 +16,8 @@ you are comfortable building Measurement Plans in SpatialAnalyzer, Briosa is
 designed to feel familiar from the start.
 
 Instead of limiting your integration to the languages that work most naturally
-with the SpatialAnalyzer (SA) software development kit's (SDK) OLE Automation
-interface, Briosa makes supported MP commands
+with the OLE Automation interface of the SpatialAnalyzer (SA) software
+development kit (SDK), Briosa makes supported MP commands
 available through a consistent, language-neutral API. First-party client
 libraries for .NET, Python, and JavaScript will make those commands feel at home
 in three of the most widely used application runtimes. Other languages can use
