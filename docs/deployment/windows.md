@@ -19,10 +19,10 @@ Briosa release archives are self-contained .NET 10 Windows x64 products for one
 exact SpatialAnalyzer target:
 
 ```text
-briosa-0.10.2-sa-<exact-sa-target>-win-x64.zip
+briosa-0.11.0-sa-<exact-sa-target>-win-x64.zip
 ```
 
-Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.10.2 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.10.2). Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
+Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.11.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0) (or install through Briosa Installer 0.4.1 once published in your signed release catalog). Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
 The archive does not contain SpatialAnalyzer, its installer, SDK executable,
 original type library, license material, or vendor documentation.
@@ -32,8 +32,12 @@ archive list the included third-party components, versions, copyright
 attributions, licenses, and notices. The Microsoft runtime files listed under
 `perFileLicenses` carry Microsoft's terms and fall outside Briosa's Apache-2.0
 license; the archive includes both applicable texts, the .NET Library License
-and the Windows SDK License. The Server 0.10.0 packages omit these notices, so
-use 0.10.2 for new installations and move existing 0.10.0 installations to it.
+and the Windows SDK License. In Server 0.11.0, the SA `2026.1.0529.7` package
+also lists the two third-party assemblies used by the MCP server
+(`ModelContextProtocol.Core` `2.4.0` and
+`Microsoft.Extensions.AI.Abstractions` `10.11.0`). The Server 0.10.0 packages
+omit these notices, so use 0.11.0 for new installations and move existing 0.10.0
+installations to it.
 
 ## Verify and Extract
 
@@ -41,7 +45,7 @@ use 0.10.2 for new installations and move existing 0.10.0 installations to it.
 
 1. Verify the ZIP against its adjacent `.sha256` file.
 2. Extract the complete top-level directory.
-3. Keep the server, worker, and approved interop assembly together.
+3. Keep the server, worker, CLI (`Briosa.Cli.exe` in SA `2026.1.0529.7`), and approved interop assembly together.
 4. Run `./Briosa.Server.exe diagnostics` before startup.
 
 </Steps>
@@ -93,6 +97,23 @@ descriptor carries few comments; use the [protocol artifact](./protocol-artifact
 to generate a client. Building server packages from source requires
 [Buf](https://buf.build) on `PATH` (or via `-BufPath`); users installing
 released packages do not need Buf.
+
+## Briosa CLI and MCP Server
+
+From Server 0.11.0, the SpatialAnalyzer (SA) `2026.1.0529.7` Windows package
+includes `Briosa.Cli.exe` beside `Briosa.Server.exe` on the same bundled .NET
+runtime. It provides a JavaScript Object Notation (JSON) Command-Line Interface
+(CLI) and a local standard input and output (stdio) Model Context Protocol
+(MCP) server (`Briosa.Cli.exe mcp`) that attaches to an already-running local
+Briosa server and runs read-only Measurement Plan (MP) operations only.
+`Briosa.Cli.exe` and `Briosa.Cli.dll` carry Briosa's Authenticode signature;
+the two third-party MCP assemblies (`ModelContextProtocol.Core.dll` and
+`Microsoft.Extensions.AI.Abstractions.dll`) are not signed by Briosa.
+
+The SA `2024.1.0508.5` package does not include `Briosa.Cli.exe` yet
+([briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)). See
+[Briosa CLI and MCP Server](./cli-and-mcp.md) and the
+[Windows x64 package guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server).
 
 ## Worker Time Bounds
 
@@ -199,4 +220,4 @@ targets; they do not establish detection for every dialog or licensed
 execution of the readiness-timeout path.
 
 For the full package contract, use the
-[authoritative Windows guide](https://github.com/spatialanalyzer/briosa/blob/v0.10.2/targets/2026.1.0529.7/docs/operations/windows-package.md).
+[authoritative Windows guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/windows-package.md).

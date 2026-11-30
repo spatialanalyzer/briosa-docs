@@ -367,15 +367,16 @@ test('method pages render their contract as an operation panel with highlighted,
   // Copy and expand controls need JavaScript and are added after hydration, so
   // the served page and its search records carry no button text.
   assert.equal($('.api-contract button').length, 0);
-  // The current reference has no later same-contract servers.
-  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.10.2']);
-  assert.equal($('.api-same-contract').length, 0);
+  // The current reference names Server 0.11.0, which serves the 0.10.2 contract unchanged.
+  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.10.2', 'Same Contract 0.11.0']);
+  assert.equal($('.api-same-contract').text(), 'Server 0.11.0 serves this same contract; Release Status lists its changes.');
+  assert.equal($('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
   assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.10\.2\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
   // The Server 0.9.0 reference names the later servers that serve its contract
   // unchanged: in a chip, and in a site note kept apart from the released text.
   const earlier = read('/api/grpc/sa-2026.1.0529.7/0.9.0/file-operations');
   assert.deepEqual(earlier('.api-applies .sl-chip').toArray().map((n) => earlier(n).text()), ['SA 2026.1.0529.7', 'Server 0.9.0', 'Same Contract 0.9.1 · 0.9.2']);
-  assert.equal(earlier('.api-same-contract').text(), 'Servers 0.9.1 and 0.9.2 serve this same contract; Release Status lists their runtime corrections.');
+  assert.equal(earlier('.api-same-contract').text(), 'Servers 0.9.1 and 0.9.2 serve this same contract; Release Status lists their changes.');
   assert.equal(earlier('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
   assert.doesNotMatch(earlier('.api-contract').text(), /same contract/);
   // The first-call walkthrough's grpcurl example is highlighted in the served page.

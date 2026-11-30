@@ -151,7 +151,7 @@ diagnostic `request-violation-after-mapping` and disposition **outcome
 unknown**, execution may have started: follow the returned replay guidance
 rather than treating it as an ordinary invalid request. Published 0.5.x
 first-party clients ignore `request_validation`; direct gRPC callers can read
-it using bindings generated from the 0.10.2 protocol artifact. See
+it using bindings generated from the 0.10.2 or 0.11.0 protocol artifact. See
 [Request Validation Details](/api/grpc/sa-2026.1.0529.7/discovery#request-validation-details).
 
 ## The Three Outcomes That Matter
