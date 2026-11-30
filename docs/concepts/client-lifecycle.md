@@ -10,7 +10,7 @@ Briosa keeps three resources independently manageable:
 | Resource | What It Provides | What Stopping It Does Not Do |
 | --- | --- | --- |
 | Briosa server | The local API and lifecycle control plane | It does not close SpatialAnalyzer |
-| SpatialAnalyzer application | The desktop application that owns your SA data and MP environment | It does not automatically start the SA SDK |
+| SpatialAnalyzer (SA) application | The desktop application that owns your SA data and Measurement Plan (MP) environment | It does not automatically start the SA software development kit (SDK) |
 | SpatialAnalyzer SDK | Briosa's isolated path for executing MP commands | It does not close SpatialAnalyzer or stop the public server |
 
 This separation lets you keep the control plane available without starting SA,

@@ -74,9 +74,13 @@ are open. Leave the optional SDK fallback fields empty when its version is
 observed automatically.
 
 Start the server and SDK, then connect, and wait for **Ready for commands**.
-Settings apply to future servers launched by this Control Center and are saved
-privately per package location, so enter them again after installing a new
-server version. Empty field pairs preserve existing server/environment
+Those saved settings apply only to future servers launched by this Control
+Center and are stored privately per package location, so enter them again after
+installing a new server version; they do not edit the installed package or
+another launcher's server. A server started by a client library or by hand needs
+the same evidence in its own configuration (see the
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+Empty field pairs preserve existing server/environment
 configuration. Recheck evidence after changing SDK registration or the SA
 application. References are excluded from worker environments, logs, and support
 exports.
@@ -138,7 +142,7 @@ Default `Auto` mode requires an interactive Windows session and an installed
 companion. Installation and updates remain separate from startup. Close Control
 Center and stop its server before repairing or removing an in-use package.
 
-Fake-worker and Windows UI/package tests cover the desktop flow. A
+Fake-worker and Windows user interface (UI) and package tests cover the desktop flow. A
 [local licensed check](https://github.com/spatialanalyzer/briosa/blob/1bf724d/targets/2026.1.0529.7/docs/testing/evidence/control-center-local-2026-09-15.md)
 also verified connection and read-only commands against SA 2026.1.0529.7. It does
 not establish live fault-recovery behavior or compatibility with other releases.

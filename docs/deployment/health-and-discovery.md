@@ -12,10 +12,10 @@ service.
 | Service | Use |
 | --- | --- |
 | `briosa.liveness` | Confirm the public host and lifecycle control plane are serving. |
-| `briosa.readiness` | Confirm the current SDK generation may accept MP work. |
+| `briosa.readiness` | Confirm the current software development kit (SDK) generation may accept Measurement Plan (MP) work. |
 
 Use both. A live but unready host is a valid control state: it can accept
-SpatialAnalyzer and SDK lifecycle RPCs and explain application, ownership, SDK,
+SpatialAnalyzer (SA) and SDK lifecycle RPCs and explain application, ownership, SDK,
 connection, identity, incident, recovery, and execution-readiness state.
 
 ## Discovery

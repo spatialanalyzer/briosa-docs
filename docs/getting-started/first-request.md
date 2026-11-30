@@ -9,10 +9,10 @@ import TabItem from '@theme/TabItem';
 
 # Run Your First MP Command
 
-This example calls SpatialAnalyzer's `Get Working Directory` MP command and
-returns the result through a Briosa client library. The default startup call
-prepares the server, SDK, and a fresh SpatialAnalyzer application before the MP
-command runs.
+This example calls SpatialAnalyzer's `Get Working Directory` Measurement Plan
+(MP) command and returns the result through a Briosa client library. The default
+startup call prepares the server, software development kit (SDK), and a fresh
+SpatialAnalyzer (SA) application before the MP command runs.
 
 Before continuing, install and license the supported SpatialAnalyzer release,
 close competing SA and SDK instances, and complete the

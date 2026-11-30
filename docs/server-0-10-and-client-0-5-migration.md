@@ -6,7 +6,7 @@ description: Move an application from client 0.4.0 and Server 0.9.x to client 0.
 # Server 0.10 and Client 0.5 Migration
 
 Server 0.10.0 and the exact-target .NET, Python, and JavaScript 0.5.0 clients
-introduce breaking changes for both SA targets.
+introduce breaking changes for both SpatialAnalyzer (SA) targets.
 Several changes break callers on purpose: the default operation admission is
 narrower, some request defaults changed, nine operations are gone, and inputs
 the server always required are now required in the client signatures. Most
@@ -49,7 +49,7 @@ Install Server 0.11.0 beside 0.9.2 for each exact target, and keep 0.9.2 until
 every application that uses client 0.4.0 has migrated. A server minor release
 can keep the same compatible client versions, as Server 0.11.0 does, or it can
 require a client upgrade. To roll an application back, select the 0.9.2 and
-0.4.0 pair explicitly; a rollback never replays MP work.
+0.4.0 pair explicitly; a rollback never replays Measurement Plan (MP) work.
 See [installation selection](/docs/deployment/installation-selection).
 
 First-party clients are not required: direct gRPC applications regenerate their
@@ -64,8 +64,8 @@ Server 0.10.0 admits operations through a named profile instead of the indexed
 `Briosa:Security:Operations:Allow` and `Deny` arrays, which now stop the server
 at startup. The packaged default, `standard`, admits document automation but no
 longer admits device sessions, device configuration and motion (`device`),
-external IO, code execution and file deletion (`full`), operator UI (the
-interactive opt-in), or exclusive workflows (nothing admits them).
+external IO, code execution and file deletion (`full`), operator user interface
+(UI) (the interactive opt-in), or exclusive workflows (nothing admits them).
 [Operation Admission](/docs/deployment/operation-admission) explains the
 profiles, the interactive opt-in, and the configuration that keeps the previous
 behavior as closely as possible. Each operation's API page shows the profiles
@@ -219,7 +219,7 @@ error. See [Understand MP Command Results](/docs/concepts/execution-outcomes#whe
 
 ## Update Failure Handling
 
-- **SDK call faults.** The new failure kind `SdkCallFaulted` reports an
+- **Software development kit (SDK) call faults.** The new failure kind `SdkCallFaulted` reports an
   exception from the SA SDK, with the phase in the execution disposition. It
   replaces the interim Server 0.9.2 mappings, such as `Internal` for a fault
   before `ExecuteStep`.

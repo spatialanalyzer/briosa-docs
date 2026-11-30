@@ -11,14 +11,14 @@ rule when setting up Briosa.
 
 :::tip[The Simple Rule]
 
-Your Briosa server, SA SDK, and running SpatialAnalyzer application must all
-match the same exact release.
+Your Briosa server, SpatialAnalyzer (SA) software development kit (SDK), and
+running SpatialAnalyzer application must all match the same exact release.
 
 :::
 
 ## Why Exact Matching Matters
 
-SpatialAnalyzer MP commands and their SDK bindings can change between releases.
+SpatialAnalyzer Measurement Plan (MP) commands and their SDK bindings can change between releases.
 A command may gain an input, return a different value, move to another group,
 or behave differently even when its name stays familiar.
 

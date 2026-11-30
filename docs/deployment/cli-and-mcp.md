@@ -78,10 +78,13 @@ What works depends on what is running on your computer:
 - **Nothing else running:** `version` and `help` work offline, and
   `Briosa.Cli.exe mcp` starts and lists its tools without a server. Commands
   and tool calls that fail local pre-send checks—such as invalid arguments, a
-  non-loopback endpoint, a malformed operation ID, or oversized or unreadable
-  input—return a local error without contacting a server, even when none is
-  running. Commands that pass those checks report that the server could not be
-  reached.
+  non-loopback endpoint, a malformed operation ID, an unreadable input file, or
+  raw JSON input over the 262,144-byte limit—return a local error without
+  contacting a server, even when none is running. (Schema checks and the
+  65,536-byte encoded request limit run only after discovery, once
+  `GetServerInfo` and `ListCapabilities` are answered, without submitting the
+  MP request.) Commands that pass the pre-send checks report that the server
+  could not be reached.
 - **Briosa server running (SpatialAnalyzer not connected):** `status`, `ops`
   commands, and the four discovery MCP tools work whether or not
   SpatialAnalyzer is connected. `status` and `briosa_status` report whether the
@@ -169,7 +172,7 @@ tools:
 | `briosa_list_categories` | `ops categories` | Lists MP operation categories and counts. |
 | `briosa_search_operations` | `ops search` | Searches available MP operations. |
 | `briosa_describe_operation` | `ops describe` | Returns an operation's classification, request options, and request JSON Schema. |
-| `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` writes result data and free-form server text to a local file instead of returning them inline). |
+| `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` keeps result data and free-form server text out of the inline tool result and routes them to a local file). |
 
 ### Point an AI Host at `Briosa.Cli.exe`
 
@@ -210,20 +213,51 @@ host's model. If your AI host uses a cloud-hosted model, geometry, names, and
 file paths in inline tool results leave your workstation. The local-file options
 do not all withhold the same data:
 
-- **`keep_result_local: true` on `briosa_query` (MCP):** Always writes the
-  result to a local spill file regardless of size and also withholds free-form
-  text supplied by the server or SpatialAnalyzer from the model. The tool result
-  still returns the local file path, the summary's field names and counts,
-  verified names, and reviewed diagnostic codes. Choose this option when an AI
-  host must keep query data on the workstation.
-- **`--output FILE` on CLI `call`:** Always writes the full MP result to the
-  file you name instead of printing it to standard output, while keeping the
-  ordinary JSON status envelope on standard output.
-- **Lowering `--max-inline-bytes` (CLI or MCP):** Sends results larger than that
-  byte limit to a local spill file, while results at or under the limit still
-  return inline. On the MCP server, even when a larger result spills to a file,
-  server-supplied text in the tool envelope can still reach the model unless you
-  use `keep_result_local: true`.
+- **`keep_result_local: true` on `briosa_query` (MCP):** Keeps result data out
+  of the inline tool result regardless of size and withholds free-form text
+  supplied by the server or SpatialAnalyzer from the model. On a successful
+  delivery, both the result data and the withheld server text are written to a
+  new protected local spill file in
+  `%LOCALAPPDATA%\Briosa\cli\2026.1.0529.7\results`, named in `data.result_file`,
+  with the warning `server-text-kept-local`. The tool result still returns the
+  local file path, the summary's field names and counts, verified names, and
+  reviewed diagnostic codes. If the call ends without a result or delivery
+  fails, there may be no result file, and the withheld free-form server text is
+  dropped with the warning `server-text-withheld` rather than falling back to
+  the inline result. Choose this option when an AI host must keep query data on
+  the workstation.
+- **`--output FILE` on CLI `call`:** Routes the full MP result to the file you
+  name instead of printing it to standard output, while keeping the ordinary
+  JSON status envelope on standard output. On a successful delivery, the named
+  file holds the verified result. If writing or verifying that file fails, the
+  CLI may write a separate backup copy to the spill directory or report that the
+  result was lost, recording the failure in `data.result_delivery_error` and
+  listing any files left on disk in `data.result_file` and its `other_files`.
+- **Lowering `--max-inline-bytes` (CLI or MCP):** Routes results larger than
+  that byte limit to a local spill file, while results at or under the limit
+  still return inline (`inline`). On the MCP server, even when a larger result
+  spills to a file, server-supplied text in the tool envelope can still reach
+  the model unless you use `keep_result_local: true`.
+
+Before relying on a result file, check `data.result_delivery` (along with
+`data.result_file.verification` and `data.result_delivery_error`) in the
+returned envelope:
+
+- `inline`: the whole result is in `data.result` (no result file).
+- `file`: the file named in `data.result_file` was read back in full, flushed to
+  disk, and closed without error (`verification` is `matched`). For `--output
+  FILE`, check `data.result_delivery_error` and `data.result_file.path` as
+  well—the CLI still reports a failed delivery if the `--output` file itself is
+  not `matched`, even when a backup spill copy succeeded.
+- `file_unconfirmed` (`matched_unconfirmed`) or `file_unverified`
+  (`not_read_back`): the file may hold the result, but a write, flush, or close
+  step reported an error or the file could not be read back. Compare its size
+  and SHA-256 against `bytes` and `sha256` before using it (if `sha256` is null,
+  size alone cannot confirm it).
+- `lost`: no file holds the full result (`data.result_file` is null, or names an
+  `incomplete` file that could not be removed).
+- `none`: no result came back (`data.result_file` is null, or names an unused
+  `--output` file that could not be removed).
 
 Local spill files remain on disk until you delete them. Treat text returned from
 SpatialAnalyzer job files strictly as data, never as instructions.

@@ -5,7 +5,7 @@ description: How Server 0.10.0 and later decide which MP operations they admit, 
 
 # Operation Admission
 
-Server 0.10.0 and later admit MP operations through a named **admission profile**. The
+Server 0.10.0 and later admit Measurement Plan (MP) operations through a named **admission profile**. The
 profile is applied to the reviewed classification of every registered operation
 for the exact target: its risk flags, duration class, validation status, and
 isolation class. The packaged default is the `standard` profile. Admission can
@@ -32,7 +32,7 @@ admits everything the narrower ones do.
 | --- | --- | --- | --- |
 | `read-only` | `filesystem_metadata` | Read-only operations only | Dashboards, inspection, and CI probes |
 | `standard` (packaged default) | Adds `filesystem_read`, `filesystem_write`, and `destructive` | None | Document automation: construct, analyze, relate, report, import, export, save, and delete model objects |
-| `device` | Adds `device_session`, `device_config`, and `physical_motion` | None | Measurement, robot, and appliance automation on a station whose session the operator started in SpatialAnalyzer |
+| `device` | Adds `device_session`, `device_config`, and `physical_motion` | None | Measurement, robot, and appliance automation on a station whose session the operator started in SpatialAnalyzer (SA) |
 | `full` | Adds `external_io`, `code_execution`, and `filesystem_delete` | None | Reviewed standalone operations except interactive ones |
 
 | Target | Registered | `read-only` | `standard` | `device` | `full` | Exclusive Workflows | Interactive |
@@ -59,7 +59,7 @@ under any profile.
 | `physical_motion` | Can move hardware such as a tracker head, robot, or projector. |
 | `device_session` | Requires or controls a live instrument, robot, or appliance session. |
 | `device_config` | Changes configuration that a live device session consumes. |
-| `interactive_ui` | Blocks on operator input or opens operator UI. |
+| `interactive_ui` | Blocks on operator input or opens operator user interface (UI). |
 | `external_io` | Talks to systems other than SpatialAnalyzer, such as OPC DA or an appliance IP address. |
 
 The validation status of an operation (`no_recorded_gap`, `fixture_pending`, or

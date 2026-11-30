@@ -9,8 +9,9 @@ import TabItem from '@theme/TabItem';
 # Start Briosa and Prepare SpatialAnalyzer
 
 The first-party clients prepare a complete working session by default. One
-startup call launches Briosa, starts its SDK, launches a fresh SpatialAnalyzer
-application, connects the two, and waits until MP commands are ready.
+startup call launches Briosa, starts its software development kit (SDK),
+launches a fresh SpatialAnalyzer (SA) application, connects the two, and waits
+until Measurement Plan (MP) commands are ready.
 
 The Briosa server, SDK, and SpatialAnalyzer application still have independent
 lifecycles. Direct gRPC users can start and control each resource separately,

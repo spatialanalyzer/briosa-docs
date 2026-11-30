@@ -5,7 +5,7 @@ description: Learn how Briosa reports success, failure, uncertain outcomes, and 
 
 # Understand MP Command Results
 
-Most applications call MP commands through one of the first-party Briosa client
+Most applications call Measurement Plan (MP) commands through one of the first-party Briosa client
 libraries for .NET, Python, or JavaScript. The client returns the command result
 when the operation succeeds and raises a language-appropriate exception when it
 does not.
@@ -31,7 +31,7 @@ The MP execution details carry the MP state, the MP result code, and the
 retrieval of each output when the failure relates to the MP command.
 
 This means an application using a Briosa client does not need to call the
-native SA SDK, interpret numeric MP result codes, inspect gRPC metadata, or
+native SpatialAnalyzer (SA) software development kit (SDK), interpret numeric MP result codes, inspect gRPC metadata, or
 decode protocol messages itself.
 
 The client libraries do not automatically repeat a failed command. They

@@ -5,7 +5,7 @@ description: Choose, verify, and use the exact-target Server 0.11.0 protobuf dis
 
 # Protocol Artifacts for Raw gRPC Clients
 
-First-party clients package their own transport bindings. Raw gRPC applications can generate bindings from the separately released protocol ZIP. Choose the exact SA target before generating code; target differences include fields, enum choices, defaults, and available RPCs.
+First-party clients package their own transport bindings. Raw gRPC applications can generate bindings from the separately released protocol ZIP. Choose the exact SpatialAnalyzer (SA) target before generating code; target differences include fields, enum choices, defaults, and available RPCs.
 
 ## Choose and Verify the Artifact
 
@@ -28,11 +28,11 @@ Extract the complete archive and locate its protobuf import root containing `bri
 
 Use the artifact for the exact SA target that the server reports in discovery. Both targets use the `briosa` package and mostly the same message names, but a same-named message can differ on the wire where the SA releases differ. For example, `ConstructObjectsFromSurfaceFacesRuntimeSelectRequest` takes an object-type choice and a point offset for SA 2026.1.0529.7, and seven per-shape Booleans for SA 2024.1.0508.5, so a request built from the wrong target's artifact can be misread instead of rejected. First-party clients bind one exact target and check the server's target before any call.
 
-Run the matching Windows server locally and inspect [Server Discovery](/api/grpc/sa-2026.1.0529.7/discovery) ([SA 2024](/api/grpc/sa-2024.1.0508.5/discovery)) before SDK/SA activity. Implement the required lifecycle, exact-target checks, capability/readiness checks, cancellation, and execution-outcome handling. Raw bindings do not supply the first-party clients' installation selector or lifecycle policy automatically.
+Run the matching Windows server locally and inspect [Server Discovery](/api/grpc/sa-2026.1.0529.7/discovery) ([SA 2024](/api/grpc/sa-2024.1.0508.5/discovery)) before software development kit (SDK) or SA activity. Implement the required lifecycle, exact-target checks, capability/readiness checks, cancellation, and execution-outcome handling. Raw bindings do not supply the first-party clients' installation selector or lifecycle policy automatically.
 
 Server 0.11.0 accepts inbound gRPC messages of at most **64 KiB (65,536 bytes)**
 for either exact target. This is the encoded request size. Requests above the
-limit are rejected at the transport boundary before MP operation mapping.
+limit are rejected at the transport boundary before Measurement Plan (MP) operation mapping.
 
 Results can be larger. From Server 0.10.1, the worker's result budget is
 **1 MiB (1,048,576 bytes)** (raised from 64 KiB in Server 0.10.0); the public

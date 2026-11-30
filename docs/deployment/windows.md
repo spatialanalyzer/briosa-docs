@@ -24,8 +24,9 @@ briosa-0.11.0-sa-<exact-sa-target>-win-x64.zip
 
 Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.11.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0) (or install through Briosa Installer 0.4.1 once published in your signed release catalog). Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
-The archive does not contain SpatialAnalyzer, its installer, SDK executable,
-original type library, license material, or vendor documentation.
+The archive does not contain SpatialAnalyzer, its installer, software
+development kit (SDK) executable, original type library, license material, or
+vendor documentation.
 
 From Server 0.10.1, `licenses/README.md` and `licenses/index.json` in the
 archive list the included third-party components, versions, copyright
@@ -92,7 +93,7 @@ grpcurl -plaintext -protoset descriptor/briosa.protoset -d '{}' 127.0.0.1:50051 
 
 The descriptor describes the schema only, regardless of server configuration;
 `ListCapabilities` reports which operations the running server admits and sets
-each entry's `mp_step` to its exact SpatialAnalyzer MP command name. The
+each entry's `mp_step` to its exact SpatialAnalyzer Measurement Plan (MP) command name. The
 descriptor carries few comments; use the [protocol artifact](./protocol-artifacts.md)
 to generate a client. Building server packages from source requires
 [Buf](https://buf.build) on `PATH` (or via `-BufPath`); users installing
@@ -104,8 +105,8 @@ From Server 0.11.0, the SA `2026.1.0529.7` Windows package
 includes `Briosa.Cli.exe` beside `Briosa.Server.exe` on the same bundled .NET
 runtime. It provides a JavaScript Object Notation (JSON) CLI and a local
 standard input and output (stdio) MCP server (`Briosa.Cli.exe mcp`) that
-attaches to an already-running local Briosa server and runs read-only
-Measurement Plan (MP) operations only.
+attaches to an already-running local Briosa server and runs read-only MP
+operations only.
 `Briosa.Cli.exe` and `Briosa.Cli.dll` carry Briosa's Authenticode signature;
 the two third-party MCP assemblies (`ModelContextProtocol.Core.dll` and
 `Microsoft.Extensions.AI.Abstractions.dll`) are not signed by Briosa.
@@ -118,7 +119,8 @@ The SA `2024.1.0508.5` package does not include `Briosa.Cli.exe` yet
 ## Worker Time Bounds
 
 The server chooses each request's execution budget from its operation's
-duration class. An admitted request whose option turns on operator UI receives
+duration class. An admitted request whose option turns on operator user
+interface (UI) receives
 the longer of the configured interactive budget and the operation's reviewed
 budget. For example, a 60-minute `long_running` budget survives a 30-minute
 `interactive` setting. Each value is a .NET `TimeSpan` (`hh:mm:ss`); the server

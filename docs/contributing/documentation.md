@@ -19,7 +19,7 @@ contracts in an explicitly reviewed implementation issue;
 - Add server and protobuf reference material to `api/grpc/`
 - Add client-specific reference material to `api/dotnet/`, `api/python/`, or
   `api/javascript/`
-- Add SpatialAnalyzer command coverage, support status, rationale, and
+- Add SpatialAnalyzer (SA) command coverage, support status, rationale, and
   alternatives to `mp-command-catalog/`
 
 Supported catalog entries should link to the API reference instead of
@@ -37,7 +37,7 @@ Markdown cannot express.
 ### Plain Markdown
 
 Use plain Markdown for guides, concepts, deployment instructions, release notes,
-API snapshots, and MP command catalog pages. Use Markdown for headings, lists,
+API snapshots, and Measurement Plan (MP) command catalog pages. Use Markdown for headings, lists,
 fenced code blocks, and links. The site also supports pipe tables and
 Docusaurus admonitions (`:::note`, `:::tip`, `:::warning`, and `:::caution`).
 
@@ -101,7 +101,7 @@ widget requires:
   browser APIs such as `ResizeObserver`, `IntersectionObserver`, `localStorage`,
   or clipboard access.
 
-Keep reusable UI logic in TypeScript under `src/components/` rather than
+Keep reusable user interface (UI) logic in TypeScript under `src/components/` rather than
 defining components inline in Markdown.
 
 - **Example:** `src/pages/api/index.tsx` is a standalone React page that imports

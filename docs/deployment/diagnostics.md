@@ -12,7 +12,7 @@ startup controls, retention limits, and interpretation of execution records.
 
 | Observed State | Meaning | Action |
 | --- | --- | --- |
-| Liveness serves; no SDK or SA application is active | A manually started Briosa server is control-ready | Start the SDK, optionally launch SA, and then connect |
+| Liveness serves; no software development kit (SDK) or SpatialAnalyzer (SA) application is active | A manually started Briosa server is control-ready | Start the SDK, optionally launch SA, and then connect |
 | SA is running; SDK state is `STOPPED` | No SDK generation is active | Start the SDK generation |
 | SDK is `RUNNING` and `DISCONNECTED` | The SDK is healthy but not attached to SpatialAnalyzer | Start or locate one eligible exact-target application, then connect |
 | SDK state is `STARTING`, `CONNECTING`, `VERIFYING`, or `RECOVERING` | A lifecycle transition is still in progress | Wait within the documented bound, then refresh SDK state |
@@ -31,7 +31,7 @@ source/match states, execution disposition, replay-safety classification, and
 timestamp.
 
 Do not include hostnames, process IDs, SDK status codes, local paths,
-credentials, license information, evidence contents, raw MP arguments, returned
+credentials, license information, evidence contents, raw Measurement Plan (MP) arguments, returned
 values, or complete logs.
 
 ## Client Installation Selection Failures

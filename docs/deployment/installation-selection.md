@@ -6,8 +6,8 @@ description: Discover exact-target Briosa installations and choose a compatible 
 # Select Compatible Side-by-Side Installations
 
 Clients 0.2.0 and later separate the protocol artifact used to build a
-client from the Briosa server distribution it can run. One workstation can keep SA
-2024.1.0508.5 and SA 2026.1.0529.7 products, including several Briosa versions
+client from the Briosa server distribution it can run. One workstation can keep
+SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7 products, including several Briosa versions
 for either target. Each application makes its own selection.
 
 :::note[Clients 0.5.1 and 0.5.2]
@@ -27,7 +27,7 @@ server does not change those clients.
 | Coordinate | Required Relationship |
 | --- | --- |
 | Client package SA target | Exactly matches the selected server product |
-| Activated SDK and connected SA | Each exactly matches the server target before execution |
+| Activated software development kit (SDK) and connected SA | Each exactly matches the server target before execution |
 | Declared client compatibility | Server installation matches the exact SA target and declares support for this client (Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers 0.10.0 through 0.11.0; Client 0.4.0 works with Server 0.9.x) |
 | Server package version | Meets the application's optional version constraints |
 | Generation artifact | Remains pinned for reproducible client builds |
@@ -164,7 +164,7 @@ SDK, or close another SA window. See
 [Several SpatialAnalyzer Releases](/docs/concepts/exact-targets#using-several-spatialanalyzer-releases-on-one-machine)
 for SDK registration and execution ownership.
 
-Side-by-side installation does not guarantee concurrent MP execution across SA
+Side-by-side installation does not guarantee concurrent Measurement Plan (MP) execution across SA
 instances. Exact runtime identities and the bounded readiness probe remain
 mandatory.
 

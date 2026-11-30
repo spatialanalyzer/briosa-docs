@@ -11,12 +11,13 @@ import TabItem from '@theme/TabItem';
 # Use Familiar MP Commands from Any Programming Language
 
 Briosa lets you build applications and scripts that work with SpatialAnalyzer
-using the MP commands and terminology you already know. If you are comfortable
-building Measurement Plans in SpatialAnalyzer, Briosa is designed to feel
-familiar from the start.
+using the Measurement Plan (MP) commands and terminology you already know. If
+you are comfortable building Measurement Plans in SpatialAnalyzer, Briosa is
+designed to feel familiar from the start.
 
 Instead of limiting your integration to the languages that work most naturally
-with the SA SDK's OLE Automation interface, Briosa makes supported MP commands
+with the SpatialAnalyzer (SA) software development kit's (SDK) OLE Automation
+interface, Briosa makes supported MP commands
 available through a consistent, language-neutral API. First-party client
 libraries for .NET, Python, and JavaScript will make those commands feel at home
 in three of the most widely used application runtimes. Other languages can use
@@ -146,8 +147,8 @@ JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
 0.10.0 through 0.11.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
 0.11.0 for new installations; its SA `2026.1.0529.7` package also includes
-`Briosa.Cli.exe` (Command-Line Interface and local Model Context Protocol
-server) for read-only session inspection. Before launch, client 0.5.x checks that
+`Briosa.Cli.exe`—a Command-Line Interface (CLI) and local Model Context
+Protocol (MCP) server—for read-only session inspection. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
