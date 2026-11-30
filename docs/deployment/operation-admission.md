@@ -238,7 +238,14 @@ operation calls, `briosa-caller-restriction`, to narrow admission for that
 single call. It can never widen what the server's own configuration admits.
 For example, [`Briosa.Cli.exe`](./cli-and-mcp.md) (in Server 0.11.0 for SA
 `2026.1.0529.7`) sends `profile=read-only; deny=interactive_ui` on every call
-so the server enforces read-only admission and blocks operator UI dialogs.
+so the server enforces read-only admission and refuses operations and request
+options classified as opening operator UI dialogs. A permitted read-only
+operation can still open a SpatialAnalyzer dialog because of the state of the
+job—for example, a wildcard lookup that matches no objects can wait for someone
+to dismiss "No objects matched specified criteria." Because that can stall
+unattended scripts, `status` warns when the server's configured
+[SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode)
+is not `Silent`.
 
 :::warning[Older Servers Silently Ignore This Header]
 

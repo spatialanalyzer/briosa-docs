@@ -55,12 +55,21 @@ or endorsed by Hexagon.
 - **Read-only operations only.** `call` and `briosa_query` run only read-only MP
   operations and send the `briosa-caller-restriction` header
   (`profile=read-only; deny=interactive_ui`) so the Briosa server enforces
-  read-only admission on every call and blocks operator user interface (UI)
-  dialogs. Mutating operations, restricted read-only operations (such as
-  file-content reads and runtime-select UI operations), and excluded hardware or
-  execution operations are refused.
-- **Single submission, no automatic replay.** Each `call` or `briosa_query`
-  sends one MP request once and never retries or replays it automatically. If an
+  read-only admission on every call and refuses operations and request options
+  classified as opening operator user interface (UI) dialogs. Mutating
+  operations, restricted read-only operations (such as file-content reads and
+  runtime-select UI operations), and excluded hardware or execution operations
+  are refused. This does not stop every SpatialAnalyzer dialog: a permitted
+  read-only operation can still open a SpatialAnalyzer dialog because of the
+  state of the job—for example, a wildcard lookup that matches no objects can
+  wait for someone to dismiss "No objects matched specified criteria." Because
+  that can stall unattended scripts, `status` and `briosa_status` warn when the
+  server's configured
+  [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode)
+  is not `Silent`.
+- **Single submission, no automatic replay.** A `call` or `briosa_query` that
+  is refused locally sends no MP request. When an MP operation is dispatched,
+  it is sent at most once and is never retried or replayed automatically. If an
   outcome is unknown, check SpatialAnalyzer before deciding whether to run the
   command again; see [Understand MP Command Results](../concepts/execution-outcomes.md).
 
@@ -68,31 +77,45 @@ What works depends on what is running on your computer:
 
 - **Nothing else running:** `version` and `help` work offline, and
   `Briosa.Cli.exe mcp` starts and lists its tools without a server. Commands
-  that need a server report that the server could not be reached.
+  and tool calls that fail local pre-send checks—such as invalid arguments, a
+  non-loopback endpoint, a malformed operation ID, or oversized or unreadable
+  input—return a local error without contacting a server, even when none is
+  running. Commands that pass those checks report that the server could not be
+  reached.
 - **Briosa server running (SpatialAnalyzer not connected):** `status`, `ops`
-  commands, and the four discovery MCP tools work and report whether the server
-  is ready for MP work.
+  commands, and the four discovery MCP tools work whether or not
+  SpatialAnalyzer is connected. `status` and `briosa_status` report whether the
+  server is ready for MP work; a successful category listing, search, or
+  operation description does not by itself show that the server is ready.
 - **Briosa server connected and ready for SA `2026.1.0529.7`:** `call` and
   `briosa_query` run admitted read-only MP operations.
 
 :::note[Confirm the Connected SpatialAnalyzer Version First]
 
-Server 0.11.0 does not read the version of the connected SpatialAnalyzer at run
-time. Before `call` or `briosa_query` can run MP operations, open the
-[Control Center](./control-center.md#set-up-version-evidence) while the server
-is stopped, open **Connection setup**, enter your exact SpatialAnalyzer version
+Server 0.11.0 reads the activated SDK's version itself at run time, but it does
+not read the version of the connected SpatialAnalyzer application. An operator
+must confirm that version, and the server compares that supplied evidence with
+its exact target before `call` or `briosa_query` can run MP operations.
+
+If you start the server from the
+[Control Center](./control-center.md#set-up-version-evidence), open **Connection
+setup** while the server is stopped, enter your exact SpatialAnalyzer version
 in **SA version** and a short non-sensitive note in **SA evidence reference**,
 and save. Then choose **Start server**, **Start SDK**, and **Connect**, and wait
-for **Ready for commands**. Enter those settings again for each newly installed
-server package location.
+for **Ready for commands**. Those saved settings apply only to servers launched
+by that Control Center and are stored per package location, so enter them again
+for each newly installed server package location. A server started by a client
+library or by hand needs the same evidence in its own configuration (see the
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 
 :::
 
 ## Compatible Server Versions
 
-`Briosa.Cli.exe` checks the running server before sending discovery or MP calls
-and refuses any server that does not serve SpatialAnalyzer `2026.1.0529.7` with
-the `briosa` protocol:
+Every `Briosa.Cli.exe` command that talks to the server first calls
+`GetServerInfo` to check the server, and refuses any server that does not serve
+SpatialAnalyzer `2026.1.0529.7` with the `briosa` protocol before sending
+anything else:
 
 | Server Version | Status and Operation Discovery | Read-Only MP Execution (`call` / `briosa_query`) |
 | --- | --- | --- |
@@ -108,8 +131,12 @@ server that would ignore its read-only restriction.
 ## Command-Line Commands
 
 Run `Briosa.Cli.exe` from the extracted or installed `2026.1.0529.7` server
-package directory. Each command prints one UTF-8 JSON document to standard
-output:
+package directory. Each ordinary CLI command (`status`, `ops`, `call`,
+`version`, and `help`) prints one UTF-8 JSON document to standard output. The
+`mcp` command is different: it exchanges a stream of JSON-RPC (JSON remote
+procedure call) messages on standard input and output, and with invalid startup
+arguments it leaves standard output empty and reports the error on standard
+error.
 
 ```powershell
 .\Briosa.Cli.exe status
@@ -117,14 +144,14 @@ output:
 
 | Command | What It Does |
 | --- | --- |
-| `status` | Reports server identity, exact target, worker and connection state, readiness, activated-SDK and connected-SA evidence, configured interaction mode, admission profile, and policy fingerprint. |
+| `status` | Reports server identity, exact target, worker and connection state, readiness, activated-SDK and connected-SA evidence, configured interaction mode, admission profile, and policy fingerprint. Warns when the configured interaction mode is not `Silent`. |
 | `ops categories` | Lists MP operation categories with admitted, denied, and tier counts. |
 | `ops search` | Searches operations by text, category, effect, risk flag, tier, or validation status. |
 | `ops describe OPERATION_ID` | Shows one operation's classification, tier, reviewed request options, and request JSON Schema. |
 | `call OPERATION_ID` | Runs one admitted read-only MP operation using `--json` or `--input FILE` (and optional `--output FILE`). |
 | `version` | Prints the CLI version and exact SpatialAnalyzer target offline. |
 | `help` | Prints usage lines offline. |
-| `mcp` | Runs the local stdio MCP server until standard input closes. |
+| `mcp` | Runs the local stdio MCP server until standard input closes, carrying JSON-RPC messages rather than a single CLI JSON document. |
 
 Every command except `version` and `help` accepts `--endpoint URL`. See the
 [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
@@ -142,7 +169,7 @@ tools:
 | `briosa_list_categories` | `ops categories` | Lists MP operation categories and counts. |
 | `briosa_search_operations` | `ops search` | Searches available MP operations. |
 | `briosa_describe_operation` | `ops describe` | Returns an operation's classification, request options, and request JSON Schema. |
-| `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` writes result data to a local file instead of inline). |
+| `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` writes result data and free-form server text to a local file instead of returning them inline). |
 
 ### Point an AI Host at `Briosa.Cli.exe`
 
@@ -180,13 +207,26 @@ yourself, use `<folder>\briosa-0.11.0-sa-2026.1.0529.7-win-x64\Briosa.Cli.exe`.
 
 Whatever the CLI prints or an MCP tool returns is passed to the caller or the AI
 host's model. If your AI host uses a cloud-hosted model, geometry, names, and
-file paths in inline tool results leave your workstation.
+file paths in inline tool results leave your workstation. The local-file options
+do not all withhold the same data:
 
-To keep result data in a local file instead of sending it inline, pass
-`keep_result_local: true` to `briosa_query`, use `--output FILE` on the CLI, or
-lower `--max-inline-bytes`. Local spill files remain on disk until you delete
-them. Treat text returned from SpatialAnalyzer job files strictly as data, never
-as instructions.
+- **`keep_result_local: true` on `briosa_query` (MCP):** Always writes the
+  result to a local spill file regardless of size and also withholds free-form
+  text supplied by the server or SpatialAnalyzer from the model. The tool result
+  still returns the local file path, the summary's field names and counts,
+  verified names, and reviewed diagnostic codes. Choose this option when an AI
+  host must keep query data on the workstation.
+- **`--output FILE` on CLI `call`:** Always writes the full MP result to the
+  file you name instead of printing it to standard output, while keeping the
+  ordinary JSON status envelope on standard output.
+- **Lowering `--max-inline-bytes` (CLI or MCP):** Sends results larger than that
+  byte limit to a local spill file, while results at or under the limit still
+  return inline. On the MCP server, even when a larger result spills to a file,
+  server-supplied text in the tool envelope can still reach the model unless you
+  use `keep_result_local: true`.
+
+Local spill files remain on disk until you delete them. Treat text returned from
+SpatialAnalyzer job files strictly as data, never as instructions.
 
 ## Not in Server 0.11.0
 

@@ -39,8 +39,9 @@ Reopening the same package reconnects to its running server.
 
 ## Understand Status and Ownership
 
-**Overview** separates the API host, SDK, SpatialAnalyzer application, version
-evidence, and execution readiness. Starting the host leaves the SDK stopped.
+**Overview** separates the API host, software development kit (SDK),
+SpatialAnalyzer application, version evidence, and execution readiness. Starting
+the host leaves the SDK stopped.
 Separately open a licensed exact-target SpatialAnalyzer installation, then select
 **Start SDK** and **Connect** in a managed Control Center.
 
@@ -59,15 +60,16 @@ started. A matching port or executable name alone never grants ownership.
 ## Set Up Version Evidence
 
 Briosa observes the executable version of the SDK process it activates. Windows
-can select an older registered SDK even when the correct SA application is open.
-An observed mismatch blocks connection and cannot be overridden by configuration.
+can select an older registered SDK even when the correct SpatialAnalyzer (SA)
+application is open. An observed mismatch blocks connection and cannot be
+overridden by configuration.
 
-Server 0.11.0 does not read the connected SpatialAnalyzer (SA) version at run
+Server 0.11.0 does not read the connected SpatialAnalyzer version at run
 time; it reports ready for Measurement Plan (MP) commands only after an operator
 confirms that version. With the managed server stopped, open **Connection
 setup**, enter your verified running SpatialAnalyzer version in **SA version**
 and a short non-sensitive note in **SA evidence reference**, and save. Check
-which SA instance owns Software Development Kit (SDK) communication when several
+which SA instance owns SDK communication when several
 are open. Leave the optional SDK fallback fields empty when its version is
 observed automatically.
 

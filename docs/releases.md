@@ -76,8 +76,15 @@ installed for applications using client 0.4.0.
   for an artificial intelligence (AI) host. It is read-only and attach-only: it
   never starts or stops a server, the Software Development Kit (SDK), or
   SpatialAnalyzer, connects only to a loopback address on the same computer,
-  and runs only read-only MP operations (blocking operator user interface (UI)
-  dialogs). It uses the package's bundled .NET runtime. See
+  and runs only read-only MP operations, asking the server to refuse operations
+  and request options classified as opening operator user interface (UI)
+  dialogs. A permitted read-only operation can still open a SpatialAnalyzer
+  dialog because of the state of the job—for example, a wildcard lookup that
+  matches no objects can wait for someone to dismiss "No objects matched
+  specified criteria." That matters for unattended scripts, so `status` warns
+  when the server's configured
+  [SpatialAnalyzer interaction mode](/docs/deployment/windows#spatialanalyzer-interaction-mode)
+  is not `Silent`. It uses the package's bundled .NET runtime. See
   [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp) and the target
   guides in the Briosa repository
   ([CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md),
@@ -130,16 +137,22 @@ installed for applications using client 0.4.0.
   be denied at call time when a call carries a caller restriction header.
 - **The server is not ready until the connected SpatialAnalyzer version is
   confirmed** ([briosa#476](https://github.com/spatialanalyzer/briosa/issues/476)):
-  Server 0.11.0 does not read the version of the connected SpatialAnalyzer at
-  run time. It reports ready for MP calls only after an operator confirms that
-  version in the Control Center's **Connection setup**: choose **Stop server**,
-  open **Connection setup**, enter your exact SpatialAnalyzer version in **SA
+  Server 0.11.0 reads the activated SDK's version itself at run time, but it
+  does not read the version of the connected SpatialAnalyzer application; an
+  operator must confirm that version, and the server compares that supplied
+  evidence with its exact target before reporting ready for MP calls. For a
+  server launched by the Control Center, choose **Stop server**, open
+  **Connection setup**, enter your exact SpatialAnalyzer version in **SA
   version** and a short non-sensitive note in **SA evidence reference**, and
-  save. Then choose **Start server**, **Start SDK**, and **Connect**, and wait
-  for **Ready for commands**. Until then, the server reports
+  save; then choose **Start server**, **Start SDK**, and **Connect**, and wait
+  for **Ready for commands**. Those saved settings apply only to servers
+  launched by that Control Center and are stored per package location, so enter
+  them again after installing a new server version. A server started by a client
+  library or by hand needs the same evidence in its own configuration (see the
+  [health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+  Until that evidence is supplied, the server reports
   `runtime-identity-not-ready` and refuses MP calls, including those from
-  `Briosa.Cli.exe`. Because the setting is stored per package location, enter
-  it again after installing a new server version.
+  `Briosa.Cli.exe`.
 
 ### Validation of Server 0.11.0
 
