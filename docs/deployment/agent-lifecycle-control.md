@@ -95,10 +95,10 @@ affects every program using that Briosa server:
 | CLI Command (After `lifecycle`) | MCP Tool | Required Argument | Effect on the Shared Station |
 | --- | --- | --- | --- |
 | `start-spatial-analyzer-sdk` | `briosa_start_spatial_analyzer_sdk` | None | Starts the SDK worker on the running Briosa server. Every program using the server shares that worker. |
-| `connect-to-spatial-analyzer` | `briosa_connect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` | Attaches the named SDK generation to SpatialAnalyzer for every program using the server. Runs the server's readiness probe and applies its configured [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode) when one is configured. |
-| `reconnect-to-spatial-analyzer` | `briosa_reconnect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` | Attempts attachment again on the same live SDK generation left by a failed Connect, for every program using the server, running the readiness probe and applying configured interaction mode. |
-| `recover-spatial-analyzer-sdk` | `briosa_recover_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` | Replaces the named faulted worker for every program using the server using `REPLACE_WITHOUT_REPLAY` (never replays earlier commands). |
-| `stop-spatial-analyzer-sdk` | `briosa_stop_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` | Stops the named SDK generation and ends MP readiness for every program using the server. An already-dispatched MP call finishes under its own execution budget before Stop takes effect; queued calls end as not started. |
+| `connect-to-spatial-analyzer` | `briosa_connect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Attaches the named SDK generation to SpatialAnalyzer for every program using the server. Runs the server's readiness probe and applies its configured [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode) when one is configured. |
+| `reconnect-to-spatial-analyzer` | `briosa_reconnect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Attempts attachment again on the same live SDK generation left by a failed Connect, for every program using the server, running the readiness probe and applying configured interaction mode. |
+| `recover-spatial-analyzer-sdk` | `briosa_recover_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Replaces the named faulted worker for every program using the server using `REPLACE_WITHOUT_REPLAY` (never replays earlier commands). |
+| `stop-spatial-analyzer-sdk` | `briosa_stop_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Stops the named SDK generation and ends MP readiness for every program using the server. An already-dispatched MP call finishes under its own execution budget before Stop takes effect; queued calls end as not started. |
 
 On MCP, all five tools advertise `readOnlyHint: false`, `idempotentHint: false`,
 and `openWorldHint: false`. `briosa_recover_spatial_analyzer_sdk` and
@@ -112,7 +112,7 @@ tools together with `sdk-lifecycle`):
 
 | CLI Command (After `lifecycle`) | MCP Tool | Argument | Effect on the Shared Station |
 | --- | --- | --- | --- |
-| `launch-spatial-analyzer` | `briosa_launch_spatial_analyzer` | `--start-minimized` / `start_minimized` (optional boolean) | Opens the server-configured licensed SpatialAnalyzer desktop application on this computer under the server's Windows account. Sends neither a job file path nor a quick-start instrument name. Gives no particular job and no claim on the SDK communication ports. |
+| `launch-spatial-analyzer` | `briosa_launch_spatial_analyzer` | `--start-minimized` (optional CLI switch) / `start_minimized` (optional MCP boolean) | Opens the server-configured licensed SpatialAnalyzer desktop application on this computer under the server's Windows account. Sends neither a job file path nor a quick-start instrument name. Gives no particular job and no claim on the SDK communication ports. |
 | `close-owned-spatial-analyzer` | `briosa_close_owned_spatial_analyzer` | `--expected-application-generation N` / `expected_application_generation` (required positive integer) | Asks a SpatialAnalyzer generation **that this server launched** to close normally—whoever requested the launch. Requires a stopped SDK and the exact generation. Never forces the application closed. Affects every program using that SpatialAnalyzer application. |
 
 On MCP, both tools advertise `readOnlyHint: false`, `idempotentHint: false`,
@@ -239,9 +239,9 @@ published bounds and has no per-tool deadline override.
 Every lifecycle command checks the running server with `GetServerInfo` and
 `ListCapabilities` before sending a lifecycle request, and refuses any server
 that does not match the exact SpatialAnalyzer target. These commands use the
-existing server lifecycle RPCs with no server or protocol change, so published
-.NET 0.5.0 and 0.5.1, Python 0.5.0 and 0.5.1, and JavaScript/TypeScript 0.5.0,
-0.5.1, and 0.5.2 clients continue to work with compatible servers unchanged.
+existing server lifecycle RPCs with no server or protocol change; Clients 0.5.0
+and 0.5.1, and JavaScript/TypeScript client 0.5.2, continue to work with
+compatible servers unchanged.
 
 ### SpatialAnalyzer `2026.1.0529.7`
 
@@ -274,16 +274,19 @@ Read these limits before granting lifecycle control to an agent:
   same Windows session can launch another local client or call the Briosa
   server's loopback lifecycle RPCs directly.
 - **CLI rules do not bind other programs, and nothing isolates callers.** The
-  grants, generation checks, operator-action checks, and target-identification
-  checks apply only inside `Briosa.Cli.exe`. Neither grants, server transition
-  gates, generation numbers, nor the server's request queue isolate one program
-  or agent from another: every program using that server shares one SDK
-  connection and one SpatialAnalyzer application. A generation number identifies
-  a worker or application only within one server run and can recur after a
-  server restart. On MCP, a changing tool accepts only a generation that an
-  earlier lifecycle result in the current attachment showed to the agent
-  (`lifecycle-generation-not-read` otherwise), tracks SDK and application
-  generations separately, and forgets both when the session reattaches.
+  `--allow` grants, the MCP shown-generation check, the pre-request
+  operator-action refusal, and the pre-request target-identification refusal
+  apply only inside `Briosa.Cli.exe` (the server still enforces its own RPC
+  preconditions, but other local clients are not bound by the CLI's rules).
+  Neither grants, server transition gates, generation numbers, nor the server's
+  request queue isolate one program or agent from another: every program using
+  that server shares one SDK connection and one SpatialAnalyzer application. A
+  generation number identifies a worker or application only within one server
+  run and can recur after a server restart. On MCP, a changing tool accepts
+  only a generation that an earlier lifecycle result in the current attachment
+  showed to the agent (`lifecycle-generation-not-read` otherwise), tracks SDK
+  and application generations separately, and forgets both when the session
+  reattaches.
 - **Stop affects every program and waits for a call in flight.** Stopping the
   SDK ends MP readiness for every program using that Briosa server. If an MP
   call is already dispatched, Stop waits for it to finish under its own
@@ -486,7 +489,7 @@ connected-SpatialAnalyzer version evidence before starting the server.
    PowerShell (CLI):
 
    ```powershell
-   .\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json "{}"
+   .\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json '{}'
    ```
 
    MCP tool call: `briosa_query` with:
