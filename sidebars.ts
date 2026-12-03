@@ -38,6 +38,7 @@ const sidebars: SidebarsConfig = {
         'deployment/installation-selection',
         'deployment/control-center',
         'deployment/cli-and-mcp',
+        'deployment/agent-lifecycle-control',
         'deployment/health-and-discovery',
         'deployment/logging',
         'deployment/diagnostics',
