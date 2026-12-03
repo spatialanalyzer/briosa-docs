@@ -14,8 +14,12 @@ When you explicitly turn on lifecycle **grants** (opt-in permissions passed on
 the command line with `--allow`), a script or a local artificial intelligence
 (AI) agent using `Briosa.Cli.exe`—through either its JavaScript Object Notation
 (JSON) Command-Line Interface (CLI) or its local Model Context Protocol (MCP)
-server over standard input and output (stdio)—can bring a running Briosa server
-to Measurement Plan (MP) readiness and stop it cleanly afterward.
+server over standard input and output (stdio)—can bring the SDK connection on a
+running Briosa server to Measurement Plan (MP) readiness and stop the SDK
+cleanly afterward. With a separate application grant, it can also launch
+SpatialAnalyzer or ask the server to close a SpatialAnalyzer that this server
+launched. Starting and stopping `Briosa.Server.exe` always stays with the
+operator.
 
 :::note[Availability and Exact Target]
 
@@ -45,12 +49,26 @@ CLI implementation and observed SDK behavior, not vendor guarantees.
   `Briosa.Cli.exe` that turns on a group of lifecycle commands or MCP tools.
   Grants are off by default.
 - **Generation (`sdk_generation`, `application_generation`):** A positive
-  integer that the Briosa server assigns to each new SDK worker or observed
-  SpatialAnalyzer process within one server run. Commands that act on an
-  existing SDK or application pass that number so the server can reject a stale
-  request.
-- **State revision (`state_revision`):** A counter on the server's lifecycle
-  snapshot that increases whenever lifecycle state changes.
+  32-bit JSON integer (for example, `1`) that the Briosa server assigns to each
+  new SDK worker or observed SpatialAnalyzer process within one server run.
+  Commands that act on an existing SDK or application pass that integer so the
+  server can reject a stale request.
+- **State revision (`state_revision`):** A 64-bit unsigned counter on the
+  server's lifecycle snapshot that increases whenever lifecycle state changes.
+  In protobuf JSON output it is encoded as a **decimal JSON string** (for
+  example, `"12"`); retain and compare revisions as decimal strings.
+- **MCP attachment:** The single verified HTTP/2 connection that a running
+  `Briosa.Cli.exe mcp` process holds to a Briosa server. On MCP, shown SDK and
+  application generations belong to the current attachment and are forgotten
+  when the session reattaches.
+- **SDK port owner vs. server-launched application:** Two different
+  relationships apply to SpatialAnalyzer processes. First, the first eligible
+  SpatialAnalyzer instance started on the computer serves the SA SDK
+  communication ports. Second, an application started by a human operator is
+  **externally owned** (`SPATIAL_ANALYZER_OWNERSHIP_EXTERNAL`), so Briosa may
+  connect to it but will never close it; only an application started by this
+  Briosa server is **server-launched**
+  (`SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED`) and eligible for Close.
 
 ## Decide What to Allow
 
@@ -74,11 +92,13 @@ state revisions), server readiness, activated-SDK and connected-SA version
 evidence, lifecycle time bounds, and the grants currently in effect.
 
 If the SDK reports connected while the server observes that SpatialAnalyzer is
-absent or exited, the result adds the warning
+absent (`SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING`) or exited
+(`SPATIAL_ANALYZER_APPLICATION_STATE_EXITED`), the result adds the warning
 `sdk-connected-application-not-running`. Repeated `lifecycle status` or
 `briosa_lifecycle_status` calls refresh the server's application observation,
-and consecutive unconfirmed observations can change the reported application
-state to `EXITED` while SpatialAnalyzer itself has not changed.
+and consecutive unconfirmed observations can change the reported
+`application_state` to `SPATIAL_ANALYZER_APPLICATION_STATE_EXITED` while
+SpatialAnalyzer itself has not changed.
 
 Without its grant, a changing MCP tool is omitted from `tools/list` and calling
 it by name returns a protocol error (`Unknown tool.`) before its arguments are
@@ -95,9 +115,9 @@ affects every program using that Briosa server:
 | CLI Command (After `lifecycle`) | MCP Tool | Required Argument | Effect on the Shared Station |
 | --- | --- | --- | --- |
 | `start-spatial-analyzer-sdk` | `briosa_start_spatial_analyzer_sdk` | None | Starts the SDK worker on the running Briosa server. Every program using the server shares that worker. |
-| `connect-to-spatial-analyzer` | `briosa_connect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Attaches the named SDK generation to SpatialAnalyzer for every program using the server. Runs the server's readiness probe and applies its configured [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode) when one is configured. |
+| `connect-to-spatial-analyzer` | `briosa_connect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Attaches the named SDK generation to SpatialAnalyzer for every program using the server. Runs the server's readiness probe and applies its configured [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode) when one is configured (a configured mode persists in SpatialAnalyzer after Stop and across restarts, and Briosa cannot restore the previous mode). |
 | `reconnect-to-spatial-analyzer` | `briosa_reconnect_to_spatial_analyzer` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Attempts attachment again on the same live SDK generation left by a failed Connect, for every program using the server, running the readiness probe and applying configured interaction mode. |
-| `recover-spatial-analyzer-sdk` | `briosa_recover_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Replaces the named faulted worker for every program using the server using `REPLACE_WITHOUT_REPLAY` (never replays earlier commands). |
+| `recover-spatial-analyzer-sdk` | `briosa_recover_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Replaces the named faulted worker for every program using the server using `SPATIAL_ANALYZER_SDK_RECOVERY_MODE_REPLACE_WITHOUT_REPLAY` (never replays earlier commands). |
 | `stop-spatial-analyzer-sdk` | `briosa_stop_spatial_analyzer_sdk` | `--expected-sdk-generation N` / `expected_sdk_generation` (positive integer) | Stops the named SDK generation and ends MP readiness for every program using the server. An already-dispatched MP call finishes under its own execution budget before Stop takes effect; queued calls end as not started. |
 
 On MCP, all five tools advertise `readOnlyHint: false`, `idempotentHint: false`,
@@ -138,9 +158,12 @@ responsibilities:
   refuses both Recover and Stop; an operator must inspect the station first.
 - **Choosing a station for unattended use.** Unattended launch and attachment
   belong on a computer set aside for that work, with one SpatialAnalyzer
-  installation, nobody else's open job, and
-  `Briosa__SpatialAnalyzer__InteractionMode=Silent` configured where unattended
-  MP execution is desired.
+  installation and nobody else's open job. Configuring
+  `Briosa__SpatialAnalyzer__InteractionMode=Silent` is recommended for
+  unattended MP execution; note that SpatialAnalyzer keeps the interaction mode
+  it is given even after Stop and across SpatialAnalyzer restarts, and has no
+  getter, so Briosa cannot restore an interactive operator's previous mode (see
+  [SpatialAnalyzer interaction mode](./windows.md#spatialanalyzer-interaction-mode)).
 
 ## Turn On Lifecycle Control
 
@@ -150,14 +173,21 @@ arguments—never `--allow=sdk-lifecycle`. Passing an unknown grant name or
 repeating the same grant name twice fails immediately as a `usage_error` (exit
 code `2`) and sends nothing.
 
+Always run `Briosa.Cli.exe` from the **package that ships these lifecycle
+commands** (the upcoming Server release for SA `2026.1.0529.7`), and point
+`--endpoint` at your separately running exact-target Briosa server. Server
+`0.10.2` does not include `Briosa.Cli.exe`, and the `Briosa.Cli.exe` bundled
+with Server `0.11.0` has no lifecycle commands.
+
 ### Host Configuration (MCP Servers JSON)
 
 briosa.dev currently documents the standard `mcpServers` JSON configuration
 used by desktop chat applications and editor agents (see
 [Point an AI Host at `Briosa.Cli.exe`](./cli-and-mcp.md#point-an-ai-host-at-briosacliexe)).
-Use the exact installed path to `Briosa.Cli.exe`—most hosts do not expand
-`%LOCALAPPDATA%`—and replace `<user>` and `<version>` with your Windows
-username and installed server version.
+Use the exact installed path to the `Briosa.Cli.exe` package that ships the
+lifecycle commands—most hosts do not expand `%LOCALAPPDATA%`—and replace
+`<user>` and `<cli-version>` with your Windows username and that package's
+version.
 
 **SDK lifecycle only** (manage the SDK connection on a station where an
 operator opens SpatialAnalyzer):
@@ -166,7 +196,7 @@ operator opens SpatialAnalyzer):
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-<version>-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-<cli-version>-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": [
         "mcp",
         "--endpoint",
@@ -186,7 +216,7 @@ launch and attachment):
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-<version>-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-<cli-version>-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": [
         "mcp",
         "--endpoint",
@@ -205,27 +235,92 @@ You can also pass only `"--allow", "application-lifecycle"` if you want Launch
 and Close without SDK tools. For a machine-wide Installer package, replace
 `C:\\Users\\<user>\\AppData\\Local` with `C:\\ProgramData`. For a ZIP archive
 you extracted yourself, use
-`<folder>\\briosa-<version>-sa-2026.1.0529.7-win-x64\\Briosa.Cli.exe`.
+`<folder>\\briosa-<cli-version>-sa-2026.1.0529.7-win-x64\\Briosa.Cli.exe`.
 
 ### Command Line (PowerShell)
 
-On the command line, run `Briosa.Cli.exe` from the `2026.1.0529.7` server
-package directory and include `--allow` on each changing command:
+Run `Briosa.Cli.exe` from the directory of the `2026.1.0529.7` package that
+ships these lifecycle commands, and include `--allow` on each changing command.
+Always check the exit code, `outcome`, and returned state after **each** step,
+and read the generation from each result instead of hardcoding one. If any
+changing command returns a non-zero exit code—especially `14`
+(`lifecycle_failed`), `15` (`lifecycle_continuing`), or `16`
+(`lifecycle_outcome_unknown`)—stop the sequence and run `lifecycle status`
+before taking another step.
+
+**Case 1: SpatialAnalyzer is already open (externally owned, `--allow sdk-lifecycle`):**
 
 ```powershell
-# Read lifecycle state (no grant needed)
-.\Briosa.Cli.exe lifecycle status
+# 1. Read lifecycle state (no grant needed) and verify a stopped SDK and a confirmed running external application
+$status = .\Briosa.Cli.exe lifecycle status | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or
+    $status.outcome -ne 'succeeded' -or
+    $status.data.sdk_state.sdk_state -ne 'SPATIAL_ANALYZER_SDK_STATE_STOPPED' -or
+    $status.data.spatial_analyzer_state.application_state -ne 'SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING' -or
+    $status.data.spatial_analyzer_state.diagnostic_code -ne 'external-spatial-analyzer-running') {
+  throw "Stop: read lifecycle status and confirm the station before starting the SDK."
+}
+$observedAppGen = $status.data.spatial_analyzer_state.application_generation
 
-# Start and connect the SDK
-.\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle
-.\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation 1
+# 2. Start the SDK and take sdk_generation from the result
+$start = .\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $start.outcome -ne 'succeeded') {
+  throw "Stop: Start ended with exit $LASTEXITCODE ($($start.outcome)). Read lifecycle status before continuing."
+}
+$sdkGen = $start.data.sdk_state.sdk_generation
 
-# Launch SpatialAnalyzer minimized
-.\Briosa.Cli.exe lifecycle launch-spatial-analyzer --allow application-lifecycle --start-minimized
+# 3. Connect that SDK generation and confirm readiness and application association
+$connect = .\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation $sdkGen | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $connect.outcome -ne 'succeeded' -or -not $connect.data.sdk_state.ready_for_mp) {
+  throw "Stop: Connect ended with exit $LASTEXITCODE ($($connect.outcome)). Read lifecycle status before continuing."
+}
+if (($connect.warnings | Where-Object { $_.code -eq 'application-not-associated' }) -or
+    $connect.data.sdk_state.application_generation -ne $observedAppGen) {
+  throw "Stop: have an operator confirm the attached SpatialAnalyzer instance before querying this job."
+}
 
-# Stop the SDK, then close a server-launched SpatialAnalyzer
-.\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation 1
-.\Briosa.Cli.exe lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation 1
+# ... run read-only MP calls (inspect working frame, active collection, and units first) ...
+
+# 4. Stop the SDK; finish here for an externally opened application (do not call Close)
+$stop = .\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation $sdkGen | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $stop.outcome -ne 'succeeded') {
+  throw "Stop ended with exit $LASTEXITCODE ($($stop.outcome)). Read lifecycle status before taking another action."
+}
+```
+
+**Case 2: Unattended Launch and Close on a dedicated station (`--allow application-lifecycle` and `--allow sdk-lifecycle`):**
+
+```powershell
+# 1. Confirm the SDK is stopped and no SpatialAnalyzer is currently running
+$status = .\Briosa.Cli.exe lifecycle status | ConvertFrom-Json
+$launchable = @('SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING',
+                'SPATIAL_ANALYZER_APPLICATION_STATE_EXITED',
+                'SPATIAL_ANALYZER_APPLICATION_STATE_FAULTED')
+if ($LASTEXITCODE -ne 0 -or
+    $status.outcome -ne 'succeeded' -or
+    $status.data.sdk_state.sdk_state -ne 'SPATIAL_ANALYZER_SDK_STATE_STOPPED' -or
+    $launchable -notcontains $status.data.spatial_analyzer_state.application_state) {
+  throw "Stop: confirm the SDK is stopped and no SpatialAnalyzer is running before Launch."
+}
+
+# 2. Launch SpatialAnalyzer minimized and confirm server ownership and application_generation
+$launch = .\Briosa.Cli.exe lifecycle launch-spatial-analyzer --allow application-lifecycle --start-minimized | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $launch.outcome -ne 'succeeded' -or
+    $launch.data.spatial_analyzer_state.ownership -ne 'SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED') {
+  throw "Stop: Launch ended with exit $LASTEXITCODE ($($launch.outcome)). Read lifecycle status before continuing."
+}
+$appGen = $launch.data.spatial_analyzer_state.application_generation
+
+# 3. Start, Connect (comparing $connect.data.sdk_state.application_generation against $appGen),
+#    run read-only work, and Stop the SDK (checking each step's exit code and outcome as in Case 1)
+# ...
+# After Stop succeeds with sdk_state == 'SPATIAL_ANALYZER_SDK_STATE_STOPPED':
+
+# 4. Ask the server to close only the application generation it launched
+$close = .\Briosa.Cli.exe lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation $appGen | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $close.outcome -ne 'succeeded') {
+  throw "Close ended with exit $LASTEXITCODE ($($close.outcome)). Read lifecycle status and inspect the station; never resend Close on a state read alone."
+}
 ```
 
 Every lifecycle command accepts `--endpoint URL` (default
@@ -256,16 +351,23 @@ Lifecycle changes work with Server 0.10.2 or later for SA 2026.1.0529.7.
 
 Every lifecycle command checks the running server with `GetServerInfo` and
 `ListCapabilities` before sending a lifecycle request, and refuses any server
-that does not match the exact SpatialAnalyzer target. These commands use the
-existing server lifecycle RPCs with no server or protocol change; Clients 0.5.0
-and 0.5.1, and JavaScript/TypeScript client 0.5.2, continue to work with
-compatible servers unchanged.
+that does not pass its exact SpatialAnalyzer target and compatibility checks.
+This `Briosa.Cli.exe` reads lifecycle state on Server 0.10.0 and later, and
+makes lifecycle changes on Server 0.10.2 and later, for SpatialAnalyzer
+`2026.1.0529.7`.
+
+These lifecycle commands use the existing server lifecycle RPCs with no server
+or protocol change. For language clients, published .NET and Python clients
+0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, work with Servers
+0.10.0, 0.10.1, 0.10.2, and 0.11.0 (and continue to work unchanged with the
+upcoming server release that ships this CLI); Client 0.4.0 works with Server
+0.9.x.
 
 ### SpatialAnalyzer `2026.1.0529.7`
 
 | Server Version | `lifecycle status` / `briosa_lifecycle_status` | Changing Lifecycle Commands and Tools | Connect Readiness Requirement |
 | --- | --- | --- | --- |
-| Server release that reads the connected SA version at run time (upcoming) | Supported | Supported | Connect can reach ready on a matching installation without pre-saved connected-SA version evidence (an operator still steps in if the server cannot recognize the version text or observes a different release) |
+| Server release that reads the connected SA version at run time (upcoming) | Supported | Supported | Connect can reach ready on a matching installation without pre-saved connected-SA version evidence. If the probe returns unrecognized version text, Connect reaches ready only when matching connected-SA version evidence is already configured (otherwise an operator must step in). If the probe recognizes a different SA release, Connect always holds back MP work regardless of saved evidence. |
 | Server 0.10.2 through 0.11.0 | Supported | Supported | Connect reaches ready only where the operator saved matching connected-SA version evidence before starting the server |
 | Server 0.10.1 | Supported | Refused (`server_incompatible`, exit code `5`) | Not applicable |
 | Server 0.10.0 | Supported (lifecycle bounds are absent, so the CLI uses server defaults) | Refused (`server_incompatible`, exit code `5`) | Not applicable |
@@ -301,10 +403,10 @@ Read these limits before granting lifecycle control to an agent:
   that server shares one SDK connection and one SpatialAnalyzer application. A
   generation number identifies a worker or application only within one server
   run and can recur after a server restart. On MCP, a changing tool accepts
-  only a generation that an earlier lifecycle result in the current attachment
-  showed to the agent (`lifecycle-generation-not-read` otherwise), tracks SDK
-  and application generations separately, and forgets both when the session
-  reattaches.
+  only a generation that an earlier lifecycle result in the current MCP
+  attachment showed to the agent (`lifecycle-generation-not-read` otherwise),
+  tracks SDK and application generations separately, and forgets both when the
+  session reattaches.
 - **Stop affects every program and waits for a call in flight.** Stopping the
   SDK ends MP readiness for every program using that Briosa server. If an MP
   call is already dispatched, Stop waits for it to finish under its own
@@ -318,12 +420,16 @@ Read these limits before granting lifecycle control to an agent:
   - the current generation's `last_incident` is a watchdog termination (`SPATIAL_ANALYZER_SDK_TERMINATION_KIND_WATCHDOG_TERMINATED`) or carries `sa-modal-dialog-open`; or
   - the current generation's `last_incident` carries `worker-execution-consumer-failed` with an execution disposition other than `EXECUTION_DISPOSITION_NOT_STARTED`.
 
-  In those states, a human operator must inspect the station and recover or
-  stop the SDK using **the program that started the server**, which is **not
-  always the Control Center**—a Control Center attached to a server started by a
-  client library or manual command line shows monitoring only, without
-  management buttons (see
+  In those states, the agent must stop and hand the station to a human
+  operator. The operator inspects SpatialAnalyzer and recovers or stops the SDK
+  using the management controls of **the program that started the server**
+  where present—which is **not always the Control Center**, because a Control
+  Center attached to a server started by a client library or manual command
+  line shows monitoring only, without management buttons (see
   [Understand Status and Ownership](./control-center.md#understand-status-and-ownership)).
+  For a manually started or client-launched server without a launcher UI, use
+  the documented operator or client lifecycle procedure (see
+  [Diagnose and Recover the SDK](../concepts/client-lifecycle.md#diagnose-and-recover-the-sdk)).
   A different faulted incident with an unknown MP outcome (such as a worker
   process exiting during a call) can still allow Recover, and the result then
   adds the warning `earlier-command-may-have-run` so you know to inspect
@@ -342,73 +448,121 @@ Read these limits before granting lifecycle control to an agent:
   If Connect or Reconnect succeeds without an associated application generation
   in the SDK state, the result carries the warning `application-not-associated`.
 - **A refusal is reported as a refusal only with evidence.** `Briosa.Cli.exe`
-  reports `lifecycle_refused` (exit code `13`) only when the server's error
-  establishes that nothing changed. For SDK refusals that the server can also
-  produce after an accepted request faults, the CLI requires the error's state
-  to carry the exact `state_revision` the CLI read immediately before sending
-  the request. If the state revision moved forward, if the server returned
+  reports `lifecycle_refused` (exit code `13`) only when the server's typed
+  error establishes that **this changing request was not accepted**
+  (`acceptance: "not_accepted"`). It does not prove that nothing on the station
+  changed: a refused Launch still refreshes the server's application
+  observation, another program can change the station concurrently, and a
+  refused Start can even return a state whose `effect` is `"reached"`. For
+  **revision-dependent SDK refusals**—SDK refusal shapes that the server can
+  also produce after an accepted request faults—the CLI reports
+  `lifecycle_refused` only when the error's state carries the exact
+  `state_revision` (as a decimal JSON string) read immediately before dispatch;
+  a different revision makes those revision-dependent SDK refusals
+  `lifecycle_outcome_unknown` (exit code `16`). A server response carrying
   `sdk-lifecycle-request-withdrawn` or `application-lifecycle-request-withdrawn`,
-  if a bare gRPC status arrived, or if the evidence conflicts, the result is
-  reported as `lifecycle_outcome_unknown` (exit code `16`).
+  a bare gRPC status after hand-off, or conflicting evidence is also reported
+  as `lifecycle_outcome_unknown`.
 - **Recheck working frame, active collection, and units after every new
-  attachment.** After Connect, Reconnect, or Recover followed by Connect,
-  inspect SpatialAnalyzer's working frame, active collection, and units again
-  before relying on measured results—for example with
-  `utility_operations.get_working_frame_properties`,
+  attachment.** After Connect, Reconnect, Recover followed by Connect, or an
+  MCP session reattachment, inspect SpatialAnalyzer's working frame, active
+  collection, and units again before relying on measured results—for example
+  with `utility_operations.get_working_frame_properties`,
   `construction_operations.get_active_collection_name`, and
   `utility_operations.get_active_units`.
 - **Nothing is retried automatically.** Every changing command sends at most
   one request and never retries it or acts on recovery guidance on its own.
   After `lifecycle_failed`, `lifecycle_continuing`, or
   `lifecycle_outcome_unknown`, read lifecycle state first instead of sending
-  the request again. After an unknown or continuing **Close**, inspect the
-  station as well—do not send Close again on the strength of a state read
-  alone, because observations can become stale within a generation, Close takes
-  no expected state revision, and the server cannot distinguish a pending save
-  prompt from a close the user declined.
+  the request again. A later read shows the station at that later moment; it
+  cannot tell which caller produced the state or resolve an earlier MP outcome.
+  After an unknown or continuing **Close**, inspect the station as well—do not
+  send Close again on the strength of a state read alone, because observations
+  can become stale within a generation, Close takes no expected state revision,
+  and the server cannot distinguish a pending save prompt from a close the user
+  declined.
 
 ## How Results and Exit Codes Work
 
-Every lifecycle result uses envelope version `1` with `execution: null` and
-`failure.kind: null`. Its `data` object includes `allowed`, `request` (`null`
-for `lifecycle status`), `sdk_state`, `spatial_analyzer_state`, `state_source`,
-`server_info`, `server_info_read`, and `grpc_requests`. For a changing command,
-`data.request` reports four independent facts alongside `rpc`, `evidence`,
-`failure_kind`, `recovery_guidance`, and `deadline_milliseconds`:
+Every lifecycle result uses envelope version `1` with top-level
+`execution: null`. Top-level `failure` is `null` on success, so check `failure`
+for `null` before reading `failure.kind` (which is `null` on a lifecycle
+failure object). Its `data` object includes `allowed`, `request` (`null` for
+`lifecycle status` / `briosa_lifecycle_status`), `sdk_state`,
+`spatial_analyzer_state`, `state_source`, `server_info`, `server_info_read`,
+and `grpc_requests`. On MCP, read `outcome`, `failure`, and `data` inside
+`structuredContent` (or the second JSON text block in `content`).
+
+For a changing command, `data.request` reports four independent facts alongside
+`rpc`, `evidence`, `failure_kind`, `recovery_guidance`, and
+`deadline_milliseconds`:
 
 | Member | Values and Meaning |
 | --- | --- |
 | `request_sent` | `true` if `Briosa.Cli.exe` handed the changing request to the transport, `false` otherwise. |
 | `acceptance` | `not_accepted`, `accepted`, or `unknown`. |
 | `completion` | `ended`, `continuing`, `server_stopped_waiting` (server stopped waiting at the application startup or shutdown bound), `unknown`, or `null` before acceptance. |
-| `effect` | `reached`, `not_reached`, `unknown`, or `null` when nothing was sent. State can show `reached` even after a typed failure (for example, a shutdown timeout whose final observation saw `EXITED` for the named generation). A Close goal is reached at `NOT_RUNNING` or at `EXITED` for the exact named generation. |
+| `effect` | `reached`, `not_reached`, `unknown`, or `null` when nothing was sent. State can show `reached` even after a typed failure (for example, a shutdown timeout whose final observation saw `SPATIAL_ANALYZER_APPLICATION_STATE_EXITED` for the named generation). A Close goal is reached at `SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING` or at `SPATIAL_ANALYZER_APPLICATION_STATE_EXITED` for the exact named generation. |
 
-After a terminal typed reply, `Briosa.Cli.exe` refreshes `GetServerInfo` and
-SDK state; if that refresh fails, the request's outcome stands and the warning
-`lifecycle-refresh-failed` is added.
+After a terminal typed reply from a changing RPC, `Briosa.Cli.exe` issues
+`GetServerInfo` and `GetSpatialAnalyzerSdkState` to refresh `data.server_info`
+(setting `data.server_info_read` to `"after_request"` when verified) and to
+inform identity guidance. It does **not** overwrite `data.sdk_state` or
+`data.spatial_analyzer_state` from the changing RPC's reply (`data.state_source`
+stays `"response"` or `"lifecycle_error"`, and on an application change
+`data.sdk_state` stays `null` even after a successful refresh). If that refresh
+fails, the request's outcome stands and the warning `lifecycle-refresh-failed`
+is added. Call `lifecycle status` / `briosa_lifecycle_status` whenever you need
+a fresh observation of the station's current state.
 
 | Exit Code | Outcome | MCP `isError` | MCP `mcp.do_not_retry` | Meaning |
 | ---: | --- | --- | --- | --- |
-| `0` | `succeeded` | `false` | `false` | The request was accepted, ended, and state shows the requested goal. |
-| `3` | `rejected_locally` | `true` | `false` | Refused locally before the changing request was sent (for example, missing grant, operator action required, application not identified, generation not shown in the MCP session, invalid session, or cancelled before hand-off). |
-| `13` | `lifecycle_refused` | `true` | `false` | A typed server refusal established that the server changed nothing. |
+| `0` | `succeeded` | `false` | `false` | For `lifecycle status` / `briosa_lifecycle_status`, the state read succeeded (even if the SDK is stopped or warnings are present). For a changing command, the request was accepted, ended, and state shows the requested goal. |
+| `3` | `rejected_locally` | `true` | `false` | Refused locally before the changing request was sent (for example, missing grant, operator action required, application not identified, generation not shown in the MCP attachment, invalid session, unrecognized state, or a local pre-send cancellation check). |
+| `13` | `lifecycle_refused` | `true` | `false` | A typed server refusal established that this changing request was not accepted (`acceptance: "not_accepted"`). Read current state before choosing another change. |
 | `14` | `lifecycle_failed` | `false` | `true` | An accepted or attempted request ended and failed. Read lifecycle state before acting again. |
 | `15` | `lifecycle_continuing` | `false` | `true` | An accepted change may still be continuing, including when the server stopped waiting at the application startup or shutdown bound (`server_stopped_waiting`). Read lifecycle state; do not resend. |
-| `16` | `lifecycle_outcome_unknown` | `false` | `true` | The request was sent without trustworthy evidence of acceptance (including a refusal without matching revision evidence, a withdrawal diagnostic, a bare gRPC status after hand-off, or conflicting evidence). Read lifecycle state; do not resend. |
+| `16` | `lifecycle_outcome_unknown` | `false` | `true` | `Briosa.Cli.exe` handed off (or may have sent) the changing request, and no trustworthy evidence of delivery or acceptance came back (including a revision-dependent SDK refusal whose revision changed, a withdrawal diagnostic, a bare gRPC status after hand-off, or conflicting evidence). Read lifecycle state; do not resend. |
 
-Existing CLI outcomes keep their meanings: `usage_error` (`2`),
-`server_unreachable` (`4`), `server_incompatible` (`5`), and `internal_error`
-(`1`).
+On MCP, `isError: false` and `mcp.do_not_retry: true` are identical for
+`lifecycle_failed`, `lifecycle_continuing`, and `lifecycle_outcome_unknown`;
+inspect `structuredContent.outcome` and `structuredContent.data.request` to
+distinguish them.
+
+Existing outcomes keep their meanings—use these next steps when you see them:
+
+- `usage_error` (exit `2`): fix the CLI arguments or MCP tool arguments (on
+  MCP, `mcp.argument_error` names the rule broken); nothing was sent.
+- `rejected_locally` (exit `3`): check `failure.diagnostic_code`. For
+  `lifecycle-state-not-understood`, retain the diagnostic and obtain a clean
+  `lifecycle status` read before considering any change.
+- `server_unreachable` (exit `4`): restore server reachability and repeat a
+  **read** (`lifecycle status` / `briosa_lifecycle_status`) first. Note that
+  cancelling an in-flight prerequisite read (discovery or pre-request state
+  read) on the CLI can also report exit `4` (with
+  `data.request.request_sent: false` on a changing command, or
+  `data.request: null` on `lifecycle status`).
+- `server_incompatible` (exit `5`): fix the exact SpatialAnalyzer target or
+  server version selection.
+- `internal_error` (exit `1`): retain the diagnostic and obtain a successful
+  `lifecycle status` read before considering any change.
 
 ### Per-Request Timings
 
-Every lifecycle result includes `data.grpc_requests` (and on MCP,
+Every recognized lifecycle command and every visible lifecycle MCP tool that
+returns a lifecycle result includes `data.grpc_requests` (and on MCP,
 `structuredContent.data.grpc_requests` and its text copy in `content`): an
 array of every gRPC call the command started—including discovery, pre-request
 state reads, the changing request, and any post-request refresh reads—in
-dispatch order. It is always present and is an empty array (`[]`) when the
-command started no gRPC calls, such as a missing `--allow` grant or a local
-usage error.
+dispatch order. It is an empty array (`[]`) when a recognized lifecycle command
+or visible lifecycle tool returns a lifecycle result without starting any gRPC
+calls (such as a missing `--allow` grant, an invalid `--allow` value on a
+recognized lifecycle command, or invalid arguments to a visible lifecycle MCP
+tool). By contrast, a missing or misspelled CLI subcommand (such as
+`lifecycle unknown`) returns ordinary CLI usage output (`data.usage`, exit code
+`2`) with no `grpc_requests` array, a hidden (ungranted) MCP tool returns a
+JSON-RPC protocol error (`Unknown tool.`), and a host-cancelled MCP tool call
+receives no tool result.
 
 Each entry carries three members:
 
@@ -423,14 +577,12 @@ For example, `data.grpc_requests` from a successful `lifecycle status` call can
 look like this:
 
 ```json
-{
-  "grpc_requests": [
-    {"method": "/briosa.DiscoveryService/GetServerInfo", "status": "OK", "elapsed_milliseconds": 3.5},
-    {"method": "/briosa.DiscoveryService/ListCapabilities", "status": "OK", "elapsed_milliseconds": 4.2},
-    {"method": "/briosa.SpatialAnalyzerSdkLifecycle/GetSpatialAnalyzerSdkState", "status": "OK", "elapsed_milliseconds": 2.1},
-    {"method": "/briosa.SpatialAnalyzerLifecycle/GetSpatialAnalyzerState", "status": "OK", "elapsed_milliseconds": 5.8}
-  ]
-}
+[
+  {"method": "/briosa.DiscoveryService/GetServerInfo", "status": "OK", "elapsed_milliseconds": 3.5},
+  {"method": "/briosa.DiscoveryService/ListCapabilities", "status": "OK", "elapsed_milliseconds": 4.2},
+  {"method": "/briosa.SpatialAnalyzerSdkLifecycle/GetSpatialAnalyzerSdkState", "status": "OK", "elapsed_milliseconds": 2.1},
+  {"method": "/briosa.SpatialAnalyzerLifecycle/GetSpatialAnalyzerState", "status": "OK", "elapsed_milliseconds": 5.8}
+]
 ```
 
 Use `data.grpc_requests` to see which gRPC call a command reached and how long
@@ -447,10 +599,14 @@ continuing, or unknown.
 
 ## Hosts With Short Tool Timeouts
 
-Lifecycle calls can wait longer than many AI hosts' default tool timeout (often
-30 to 60 seconds). Each underlying gRPC request has its own deadline sized from
-the server's published lifecycle bounds (with no per-tool `--deadline-seconds`
-override over MCP):
+Check your AI host's tool timeout against the default totals below, and leave
+extra margin for local startup, processing, and waiting in the MCP session
+queue. Discovery calls (`GetServerInfo`, `ListCapabilities`) and SDK-state
+reads (`GetSpatialAnalyzerSdkState`) each have a **fixed 15-second deadline**.
+The application-state read (`GetSpatialAnalyzerState`) and changing RPCs size
+their deadlines from the server's published lifecycle bounds—or local fallback
+defaults when a bound is absent or zero, as on Server 0.10.0—with no per-tool
+`--deadline-seconds` override over MCP:
 
 | Command | Changing RPC at Default Bounds | Whole Command at Default Bounds |
 | --- | ---: | ---: |
@@ -471,12 +627,17 @@ deadline.
 If a host cancels a tool call (for example when its own timeout expires):
 
 - **Cancelled while queued or before the changing request was handed off:** no
-  lifecycle change was sent.
-- **Cancelled after hand-off:** the host receives no tool response, and the
-  accepted change **may still continue and take effect on the server** for
-  every program using the station (accepted Start, Connect, Reconnect, Recover,
-  and Launch continue under the server's own bounds; Stop and Close may still
-  take effect).
+  lifecycle change was sent. (On the CLI, a local pre-send cancellation check
+  returns exit `3` `rejected_locally`, while cancelling an in-flight
+  prerequisite read can return exit `4` `server_unreachable` with
+  `data.request.request_sent: false` on a changing command. On MCP, a cancelled
+  tool call receives no tool response.)
+- **Cancelled after hand-off:** the host receives no tool response, and
+  **hand-off does not establish delivery or acceptance**. The changing request
+  may or may not have reached the server, may still be running under the
+  server's bounds, or may already have finished for every program using the
+  station (including if cancellation arrived during the post-reply refresh,
+  which preserves the completed change on the server).
 - **Session invalidation:** abandoning an in-flight request after Briosa began
   sending it invalidates the MCP session's verified connection. In observed
   ASP.NET Core 10.0.15 behavior (not a vendor guarantee), aborting an HTTP/2
@@ -488,30 +649,48 @@ If a host cancels a tool call (for example when its own timeout expires):
 <Steps>
 
 1. Call `briosa_lifecycle_status` with `{}` first.
-2. If it returns `rejected_locally` with `session-invalid`, read
+2. **Only if** it returns `rejected_locally` with `session-invalid`, read
    `mcp.session.attachment_id` from the refusal and call `briosa_status` with
    `{"reattach_attachment_id": "<attachment_id>"}`. Reattaching opens a new
-   verified connection and forgets all generations shown on the old attachment.
-3. Call `briosa_lifecycle_status` with `{}` again on the new attachment to read
-   the current SDK and application states and fresh generations. Decide your
-   next action from that state—do not simply send the cancelled request again.
+   verified connection, forgets all generations shown on the old attachment,
+   and means you must inspect SpatialAnalyzer's working frame, active
+   collection, and units again before relying on measured values. If a status
+   read or reattachment fails, stay at this step until a read succeeds.
+3. Call `briosa_lifecycle_status` with `{}` again on the usable or new
+   attachment to read the current SDK and application states and fresh
+   generations. Decide your next action from that state—never resend a changing
+   request to find out whether it happened. If the cancelled call was
+   **Close**, inspect the station as well before taking another action.
 
 </Steps>
 
 ## Walk-Through: Status, Start, Connect, Read, Stop
 
-This walk-through starts from a running Briosa Server `0.10.2` or later for
-SpatialAnalyzer `2026.1.0529.7` on `http://127.0.0.1:50051`, with one licensed
-copy of SpatialAnalyzer `2026.1.0529.7` already open as the SDK owner and the
+This walk-through uses `Briosa.Cli.exe` from the upcoming Server package that
+ships lifecycle commands, pointed at a running Briosa Server `0.10.2` or later
+for SpatialAnalyzer `2026.1.0529.7` on `http://127.0.0.1:50051`, with one
+licensed copy of SpatialAnalyzer `2026.1.0529.7` already open as the sole
+eligible instance serving SDK communication ports (externally owned) and the
 SDK stopped. If you are using Server `0.10.2` through `0.11.0`, save matching
-connected-SpatialAnalyzer version evidence before starting the server.
+connected-SpatialAnalyzer version evidence before starting the server (see
+[Set Up Version Evidence](./control-center.md#set-up-version-evidence) for
+Control Center's **Connection setup** while stopped, or server configuration
+for a manually or client-launched server).
 
 <Steps>
 
-1. **Read lifecycle state** (no grant needed). Confirm that
-   `data.spatial_analyzer_state.application_state` is
-   `SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING` (and not `AMBIGUOUS`) and
-   `data.sdk_state.sdk_state` is `SPATIAL_ANALYZER_SDK_STATE_STOPPED`.
+1. **Read lifecycle state** (no grant needed). Confirm `outcome` is
+   `"succeeded"` (exit code `0`), `data.sdk_state.sdk_state` is
+   `"SPATIAL_ANALYZER_SDK_STATE_STOPPED"`, and
+   `data.spatial_analyzer_state` reports a **confirmed** running external
+   application: `application_state` is
+   `"SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"` and `diagnostic_code` is
+   `"external-spatial-analyzer-running"` (not
+   `"external-spatial-analyzer-unconfirmed"` and not
+   `"SPATIAL_ANALYZER_APPLICATION_STATE_AMBIGUOUS"`). Retain
+   `data.spatial_analyzer_state.application_generation`. If `diagnostic_code`
+   is `"external-spatial-analyzer-unconfirmed"`, stop and have an operator
+   identify the open SpatialAnalyzer instance.
 
    PowerShell (CLI):
 
@@ -522,7 +701,9 @@ connected-SpatialAnalyzer version evidence before starting the server.
    MCP tool call: `briosa_lifecycle_status` with `{}`.
 
 2. **Start the SDK** (requires `sdk-lifecycle`). Confirm `outcome` is
-   `succeeded` and note `data.sdk_state.sdk_generation` (for example, `1`).
+   `"succeeded"` (exit code `0`) and note `data.sdk_state.sdk_generation` (for
+   example, `1`). If it does not succeed, stop and read lifecycle status before
+   continuing.
 
    PowerShell (CLI):
 
@@ -533,7 +714,13 @@ connected-SpatialAnalyzer version evidence before starting the server.
    MCP tool call: `briosa_start_spatial_analyzer_sdk` with `{}`.
 
 3. **Connect to SpatialAnalyzer** using the generation returned in step 2.
-   Confirm `outcome` is `succeeded` and `data.sdk_state.ready_for_mp` is `true`.
+   Confirm `outcome` is `"succeeded"` (exit code `0`) and
+   `data.sdk_state.ready_for_mp` is `true`. Also check `warnings` and
+   `data.sdk_state.application_generation`: if Connect carries
+   `application-not-associated` or reports a different `application_generation`
+   than step 1, stop and have an operator confirm the intended SpatialAnalyzer
+   instance before querying that job—exact-release readiness alone does not
+   identify which copy owns the open job.
 
    PowerShell (CLI):
 
@@ -564,9 +751,9 @@ connected-SpatialAnalyzer version evidence before starting the server.
    ```
 
 5. **Stop the SDK** when finished, naming the same SDK generation. Confirm
-   `outcome` is `succeeded` and `data.sdk_state.sdk_state` is
-   `SPATIAL_ANALYZER_SDK_STATE_STOPPED`. Both `Briosa.Server.exe` and
-   SpatialAnalyzer remain running.
+   `outcome` is `"succeeded"` (exit code `0`) and `data.sdk_state.sdk_state` is
+   `"SPATIAL_ANALYZER_SDK_STATE_STOPPED"`. Both `Briosa.Server.exe` and the
+   externally opened SpatialAnalyzer remain running.
 
    PowerShell (CLI):
 
