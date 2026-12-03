@@ -234,6 +234,24 @@ changing CLI command also accepts `--deadline-seconds N` (`1` to `86400`),
 which overrides only the changing request's deadline; MCP uses the server's
 published bounds and has no per-tool deadline override.
 
+To list the CLI commands and options offline without contacting a server, run
+`.\Briosa.Cli.exe help`. Its `data.usage` lines include `lifecycle status`, the
+`mcp` line with both grants, and all seven SDK and application lifecycle
+commands:
+
+```text
+  lifecycle status [--endpoint URL] (Server 0.10.0 or later for SA 2026.1.0529.7)
+  mcp [--max-inline-bytes N] [--endpoint URL] [--allow sdk-lifecycle] [--allow application-lifecycle]
+  lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle [--deadline-seconds N] [--endpoint URL]
+  lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
+  lifecycle reconnect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
+  lifecycle recover-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
+  lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
+  lifecycle launch-spatial-analyzer --allow application-lifecycle [--start-minimized] [--deadline-seconds N] [--endpoint URL]
+  lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation N [--deadline-seconds N] [--endpoint URL]
+Lifecycle changes work with Server 0.10.2 or later for SA 2026.1.0529.7.
+```
+
 ## Compatible Server Versions
 
 Every lifecycle command checks the running server with `GetServerInfo` and
@@ -352,9 +370,11 @@ Read these limits before granting lifecycle control to an agent:
 ## How Results and Exit Codes Work
 
 Every lifecycle result uses envelope version `1` with `execution: null` and
-`failure.kind: null`. For a changing command, `data.request` reports four
-independent facts alongside `rpc`, `evidence`, `failure_kind`,
-`recovery_guidance`, and `deadline_milliseconds`:
+`failure.kind: null`. Its `data` object includes `allowed`, `request` (`null`
+for `lifecycle status`), `sdk_state`, `spatial_analyzer_state`, `state_source`,
+`server_info`, `server_info_read`, and `grpc_requests`. For a changing command,
+`data.request` reports four independent facts alongside `rpc`, `evidence`,
+`failure_kind`, `recovery_guidance`, and `deadline_milliseconds`:
 
 | Member | Values and Meaning |
 | --- | --- |
@@ -379,6 +399,51 @@ SDK state; if that refresh fails, the request's outcome stands and the warning
 Existing CLI outcomes keep their meanings: `usage_error` (`2`),
 `server_unreachable` (`4`), `server_incompatible` (`5`), and `internal_error`
 (`1`).
+
+### Per-Request Timings
+
+Every lifecycle result includes `data.grpc_requests` (and on MCP,
+`structuredContent.data.grpc_requests` and its text copy in `content`): an
+array of every gRPC call the command started—including discovery, pre-request
+state reads, the changing request, and any post-request refresh reads—in
+dispatch order. It is always present and is an empty array (`[]`) when the
+command started no gRPC calls, such as a missing `--allow` grant or a local
+usage error.
+
+Each entry carries three members:
+
+- `method`: the full gRPC method path (for example,
+  `"/briosa.DiscoveryService/GetServerInfo"`).
+- `status`: the client-observed canonical gRPC status name (including
+  `"OK"`, `"FAILED_PRECONDITION"`, `"CANCELLED"`, or `"DEADLINE_EXCEEDED"`).
+- `elapsed_milliseconds`: elapsed time from starting the call to receiving its
+  response or error, measured by `Briosa.Cli.exe` on a monotonic clock.
+
+For example, `data.grpc_requests` from a successful `lifecycle status` call can
+look like this:
+
+```json
+{
+  "grpc_requests": [
+    {"method": "/briosa.DiscoveryService/GetServerInfo", "status": "OK", "elapsed_milliseconds": 3.5},
+    {"method": "/briosa.DiscoveryService/ListCapabilities", "status": "OK", "elapsed_milliseconds": 4.2},
+    {"method": "/briosa.SpatialAnalyzerSdkLifecycle/GetSpatialAnalyzerSdkState", "status": "OK", "elapsed_milliseconds": 2.1},
+    {"method": "/briosa.SpatialAnalyzerLifecycle/GetSpatialAnalyzerState", "status": "OK", "elapsed_milliseconds": 5.8}
+  ]
+}
+```
+
+Use `data.grpc_requests` to see which gRPC call a command reached and how long
+each call took—for example, to tell a slow or timed-out server call apart from
+a command refused locally before sending anything (`[]`) or stopped during
+discovery. To measure a whole command, time the CLI process through exit (or on
+MCP, time the whole tool call through receipt of the response, including any
+wait for the session).
+
+`data.grpc_requests` is **not** the outcome of the command. Always rely on
+`data.request`, `outcome`, and the exit code (or MCP `isError` and
+`mcp.do_not_retry`) to determine whether a change was refused, accepted,
+continuing, or unknown.
 
 ## Hosts With Short Tool Timeouts
 
