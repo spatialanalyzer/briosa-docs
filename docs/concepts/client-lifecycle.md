@@ -235,3 +235,4 @@ before MP calls, so the client sees the new generation's readiness.
 - [Python lifecycle APIs](/api/python/sa-2026.1.0529.7/lifecycle)
 - [JavaScript and TypeScript lifecycle APIs](/api/javascript/sa-2026.1.0529.7/lifecycle)
 - [Readiness Is More Than Connection](./readiness)
+- [Lifecycle Control for Agents](../deployment/agent-lifecycle-control.md)
