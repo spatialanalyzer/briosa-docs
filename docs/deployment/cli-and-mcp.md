@@ -238,7 +238,7 @@ instead of `C:\Users\<user>\AppData\Local`. For a ZIP archive you extracted
 yourself, use `<folder>\briosa-0.12.0-sa-2026.1.0529.7-win-x64\Briosa.Cli.exe`.
 
 To turn on optional SDK or SpatialAnalyzer lifecycle grants (`--allow`) in a
-host configuration for the upcoming release, see
+Server 0.12.0 host configuration, see
 [Turn On Lifecycle Control](./agent-lifecycle-control.md#turn-on-lifecycle-control).
 
 ### Result Data and Large Results
