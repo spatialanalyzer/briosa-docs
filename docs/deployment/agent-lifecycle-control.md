@@ -823,9 +823,11 @@ in-process fake server and against the packaged Briosa server with a fake worker
 and fake application. They have not yet been run against a licensed
 SpatialAnalyzer installation; that check is tracked in
 [spatialanalyzer/briosa issue 497](https://github.com/spatialanalyzer/briosa/issues/497).
-Do not treat fake-worker tests as licensed SpatialAnalyzer validation. (The
-read-only CLI commands and read-only MCP tools were run against a licensed
-SpatialAnalyzer `2026.1.0529.7` installation in the Server 0.12.0 smoke check.)
+Do not treat fake-worker tests as licensed SpatialAnalyzer validation. The
+licensed Server 0.12.0 smoke check covered ordinary status, discovery, and six
+read-only MP operations on SpatialAnalyzer `2026.1.0529.7`, three through the
+CLI and three through MCP. It ran no lifecycle command or lifecycle tool,
+including lifecycle status.
 
 ## Reference Guides
 
