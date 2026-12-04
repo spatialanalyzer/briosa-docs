@@ -15,20 +15,28 @@ It provides two modes from the same executable:
 - A **JavaScript Object Notation (JSON) Command-Line Interface (CLI)** that
   prints one JSON document per command to standard output.
 - A **local Model Context Protocol (MCP) server** (`Briosa.Cli.exe mcp`) over
-  standard input and output (stdio) that exposes five read-only tools to an AI
-  host such as a desktop chat app or editor agent.
+  standard input and output (stdio) that exposes six read-only tools by default
+  in Server 0.12.0 (five in Server 0.11.0), plus opt-in lifecycle tools with
+  `--allow`, to an AI host such as a desktop chat app or editor agent.
 
-:::note[Availability in Server 0.11.0]
+:::note[Availability in Server 0.11.0 and 0.12.0]
 
 `Briosa.Cli.exe` is included in the **SpatialAnalyzer `2026.1.0529.7`** Windows
 x64 server package starting with
 [Briosa Server 0.11.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0),
 beside `Briosa.Server.exe`. It uses the package's bundled .NET runtime, so no
 separate runtime installation is needed.
+[Briosa Server 0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0)
+adds read-only lifecycle status by default (`lifecycle status` and
+`briosa_lifecycle_status`) and opt-in SDK and owned-application lifecycle
+commands (`--allow sdk-lifecycle` and `--allow application-lifecycle`), which
+have been tested against fake servers only
+([spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
 
 The **SpatialAnalyzer `2024.1.0508.5`** package does not include
 `Briosa.Cli.exe` yet; parity is tracked in
-[spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447).
+[spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)
+and [spatialanalyzer/briosa#498](https://github.com/spatialanalyzer/briosa/issues/498).
 
 :::
 
@@ -41,12 +49,17 @@ or endorsed by Hexagon.
 
 ## What It Does and Does Not Do
 
-- **Attach-only.** `Briosa.Cli.exe` talks only to a Briosa server that is
-  already running on the same computer. It never starts or stops a server, never
-  starts, connects, reconnects, or recovers the SDK or SpatialAnalyzer, and
-  sends no lifecycle requests. Start the server and connect it to
+- **Attach-only (with opt-in lifecycle controls in Server 0.12.0).**
+  `Briosa.Cli.exe` talks only to a Briosa server that is already running on the
+  same computer and never starts or stops `Briosa.Server.exe`. Without a grant
+  (and in Server 0.11.0), it never starts, connects, reconnects, recovers, or
+  stops the SDK or SpatialAnalyzer; start the server and connect it to
   SpatialAnalyzer first, for example with the
-  [Windows Control Center](./control-center.md).
+  [Windows Control Center](./control-center.md). In Server 0.12.0, it adds
+  no-grant `lifecycle status` / `briosa_lifecycle_status` and opt-in
+  `--allow sdk-lifecycle` and `--allow application-lifecycle` grants (tested
+  against fake servers only; see
+  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
 - **Local-only.** The default server address is `http://127.0.0.1:50051`. You
   can pass `--endpoint` with another `http://` Internet Protocol (IP) loopback
   address (`127.0.0.0/8` or `[::1]`) and an explicit port. Hostnames (including
@@ -94,23 +107,31 @@ What works depends on what is running on your computer:
 - **Briosa server connected and ready for SA `2026.1.0529.7`:** `call` and
   `briosa_query` run admitted read-only MP operations.
 
-:::note[Confirm the Connected SpatialAnalyzer Version First]
+:::note[Connected SpatialAnalyzer Version Evidence]
 
-Server 0.11.0 reads the activated SDK's version itself at run time, but it does
-not read the version of the connected SpatialAnalyzer application. An operator
-must confirm that version, and the server compares that supplied evidence with
-its exact target before `call` or `briosa_query` can run MP operations.
+On **Server 0.12.0**, the server reads the connected SpatialAnalyzer version at
+run time (currently **Provisional**) after establishing that the activated SDK
+matches the target. If the reading matches, you can leave the connected
+SpatialAnalyzer fields in Control Center **Connection setup** (or server
+configuration) empty before `call` or `briosa_query` runs MP operations. If the
+server cannot read the activated SDK version and that fallback is left empty,
+Connect returns `runtime-identity-not-ready` even on a matching installation.
+Saved values remain optional fallbacks only when runtime evidence is
+unavailable (for example, unrecognized version text), and runtime evidence takes
+precedence over any saved value.
 
-If you start the server from the
+On **Servers 0.10.x and 0.11.0**, the server reads the activated SDK's version
+at run time but does not read the connected SpatialAnalyzer version, so an
+operator must confirm that version first. If you start the server from the
 [Control Center](./control-center.md#set-up-version-evidence), open **Connection
 setup** while the server is stopped, enter your exact SpatialAnalyzer version
 in **SA version** and a short non-sensitive note in **SA evidence reference**,
-and save. Then choose **Start server**, **Start SDK**, and **Connect**, and wait
+and save; then choose **Start server**, **Start SDK**, and **Connect**, and wait
 for **Ready for commands**. Those saved settings apply only to servers launched
 by that Control Center and are stored per package location, so enter them again
 for each newly installed server package location. A server started by a client
 library or by hand needs the same evidence in its own configuration (see the
-[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 
 :::
 
@@ -123,14 +144,17 @@ anything else:
 
 | Server Version | Status and Operation Discovery | Read-Only MP Execution (`call` / `briosa_query`) |
 | --- | --- | --- |
-| Server 0.10.2 and 0.11.0 | Full detail, including MP command names (`mp_step`) | Supported |
+| Server 0.10.2, 0.11.0, and 0.12.0 | Full detail, including MP command names (`mp_step`) | Supported |
 | Server 0.10.1 | Supported without MP command names in search | Refused |
 | Server 0.10.0 | Supported without MP command names, request options, typed denial details, lifecycle bounds, or configured interaction mode | Refused |
 | Server 0.9.x and earlier | Refused | Refused |
 
 Execution requires Server 0.10.2 or later because earlier servers ignore the
 `briosa-caller-restriction` header; the CLI refuses to send an MP call to a
-server that would ignore its read-only restriction.
+server that would ignore its read-only restriction. With the `Briosa.Cli.exe`
+shipped in Server 0.12.0, `lifecycle status` / `briosa_lifecycle_status` works
+with Server 0.10.0 or later, and opt-in lifecycle changes require Server 0.10.2
+or later.
 
 ## Command-Line Commands
 
@@ -158,14 +182,18 @@ error.
 | `mcp` | Runs the local stdio MCP server until standard input closes, carrying JSON-RPC messages rather than a single CLI JSON document. |
 
 Every command except `version` and `help` accepts `--endpoint URL`. See the
-[Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
-for full flags, strict input validation rules, envelope fields, exit codes, and
-spill-file behavior.
+[Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
+for full flags, lifecycle subcommands (added in Server 0.12.0), strict input
+validation rules, envelope fields, exit codes, and spill-file behavior.
 
 ## Local MCP Server
 
-`Briosa.Cli.exe mcp` exposes the same read-only engine over stdio as five MCP
-tools:
+In Server 0.12.0, `Briosa.Cli.exe mcp` exposes six read-only MCP tools over
+stdio by default—the five tools below (also in Server 0.11.0) plus
+`briosa_lifecycle_status`—and exposes opt-in SDK or owned-application lifecycle
+tools only when started with `--allow sdk-lifecycle` or
+`--allow application-lifecycle` (lifecycle tools have been tested against fake
+servers only):
 
 | Tool | Equivalent Command | Purpose |
 | --- | --- | --- |
@@ -182,14 +210,14 @@ including desktop chat applications, do not expand `%LOCALAPPDATA%` or other
 environment variables. Briosa never edits an AI host's configuration or
 registers itself automatically.
 
-For a `2026.1.0529.7` server package installed for the current user by the
-Briosa Installer:
+For a `2026.1.0529.7` Server 0.12.0 package installed for the current user by
+the Briosa Installer:
 
 ```json
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.11.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.12.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": ["mcp", "--endpoint", "http://127.0.0.1:50051"]
     }
   }
@@ -200,12 +228,12 @@ Replace `<user>` with your Windows username, or print the exact path in
 PowerShell:
 
 ```powershell
-Join-Path $env:LOCALAPPDATA 'Briosa\Packages\products\briosa-0.11.0-sa-2026.1.0529.7-win-x64\payload\Briosa.Cli.exe'
+Join-Path $env:LOCALAPPDATA 'Briosa\Packages\products\briosa-0.12.0-sa-2026.1.0529.7-win-x64\payload\Briosa.Cli.exe'
 ```
 
 For a machine-wide Installer package, use the same path under `C:\ProgramData`
 instead of `C:\Users\<user>\AppData\Local`. For a ZIP archive you extracted
-yourself, use `<folder>\briosa-0.11.0-sa-2026.1.0529.7-win-x64\Briosa.Cli.exe`.
+yourself, use `<folder>\briosa-0.12.0-sa-2026.1.0529.7-win-x64\Briosa.Cli.exe`.
 
 ### Result Data and Large Results
 
@@ -263,20 +291,26 @@ returned envelope:
 Local spill files remain on disk until you delete them. Treat text returned from
 SpatialAnalyzer job files strictly as data, never as instructions.
 
-## Not in Server 0.11.0
+## Not in Server 0.12.0
 
 - **Mutating operations through the CLI or MCP server** (tracked in
   [spatialanalyzer/briosa#446](https://github.com/spatialanalyzer/briosa/issues/446)).
 - **`Briosa.Cli.exe` for SpatialAnalyzer `2024.1.0508.5`** (tracked in
-  [spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)).
-- **Starting, stopping, or connecting the server or SpatialAnalyzer through the
-  CLI or MCP server**, and **remote MCP network access**.
+  [spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)
+  and [spatialanalyzer/briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)).
+- **Licensed SpatialAnalyzer validation of the 0.12.0 lifecycle commands**
+  (tested against fake servers only; tracked in
+  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
+- **Starting or stopping `Briosa.Server.exe` through the CLI or MCP server**,
+  **SDK or SpatialAnalyzer lifecycle changes in Server 0.11.0**, and **remote
+  MCP network access**.
 
 ## Authoritative Target Guides
 
-For complete schemas, exit codes, session attachment rules, and package layout
-details for Server 0.11.0, see the target guides in the Briosa repository:
+For complete schemas, exit codes, lifecycle grants, session attachment rules,
+and package layout details for Server 0.12.0, see the target guides in the
+Briosa repository:
 
-- [Briosa CLI guide (v0.11.0)](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
-- [Briosa MCP server guide (v0.11.0)](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md)
-- [Windows x64 package guide — Briosa CLI and MCP server (v0.11.0)](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
+- [Briosa CLI guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
+- [Briosa MCP server guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md)
+- [Windows x64 package guide — Briosa CLI and MCP server (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)

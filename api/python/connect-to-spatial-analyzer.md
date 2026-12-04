@@ -14,8 +14,9 @@ async def connect_to_spatial_analyzer(
 ) -> SpatialAnalyzerSdkLifecycleState: ...
 ```
 
-Calls `ConnectEx("localhost", ...)` on Briosa's current SDK, verifies exact SDK
-and connected-SA identity, proves execution readiness, and opens MP admission.
+Checks activated-SDK identity, calls `ConnectEx("localhost", ...)` on Briosa's
+current SDK, proves execution readiness and verifies connected-SA identity (on
+Server 0.12.0, through the readiness probe), and opens MP admission.
 The client supplies the current SDK generation guard automatically.
 
 ```python

@@ -13,8 +13,9 @@ connectToSpatialAnalyzer(
 ): Promise<SpatialAnalyzerSdkLifecycleState>;
 ```
 
-Calls `ConnectEx("localhost", ...)`, verifies exact SDK and connected-SA
-identity, proves execution readiness, and opens MP admission. The handle
+Checks activated-SDK identity, calls `ConnectEx("localhost", ...)`, proves
+execution readiness and verifies connected-SA identity (on Server 0.12.0,
+through the readiness probe), and opens MP admission. The handle
 supplies the current SDK generation guard automatically.
 
 ```ts

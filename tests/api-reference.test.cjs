@@ -268,7 +268,7 @@ test('search prefers the release of the reference being read, including release-
   assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current']]);
   assert.equal(searchFilters('/docs/intro', current), undefined);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
-  for (const [family, release] of Object.entries({grpc: '0.10.2', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'})) {
+  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'})) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) assert.equal(built[family][target], release, `${family} ${target}`);
   }
 });
@@ -367,11 +367,15 @@ test('method pages render their contract as an operation panel with highlighted,
   // Copy and expand controls need JavaScript and are added after hydration, so
   // the served page and its search records carry no button text.
   assert.equal($('.api-contract button').length, 0);
-  // The current reference names Server 0.11.0, which serves the 0.10.2 contract unchanged.
-  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.10.2', 'Same Contract 0.11.0']);
-  assert.equal($('.api-same-contract').text(), 'Server 0.11.0 serves this same contract; Release Status lists its changes.');
-  assert.equal($('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
-  assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.10\.2\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
+  // The current reference documents Server 0.12.0 directly.
+  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.12.0']);
+  assert.equal($('.api-same-contract').length, 0);
+  assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.12\.0\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
+  // The earlier Server 0.10.2 reference keeps its historical Same Contract note for Server 0.11.0.
+  const previous = read('/api/grpc/sa-2026.1.0529.7/0.10.2/file-operations');
+  assert.deepEqual(previous('.api-applies .sl-chip').toArray().map((n) => previous(n).text()), ['SA 2026.1.0529.7', 'Server 0.10.2', 'Same Contract 0.11.0']);
+  assert.equal(previous('.api-same-contract').text(), 'Server 0.11.0 serves this same contract; Release Status lists its changes.');
+  assert.equal(previous('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
   // The Server 0.9.0 reference names the later servers that serve its contract
   // unchanged: in a chip, and in a site note kept apart from the released text.
   const earlier = read('/api/grpc/sa-2026.1.0529.7/0.9.0/file-operations');

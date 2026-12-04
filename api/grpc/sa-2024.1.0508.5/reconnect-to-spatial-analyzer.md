@@ -42,10 +42,17 @@ execution.
 ## Behavior
 
 1. Briosa closes MP admission.
-2. It verifies that the worker and SDK process are still healthy.
+2. It verifies that the worker and SDK process are still healthy and checks
+   activated-SDK identity (if the generation is already attached and held back
+   by identity, Reconnect fails with `FAILED_PRECONDITION`, `IDENTITY_MISMATCH`,
+   diagnostic `runtime-identity-not-ready`, and guidance `STOP_SDK_FIRST`).
 3. The existing SDK instance calls `ConnectEx("localhost", ...)` again.
-4. Briosa repeats identity verification and the execution-readiness proof.
-5. MP admission reopens only after success.
+4. Once the activated SDK identity matches, Briosa runs the bounded
+   execution-channel readiness probe (`Make a System String` with `SA Version`,
+   currently **Provisional**) to prove execution and verify the connected
+   SpatialAnalyzer release (applying any configured interaction mode if the
+   probe accepts the identity).
+5. MP admission reopens only after every check succeeds.
 
 This method does not replace a missing or faulted SDK process. Use
 [`RecoverSpatialAnalyzerSdk`](./recover-spatial-analyzer-sdk.md) to create a

@@ -159,7 +159,7 @@ test('the command index preserves one disposition per command and exact target',
       assert.ok(row.attr('hidden') !== undefined, href);
     }
   }
-  // Servers 0.10.0 through 0.11.0 register 987 SA 2024 operations; Server 0.10.0 retired nine.
+  // Servers 0.10.0 through 0.12.0 register 987 SA 2024 operations; Server 0.10.0 retired nine.
   assert.equal(statuses2024.current, 987);
   assert.equal(statuses2024.excluded, 179);
   assert.equal(statuses2024.uncommitted, 42);
@@ -212,7 +212,7 @@ test('product guides and landing pages use DocSearch selectors with page-level d
 test('API methods emit one clean contract record per target with real code spellings and no boilerplate spam', () => {
   for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
-      const release = {grpc: '0.10.2', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'}[family];
+      const release = {grpc: '0.12.0', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'}[family];
       const previous = family === 'grpc' ? '0.9.0' : '0.4.0';
       const route = `api/${family}/sa-${target}/construction-operations-points-and-groups/construct-a-point-in-working-coordinates`;
       const records = run(route);
@@ -499,7 +499,7 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
   const grpc2026 = modalGroups('/api/grpc/sa-2026.1.0529.7/file-operations/direct-cad-access');
   assert.equal([...grpc2026.keys()][0], 'gRPC API');
   assert.equal(grpc2026.get('gRPC API').length, maxResultsPerGroup);
-  assert.ok(grpc2026.get('gRPC API').every((r) => r.sa_target === '2026.1.0529.7' && r.api_release === '0.10.2'));
+  assert.ok(grpc2026.get('gRPC API').every((r) => r.sa_target === '2026.1.0529.7' && r.api_release === '0.12.0'));
   assert.ok(grpc2026.has('MP Catalog'), 'current API route must still surface MP Catalog in modal');
   assert.equal(grpc2026.get('MP Catalog').length, maxResultsPerGroup);
   assert.ok(grpc2026.get('MP Catalog').some((r) => r.title === 'Construct a Point in Working Coordinates'));

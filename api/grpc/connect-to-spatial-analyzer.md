@@ -50,10 +50,25 @@ application; Briosa does not select a process or window.
 
 ## Behavior
 
-1. Briosa closes MP admission while connection is being established.
+1. Briosa closes MP admission while connection is being established and checks
+   the activated SDK identity (a known activated-SDK mismatch fails before
+   attachment with `FAILED_PRECONDITION`, `IDENTITY_MISMATCH`, diagnostic
+   `activated-sdk-version-mismatch`, and guidance `CORRECT_ENVIRONMENT`).
 2. The worker calls `ConnectEx("localhost", ...)` on its owned SDK instance.
-3. Briosa verifies the activated SDK and connected SA identities independently.
-4. Briosa runs the bounded execution-channel readiness probe.
+3. Once the activated SDK identity matches the target, Briosa runs the bounded
+   execution-channel readiness probe (`Make a System String` with `SA Version`
+   and no format string; currently **Provisional**), which proves command
+   execution and reads the connected SpatialAnalyzer release (discarding raw
+   text inside the worker). Runtime evidence takes precedence over any saved
+   fallback: a recognized mismatch leaves a live, stoppable, unverified
+   attachment and fails Connect with `FAILED_PRECONDITION`, `IDENTITY_MISMATCH`,
+   diagnostic `runtime-identity-not-ready`, and guidance `CORRECT_ENVIRONMENT`;
+   unrecognized text logs warning event `1204` (`ConnectedSaVersionUnrecognized`)
+   and admits MP work only when a matching saved connected-SA fallback is
+   configured.
+4. When `Briosa:SpatialAnalyzer:InteractionMode` is configured to a value other
+   than `Unchanged` and the probe accepts the connected SA identity, Briosa
+   applies that interaction mode within the same readiness-probe bound.
 5. MP admission opens only after every check succeeds.
 
 `ConnectEx` success is attachment evidence, not readiness proof. This RPC does

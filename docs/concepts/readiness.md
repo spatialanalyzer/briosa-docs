@@ -18,17 +18,51 @@ channel can run an MP.
 
 Experiments with SA `2026.1.0529.7` showed that several SDK clients can report
 successful connections while a second client blocks indefinitely during
-`ExecuteStep`. Briosa therefore admits MP work only after all of these are
-true:
+`ExecuteStep`.
+
+Starting with **Server 0.12.0** (both SA `2026.1.0529.7` and SA `2024.1.0508.5`;
+compatible with published clients `0.5.0` and `0.5.1` and JavaScript/TypeScript
+`0.5.2`, while client `0.4.0` keeps using Server `0.9.x`), Briosa admits MP work
+only after all of these are true, in order:
 
 1. the worker process is control-ready;
-2. the SDK is connected to SpatialAnalyzer;
-3. activated-SDK and connected-SA evidence each exactly match the target; and
-4. a bounded, value-discarding execution-channel probe succeeds for the current
-   SDK generation.
+2. the activated SDK identity exactly matches the target;
+3. the SDK is connected to SpatialAnalyzer; and
+4. The bounded probe completes successfully. The connected release matches the
+   target by runtime reading or, if the returned text is unrecognized, by
+   matching saved evidence.
 
-The probe uses the normal serialized SDK path, confirms MP success and expected
-output shape, and discards the working-directory value.
+The Server 0.12.0 probe runs the worker-internal MP step `Make a System String`
+with `SA Version` (and no format string) through the normal serialized SDK path.
+It confirms MP code `2` and expected output shape, parses the canonical
+four-part version, and discards the raw probe text inside the worker without
+logging or publishing it. Reading the connected version from `SA Version`
+remains **Provisional** on both targets until the vendor confirms the text
+format and its meaning.
+
+- **Recognized match:** The runtime reading supplies connected-SA evidence. MP
+  admission opens after the remaining readiness checks pass, including
+  application of any configured interaction mode. (If the server cannot read the
+  activated SDK version and that fallback is left empty, Connect returns
+  `runtime-identity-not-ready` without running the probe, even on a matching
+  installation.)
+- **Recognized mismatch:** Runtime evidence takes precedence over any saved
+  value. Connect fails with `FAILED_PRECONDITION` (`IDENTITY_MISMATCH`,
+  diagnostic `runtime-identity-not-ready`, guidance `CORRECT_ENVIRONMENT`), the
+  SDK stays attached, and an otherwise permitted MP call returns `UNAVAILABLE`
+  before execution. Stop
+  the SDK, make sure the matching SpatialAnalyzer release is the first eligible
+  instance to open, then start the SDK and connect again.
+- **Unrecognized version text:** When the probe completes with MP code `2` but
+  returns text in an unrecognized format, the server logs warning event `1204`
+  (`ConnectedSaVersionUnrecognized`) and admits MP work only when a matching
+  saved connected-SA version and non-sensitive evidence reference are
+  configured. See [Diagnostics and Recovery](../deployment/diagnostics.md).
+
+On **Servers 0.10.x and 0.11.0**, both exact-match identities (including
+operator-supplied connected-SA evidence) were required before running a bounded
+`Get Working Directory` probe that confirmed MP success and discarded the
+directory value.
 
 ## Health Names
 

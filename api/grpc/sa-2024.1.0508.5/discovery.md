@@ -1,6 +1,6 @@
 ---
 title: Server Discovery
-description: Server 0.10.2 identity, compatibility, readiness, admission, and capability RPCs for SA 2024.1.0508.5.
+description: Server 0.12.0 identity, compatibility, readiness, admission, and capability RPCs for SA 2024.1.0508.5.
 ---
 
 # Server Discovery
@@ -11,7 +11,9 @@ description: Server 0.10.2 identity, compatibility, readiness, admission, and ca
 
 ## Compatibility and Runtime Identity
 
-Clients 0.5.0 and 0.5.1, and JavaScript client 0.5.2, work with Servers 0.10.0, 0.10.1, and 0.10.2 for the exact target, and Client 0.4.0 works with Server 0.9.x; clients 0.4.x and earlier reject Server 0.10.x, and clients 0.5.x reject Server 0.9.x and earlier. Direct gRPC from the published protocol artifact is also supported. Introduced in Server 0.7.0, `GetServerInfoResponse.compatibility` reports the running server's declaration for its exact SA target, independently of its product version and source revision. Server 0.10.2 reports `major` `3` and `revision` `2` (up from `revision` `1` in Server 0.10.1). Before launch, clients check the installation metadata. Matching server-client compatibility does not bypass exact SA/SDK identity, ownership, runtime admission, or readiness checks. An unavailable runtime identity must not be inferred from the configured target.
+Clients 0.5.0 and 0.5.1, and JavaScript client 0.5.2, work with Servers 0.10.0 through 0.12.0 for the exact target, and Client 0.4.0 works with Server 0.9.x; clients 0.4.x and earlier reject Server 0.10.x, 0.11.0, and 0.12.0, and clients 0.5.x reject Server 0.9.x and earlier. Direct gRPC from the published protocol artifact is also supported. Introduced in Server 0.7.0, `GetServerInfoResponse.compatibility` reports the running server's declaration for its exact SA target, independently of its product version and source revision. Server 0.12.0 reports `major` `3` and `revision` `3` (up from `revision` `2` in Servers 0.10.2 and 0.11.0). Before launch, clients check the installation metadata. Matching server-client compatibility does not bypass exact SA/SDK identity, ownership, runtime admission, or readiness checks. An unavailable runtime identity must not be inferred from the configured target.
+
+Starting with Server 0.12.0 on both targets, `connected_spatial_analyzer_identity` on a matching station normally reports `RUNTIME_IDENTITY_EVIDENCE_SOURCE_RUNTIME_VERIFICATION` and `RUNTIME_IDENTITY_MATCH_STATE_EXACT_MATCH` (with `connected_spatial_analyzer_version_state` set to `VERIFIED_MATCH`) from the server's `Make a System String` (`SA Version`) readiness probe (currently **Provisional**; raw probe text is discarded inside the worker and never published or logged). Runtime verification takes precedence over any configured operator attestation in both directions; an operator attestation applies only when runtime evidence is unavailable (for example, unrecognized probe text, which logs event `1204` `ConnectedSaVersionUnrecognized`). Earlier servers (`0.10.x` and `0.11.0`) reported `OPERATOR_ATTESTATION` and `OPERATOR_ATTESTED_MATCH`.
 
 `version` uses `VersionCoordinates` for product/source and exact-target build coordinates. `ready_for_mp`, connection/readiness state, target isolation, and activated/connected identity evidence describe current runtime conditions. Capability entries identify the operation, fully qualified RPC, effect, replay safety, and execution scope. Never automatically replay an operation whose outcome is uncertain.
 
@@ -208,7 +210,14 @@ message GetServerInfoResponse {
   SpatialAnalyzerConnectionState spatial_analyzer_connection_state = 3;
   bool ready_for_mp = 4;
 
-  // Present only when a reviewed runtime probe established the connected release.
+  // The connected SpatialAnalyzer release, as connected_spatial_analyzer_identity
+  // reports it. With VERIFIED_MATCH or VERIFIED_MISMATCH the server read it at
+  // runtime with its readiness probe (Make a System String with SA Version), and
+  // it is in canonical form: four dot-separated groups of ASCII digits, with the
+  // vendor's zero padding kept (for example 2024.1.0508.5); the probe's raw text
+  // is never published. With OPERATOR_ATTESTED_MATCH or
+  // OPERATOR_ATTESTED_MISMATCH it is the attested version. Absent when neither
+  // source supplied a version.
   optional string connected_spatial_analyzer_version = 5;
   ConnectedSpatialAnalyzerVersionState connected_spatial_analyzer_version_state = 6;
   SpatialAnalyzerExecutionReadinessState spatial_analyzer_execution_readiness_state = 7;
@@ -340,7 +349,9 @@ message CompatibilityContract {
 
 message RuntimeIdentityEvidence {
   // Present only when runtime verification or an explicit operator attestation
-  // supplied a version. It is never copied from the configured target.
+  // supplied a version. It is never copied from the configured target. A
+  // runtime-verified version takes precedence over an operator attestation; an
+  // attestation applies only when runtime evidence is unavailable.
   optional string version = 1;
   RuntimeIdentityEvidenceSource source = 2;
   RuntimeIdentityMatchState match_state = 3;
@@ -628,4 +639,4 @@ enum OperationEffect {
 
 ```
 
-[Released Discovery Source](https://github.com/spatialanalyzer/briosa/blob/v0.10.2/targets/2024.1.0508.5/proto/briosa/discovery.proto) · [Version Coordinates](https://github.com/spatialanalyzer/briosa/blob/v0.10.2/targets/2024.1.0508.5/proto/briosa/version_coordinates.proto) · [Operation Outcomes](https://github.com/spatialanalyzer/briosa/blob/v0.10.2/targets/2024.1.0508.5/proto/briosa/operation_outcomes.proto)
+[Released Discovery Source](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2024.1.0508.5/proto/briosa/discovery.proto) · [Version Coordinates](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2024.1.0508.5/proto/briosa/version_coordinates.proto) · [Operation Outcomes](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2024.1.0508.5/proto/briosa/operation_outcomes.proto)

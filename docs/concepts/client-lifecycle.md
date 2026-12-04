@@ -17,14 +17,14 @@ This separation lets you keep the control plane available without starting SA,
 restart a failed SDK without restarting Briosa, and leave SpatialAnalyzer open
 when your client exits.
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.11.0]
+:::note[Clients 0.5.1 and 0.5.2 with Server 0.12.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
 Install the package matching your exact SA release: .NET or Python 0.5.1, or
 JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.11.0 for that target, Client 0.4.0 works with Server 0.9.x, and
+0.10.0 through 0.12.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
-0.11.0 for new installations. Before launch, client 0.5.x checks that
+0.12.0 for new installations. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
@@ -120,9 +120,14 @@ closed when it cannot identify a compatible, unambiguous target.
 ## Connection and Readiness Are Separate Claims
 
 `ConnectEx` success proves only that the SDK attached to a SpatialAnalyzer
-application. `ConnectToSpatialAnalyzer` also verifies that the activated SDK
-and connected application match the exact Briosa target, then proves the MP
-execution channel within the readiness-probe bound.
+application. On Server 0.12.0 (both targets), Connect rejects a known
+activated-SDK mismatch before attachment. If `ConnectEx` succeeds, Briosa runs
+the connected-SA probe only after establishing an exact activated-SDK match.
+Otherwise the SDK can remain attached with MP work unavailable. The bounded
+readiness probe (`Make a System String` with `SA Version`, currently
+**Provisional**) proves the MP execution channel and reads the connected
+SpatialAnalyzer release automatically; on Servers 0.10.x and 0.11.0,
+operator-supplied connected-SA evidence was required before the probe ran.
 
 MP methods become available only when the SDK reports `READY` and
 `ready_for_mp` is true.
@@ -155,14 +160,22 @@ connection or readiness needs to be re-established. Reconnect calls
 
 Reconnect cannot change the activated SDK or supply missing identity evidence.
 Server 0.9.1 and later reject it while the generation is still connected but not ready
-for commands, which is the default when no connected-SA attestation is
-configured. When runtime identity is not ready, the call fails with
+for commands. On Server 0.12.0 (both targets), the readiness probe reads the
+connected SpatialAnalyzer version automatically on a matching station, so a
+connected generation is held back only when the probe recognizes a different
+SpatialAnalyzer release, returns unrecognized text with no matching saved
+fallback, or activated-SDK identity is unavailable. On Servers 0.9.1 through
+0.11.0, that held-back state was the default whenever no connected-SA
+attestation was configured. When runtime identity is not ready, the call fails with
 `FAILED_PRECONDITION`, kind `IDENTITY_MISMATCH`, diagnostic code
 `runtime-identity-not-ready`, and recovery guidance `STOP_SDK_FIRST`; other
 connected-but-not-ready states use kind `SDK_ALREADY_CONNECTED` with the same
-guidance. Stop the SDK, supply the missing evidence or correct the cause, then
-start and connect a new generation. Server 0.9.0 reported this case as gRPC
-`UNKNOWN`.
+guidance. For a recognized connected-SA mismatch, stop the SDK, make the
+matching SA instance the SDK owner, then start the SDK and connect. If you need
+to change saved version evidence, stop the Briosa server, correct the version
+and reference in the configuration used by its launcher, restart the server,
+then start the SDK and connect. Server 0.9.0 reported this
+case as gRPC `UNKNOWN`.
 
 Use recovery when the SDK or its worker is unhealthy. Recovery replaces the
 failed generation and leaves the replacement `RUNNING` and `DISCONNECTED`.

@@ -69,8 +69,13 @@ is faulted and recovery is available.
 4. Briosa publishes the SDK as `RUNNING` and `DISCONNECTED`.
 
 This RPC does not launch SpatialAnalyzer, call `ConnectEx`, verify a connected
-SA identity, run an MP readiness probe, or open MP admission. It never closes,
-adopts, or reuses an SDK engine started by another program.
+SA identity, run an MP readiness probe, or open MP admission for a normal
+disconnected worker. (If a worker reports an already-attached SDK on startup,
+Briosa checks activated-SDK identity before running the `Make a System String`
+`SA Version` readiness probe; if identity blocks readiness, Start succeeds with
+a supervised, unverified worker and diagnostic `worker-ready-identity-not-ready`
+or `runtime-identity-not-ready`.) It never closes, adopts, or reuses an SDK
+engine started by another program.
 
 ## gRPC Status
 

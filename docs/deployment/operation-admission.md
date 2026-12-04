@@ -236,7 +236,7 @@ header. The first-party clients 0.5.1 and
 Server 0.10.2 and later accept one optional ASCII gRPC metadata header on MP
 operation calls, `briosa-caller-restriction`, to narrow admission for that
 single call. It can never widen what the server's own configuration admits.
-For example, [`Briosa.Cli.exe`](./cli-and-mcp.md) (in Server 0.11.0 for SA
+For example, [`Briosa.Cli.exe`](./cli-and-mcp.md) (in Server 0.11.0 and later for SA
 `2026.1.0529.7`) sends `profile=read-only; deny=interactive_ui` on every call
 so the server enforces read-only admission and refuses operations and request
 options classified as opening operator UI dialogs. A permitted read-only
@@ -372,5 +372,5 @@ safety `Safe` to `Unsafe`, because replaying one prompts the operator again.
 An operation whose replay safety is `Unknown` or `Unspecified` is denied as
 unreviewed (`operation-risk-unreviewed`) under every setting.
 
-The [authoritative policy guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/command-policy-and-auditing.md)
+The [authoritative policy guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/command-policy-and-auditing.md)
 gives the full precedence and the audit records.

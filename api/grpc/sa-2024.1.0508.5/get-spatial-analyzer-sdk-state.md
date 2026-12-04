@@ -89,7 +89,15 @@ Example after SDK loss during an admitted MP command:
 - Briosa monitors its SDK engine process, isolated worker, and control channel.
 - An SDK call that proves the connection unusable updates state immediately.
 - The liveness refresh does not execute an MP command and does not replace the
-  generation-bound execution-readiness proof.
+  generation-bound execution-readiness probe (`Make a System String` with
+  `SA Version`).
+- When an attached generation is held back because the readiness probe
+  recognized a different SpatialAnalyzer release or returned unrecognized text
+  with no matching saved fallback, `GetSpatialAnalyzerSdkState` reports
+  `connection_state: CONNECTED`, `execution_readiness_state: UNVERIFIED`,
+  `ready_for_mp: false`, and diagnostic `runtime-identity-not-ready` (query
+  [`GetServerInfo`](./discovery.md) for the activated-SDK and connected-SA
+  identity evidence).
 - The call itself does not start, stop, or recover the SDK.
 - `ready_for_mp` becomes false before or atomically with publishing a failed
   generation.

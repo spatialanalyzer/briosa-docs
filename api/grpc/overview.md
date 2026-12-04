@@ -9,7 +9,7 @@ slug: /
 
 [SA 2026.1.0529.7](/api/grpc) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5)
 
-This reference documents **Briosa Server 0.10.2** for exact SpatialAnalyzer
+This reference documents **Briosa Server 0.12.0** for exact SpatialAnalyzer
 target **2026.1.0529.7**. It covers lifecycle services, MP operations,
 request and result types, and execution outcomes.
 
@@ -18,10 +18,9 @@ Download the server through [Install Briosa](/install). Use the
 [JavaScript/TypeScript](/api/javascript) reference for the idiomatic client
 source APIs. The .NET and Python clients are published as version 0.5.1 and the
 JavaScript/TypeScript client as version 0.5.2, for both exact targets. For the
-matching SA target, Server 0.10.2 works with clients 0.5.0 and 0.5.1 in all
-three languages and with JavaScript/TypeScript client 0.5.2. No new client
-release accompanies Server 0.10.2, and published clients ignore the new
-response and error fields.
+matching SA target, Server 0.12.0 works with clients 0.5.0 and 0.5.1 in all
+three languages and with JavaScript/TypeScript client 0.5.2 (client 0.4.0 keeps
+using Server 0.9.x). No new client release accompanies Server 0.12.0.
 
 :::warning[Local-Only API]
 
@@ -31,49 +30,53 @@ The public endpoint is loopback-only. Secure remote connections remain
 
 :::
 
-## Changes in Server 0.10.2
+## Changes in Server 0.12.0
 
-Server 0.10.2 is a compatible update to Server 0.10.1 (and includes everything
-from Server 0.10.1 when upgrading from 0.10.0). Bindings generated from the
-0.10.0 or 0.10.1 exact-target protocol artifact keep working; regenerate from
-the 0.10.2 artifact to read the new fields. Sending `briosa-caller-restriction`
-uses ordinary gRPC request metadata and needs no regenerated bindings. Keep a
-gRPC client receive limit of at least 4 MiB to receive results up to the 1 MiB
-worker budget.
+Server 0.12.0 is a compatible update to Servers 0.10.2 and 0.11.0 (and includes
+everything from Servers 0.10.1, 0.10.2, and 0.11.0 when upgrading from 0.10.0).
+Server 0.11.0 kept the same protobuf and public API schemas as Server 0.10.2,
+so the [Server 0.10.2 reference](/api/grpc/sa-2026.1.0529.7/0.10.2) also
+describes Server 0.11.0. In Server 0.12.0, all protobuf messages, fields,
+enums, and RPCs are unchanged; only two comment blocks in `discovery.proto` were
+updated (giving `descriptor/briosa.protoset` a new SHA-256 checksum). Bindings
+generated from the 0.10.2 or 0.11.0 exact-target protocol artifact continue to
+work with Server 0.12.0 (and bindings from 0.10.0 or 0.10.1 remain compatible).
+Keep a gRPC client receive limit of at least 4 MiB to receive results up to the
+1 MiB worker budget.
 
-- **Request validation details.** When field validation fails, the
-  `OperationError` trailer (`briosa-operation-error-bin`) now includes optional
-  `request_validation` (`RequestValidationDetails`), naming the first invalid
-  request field (`field_path`, exact protobuf field names separated by dots,
-  omitting indices for repeated message fields) and the constraint it failed
-  (`RequestFieldConstraint`), with no request value. Status text, failure kind,
-  diagnostic code, disposition, and replay guidance are unchanged. See
-  [Request Validation Details](./discovery.md#request-validation-details).
-- **MP command name and bundled descriptor.** `DiscoveryService/ListCapabilities`
-  sets `OperationCapability.mp_step` (field 14) on every listed capability,
-  admitted or denied, to the exact SpatialAnalyzer MP command name the operation
-  executes. Both Windows x64 server packages also include
-  `descriptor/briosa.protoset`, byte-identical to the descriptor in the matching
-  protocol artifact, so tools such as `grpcurl` can describe and call a packaged
-  server without gRPC server reflection. See [Server Discovery](./discovery.md).
-- **Per-call caller restriction (`briosa-caller-restriction`).** An MP operation
-  call can carry one ASCII gRPC metadata header, `briosa-caller-restriction`, to
-  narrow admission for that single call (`profile=<profile>` and/or
-  `deny=<flag>[,<flag>...]`). It runs after server policy admits the call and
-  never widens server configuration. Denials report
-  `POLICY_DENIAL_RULE_CALLER_PROFILE` or `POLICY_DENIAL_RULE_CALLER_FLAG` with
-  `caller_admission_profile` or `caller_denied_flag` in `PolicyDenialDetails`;
-  malformed headers fail closed before policy with `INVALID_ARGUMENT`,
-  `VALIDATION`, and diagnostic `caller-restriction-invalid`. Server 0.10.1 and
-  earlier silently ignore this header, so any caller relying on it must first
-  query `GetServerInfo` and verify `compatibility.major` `3` and
-  `compatibility.revision` `2` or later. See
-  [Policy Denial Details](./discovery.md#policy-denial-details) and
-  [Operation Admission](/docs/deployment/operation-admission#caller-restriction).
+- **Automatic connected SpatialAnalyzer version verification (both targets).**
+  During `ConnectToSpatialAnalyzer`, after verifying that the activated SDK
+  matches the target and attaching with `ConnectEx`, the readiness probe runs
+  `Make a System String` with `SA Version` (and no format string) to prove
+  command execution and read the connected SpatialAnalyzer release (currently
+  **Provisional**; raw text is discarded inside the worker). Once the server
+  establishes that the activated SDK matches the target and the probe reading
+  matches, `GetServerInfo` reports `RUNTIME_VERIFICATION` and `VERIFIED_MATCH`
+  with no saved connected-SA operator attestation required (if the server cannot
+  read the activated SDK version and that fallback is left empty, Connect
+  returns `runtime-identity-not-ready` without running the probe). Runtime
+  evidence takes
+  precedence over any saved fallback: a recognized mismatch leaves a live,
+  stoppable, unverified attachment and fails Connect with `FAILED_PRECONDITION`,
+  `IDENTITY_MISMATCH`, diagnostic `runtime-identity-not-ready`, and guidance
+  `CORRECT_ENVIRONMENT`. Saved connected-SA evidence remains an optional
+  fallback used only when the probe returns unrecognized text (warning event
+  `1204`, `ConnectedSaVersionUnrecognized`). See
+  [Server Discovery](./discovery.md) and
+  [`ConnectToSpatialAnalyzer`](./connect-to-spatial-analyzer.md).
+- **CLI and MCP lifecycle commands (SA `2026.1.0529.7` Windows package only).**
+  `Briosa.Cli.exe` (introduced in Server 0.11.0) adds read-only lifecycle status
+  by default (`lifecycle status` and `briosa_lifecycle_status`, working with
+  Server 0.10.0 or later) and opt-in SDK and owned-application lifecycle
+  controls (`--allow sdk-lifecycle` and `--allow application-lifecycle`,
+  requiring Server 0.10.2 or later). The CLI lifecycle commands and their
+  corresponding MCP tools were tested against fake servers only
+  ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)). See
+  [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
 
 No RPC or MP operation was added or removed, and `policy_fingerprint` is
 unchanged. `GetServerInfoResponse.compatibility` reports `major` `3` and
-`revision` `2`. See [Release Status](/docs/releases) for the full release
+`revision` `3`. See [Release Status](/docs/releases) for the full release
 summary.
 
 ## Lifecycle Services
@@ -123,9 +126,9 @@ fixture-dependent operations retain their individual At Risk qualifications.
 See [Release Status](/docs/releases) for the current v1.0 gates.
 
 `RunCribSheet`, `ProjectObjects`, and `StopProjection` are documented proposals
-but are not exposed by the 0.10.2 service. Their reference pages state that limit.
+but are not exposed by the 0.12.0 service. Their reference pages state that limit.
 
-The [released protobuf source](https://github.com/spatialanalyzer/briosa/tree/v0.10.2/targets/2026.1.0529.7/proto/briosa)
+The [released protobuf source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7/proto/briosa)
 and handwritten runtime registration define the implemented API. Catalog
 membership and retained message types do not create an RPC.
 
