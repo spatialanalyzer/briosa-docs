@@ -774,9 +774,13 @@ Apply these rules to every row in both sequences:
     read results for the named job and before Stop after the MP reads, and
     before Close after Stop—run a successful same-run `lifecycle status` /
     `briosa_lifecycle_status` read (`outcome == "succeeded"`, CLI exit `0` /
-    MCP outer `isError == false`) confirming that the current SDK generation,
-    application association, and application owner/generation still match the
-    values this workflow saved.
+    MCP outer `isError == false`) that meets the conditions in that step's
+    row. Where a saved SDK generation, application association, or application
+    owner and generation applies at that point, it must still match the value
+    this workflow saved. After a successful Stop the SDK reports no generation
+    and no application association, so the read before Close requires both to
+    be absent and checks that the saved application is still running under
+    server ownership, as the Case 2 row states.
   - A status read only **supplements** a step that itself succeeded—it can
     **never** replace a failed, refused, continuing, cancelled, malformed,
     missing, or indeterminate changing step (a failed or unknown Stop still
