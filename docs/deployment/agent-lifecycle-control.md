@@ -255,14 +255,9 @@ changing CLI command also accepts `--deadline-seconds N` (`1` to `86400`),
 which overrides only the changing request's deadline; MCP uses the server's
 published bounds and has no per-tool deadline override.
 
-This page intentionally provides **no paste-and-run multi-step script**: every
-lifecycle step requires a decision on its result, and any caller that automates
-a sequence must check each step itself, abort on any command, JSON-parse, or
-validation error, and never let an earlier result or stale shell variable
-authorize a later changing command. See
-[Walk-Through: Step Sequences](#walk-through-step-sequences) for the exact
-step-by-step checks for both an already-open SpatialAnalyzer and a dedicated
-unattended station.
+This page intentionally provides **no paste-and-run multi-step script**—see
+[Walk-Through: Step Sequences](#walk-through-step-sequences) for why each step
+requires its own result check and for the exact step sequences.
 
 To list the CLI commands and options offline without contacting a server, run
 `.\Briosa.Cli.exe help`. Its `data.usage` lines include `lifecycle status`, the
@@ -632,247 +627,194 @@ If a host cancels a tool call (for example when its own timeout expires):
 
 ## Walk-Through: Step Sequences
 
-Both sequences below use `Briosa.Cli.exe` from the Server 0.12.0 package,
-pointed at a running Briosa Server `0.10.2` or later
-for SpatialAnalyzer `2026.1.0529.7` on `http://127.0.0.1:50051`. If you are
-using Server `0.10.2` through `0.11.0`, save matching connected-SpatialAnalyzer
-version evidence before starting the server (see
+Both sequences below use `Briosa.Cli.exe` from the Server 0.12.0 package against
+a running Briosa Server `0.10.2` or later for SpatialAnalyzer `2026.1.0529.7` on
+`http://127.0.0.1:50051`. On Servers `0.10.2` through `0.11.0`, save matching
+connected-SpatialAnalyzer version evidence before starting the server (see
 [Set Up Version Evidence](./control-center.md#set-up-version-evidence) for
-Control Center's **Connection setup** while stopped, or server configuration
-for a manually or client-launched server).
+Control Center's **Connection setup** while stopped, or server configuration for
+a manually or client-launched server).
 
-Apply these rules to every row in both sequences:
+This page intentionally provides **no paste-and-run multi-step script**: every
+lifecycle step requires a decision on its result, and any caller that automates
+a sequence must check each step itself, stop on any command, parse, or
+validation error, and never let a stale shell variable or earlier result
+authorize a later changing command. Replace every `<...>` placeholder below with
+the positive integer returned by the earlier step—never substitute a literal
+generation number.
 
-- **Envelope root and surface checks:**
-  - **CLI:** require process exit code `0`, one valid JSON envelope, and
-    `outcome == "succeeded"`. Every envelope member path in both tables
-    (`outcome`, `data.*`, `execution.*`, `warnings[].code`) starts at the top
-    level of the CLI JSON envelope.
-  - **MCP:** there is no `exit_code`; require a returned tool result with outer
-    `isError == false` and `structuredContent.outcome == "succeeded"`. A
-    missing MCP tool response authorizes nothing. Every envelope member path in
-    both tables (`outcome`, `data.*`, `execution.*`, `warnings[].code`,
-    `mcp.*`) starts inside `structuredContent` (`isError` is on the outer MCP
-    tool result, while `mcp.is_error` is inside `structuredContent`).
-  - Replace every `<...>` placeholder with the positive integer returned by the
-    earlier step—never substitute a literal number from another run or a stale
-    variable.
-- **Coordinated, exclusive use of the station (both cases):** Briosa's worker
-  and SpatialAnalyzer target is single-tenant. The server's request queue keeps
-  individual calls from interleaving inside the SDK, but it does **not** give
-  any client exclusive use across multiple calls, and Briosa provides no lock,
-  lease, or isolated client session. For the whole sequence, the operator must
-  ensure that no other client, agent, or person starts, stops, connects,
-  launches, or closes the SDK or SpatialAnalyzer—or changes the job the reads
-  depend on—while the sequence runs. If another actor can change the target
-  without the agent knowing, do not run the sequence unattended; if the agent
-  learns that another actor changed the target, end the automated sequence and
-  hand the station to the operator.
-- **One uninterrupted Briosa server run (both cases):** Both Case 1 (from Step
-  1 Status through Step 5 Stop, including Step 4 Read-only MP) and Case 2 (from
-  Step 1 Status and Step 2 Launch through Step 7 Close) require one
-  uninterrupted Briosa server run. SDK and application generations are positive
-  integers scoped to one server run and can recur after a server restart; each
-  standalone CLI invocation opens a new connection. A successful MP result as
-  required by these sequences carries no worker generation (a typed MP
-  operation error may report `execution.worker_generation` for diagnosis, but
-  neither a successful MP result nor a typed error establishes server
-  continuity or authorizes cleanup after a failed step). On the **CLI**,
-  external station supervision is required to know the server did not restart.
-  On **MCP**, one uninterrupted valid attachment (same
-  `mcp.session.attachment_id` with no reattachment) establishes connection
-  continuity; reattachment opens a new connection and forgets all generations
-  shown on the old attachment. If the server restarts, continuity cannot be
-  established, or an MCP session reattaches, **discard all saved generations**,
-  end the automated sequence, read lifecycle status for diagnostics if
-  possible, and hand the station to the operator.
-- **What `outcome == "succeeded"` enforces (and what rows check explicitly):**
-  - On a **changing command**, `outcome == "succeeded"` already enforces
-    `data.request.request_sent == true`, `data.request.acceptance == "accepted"`,
-    `data.request.completion == "ended"`, `data.request.effect == "reached"`,
-    `data.request.evidence == "response"`, and `data.state_source == "response"`
-    with a non-null validated reply snapshot matching the command's goal:
-    - **Launch:** `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"`,
-      `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED"`,
-      `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-running"`,
-      and positive integer `data.spatial_analyzer_state.application_generation`.
-    - **Start:** positive integer `data.sdk_state.sdk_generation` and
-      `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`,
-      but can still be already connected, already ready, or have a faulted
-      connection—so the Start rows explicitly require
-      `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_RUNNING"` and
-      `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`
-      (which together with `succeeded` also ensure
-      `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`,
-      `data.sdk_state.ready_for_mp == false`, and no
-      `data.sdk_state.application_generation`).
-    - **Connect:** `data.sdk_state.sdk_generation == <sdk-generation-from-start>`,
-      `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`,
-      `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_CONNECTED"`,
-      `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_EXECUTION_READY"`,
-      `data.sdk_state.ready_for_mp == true`, and
-      `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`.
-      A successful Connect may lack an application association (in which case
-      the CLI adds `"application-not-associated"` in `warnings[].code`), and
-      although the CLI validates the snapshots and refuses an ambiguous or
-      explicitly unconfirmed target before sending Connect, `succeeded` does
-      not compare `data.sdk_state.application_generation`—or the pre-request
-      `data.spatial_analyzer_state` ownership, diagnostic code, and
-      generation—with the application this workflow saved; the Connect rows
-      check those comparisons and the warning explicitly.
-    - **Stop:** `data.sdk_state` already has the **coherent stopped SDK shape**
-      defined below.
-    - **Close:** `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING"`
-      (with `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_NONE"`,
-      `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-not-running"`,
-      and `data.spatial_analyzer_state.application_generation` absent), or
-      `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_EXITED"`
-      (with `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_NONE"`,
-      `data.spatial_analyzer_state.diagnostic_code == "owned-spatial-analyzer-exited"`,
-      and `data.spatial_analyzer_state.application_generation == <application-generation-from-launch>`).
-  - On **`lifecycle status` / `briosa_lifecycle_status`**,
-    `outcome == "succeeded"` checks only that both snapshots are understood—it
-    does **not** require a stopped SDK to be coherently stopped, so both
-    initial Status rows and stopped status checks require every field of the
-    **coherent stopped SDK shape**:
-    `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_STOPPED"`,
-    `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`,
-    `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`,
-    `data.sdk_state.ready_for_mp == false`,
-    `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`,
-    and `data.sdk_state.sdk_generation` and `data.sdk_state.application_generation`
-    absent (a retained historical `data.sdk_state.last_incident` is allowed).
-    Similarly, a **coherent running-disconnected SDK shape** for
-    `<sdk-generation-from-start>` requires
-    `data.sdk_state.sdk_generation == <sdk-generation-from-start>`,
-    `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_RUNNING"`,
-    `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`,
-    `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`,
-    `data.sdk_state.ready_for_mp == false`,
-    `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`,
-    and `data.sdk_state.application_generation` absent.
-- **Later evidence and same-run status check before a dependent step:**
-  - When a changing step returns `outcome == "succeeded"`, `data.sdk_state` (or
-    `data.spatial_analyzer_state`) is the reply from that RPC, while
-    `data.server_info` with `data.server_info_read == "after_request"` is a
-    newer post-request discovery observation. Discovery projections differ from
-    lifecycle snapshots (a stopped or never-started worker can report
-    `SPATIAL_ANALYZER_CONNECTION_STATE_UNSPECIFIED` and
-    `SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNSPECIFIED` in
-    `data.server_info`, and a running disconnected worker reports
-    `data.server_info.worker_state == "WORKER_RUNTIME_STATE_READY"`), so do not
-    require byte-for-byte equality with `data.sdk_state`. Reject any refreshed
-    `data.server_info` that contradicts the state produced by that step (for
-    example, an active or ready worker after Stop).
-  - Because `data.server_info` carries neither the current SDK generation nor
-    application ownership or generation, a passing automatic refresh **cannot
-    by itself authorize a step that depends on them**. Before any step that
-    depends on a current generation or owner—before Start after Launch, before
-    Connect after Start, before MP reads after Connect, before relying on MP
-    read results for the named job and before Stop after the MP reads, and
-    before Close after Stop—run a successful same-run `lifecycle status` /
-    `briosa_lifecycle_status` read (`outcome == "succeeded"`, CLI exit `0` /
-    MCP outer `isError == false`) that meets the conditions in that step's
-    row. Where a saved SDK generation, application association, or application
-    owner and generation applies at that point, it must still match the value
-    this workflow saved. After a successful Stop the SDK reports no generation
-    and no application association, so the read before Close requires both to
-    be absent and checks that the saved application is still running under
-    server ownership, as the Case 2 row states.
-  - A status read only **supplements** a step that itself succeeded—it can
-    **never** replace a failed, refused, continuing, cancelled, malformed,
-    missing, or indeterminate changing step (a failed or unknown Stop still
-    ends Case 2).
-  - **Residual limit:** A status read observes the station at one moment (and
-    reads SDK state and application state in two separate RPCs). It can reveal
-    a change that has already happened, but it cannot reserve the worker, the
-    application, or the job for the next call.
-- **Uniform halt rule:** On any non-`succeeded` outcome, missing MCP response,
-  lost continuity, evidence of concurrent target changes, or unmet row or
-  status-check condition, **end the automated sequence**, do not resend any
-  changing request automatically, read lifecycle status for diagnostics if
-  possible, and hand the station to the operator. If the diagnostic status read
-  itself fails—or if the MCP attachment is invalid (an invalid MCP attachment
-  refuses `briosa_lifecycle_status` with `session-invalid` until a new
-  attachment is established)—**hand the station to the operator immediately**;
-  reattaching or reading status never reopens a changing branch of the stopped
-  sequence.
+### Preconditions and Decision Rule
+
+Both sequences depend on the same station preconditions:
+
+- **Coordinated, exclusive use of the station:** Briosa's worker and
+  SpatialAnalyzer target is single-tenant. Request queueing keeps individual
+  calls from interleaving inside the SDK, but Briosa provides no lock, lease, or
+  isolated client session. The operator ensures no other client, agent, or
+  person starts, stops, connects, launches, or closes the SDK or
+  SpatialAnalyzer—or changes the job the reads depend on—while the sequence
+  runs. If another actor can change the target without the agent knowing, do not
+  run the sequence unattended.
+- **One uninterrupted Briosa server run:** SDK and application generations are
+  scoped to one server run and can recur after a restart. On the CLI, external
+  station supervision establishes continuity; on MCP, one uninterrupted valid
+  attachment (unchanged `mcp.session.attachment_id`, no reattachment) does,
+  because reattaching opens a new connection and forgets all earlier
+  generations. If the server restarts, continuity is uncertain, or MCP
+  reattaches, discard saved generations, stop, read status if possible, and hand
+  the station to the operator.
+- **Launch case only — independently confirmed empty station:** Before launching
+  SpatialAnalyzer, confirm outside Briosa that no SpatialAnalyzer process is
+  running. Even `SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING` can miss an
+  inaccessible process, and `EXITED` or `FAULTED` needs operator review first.
+
+A status read shows the station at one moment and cannot reserve the worker, the
+application, or the job for the next call.
+
+**Advance only on `succeeded`:** Move to the next step only when this step's
+fresh result has `outcome == "succeeded"` (CLI exit code `0` and one valid JSON
+envelope; on MCP, a returned tool result with outer `isError == false` and
+`structuredContent.outcome == "succeeded"`—a missing response authorizes
+nothing). On anything else, **stop**, never resend a changing command
+automatically, read lifecycle status if possible (hand off immediately if status
+fails or the MCP attachment is invalid with `session-invalid`), and hand the
+station to the operator if the state cannot be confirmed. **A failed, refused,
+continuing, cancelled, or unknown Stop ends Case 2 before Close**—a later
+stopped status read cannot reopen Close.
+
+Read `lifecycle status` / `briosa_lifecycle_status` before starting, and
+whenever a result is not `succeeded` or server continuity or station state is in
+doubt (a status read supplements a step that succeeded and never replaces an
+unconfirmed one). For the complete member schemas and everything
+`outcome == "succeeded"` already enforces, see the
+[Briosa CLI guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#lifecycle-results)
+and the
+[Briosa MCP server guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md#results).
 
 ### Case 1: Already-Open SpatialAnalyzer (`sdk-lifecycle`)
 
-**Preconditions:**
+One licensed copy of SpatialAnalyzer `2026.1.0529.7` is already open as the sole
+eligible instance serving SDK ports (externally owned), the SDK is stopped, and
+`--allow sdk-lifecycle` is granted.
 
-- One licensed copy of SpatialAnalyzer `2026.1.0529.7` is already open as the
-  sole eligible instance serving SDK communication ports (externally owned),
-  and the SDK is stopped.
-- **Coordinated, exclusive use of the station** for the whole sequence: the
-  operator ensures no other client, agent, or person changes the SDK,
-  SpatialAnalyzer, or the open job while the sequence runs.
-- **One uninterrupted Briosa server run from Step 1 (Status) through Step 5
-  (Stop)**, including Step 4 (Read-only MP; a successful MP result carries no
-  worker generation and does not re-establish server continuity). Establish
-  continuity through external station supervision on the CLI, or one
-  uninterrupted valid attachment (unchanged `mcp.session.attachment_id`, no
-  reattachment) on MCP. If the server restarts, continuity is uncertain, or MCP
-  reattaches, discard `<observed-application-generation>` and
-  `<sdk-generation-from-start>`, stop, read lifecycle status if possible, and
-  hand the station to the operator.
-- `--allow sdk-lifecycle` is granted.
+1. **Read initial status (no grant)**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle status`
+   - **MCP:** `briosa_lifecycle_status` `{}`
+   - **Check and keep:** Confirm the SDK is coherently stopped (stopped,
+     disconnected, unverified, `ready_for_mp == false`, no recovery required,
+     and no active generations) and `data.spatial_analyzer_state` reports a
+     confirmed externally owned running application
+     (`SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING`,
+     `SPATIAL_ANALYZER_OWNERSHIP_EXTERNAL`,
+     `diagnostic_code == "external-spatial-analyzer-running"`). Save
+     `data.spatial_analyzer_state.application_generation` as
+     `<observed-application-generation>`.
 
-| Step | CLI Command / MCP Tool Call | Required Result Before Next Step | On Anything Else |
-| --- | --- | --- | --- |
-| 1. Status (no grant) | **CLI:** `.\Briosa.Cli.exe lifecycle status`<br />**MCP:** `briosa_lifecycle_status` `{}` | `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`); coherent stopped SDK shape (`data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_STOPPED"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`, `data.sdk_state.ready_for_mp == false`, `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`, and `data.sdk_state.sdk_generation` and `data.sdk_state.application_generation` absent); `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"`, `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_EXTERNAL"`, `data.spatial_analyzer_state.diagnostic_code == "external-spatial-analyzer-running"`, and positive integer `data.spatial_analyzer_state.application_generation`. Retain `data.spatial_analyzer_state.application_generation` as `<observed-application-generation>`. | Stop and hand the station to the operator—including on contradictory stopped SDK fields (or `"sdk-connected-application-not-running"` in `warnings[].code`), `data.spatial_analyzer_state.diagnostic_code == "external-spatial-analyzer-unconfirmed"`, or an ambiguous or faulted application state. |
-| 2. Start SDK | **CLI:** `.\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle`<br />**MCP:** `briosa_start_spatial_analyzer_sdk` `{}` | Same uninterrupted server run as Step 1. `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`); `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_RUNNING"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, and positive integer `data.sdk_state.sdk_generation` (ordinary packaged worker). Retain `data.sdk_state.sdk_generation` as `<sdk-generation-from-start>`. If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_READY"`, `data.server_info.spatial_analyzer_connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, `data.server_info.spatial_analyzer_execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`, and `data.server_info.ready_for_mp == false`. Before Step 3 (even when the automatic refresh succeeded), run the same-run status check confirming the coherent running-disconnected SDK shape for `<sdk-generation-from-start>` and `data.spatial_analyzer_state` matching Step 1's externally owned running shape for `<observed-application-generation>`. | Apply the uniform halt rule (do not resend Start). If Start reports an already-connected, already-ready, or faulted-connection worker, or refreshed `data.server_info` or the pre-Connect status check diverges, stop and hand the station to the operator before Connect. |
-| 3. Connect | **CLI:** `.\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`<br />**MCP:** `briosa_connect_to_spatial_analyzer` `{"expected_sdk_generation": <sdk-generation-from-start>}` | Same uninterrupted server run as Steps 1–2. `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_CONNECTED"`, `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_EXECUTION_READY"`, `data.sdk_state.ready_for_mp == true`, and `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`); no `"application-not-associated"` in `warnings[].code`; `data.sdk_state.application_generation == <observed-application-generation>`; **and** the saved pre-request observation matches (`data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"`, `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_EXTERNAL"`, `data.spatial_analyzer_state.diagnostic_code == "external-spatial-analyzer-running"`, and `data.spatial_analyzer_state.application_generation == <observed-application-generation>`). If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_READY"`, `data.server_info.spatial_analyzer_connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_CONNECTED"`, `data.server_info.spatial_analyzer_execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_EXECUTION_READY"`, and `data.server_info.ready_for_mp == true`. Before Step 4 (even when the automatic refresh succeeded), run the same-run status check confirming `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.application_generation == <observed-application-generation>`, and `data.spatial_analyzer_state` matching Step 1's externally owned running shape for `<observed-application-generation>`. | Apply the uniform halt rule (do not resend Connect). If `"application-not-associated"` is present, `data.sdk_state.application_generation` or pre-request `data.spatial_analyzer_state` contradicts `<observed-application-generation>`, or refreshed `data.server_info` or the pre-MP status check diverges, hand the station to the operator before querying—exact-release readiness alone does not identify the job, and pre-request `data.spatial_analyzer_state` alone cannot establish Connect's result. |
-| 4. Read-only MP | **CLI:** `.\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json '{}'`<br />**MCP:** `briosa_query` `{"operation_id": "utility_operations.get_working_frame_properties", "request": {}}` | Same uninterrupted server run as Steps 1–3. Require `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`), `execution.disposition == "EXECUTION_DISPOSITION_COMPLETED"`, and `data.result_delivery == "inline"` (or `data.result_delivery == "file"` with `data.result_file.verification == "matched"` and `data.result_delivery_error == null`). Before relying on measured values, run `construction_operations.get_active_collection_name` and `utility_operations.get_active_units` (each with empty request `{}`; see [Safety Limits and Shared-Station Rules](#safety-limits-and-shared-station-rules)) and apply the exact same checks to each read whose values the agent will use—a successful working-frame read establishes only its own result. After the reads—before using their results for the named job and before calling Step 5—run the same-run status check confirming `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.application_generation == <observed-application-generation>`, and `data.spatial_analyzer_state` matching Step 1's externally owned running shape for `<observed-application-generation>`. | Apply the uniform halt rule. Check `outcome`, `execution`, and `failure` (and `mcp.do_not_retry` on MCP); never blindly retry an unknown or failed MP call. A typed MP error may report `execution.worker_generation` for diagnosis, but neither a successful result nor an error establishes server continuity or authorizes cleanup after a failed step—hand over to the operator. |
-| 5. Stop SDK | **CLI:** `.\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`<br />**MCP:** `briosa_stop_spatial_analyzer_sdk` `{"expected_sdk_generation": <sdk-generation-from-start>}` | Same uninterrupted server run as Steps 1–4, reached after Step 4's post-read status check confirmed `<sdk-generation-from-start>` (successful MP reads carry no worker generation and do not re-establish continuity; if continuity was lost or MCP reattached, discard `<sdk-generation-from-start>` and hand over to the operator instead of calling Stop). `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.sdk_state` has the coherent stopped SDK shape). If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_STOPPED"`, `data.server_info.ready_for_mp == false`, `data.server_info.spatial_analyzer_connection_state` is `"SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"` or `"SPATIAL_ANALYZER_CONNECTION_STATE_UNSPECIFIED"`, and `data.server_info.spatial_analyzer_execution_readiness_state` is `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"` or `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNSPECIFIED"` (if newer `data.server_info` shows an active worker, read status if possible and notify the operator). Finish here—`Briosa.Server.exe` stays running and Briosa does not close the externally opened SpatialAnalyzer; do not call Close. | Apply the uniform halt rule (do not resend Stop automatically). |
+2. **Start the SDK**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle`
+   - **MCP:** `briosa_start_spatial_analyzer_sdk` `{}`
+   - **Check and keep:** `succeeded` allows an already-connected, already-ready,
+     or faulted-connection worker, so confirm `data.sdk_state` is running and
+     disconnected (ordinary packaged worker; stop and inspect otherwise). Save
+     positive integer `data.sdk_state.sdk_generation` as
+     `<sdk-generation-from-start>`.
+
+3. **Connect to SpatialAnalyzer**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`
+   - **MCP:** `briosa_connect_to_spatial_analyzer` `{"expected_sdk_generation": <sdk-generation-from-start>}`
+   - **Check:** Confirm `warnings` has no `application-not-associated` warning,
+     `data.sdk_state.application_generation` equals
+     `<observed-application-generation>`, and the saved pre-request
+     `data.spatial_analyzer_state` also matches that external running
+     generation. If not, hand the station to the operator before
+     querying—exact-release readiness alone does not identify the open job.
+
+4. **Run read-only MP queries (no lifecycle grant)**
+   - **CLI:** `.\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json '{}'`
+   - **MCP:** `briosa_query` `{"operation_id": "utility_operations.get_working_frame_properties", "request": {}}`
+   - **Check:** Confirm `data.result_delivery` is `"inline"` (or `"file"` with
+     verified `data.result_file` and null `data.result_delivery_error`). Before
+     relying on measured values, also run
+     `construction_operations.get_active_collection_name` and
+     `utility_operations.get_active_units` (each with `{}`) using the same
+     checks. A successful MP result carries no worker generation (a typed MP
+     error may report `execution.worker_generation` for diagnosis, but neither
+     establishes server continuity or authorizes cleanup).
+
+5. **Stop the SDK**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`
+   - **MCP:** `briosa_stop_spatial_analyzer_sdk` `{"expected_sdk_generation": <sdk-generation-from-start>}`
+   - **Finish:** `Briosa.Server.exe` stays running and Briosa does not close the
+     externally opened SpatialAnalyzer; do not call Close. If refreshed
+     `data.server_info` (`data.server_info_read == "after_request"`) shows
+     another worker already active, read status and notify the operator.
 
 ### Case 2: Dedicated Station With Launch and Close (`application-lifecycle` and `sdk-lifecycle`)
 
-**Preconditions:**
+The station is dedicated and independently confirmed empty, and both
+`--allow application-lifecycle` and `--allow sdk-lifecycle` are granted.
 
-- **Independently confirmed empty, dedicated station.** The computer is set
-  aside for unattended launch with one SpatialAnalyzer `2026.1.0529.7`
-  installation, nobody else's open work, and independent confirmation that no
-  SpatialAnalyzer process is running. The server's
-  `SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING`, `..._EXITED`, or
-  `..._FAULTED` observation means only that the server may *attempt* Launch—it
-  does **not** prove no SpatialAnalyzer is running: even `NOT_RUNNING` can miss
-  an inaccessible process, `external-spatial-analyzer-exited` can result from
-  consecutive unconfirmed reads without an observed exit, and `FAULTED`
-  (`spatial-analyzer-launch-failed`) reports a prior launch failure that needs
-  operator inspection first.
-- **Coordinated, exclusive use of the station** for the whole sequence: the
-  operator ensures no other client, agent, or person starts, stops, connects,
-  launches, or closes the SDK or SpatialAnalyzer—or changes the job the reads
-  depend on—while the sequence runs.
-- **One uninterrupted Briosa server run from Step 1 (Status) and Step 2
-  (Launch) through Step 7 (Close).** Close verifies ownership using the current
-  server instance's owned process, refreshed application state, selected
-  process identity, and matching generation, and also requires the SDK to be
-  stopped (`sdk-must-be-stopped-first` if active). Because the request carries
-  only `expected_application_generation` and supplies no cross-restart workflow
-  identity, those checks cannot distinguish a generation number reused after a
-  server restart. Each standalone CLI command opens a new connection (requiring
-  external station supervision for continuity), whereas on MCP one
-  uninterrupted valid attachment (unchanged `mcp.session.attachment_id`, no
-  reattachment) retains connection continuity to that server run. If the Briosa
-  server restarts, continuity cannot be established, or MCP reattaches,
-  **discard all saved generations, end the automated sequence, read lifecycle
-  status if possible, and hand the station to the operator**—a later status
-  read showing the same generation number and
-  `SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED` is not enough.
-- Both `--allow application-lifecycle` and `--allow sdk-lifecycle` are granted.
+1. **Read initial status (no grant)**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle status`
+   - **MCP:** `briosa_lifecycle_status` `{}`
+   - **Check:** Confirm the SDK is coherently stopped and
+     `data.spatial_analyzer_state` reports
+     `SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING`
+     (`diagnostic_code == "spatial-analyzer-not-running"`, no
+     `application_generation`), alongside independent confirmation that the
+     station is empty. Stop and hand over on `EXITED` or `FAULTED`.
 
-| Step | CLI Command / MCP Tool Call | Required Result Before Next Step | On Anything Else |
-| --- | --- | --- | --- |
-| 1. Status (no grant) | **CLI:** `.\Briosa.Cli.exe lifecycle status`<br />**MCP:** `briosa_lifecycle_status` `{}` | `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`); coherent stopped SDK shape (`data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_STOPPED"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`, `data.sdk_state.ready_for_mp == false`, `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`, and `data.sdk_state.sdk_generation` and `data.sdk_state.application_generation` absent); `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING"`, `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_NONE"`, `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-not-running"`, and `data.spatial_analyzer_state.application_generation` absent, alongside independent confirmation that the station is empty. | Stop and hand the station to the operator—including on contradictory stopped SDK fields (or `"sdk-connected-application-not-running"` in `warnings[].code`), `SPATIAL_ANALYZER_APPLICATION_STATE_EXITED` (which may be an inconclusive `"external-spatial-analyzer-exited"`), or `SPATIAL_ANALYZER_APPLICATION_STATE_FAULTED` (prior launch failure). |
-| 2. Launch SA | **CLI:** `.\Briosa.Cli.exe lifecycle launch-spatial-analyzer --allow application-lifecycle --start-minimized`<br />**MCP:** `briosa_launch_spatial_analyzer` `{"start_minimized": true}` | Same uninterrupted server run as Step 1. `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"`, `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED"`, `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-running"`, and positive integer `data.spatial_analyzer_state.application_generation`; `data.sdk_state` remains `null` on Launch). Retain `data.spatial_analyzer_state.application_generation` as `<application-generation-from-launch>`. If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_STOPPED"`, `data.server_info.ready_for_mp == false`, `data.server_info.spatial_analyzer_connection_state` is `"SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"` or `"SPATIAL_ANALYZER_CONNECTION_STATE_UNSPECIFIED"`, and `data.server_info.spatial_analyzer_execution_readiness_state` is `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"` or `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNSPECIFIED"`. Before Step 3 (even when the automatic refresh succeeded), run the same-run status check confirming the coherent stopped SDK shape and `data.spatial_analyzer_state` matching Step 2's server-launched running shape for `<application-generation-from-launch>`. | Apply the uniform halt rule (do not resend Launch and do not proceed to Start or Close). |
-| 3. Start SDK | **CLI:** `.\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle`<br />**MCP:** `briosa_start_spatial_analyzer_sdk` `{}` | Same uninterrupted server run as Steps 1–2. `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`); `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_RUNNING"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, and positive integer `data.sdk_state.sdk_generation` (ordinary packaged worker). Retain `data.sdk_state.sdk_generation` as `<sdk-generation-from-start>`. If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_READY"`, `data.server_info.spatial_analyzer_connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"`, `data.server_info.spatial_analyzer_execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"`, and `data.server_info.ready_for_mp == false`. Before Step 4 (even when the automatic refresh succeeded), run the same-run status check confirming the coherent running-disconnected SDK shape for `<sdk-generation-from-start>` and `data.spatial_analyzer_state` matching Step 2's server-launched running shape for `<application-generation-from-launch>`. | Apply the uniform halt rule (do not resend Start). If Start reports an already-connected, already-ready, or faulted-connection worker, or refreshed `data.server_info` or the pre-Connect status check diverges, stop and hand the station to the operator before Connect. |
-| 4. Connect | **CLI:** `.\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`<br />**MCP:** `briosa_connect_to_spatial_analyzer` `{"expected_sdk_generation": <sdk-generation-from-start>}` | Same uninterrupted server run as Steps 1–3. `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_CONNECTED"`, `data.sdk_state.execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_EXECUTION_READY"`, `data.sdk_state.ready_for_mp == true`, and `data.sdk_state.recovery_state == "SPATIAL_ANALYZER_SDK_RECOVERY_STATE_NOT_REQUIRED"`); no `"application-not-associated"` in `warnings[].code`; `data.sdk_state.application_generation == <application-generation-from-launch>`; **and** the saved pre-request observation matches (`data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_RUNNING"`, `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_SERVER_LAUNCHED"`, `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-running"`, and `data.spatial_analyzer_state.application_generation == <application-generation-from-launch>`). If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_READY"`, `data.server_info.spatial_analyzer_connection_state == "SPATIAL_ANALYZER_CONNECTION_STATE_CONNECTED"`, `data.server_info.spatial_analyzer_execution_readiness_state == "SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_EXECUTION_READY"`, and `data.server_info.ready_for_mp == true`. Before Step 5 (even when the automatic refresh succeeded), run the same-run status check confirming `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.application_generation == <application-generation-from-launch>`, and `data.spatial_analyzer_state` matching Step 2's server-launched running shape for `<application-generation-from-launch>`. | Apply the uniform halt rule (do not resend Connect). If `"application-not-associated"` is present, `data.sdk_state.application_generation` or pre-request `data.spatial_analyzer_state` contradicts `<application-generation-from-launch>`, or refreshed `data.server_info` or the pre-MP status check diverges, hand the station to the operator before querying or closing—pre-request `data.spatial_analyzer_state` alone cannot establish Connect's result. |
-| 5. Read-only MP | **CLI:** `.\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json '{}'`<br />**MCP:** `briosa_query` `{"operation_id": "utility_operations.get_working_frame_properties", "request": {}}` | Same uninterrupted server run as Steps 1–4. Require `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`), `execution.disposition == "EXECUTION_DISPOSITION_COMPLETED"`, and `data.result_delivery == "inline"` (or `data.result_delivery == "file"` with `data.result_file.verification == "matched"` and `data.result_delivery_error == null`). Before relying on measured values, run `construction_operations.get_active_collection_name` and `utility_operations.get_active_units` (each with empty request `{}`; see [Safety Limits and Shared-Station Rules](#safety-limits-and-shared-station-rules)) and apply the exact same checks to each read whose values the agent will use—a successful working-frame read establishes only its own result. After the reads—before using their results for the named job and before calling Step 6—run the same-run status check confirming `data.sdk_state.sdk_generation == <sdk-generation-from-start>`, `data.sdk_state.sdk_state == "SPATIAL_ANALYZER_SDK_STATE_READY"`, `data.sdk_state.application_generation == <application-generation-from-launch>`, and `data.spatial_analyzer_state` matching Step 2's server-launched running shape for `<application-generation-from-launch>`. | Apply the uniform halt rule. Check `outcome`, `execution`, and `failure` (and `mcp.do_not_retry` on MCP); never blindly retry an unknown or failed MP call. A typed MP error may report `execution.worker_generation` for diagnosis, but neither a successful result nor an error establishes server continuity or authorizes cleanup after a failed step—hand over to the operator. |
-| 6. Stop SDK | **CLI:** `.\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`<br />**MCP:** `briosa_stop_spatial_analyzer_sdk` `{"expected_sdk_generation": <sdk-generation-from-start>}` | Same uninterrupted server run as Steps 1–5, reached after Step 5's post-read status check confirmed `<sdk-generation-from-start>` (successful MP reads carry no worker generation and do not re-establish continuity; if continuity was lost or MCP reattached, discard saved generations and hand over to the operator instead of calling Stop or Close). Step 6's **own** fresh result must have `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.sdk_state` has the coherent stopped SDK shape). If `data.server_info_read == "after_request"`, verify `data.server_info.worker_state == "WORKER_RUNTIME_STATE_STOPPED"`, `data.server_info.ready_for_mp == false`, `data.server_info.spatial_analyzer_connection_state` is `"SPATIAL_ANALYZER_CONNECTION_STATE_DISCONNECTED"` or `"SPATIAL_ANALYZER_CONNECTION_STATE_UNSPECIFIED"`, and `data.server_info.spatial_analyzer_execution_readiness_state` is `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNVERIFIED"` or `"SPATIAL_ANALYZER_EXECUTION_READINESS_STATE_UNSPECIFIED"`. Before Step 7 (even when the automatic refresh succeeded), run the same-run status check confirming the coherent stopped SDK shape and `data.spatial_analyzer_state` matching Step 2's server-launched running shape for `<application-generation-from-launch>`. | **End the automated sequence**—do not resend Stop and do **not** proceed to Close. Apply the uniform halt rule (hand off immediately if diagnostic status fails or the MCP attachment is invalid). Only Step 6's own fresh `outcome == "succeeded"` Stop result plus the post-Stop checks above can advance to Step 7; a later status read showing `SPATIAL_ANALYZER_SDK_STATE_STOPPED` after a failed, refused, continuing, cancelled, malformed, missing, or indeterminate Stop cannot reopen Step 7, and a refreshed active/ready worker or changed application halts Close. |
-| 7. Close SA | **CLI:** `.\Briosa.Cli.exe lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation <application-generation-from-launch>`<br />**MCP:** `briosa_close_owned_spatial_analyzer` `{"expected_application_generation": <application-generation-from-launch>}` | Same uninterrupted server run as Steps 1–6, reached **only** after Step 6 satisfied every condition above (if the server restarted, continuity is uncertain, or MCP reattaches, discard `<application-generation-from-launch>` and hand over to the operator). `outcome == "succeeded"` (CLI exit `0`; MCP outer `isError == false`; guarantees `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_NOT_RUNNING"` with `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_NONE"` and `data.spatial_analyzer_state.diagnostic_code == "spatial-analyzer-not-running"`, **or** `data.spatial_analyzer_state.application_state == "SPATIAL_ANALYZER_APPLICATION_STATE_EXITED"` with `data.spatial_analyzer_state.ownership == "SPATIAL_ANALYZER_OWNERSHIP_NONE"`, `data.spatial_analyzer_state.diagnostic_code == "owned-spatial-analyzer-exited"`, and `data.spatial_analyzer_state.application_generation == <application-generation-from-launch>`). | Apply the uniform halt rule and **inspect the station**; never resend Close on the strength of a state read alone. |
+2. **Launch SpatialAnalyzer**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle launch-spatial-analyzer --allow application-lifecycle --start-minimized`
+   - **MCP:** `briosa_launch_spatial_analyzer` `{"start_minimized": true}`
+   - **Keep:** Save `data.spatial_analyzer_state.application_generation` as
+     `<application-generation-from-launch>` (`succeeded` already confirms a
+     server-launched running application; `data.sdk_state` stays `null` on
+     Launch).
+
+3. **Start the SDK**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle`
+   - **MCP:** `briosa_start_spatial_analyzer_sdk` `{}`
+   - **Check and keep:** Confirm `data.sdk_state` is running and disconnected
+     (stop and inspect if already connected, ready, or faulted-connection) and
+     save positive integer `data.sdk_state.sdk_generation` as
+     `<sdk-generation-from-start>`.
+
+4. **Connect to SpatialAnalyzer**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`
+   - **MCP:** `briosa_connect_to_spatial_analyzer` `{"expected_sdk_generation": <sdk-generation-from-start>}`
+   - **Check:** Confirm `warnings` has no `application-not-associated` warning,
+     `data.sdk_state.application_generation` equals
+     `<application-generation-from-launch>`, and the saved pre-request
+     `data.spatial_analyzer_state` also matches that server-launched generation;
+     otherwise hand over to the operator before querying or closing.
+
+5. **Run read-only MP queries (no lifecycle grant)**
+   - **CLI:** `.\Briosa.Cli.exe call utility_operations.get_working_frame_properties --json '{}'`
+   - **MCP:** `briosa_query` `{"operation_id": "utility_operations.get_working_frame_properties", "request": {}}`
+   - **Check:** Confirm `data.result_delivery` is `"inline"` (or verified
+     `"file"`), and run `construction_operations.get_active_collection_name` and
+     `utility_operations.get_active_units` (each with `{}`) with the same checks
+     before relying on measured values.
+
+6. **Stop the SDK**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation <sdk-generation-from-start>`
+   - **MCP:** `briosa_stop_spatial_analyzer_sdk` `{"expected_sdk_generation": <sdk-generation-from-start>}`
+   - **Check before Close:** Proceed to Step 7 **only** when this step returns
+     `succeeded` and any refreshed `data.server_info`
+     (`data.server_info_read == "after_request"`) still shows a stopped, unready
+     worker (if another worker is active, halt and hand over).
+
+7. **Close the server-launched SpatialAnalyzer**
+   - **CLI:** `.\Briosa.Cli.exe lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation <application-generation-from-launch>`
+   - **MCP:** `briosa_close_owned_spatial_analyzer` `{"expected_application_generation": <application-generation-from-launch>}`
+   - **Check:** Close verifies the current server's owned process, identity,
+     matching generation, and stopped SDK, and carries no cross-restart workflow
+     identity; `succeeded` confirms the application is `NOT_RUNNING` or `EXITED`
+     (`owned-spatial-analyzer-exited`) for
+     `<application-generation-from-launch>`. If Close does not return
+     `succeeded`, inspect the station—never resend Close on the strength of a
+     state read alone.
 
 ## Current Validation Status
 
