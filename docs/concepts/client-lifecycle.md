@@ -109,13 +109,22 @@ but will not close it. When Briosa launches SpatialAnalyzer, it retains the
 exact process identity so a later explicit close can affect only that process.
 
 Launching a fresh application never closes an existing SpatialAnalyzer or SDK
-process. If another application already owns the SDK ports, launch fails and
-requires the user to resolve the conflict. Machine-wide process termination is
-not part of the current lifecycle contract.
+process. When the server observes an eligible running or ambiguous
+SpatialAnalyzer process (or when SDK state prevents launch), launch fails and
+requires the user to resolve the conflict; the server can miss processes it
+cannot observe and skips scanning for others while it holds an application it
+launched. Machine-wide process termination is not part of the current lifecycle
+contract.
 
-The SA SDK cannot select an arbitrary local window. The first eligible
-SpatialAnalyzer application owns the SDK communication ports. Briosa fails
-closed when it cannot identify a compatible, unambiguous target.
+The SA SDK cannot select an arbitrary local window: the first eligible
+SpatialAnalyzer application owns the SDK communication ports. During
+`ConnectToSpatialAnalyzer`, the server enforces exact-release identity and
+execution readiness separately, and may attempt attachment when the observed
+application state is running or ambiguous (leaving `application_generation`
+unset if it cannot confirm a single running generation). When using
+[`Briosa.Cli.exe`](../deployment/agent-lifecycle-control.md#safety-limits-and-shared-station-rules),
+the CLI adds a stricter pre-request refusal when the server reports an
+ambiguous or unconfirmed external SpatialAnalyzer.
 
 ## Connection and Readiness Are Separate Claims
 
@@ -235,3 +244,4 @@ before MP calls, so the client sees the new generation's readiness.
 - [Python lifecycle APIs](/api/python/sa-2026.1.0529.7/lifecycle)
 - [JavaScript and TypeScript lifecycle APIs](/api/javascript/sa-2026.1.0529.7/lifecycle)
 - [Readiness Is More Than Connection](./readiness)
+- [Lifecycle Control for Agents](../deployment/agent-lifecycle-control.md)

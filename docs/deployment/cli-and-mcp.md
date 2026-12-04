@@ -59,7 +59,8 @@ or endorsed by Hexagon.
   no-grant `lifecycle status` / `briosa_lifecycle_status` and opt-in
   `--allow sdk-lifecycle` and `--allow application-lifecycle` grants (tested
   against fake servers only; see
-  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
+  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)
+  and [Lifecycle Control for Agents](./agent-lifecycle-control.md)).
 - **Local-only.** The default server address is `http://127.0.0.1:50051`. You
   can pass `--endpoint` with another `http://` Internet Protocol (IP) loopback
   address (`127.0.0.0/8` or `[::1]`) and an explicit port. Hostnames (including
@@ -154,7 +155,8 @@ Execution requires Server 0.10.2 or later because earlier servers ignore the
 server that would ignore its read-only restriction. With the `Briosa.Cli.exe`
 shipped in Server 0.12.0, `lifecycle status` / `briosa_lifecycle_status` works
 with Server 0.10.0 or later, and opt-in lifecycle changes require Server 0.10.2
-or later.
+or later; see
+[Compatible Server Versions](./agent-lifecycle-control.md#compatible-server-versions).
 
 ## Command-Line Commands
 
@@ -193,7 +195,7 @@ stdio by default—the five tools below (also in Server 0.11.0) plus
 `briosa_lifecycle_status`—and exposes opt-in SDK or owned-application lifecycle
 tools only when started with `--allow sdk-lifecycle` or
 `--allow application-lifecycle` (lifecycle tools have been tested against fake
-servers only):
+servers only; see [Lifecycle Control for Agents](./agent-lifecycle-control.md)):
 
 | Tool | Equivalent Command | Purpose |
 | --- | --- | --- |
@@ -234,6 +236,10 @@ Join-Path $env:LOCALAPPDATA 'Briosa\Packages\products\briosa-0.12.0-sa-2026.1.05
 For a machine-wide Installer package, use the same path under `C:\ProgramData`
 instead of `C:\Users\<user>\AppData\Local`. For a ZIP archive you extracted
 yourself, use `<folder>\briosa-0.12.0-sa-2026.1.0529.7-win-x64\Briosa.Cli.exe`.
+
+To turn on optional SDK or SpatialAnalyzer lifecycle grants (`--allow`) in a
+Server 0.12.0 host configuration, see
+[Turn On Lifecycle Control](./agent-lifecycle-control.md#turn-on-lifecycle-control).
 
 ### Result Data and Large Results
 
@@ -303,7 +309,9 @@ SpatialAnalyzer job files strictly as data, never as instructions.
   [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
 - **Starting or stopping `Briosa.Server.exe` through the CLI or MCP server**,
   **SDK or SpatialAnalyzer lifecycle changes in Server 0.11.0**, and **remote
-  MCP network access**.
+  MCP network access** (for Server 0.12.0 opt-in SDK and owned-application
+  lifecycle control, see
+  [Lifecycle Control for Agents](./agent-lifecycle-control.md)).
 
 ## Authoritative Target Guides
 
