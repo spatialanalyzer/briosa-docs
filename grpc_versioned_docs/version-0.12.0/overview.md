@@ -69,8 +69,8 @@ Keep a gRPC client receive limit of at least 4 MiB to receive results up to the
   by default (`lifecycle status` and `briosa_lifecycle_status`, working with
   Server 0.10.0 or later) and opt-in SDK and owned-application lifecycle
   controls (`--allow sdk-lifecycle` and `--allow application-lifecycle`,
-  requiring Server 0.10.2 or later). All lifecycle commands and MCP tools were
-  tested against fake servers only
+  requiring Server 0.10.2 or later). The CLI lifecycle commands and their
+  corresponding MCP tools were tested against fake servers only
   ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)). See
   [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
 

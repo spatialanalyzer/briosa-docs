@@ -72,7 +72,8 @@ to prove command execution and verify the connected SpatialAnalyzer release.
 When the activated SDK matches and the connected-SA reading matches, you can
 leave the connected SpatialAnalyzer fields in **Connection setup** empty (and
 the activated SDK fallback empty when its version is read at run time), and
-**Overview** reaches **Ready for commands**. If the server cannot read the
+**Overview** reaches **Ready for commands** once the remaining readiness checks
+pass, including application of any configured interaction mode. If the server cannot read the
 activated SDK version and that fallback is left empty, **Connect** returns
 `runtime-identity-not-ready` without running the connected-SA probe, even on a
 matching installation. Reading the connected version from `SA Version` remains

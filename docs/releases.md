@@ -76,9 +76,10 @@ installed for applications using client 0.4.0.
   reading matches, you can leave the connected SpatialAnalyzer fields in Control
   Center **Connection setup** empty (and when the activated SDK version is also
   read at run time, Control Center reaches **Ready for commands** with both
-  groups empty; if the server cannot read the activated SDK version and that
-  fallback is left empty, Connect returns `runtime-identity-not-ready` even on a
-  matching installation). `GetServerInfo` then reports
+  groups empty once the remaining readiness checks pass, including application
+  of any configured interaction mode; if the server cannot read the activated
+  SDK version and that fallback is left empty, Connect returns
+  `runtime-identity-not-ready` even on a matching installation). `GetServerInfo` then reports
   `RUNTIME_IDENTITY_EVIDENCE_SOURCE_RUNTIME_VERIFICATION` and
   `CONNECTED_SPATIAL_ANALYZER_VERSION_STATE_VERIFIED_MATCH`. This reading stays
   **Provisional** on both targets until the vendor confirms the text format and
@@ -89,8 +90,8 @@ installed for applications using client 0.4.0.
   a different SpatialAnalyzer release owned SDK communication is now refused:
   `ConnectToSpatialAnalyzer` returns `FAILED_PRECONDITION` (`IDENTITY_MISMATCH`)
   with diagnostic `runtime-identity-not-ready` and guidance
-  `CORRECT_ENVIRONMENT`, the SDK stays attached, and MP calls return
-  `UNAVAILABLE` before execution. **Recovery:** stop the SDK, make sure the
+  `CORRECT_ENVIRONMENT`, the SDK stays attached, and an otherwise permitted MP
+  call returns `UNAVAILABLE` before execution. **Recovery:** stop the SDK, make sure the
   matching SpatialAnalyzer release is the first eligible instance to open so it
   owns SDK communication, then start the SDK and connect again (the server can
   stay running).
@@ -122,8 +123,9 @@ installed for applications using client 0.4.0.
   later) plus opt-in SDK and owned-application lifecycle controls gated behind
   `--allow sdk-lifecycle` and `--allow application-lifecycle` (working with
   Server 0.10.2 or later; the CLI still never starts or stops
-  `Briosa.Server.exe`). **Validation limit:** all lifecycle commands and MCP
-  tools have been tested against fake servers only and have not yet been run
+  `Briosa.Server.exe`). **Validation limit:** the CLI lifecycle commands and
+  their corresponding MCP tools have been tested against fake servers only and
+  have not yet been run
   against a licensed SpatialAnalyzer installation
   ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)). The SA
   `2024.1.0508.5` package still does not include `Briosa.Cli.exe`
@@ -246,8 +248,8 @@ signed Server 0.12.0 from the same ZIP connected to licensed SA `2026.1.0529.7`:
 all 26 fixed steps passed in a single run (status/discovery, six read-only MP
 operations with MP code `2`, and two refusals that never reached SA), with both
 the activated SDK and connected SA reported as `2026.1.0529.7` read at run time
-and exact matches (interaction mode left unchanged). **Ongoing limits:** all
-lifecycle commands and MCP tools in `Briosa.Cli.exe` have been tested against
+and exact matches (interaction mode left unchanged). **Ongoing limits:** the CLI
+lifecycle commands and their corresponding MCP tools in `Briosa.Cli.exe` have been tested against
 fake servers only ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497));
 the readiness probe remains **Provisional** on both targets; no licensed check
 ran against the signed `2024.1.0508.5` package (and no mismatch was provoked on

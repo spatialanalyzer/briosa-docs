@@ -120,11 +120,13 @@ closed when it cannot identify a compatible, unambiguous target.
 ## Connection and Readiness Are Separate Claims
 
 `ConnectEx` success proves only that the SDK attached to a SpatialAnalyzer
-application. On Server 0.12.0 (both targets), `ConnectToSpatialAnalyzer` checks
-that the activated SDK matches the exact target, attaches with `ConnectEx`, and
-then runs the bounded readiness probe (`Make a System String` with `SA Version`,
-currently **Provisional**) to prove the MP execution channel and read the
-connected SpatialAnalyzer release automatically; on Servers 0.10.x and 0.11.0,
+application. On Server 0.12.0 (both targets), Connect rejects a known
+activated-SDK mismatch before attachment. If `ConnectEx` succeeds, Briosa runs
+the connected-SA probe only after establishing an exact activated-SDK match.
+Otherwise the SDK can remain attached with MP work unavailable. The bounded
+readiness probe (`Make a System String` with `SA Version`, currently
+**Provisional**) proves the MP execution channel and reads the connected
+SpatialAnalyzer release automatically; on Servers 0.10.x and 0.11.0,
 operator-supplied connected-SA evidence was required before the probe ran.
 
 MP methods become available only when the SDK reports `READY` and
@@ -168,8 +170,11 @@ attestation was configured. When runtime identity is not ready, the call fails w
 `FAILED_PRECONDITION`, kind `IDENTITY_MISMATCH`, diagnostic code
 `runtime-identity-not-ready`, and recovery guidance `STOP_SDK_FIRST`; other
 connected-but-not-ready states use kind `SDK_ALREADY_CONNECTED` with the same
-guidance. Stop the SDK, correct the cause (or supply fallback evidence if
-needed), then start and connect a new generation. Server 0.9.0 reported this
+guidance. For a recognized connected-SA mismatch, stop the SDK, make the
+matching SA instance the SDK owner, then start the SDK and connect. If you need
+to change saved version evidence, stop the Briosa server, correct the version
+and reference in the configuration used by its launcher, restart the server,
+then start the SDK and connect. Server 0.9.0 reported this
 case as gRPC `UNKNOWN`.
 
 Use recovery when the SDK or its worker is unhealthy. Recovery replaces the

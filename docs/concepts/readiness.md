@@ -28,9 +28,9 @@ only after all of these are true, in order:
 1. the worker process is control-ready;
 2. the activated SDK identity exactly matches the target;
 3. the SDK is connected to SpatialAnalyzer; and
-4. a bounded, value-discarding execution-channel probe succeeds for the current
-   SDK generation and verifies that the connected SpatialAnalyzer release
-   exactly matches the target.
+4. The bounded probe completes successfully. The connected release matches the
+   target by runtime reading or, if the returned text is unrecognized, by
+   matching saved evidence.
 
 The Server 0.12.0 probe runs the worker-internal MP step `Make a System String`
 with `SA Version` (and no format string) through the normal serialized SDK path.
@@ -40,16 +40,17 @@ logging or publishing it. Reading the connected version from `SA Version`
 remains **Provisional** on both targets until the vendor confirms the text
 format and its meaning.
 
-- **Recognized match:** Once the activated SDK matches the target and the
-  connected-SA reading matches, MP admission opens for the current SDK
-  generation without requiring saved connected-SA evidence. (If the server
-  cannot read the activated SDK version and that fallback is left empty, Connect
-  returns `runtime-identity-not-ready` without running the probe, even on a
-  matching installation.)
+- **Recognized match:** The runtime reading supplies connected-SA evidence. MP
+  admission opens after the remaining readiness checks pass, including
+  application of any configured interaction mode. (If the server cannot read the
+  activated SDK version and that fallback is left empty, Connect returns
+  `runtime-identity-not-ready` without running the probe, even on a matching
+  installation.)
 - **Recognized mismatch:** Runtime evidence takes precedence over any saved
   value. Connect fails with `FAILED_PRECONDITION` (`IDENTITY_MISMATCH`,
   diagnostic `runtime-identity-not-ready`, guidance `CORRECT_ENVIRONMENT`), the
-  SDK stays attached, and MP calls return `UNAVAILABLE` before execution. Stop
+  SDK stays attached, and an otherwise permitted MP call returns `UNAVAILABLE`
+  before execution. Stop
   the SDK, make sure the matching SpatialAnalyzer release is the first eligible
   instance to open, then start the SDK and connect again.
 - **Unrecognized version text:** When the probe completes with MP code `2` but
