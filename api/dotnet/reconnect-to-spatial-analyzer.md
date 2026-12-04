@@ -7,8 +7,9 @@ description: Re-establish an unhealthy local SpatialAnalyzer connection using Br
 
 [SA 2026.1.0529.7](/api/dotnet/reconnect-to-spatial-analyzer) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/reconnect-to-spatial-analyzer)
 
-Calls `ConnectEx("localhost", ...)` again on the current live SDK generation,
-then repeats identity verification and the execution-readiness proof.
+Calls `ConnectEx("localhost", ...)` again on the current live SDK generation
+after verifying activated-SDK identity, then proves execution readiness and
+verifies connected-SA identity (on Server 0.12.0, through the readiness probe).
 
 ## Signature
 

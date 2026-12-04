@@ -47,10 +47,14 @@ On success, a new SDK generation is `RUNNING` and `DISCONNECTED`, with
 3. It starts a new worker and SDK instance.
 4. It publishes the replacement as running and disconnected.
 
-Recovery does not call `ConnectEx`, run the execution-readiness probe, or
-replay an MP command. Call
-[`ConnectToSpatialAnalyzer`](./connect-to-spatial-analyzer.md) afterward when a
-local SDK-addressable application is available.
+Recovery does not call `ConnectEx`, verify connected-SA identity, run the
+execution-readiness probe (`Make a System String` with `SA Version`), or replay
+an MP command. Call [`ConnectToSpatialAnalyzer`](./connect-to-spatial-analyzer.md)
+afterward when a local SDK-addressable application is available. Note that an
+attached generation held back by a connected-SA identity mismatch or
+unrecognized probe text is not faulted: call
+[`StopSpatialAnalyzerSdk`](./stop-spatial-analyzer-sdk.md) rather than recovery
+after resolving the cause.
 
 ## gRPC Status
 

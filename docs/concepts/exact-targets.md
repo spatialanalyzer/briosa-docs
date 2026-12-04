@@ -107,18 +107,22 @@ before reconnecting.
 
 ## What Happens When Something Does Not Match?
 
-Briosa checks version evidence before it makes MP commands available. In Server
-0.11.0, the server reads the activated SA SDK's version itself at run time,
-while the version of the connected SpatialAnalyzer application is confirmed by
-the operator and compared with the server's exact target. The
+Briosa checks version evidence before it makes MP commands available. Starting
+with **Server 0.12.0** on both targets (`2026.1.0529.7` and `2024.1.0508.5`),
+the server reads both the activated SA SDK's version and (during the readiness
+probe, currently **Provisional**) the connected SpatialAnalyzer application's
+version at run time. Runtime evidence takes precedence over any saved value; a
+saved value in
 [Control Center's Connection setup](../deployment/control-center#set-up-version-evidence)
-saves that evidence for servers Control Center launches; a server started by a
-client library or by hand needs the same evidence in its own configuration (see
-the
-[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+or server configuration is an optional fallback used only when runtime evidence
+is unavailable (for example, unrecognized version text). On **Servers 0.10.x and
+0.11.0**, the server reads only the activated SDK at run time, and an operator
+must confirm the connected SpatialAnalyzer version before MP commands can run
+(see the
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 
-When the activated SA SDK version or the operator-supplied connected
-SpatialAnalyzer version is missing or does not match the server's exact target:
+When the activated SA SDK version or the connected SpatialAnalyzer version is
+missing or does not match the server's exact target:
 
 - Briosa remains available for status and diagnostic information
 - MP commands remain unavailable
@@ -126,9 +130,10 @@ SpatialAnalyzer version is missing or does not match the server's exact target:
 - No command is sent merely to test whether the mismatched combination happens
   to work
 
-Select the correct Briosa distribution or application, supply accurate version
-evidence when needed, correct the SDK registration when necessary, replace the
-SDK if required, and then connect it.
+Select the correct Briosa distribution or application, supply fallback version
+evidence only when runtime verification is unavailable (or on Servers 0.10.x
+and 0.11.0), correct the SDK registration or SA startup order when necessary,
+replace the SDK if required, and then connect it.
 
 ## Why the Version Stays Out of Your Command Calls
 
@@ -141,7 +146,7 @@ the release-specific implementation behind the client library.
 
 ## Released Targets
 
-Server 0.11.0 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
+Server 0.12.0 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7` (clients 0.5.0, 0.5.1, and JavaScript/TypeScript 0.5.2 work with Servers 0.10.0 through 0.12.0; client 0.4.0 keeps using Server 0.9.x). Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
 [version-specific MP Command Catalog](/mp-command-catalog/2026.1.0529.7/overview)
 shows the commands identified for that release and which ones Briosa currently
 supports.
@@ -149,4 +154,4 @@ supports.
 For the underlying readiness checks, see
 [Readiness is more than connection](./readiness). The authoritative target
 implementation lives in the
-[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.11.0/targets).
+[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets).

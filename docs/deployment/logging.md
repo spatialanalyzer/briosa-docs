@@ -94,7 +94,12 @@ or ambient scopes. On Server 0.10.2 and later, `PolicyAllowed` (2002) and
 add `CallerProfile`, `CallerDeniedFlags`, and `CallerRestrictionDecision`
 (`admitted`, `denied`, or `not_evaluated`) using reviewed names only, never raw
 header text; field-validation failures do not add field paths or request values
-to logs, traces, or metrics. Follow [safe reporting guidance](./diagnostics.md)
+to logs, traces, or metrics. On Server 0.12.0 and later, if the readiness probe
+completes with MP code `2` and retrieves connected-SA version text in an
+unrecognized format, the server logs warning event `1204`
+(`ConnectedSaVersionUnrecognized`), recording only the worker generation and
+whether a matching saved fallback is configured—never the raw probe text.
+Follow [safe reporting guidance](./diagnostics.md)
 before sharing diagnostics.
 
 ## Optional Metrics and Tracing
@@ -125,4 +130,4 @@ Collector failure does not change command results.
 
 For complete configuration keys, event IDs, metric names, limits, and measured
 performance evidence, see the
-[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.11.0/targets/2026.1.0529.7/docs/operations/server-observability.md).
+[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/server-observability.md).
