@@ -69,10 +69,15 @@ Keep a gRPC client receive limit of at least 4 MiB to receive results up to the
   by default (`lifecycle status` and `briosa_lifecycle_status`, working with
   Server 0.10.0 or later) and opt-in SDK and owned-application lifecycle
   controls (`--allow sdk-lifecycle` and `--allow application-lifecycle`,
-  requiring Server 0.10.2 or later). The CLI lifecycle commands and their
-  corresponding MCP tools were tested against fake servers only
-  ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)). See
-  [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
+  requiring Server 0.10.2 or later). On December 4, 2026, core lifecycle paths
+  (`lifecycle status`, Start, Connect, Stop, and one read-only query over the
+  CLI and MCP; Launch and Close over the CLI) passed on one licensed SA
+  `2026.1.0529.7` station, while Reconnect, Recover, Launch and Close over MCP,
+  and non-success/failure cases remain covered only by portable tests (an
+  in-process fake server and, for selected scenarios, the packaged Briosa server
+  with a fake worker and a fake SpatialAnalyzer application). See
+  [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp) and
+  [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status).
 
 No RPC or MP operation was added or removed, and `policy_fingerprint` is
 unchanged. `GetServerInfoResponse.compatibility` reports `major` `3` and

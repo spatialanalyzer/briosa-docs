@@ -150,7 +150,9 @@ direct gRPC from the published protocol artifact is also supported. Use Server
 automatically on both targets, and its SA `2026.1.0529.7` package includes
 `Briosa.Cli.exe`—a Command-Line Interface (CLI) and local Model Context
 Protocol (MCP) server—for read-only session inspection and opt-in lifecycle
-controls (tested against fake servers only). Before launch, client 0.5.x checks
+controls (core paths checked on one licensed SA `2026.1.0529.7` station;
+remaining commands and failure cases covered by portable tests). Before launch,
+client 0.5.x checks
 that the installation matches the exact SA target and declares support for this
 client, and rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,

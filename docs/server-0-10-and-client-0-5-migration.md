@@ -17,8 +17,8 @@ breaks surface as compile or type errors rather than at run time.
 Server 0.12.0 is a compatible update to Servers 0.10.0 through 0.11.0 and works
 with the same client versions (adding automatic runtime verification of the
 connected SpatialAnalyzer version on both targets, plus opt-in lifecycle
-commands—tested against fake servers only—in `Briosa.Cli.exe` on SA
-`2026.1.0529.7`).
+commands in `Briosa.Cli.exe` on SA `2026.1.0529.7`, with core paths checked on
+one licensed station and remaining cases covered by portable tests).
 Use it for new installations and move existing 0.10.0 installations to it: the
 Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, and Server 0.10.1 and later include them under

@@ -13,7 +13,7 @@ not mean that every documented API is only a proposal.
 
 | Product | Released Version | Availability |
 | --- | --- | --- |
-| Briosa Server, Control Center, and CLI/MCP | [0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0) | Independent Windows distributions and protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7; automatically verifies the connected SpatialAnalyzer version at run time on both targets, and adds lifecycle commands (tested against fake servers only) to `Briosa.Cli.exe` (Command-Line Interface and Model Context Protocol server) in the SA 2026.1.0529.7 package. Works with clients 0.5.0 and 0.5.1, JavaScript client 0.5.2, and direct gRPC (remote procedure call) from the protocol artifact. [0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0 applications |
+| Briosa Server, Control Center, and CLI/MCP | [0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0) | Independent Windows distributions and protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7; automatically verifies the connected SpatialAnalyzer version at run time on both targets, and adds lifecycle commands to `Briosa.Cli.exe` (Command-Line Interface and Model Context Protocol server) in the SA 2026.1.0529.7 package (core paths checked on one licensed SA 2026.1.0529.7 station; remaining commands and failure cases covered by portable tests). Works with clients 0.5.0 and 0.5.1, JavaScript client 0.5.2, and direct gRPC (remote procedure call) from the protocol artifact. [0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0 applications |
 | Briosa Installer | [0.4.1](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.1) | Signed Windows setup and portable distribution; patched .NET runtime 10.0.15 |
 | .NET client | [0.5.1](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.1) | NuGet: [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.5.1), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.5.1) |
 | Python client | [0.5.1](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.1) | PyPI: [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.1/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.1/) |
@@ -123,15 +123,22 @@ installed for applications using client 0.4.0.
   later) plus opt-in SDK and owned-application lifecycle controls gated behind
   `--allow sdk-lifecycle` and `--allow application-lifecycle` (working with
   Server 0.10.2 or later; the CLI still never starts or stops
-  `Briosa.Server.exe`). **Validation limit:** the CLI lifecycle commands and
-  their corresponding MCP tools have been tested against fake servers only and
-  have not yet been run
-  against a licensed SpatialAnalyzer installation
-  ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)). The SA
-  `2024.1.0508.5` package still does not include `Briosa.Cli.exe`
+  `Briosa.Server.exe`). **Validation status:** at release, the CLI lifecycle
+  commands and their corresponding MCP tools had been tested only in portable
+  tests (an in-process fake server and, for selected scenarios, the packaged
+  Briosa server with a fake worker and a fake SpatialAnalyzer application); a
+  December 4, 2026 single-station licensed SA `2026.1.0529.7` check
+  subsequently passed `lifecycle status`, Start, Connect, Stop, and one
+  read-only query through the CLI and MCP (against an already-open
+  SpatialAnalyzer) and Launch and Close through the CLI, while Reconnect,
+  Recover, Launch and Close over MCP, and failure/non-success cases remain
+  covered only by portable tests (see the
+  [December 4, 2026 record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)).
+  The SA `2024.1.0508.5` package still does not include `Briosa.Cli.exe`
   ([briosa#447](https://github.com/spatialanalyzer/briosa/issues/447),
   [briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)). See
-  [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp), the
+  [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp),
+  [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control), the
   [CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md),
   and the
   [MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md).
@@ -248,9 +255,22 @@ signed Server 0.12.0 from the same ZIP connected to licensed SA `2026.1.0529.7`:
 all 26 fixed steps passed in a single run (status/discovery, six read-only MP
 operations with MP code `2`, and two refusals that never reached SA), with both
 the activated SDK and connected SA reported as `2026.1.0529.7` read at run time
-and exact matches (interaction mode left unchanged). **Ongoing limits:** the CLI
-lifecycle commands and their corresponding MCP tools in `Briosa.Cli.exe` have been tested against
-fake servers only ([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497));
+and exact matches (interaction mode left unchanged), and ran no lifecycle
+command. Also on December 4, 2026, two licensed CLI lifecycle runs against the
+same signed `2026.1.0529.7` package on one station passed (`lifecycle status`,
+Start, Connect, one read-only MP query, and Stop against an already-open
+SpatialAnalyzer through the CLI and MCP in Run A, and `lifecycle status`,
+Launch minimized, Start, Connect, Stop, and Close through the CLI in Run B,
+verifying both activated SDK and connected SA as `2026.1.0529.7` at run time
+with no attestation; see the
+[December 4, 2026 record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)).
+**Ongoing limits:** for the CLI lifecycle commands and MCP tools, all licensed
+observations returned `succeeded` (CLI exit code `0`), and Reconnect, Recover,
+Launch and Close over MCP, other lifecycle outcomes and exit codes (`13` to
+`16`), and the failure, dialog, contention, server-restart, and older-server
+cases listed in that record remain covered only by portable tests (an
+in-process fake server and, for selected scenarios, the packaged Briosa server
+with a fake worker and a fake SpatialAnalyzer application);
 the readiness probe remains **Provisional** on both targets; no licensed check
 ran against the signed `2024.1.0508.5` package (and no mismatch was provoked on
 SA `2024.1.0508.5`); the release workflow runs without licensed SpatialAnalyzer;
