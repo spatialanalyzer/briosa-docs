@@ -22,7 +22,7 @@ exact SpatialAnalyzer target:
 briosa-0.12.0-sa-<exact-sa-target>-win-x64.zip
 ```
 
-Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.12.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0) (or install through Briosa Installer 0.4.1 once published in your signed release catalog). Server 0.12.0 works with published clients 0.5.0 and 0.5.1 (and JavaScript/TypeScript 0.5.2); client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
+Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.12.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0) (or install through Briosa Installer 0.4.1 once published in your signed release catalog). The SA `2024.1.0508.5` package contains `Briosa.Cli.exe` only from Server 0.13.0; if you need the CLI or MCP server on that target, choose the package from the [Server 0.13.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0) instead. Server 0.12.0 works with published clients 0.5.0 and 0.5.1 (and JavaScript/TypeScript 0.5.2); client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
 The archive does not contain SpatialAnalyzer, its installer, software
 development kit (SDK) executable, original type library, license material, or
@@ -38,8 +38,8 @@ and the Windows SDK License. From Server 0.11.0 for SpatialAnalyzer (SA) `2026.1
 assemblies used by the Model Context Protocol (MCP) server
 (`ModelContextProtocol.Core` `2.4.0` and
 `Microsoft.Extensions.AI.Abstractions` `10.11.0`). The Server 0.10.0 packages
-omit these notices, so use 0.12.0 for new installations and move existing 0.10.0
-installations to it.
+omit these notices, so use 0.12.0 or later for new installations and move existing
+0.10.0 installations to it.
 
 ## Verify and Extract
 

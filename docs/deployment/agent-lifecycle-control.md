@@ -506,6 +506,12 @@ and the warning `lifecycle-refresh-failed` is added. Call `lifecycle status` /
 `briosa_lifecycle_status` whenever you need a fresh observation of the
 station's current state.
 
+How a cancelled command is reported follows the version of `Briosa.Cli.exe` in
+use, not the version of the server it connects to. Where this page says "Server
+`0.13.0` and later" or "Server `0.12.0`" about cancellation, read it as the
+`Briosa.Cli.exe` from that server package, including when it connects to an
+older server it works with.
+
 | CLI Exit Code | Outcome | MCP `isError` | MCP `mcp.do_not_retry` | Meaning |
 | ---: | --- | --- | --- | --- |
 | `0` | `succeeded` | `false` | `false` | For `lifecycle status` / `briosa_lifecycle_status`, the state read succeeded (even if the SDK is stopped or warnings are present). For a changing command, the request was accepted, ended, and state shows the requested goal. |
