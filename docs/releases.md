@@ -265,7 +265,7 @@ verifying both activated SDK and connected SA as `2026.1.0529.7` at run time
 with no attestation; see the
 [December 4, 2026 record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)).
 **Ongoing limits:** for the CLI lifecycle commands and MCP tools, all licensed
-observations returned `succeeded` (exit code `0`), and Reconnect, Recover,
+observations returned `succeeded` (CLI exit code `0`), and Reconnect, Recover,
 Launch and Close over MCP, other lifecycle outcomes and exit codes (`13` to
 `16`), and the failure, dialog, contention, server-restart, and older-server
 cases listed in that record remain covered only by portable tests (an
