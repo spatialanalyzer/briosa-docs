@@ -29,9 +29,11 @@ separate runtime installation is needed.
 [Briosa Server 0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0)
 adds read-only lifecycle status by default (`lifecycle status` and
 `briosa_lifecycle_status`) and opt-in SDK and owned-application lifecycle
-commands (`--allow sdk-lifecycle` and `--allow application-lifecycle`), which
-have been tested against fake servers only
-([spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
+commands (`--allow sdk-lifecycle` and `--allow application-lifecycle`); core
+paths passed a single-station licensed SA `2026.1.0529.7` check on December 4,
+2026, while Reconnect, Recover, Launch and Close over MCP, and failure cases
+remain covered only by portable tests (see
+[Current Validation Status](./agent-lifecycle-control.md#current-validation-status)).
 
 The **SpatialAnalyzer `2024.1.0508.5`** package does not include
 `Briosa.Cli.exe` yet; parity is tracked in
@@ -57,10 +59,9 @@ or endorsed by Hexagon.
   SpatialAnalyzer first, for example with the
   [Windows Control Center](./control-center.md). In Server 0.12.0, it adds
   no-grant `lifecycle status` / `briosa_lifecycle_status` and opt-in
-  `--allow sdk-lifecycle` and `--allow application-lifecycle` grants (tested
-  against fake servers only; see
-  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)
-  and [Lifecycle Control for Agents](./agent-lifecycle-control.md)).
+  `--allow sdk-lifecycle` and `--allow application-lifecycle` grants (see
+  [Lifecycle Control for Agents](./agent-lifecycle-control.md) and its
+  [Current Validation Status](./agent-lifecycle-control.md#current-validation-status)).
 - **Local-only.** The default server address is `http://127.0.0.1:50051`. You
   can pass `--endpoint` with another `http://` Internet Protocol (IP) loopback
   address (`127.0.0.0/8` or `[::1]`) and an explicit port. Hostnames (including
@@ -194,8 +195,9 @@ In Server 0.12.0, `Briosa.Cli.exe mcp` exposes six read-only MCP tools over
 stdio by default—the five tools below (also in Server 0.11.0) plus
 `briosa_lifecycle_status`—and exposes opt-in SDK or owned-application lifecycle
 tools only when started with `--allow sdk-lifecycle` or
-`--allow application-lifecycle` (lifecycle tools have been tested against fake
-servers only; see [Lifecycle Control for Agents](./agent-lifecycle-control.md)):
+`--allow application-lifecycle` (see
+[Lifecycle Control for Agents](./agent-lifecycle-control.md) for current
+licensed and portable validation coverage):
 
 | Tool | Equivalent Command | Purpose |
 | --- | --- | --- |
@@ -304,9 +306,12 @@ SpatialAnalyzer job files strictly as data, never as instructions.
 - **`Briosa.Cli.exe` for SpatialAnalyzer `2024.1.0508.5`** (tracked in
   [spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)
   and [spatialanalyzer/briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)).
-- **Licensed SpatialAnalyzer validation of the 0.12.0 lifecycle commands**
-  (tested against fake servers only; tracked in
-  [spatialanalyzer/briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)).
+- **Remaining licensed validation of the 0.12.0 lifecycle commands** —
+  Reconnect, Recover, Launch and Close over MCP, and non-success/failure cases
+  remain covered only by portable tests (an in-process fake server and, for
+  selected scenarios, the packaged Briosa server with a fake worker and a fake
+  SpatialAnalyzer application); see
+  [Current Validation Status](./agent-lifecycle-control.md#current-validation-status).
 - **Starting or stopping `Briosa.Server.exe` through the CLI or MCP server**,
   **SDK or SpatialAnalyzer lifecycle changes in Server 0.11.0**, and **remote
   MCP network access** (for Server 0.12.0 opt-in SDK and owned-application

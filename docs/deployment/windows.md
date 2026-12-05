@@ -108,10 +108,11 @@ standard input and output (stdio) MCP server (`Briosa.Cli.exe mcp`) that
 attaches to an already-running local Briosa server and runs read-only MP
 operations only. Starting with Server 0.12.0, it adds read-only lifecycle status
 by default and opt-in SDK and owned-application lifecycle controls
-(`--allow sdk-lifecycle` and `--allow application-lifecycle`), which have been
-tested against fake servers only
-([briosa#497](https://github.com/spatialanalyzer/briosa/issues/497)); it still
-never starts or stops `Briosa.Server.exe`.
+(`--allow sdk-lifecycle` and `--allow application-lifecycle`), with core paths
+checked on one licensed SA `2026.1.0529.7` station and remaining commands and
+failure cases covered by portable tests (see
+[Lifecycle Control for Agents](./agent-lifecycle-control.md#current-validation-status));
+it still never starts or stops `Briosa.Server.exe`.
 `Briosa.Cli.exe` and `Briosa.Cli.dll` carry Briosa's Authenticode signature;
 the two third-party MCP assemblies (`ModelContextProtocol.Core.dll` and
 `Microsoft.Extensions.AI.Abstractions.dll`) are not signed by Briosa.

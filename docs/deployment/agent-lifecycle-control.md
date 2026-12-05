@@ -818,16 +818,28 @@ The station is dedicated and independently confirmed empty, and both
 
 ## Current Validation Status
 
-The lifecycle commands and their MCP tools have been tested against an
-in-process fake server and against the packaged Briosa server with a fake worker
-and fake application. They have not yet been run against a licensed
-SpatialAnalyzer installation; that check is tracked in
-[spatialanalyzer/briosa issue 497](https://github.com/spatialanalyzer/briosa/issues/497).
-Do not treat fake-worker tests as licensed SpatialAnalyzer validation. The
-licensed Server 0.12.0 smoke check covered ordinary status, discovery, and six
-read-only MP operations on SpatialAnalyzer `2026.1.0529.7`, three through the
-CLI and three through MCP. It ran no lifecycle command or lifecycle tool,
-including lifecycle status.
+On December 4, 2026, two runs against the signed Server 0.12.0 Windows package
+for SpatialAnalyzer `2026.1.0529.7` passed on one licensed station (see the
+[December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):
+Run A exercised `lifecycle status`, Start, Connect, one read-only MP query, and
+Stop against an already-open SpatialAnalyzer through the CLI and through MCP,
+and Run B exercised `lifecycle status`, Launch (minimized), Start, Connect,
+Stop, and Close through the CLI. Those are observations from one station on
+SpatialAnalyzer `2026.1.0529.7` (one run each) and establish nothing for
+SpatialAnalyzer `2024.1.0508.5`. Separately, the licensed Server 0.12.0 smoke
+check covered ordinary status, discovery, and six read-only MP operations on
+SpatialAnalyzer `2026.1.0529.7`, three through the CLI and three through MCP,
+and ran no lifecycle command or lifecycle tool.
+
+Every observed lifecycle call returned `succeeded` (CLI exit code `0`), so
+other lifecycle outcomes and exit codes (`13` to `16`) were not observed on a
+licensed station. Reconnect, Recover, Launch and Close over MCP, and the
+failure, dialog, contention, server-restart, and older-server cases listed in
+the record have not been run against a licensed SpatialAnalyzer and are covered
+only by portable tests (an in-process fake server and, for selected scenarios,
+the packaged Briosa server with a fake worker and a fake SpatialAnalyzer
+application). Do not treat those fake-worker tests as licensed SpatialAnalyzer
+validation for the cases that remain.
 
 ## Reference Guides
 

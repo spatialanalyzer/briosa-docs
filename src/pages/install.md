@@ -30,10 +30,12 @@ these packages. Use Server 0.12.0 for new installations and move existing
 notices for their third-party components, which Server 0.10.1 and later include
 under `licenses/`. Server 0.12.0 checks the connected SpatialAnalyzer (SA)
 version automatically on both targets (`2026.1.0529.7` and `2024.1.0508.5`)
-and adds lifecycle commands (tested against fake servers only) to
-`Briosa.Cli.exe`—the Command-Line Interface (CLI) and local Model Context
-Protocol (MCP) server introduced in Server 0.11.0 for the SA `2026.1.0529.7`
-package; see [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
+and adds lifecycle commands to `Briosa.Cli.exe`—the Command-Line Interface
+(CLI) and local Model Context Protocol (MCP) server introduced in Server 0.11.0
+for the SA `2026.1.0529.7` package (core paths checked on one licensed SA
+`2026.1.0529.7` station; remaining commands and failure cases covered by
+portable tests; see [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp)
+and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status)).
 
 Briosa Installer 0.4.1 installs Server 0.12.0 from the signed release catalog
 once it is published there. If 0.12.0 does not yet appear in your catalog,
