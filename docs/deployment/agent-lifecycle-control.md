@@ -23,26 +23,35 @@ operator.
 
 :::note[Availability and Exact Target]
 
-Lifecycle commands and MCP tools first ship in the
-[Briosa Server 0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0)
-Windows package for **SpatialAnalyzer `2026.1.0529.7`** (`Briosa.Cli.exe`
-reports version `0.12.0`); they are not included in Server 0.11.0.
+Lifecycle commands and MCP tools are shipped separately for each exact
+SpatialAnalyzer product:
 
-These commands and tools exist only for the **SpatialAnalyzer `2026.1.0529.7`**
-product. The **SpatialAnalyzer `2024.1.0508.5`** product does not include
-`Briosa.Cli.exe` or these lifecycle commands yet (tracked in
-[spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)
-and
-[spatialanalyzer/briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)).
+- **SpatialAnalyzer `2026.1.0529.7`:** `Briosa.Cli.exe` first shipped in
+  [Briosa Server 0.11.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.11.0)
+  (without lifecycle commands). Lifecycle commands and MCP tools first ship in
+  [Briosa Server 0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0)
+  (`Briosa.Cli.exe` reports version `0.12.0`) and continue in
+  [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0)
+  (which updates caller-cancellation reporting and declares long-path awareness
+  on packaged executables).
+- **SpatialAnalyzer `2024.1.0508.5`:** `Briosa.Cli.exe`, its MCP server, and
+  the lifecycle commands and MCP tools first ship in
+  [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0).
+  Server `0.12.0` and earlier for SpatialAnalyzer `2024.1.0508.5` do not include
+  `Briosa.Cli.exe`. On SpatialAnalyzer `2024.1.0508.5`, the CLI, MCP server, and
+  lifecycle commands are validated against fakes only; no licensed run on
+  SpatialAnalyzer `2024.1.0508.5` has been made yet (tracked in
+  [spatialanalyzer/briosa#534](https://github.com/spatialanalyzer/briosa/issues/534)).
 
 :::
 
 Briosa is an independent Apache-2.0 project and is not affiliated with,
 endorsed by, or supported by Hexagon. SpatialAnalyzer, the SA SDK, and their
 brands remain Hexagon intellectual property. Running MP operations requires a
-separately installed, licensed, and running copy of SpatialAnalyzer
-`2026.1.0529.7`. Behavior described on this page reflects Briosa's server and
-CLI implementation and observed SDK behavior, not vendor guarantees.
+separately installed, licensed, and running copy of the matching SpatialAnalyzer
+release (`2026.1.0529.7` or `2024.1.0508.5`). Behavior described on this page
+reflects Briosa's server and CLI implementation and observed SDK behavior, not
+vendor guarantees.
 
 ## Key Terms
 
@@ -182,20 +191,26 @@ arguments—never `--allow=sdk-lifecycle`. Passing an unknown grant name or
 repeating the same grant name twice fails immediately as a `usage_error` (CLI
 exit code `2`) and sends nothing.
 
-Always run `Briosa.Cli.exe` from the **Server 0.12.0** (or later) package for
-SA `2026.1.0529.7` (`Briosa.Cli.exe` reports version `0.12.0`), and point
+Always run `Briosa.Cli.exe` from a package for your exact SpatialAnalyzer target
+that includes lifecycle commands: **Server 0.12.0** or later for SA
+`2026.1.0529.7`, or **Server 0.13.0** or later for SA `2024.1.0508.5`. Point
 `--endpoint` at your separately running exact-target Briosa server. Server
-`0.10.2` does not include `Briosa.Cli.exe`, and the `Briosa.Cli.exe` bundled
-with Server `0.11.0` has no lifecycle commands.
+`0.10.2` does not include `Briosa.Cli.exe` on either target, the
+`Briosa.Cli.exe` bundled with Server `0.11.0` for SA `2026.1.0529.7` has no
+lifecycle commands, and Server `0.12.0` and earlier for SA `2024.1.0508.5` do
+not include `Briosa.Cli.exe`.
 
 ### Host Configuration (MCP Servers JSON)
 
 briosa.dev currently documents the standard `mcpServers` JSON configuration
 used by desktop chat applications and editor agents (see
 [Point an AI Host at `Briosa.Cli.exe`](./cli-and-mcp.md#point-an-ai-host-at-briosacliexe)).
-Use the exact installed path to `Briosa.Cli.exe` in the Server 0.12.0
-package—most hosts do not expand `%LOCALAPPDATA%`—and replace `<user>` with
-your Windows username.
+Use the exact installed path to `Briosa.Cli.exe` for your exact SpatialAnalyzer
+target and installed server version—most hosts do not expand `%LOCALAPPDATA%`.
+The examples below use Server `0.13.0` and SA `2026.1.0529.7`: replace `<user>`
+with your Windows username, replace `2026.1.0529.7` with `2024.1.0508.5` for
+the SA `2024.1.0508.5` package, or use `0.12.0` if you are running Server
+`0.12.0` on SA `2026.1.0529.7`.
 
 **SDK lifecycle only** (manage the SDK connection on a station where an
 operator opens SpatialAnalyzer):
@@ -204,7 +219,7 @@ operator opens SpatialAnalyzer):
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.12.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.13.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": [
         "mcp",
         "--endpoint",
@@ -224,7 +239,7 @@ launch and attachment):
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.12.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.13.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": [
         "mcp",
         "--endpoint",
@@ -243,12 +258,13 @@ You can also pass only `"--allow", "application-lifecycle"` if you want Launch
 and Close without SDK tools. For a machine-wide Installer package, replace
 `C:\\Users\\<user>\\AppData\\Local` with `C:\\ProgramData`. For a ZIP archive
 you extracted yourself, use
-`<folder>\\briosa-0.12.0-sa-2026.1.0529.7-win-x64\\Briosa.Cli.exe`.
+`<folder>\\briosa-<version>-sa-<exact-sa-target>-win-x64\\Briosa.Cli.exe`.
 
 ### Command Line (PowerShell)
 
-Run `Briosa.Cli.exe` from the directory of the Server 0.12.0 `2026.1.0529.7`
-package, and include `--allow` on each changing command.
+Run `Briosa.Cli.exe` from the directory of your exact-target server package
+(Server `0.12.0` or later for SA `2026.1.0529.7`; Server `0.13.0` or later for
+SA `2024.1.0508.5`), and include `--allow` on each changing command.
 Every lifecycle command accepts `--endpoint URL` (default
 `http://127.0.0.1:50051`, IP loopback with an explicit port only). Each
 changing CLI command also accepts `--deadline-seconds N` (`1` to `86400`),
@@ -262,7 +278,8 @@ requires its own result check and for the exact step sequences.
 To list the CLI commands and options offline without contacting a server, run
 `.\Briosa.Cli.exe help`. Its `data.usage` lines include `lifecycle status`, the
 `mcp` line with both grants, and all seven SDK and application lifecycle
-commands:
+commands (the SA `2024.1.0508.5` executable names `SA 2024.1.0508.5` in place
+of `SA 2026.1.0529.7`):
 
 ```text
   lifecycle status [--endpoint URL] (Server 0.10.0 or later for SA 2026.1.0529.7)
@@ -282,20 +299,25 @@ Lifecycle changes work with Server 0.10.2 or later for SA 2026.1.0529.7.
 Every lifecycle command checks the running server with `GetServerInfo` and
 `ListCapabilities` before sending a lifecycle request, and refuses any server
 that does not pass its exact SpatialAnalyzer target and compatibility checks.
-`Briosa.Cli.exe` 0.12.0 reads lifecycle state on Server 0.10.0 and later, and
-makes lifecycle changes on Server 0.10.2 and later, for SpatialAnalyzer
-`2026.1.0529.7`.
+For its own exact target, `Briosa.Cli.exe` (`0.12.0` and `0.13.0` on SA
+`2026.1.0529.7`; `0.13.0` on SA `2024.1.0508.5`) reads lifecycle state on Server
+`0.10.0` and later, and makes lifecycle changes on Server `0.10.2` and later.
 
 These lifecycle commands use the existing server lifecycle RPCs with no server
 or protocol change. For language clients, published .NET and Python clients
-0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, work with Servers
-0.10.0 through 0.12.0; Client 0.4.0 works with Server 0.9.x.
+`0.5.0` and `0.5.1`, and JavaScript/TypeScript clients `0.5.0`, `0.5.1`, and
+`0.5.2`, work with Servers `0.10.0` through `0.13.0` for the matching exact
+target; Client `0.4.0` works with Server `0.9.x`.
 
 ### SpatialAnalyzer `2026.1.0529.7`
 
+`Briosa.Cli.exe` ships with lifecycle commands for SA `2026.1.0529.7` starting
+in Server `0.12.0` (Server `0.11.0` shipped `Briosa.Cli.exe` without lifecycle
+commands; Server `0.10.2` and earlier did not ship `Briosa.Cli.exe`).
+
 | Server Version | `lifecycle status` / `briosa_lifecycle_status` | Changing Lifecycle Commands and Tools | Connect Readiness Requirement |
 | --- | --- | --- | --- |
-| Server 0.12.0 | Supported | Supported | First server release that reads the connected SpatialAnalyzer version at run time (currently **Provisional**) once the activated SDK is established as an exact match, so the connected-SpatialAnalyzer fields in Control Center **Connection setup** (or server configuration) can stay empty on a matching station. If the probe returns unrecognized version text, Connect reaches ready only when matching connected-SA version evidence is already configured (changing saved version evidence requires stopping and restarting the server). If the probe recognizes a different SA release, Connect always holds back MP work regardless of saved evidence. |
+| Server 0.12.0 and 0.13.0 | Supported | Supported | Server `0.12.0` is the first release that reads the connected SpatialAnalyzer version at run time (currently **Provisional**) once the activated SDK is established as an exact match, so the connected-SpatialAnalyzer fields in Control Center **Connection setup** (or server configuration) can stay empty on a matching station. If the probe returns unrecognized version text, Connect reaches ready only when matching connected-SA version evidence is already configured (changing saved version evidence requires stopping and restarting the server). If the probe recognizes a different SA release, Connect always holds back MP work regardless of saved evidence. |
 | Server 0.10.2 through 0.11.0 | Supported | Supported | Connect reaches ready only where the operator saved matching connected-SA version evidence before starting the server |
 | Server 0.10.1 | Supported | Refused (`server_incompatible`; CLI exit code `5`) | Not applicable |
 | Server 0.10.0 | Supported (lifecycle bounds are absent, so the CLI uses server defaults) | Refused (`server_incompatible`; CLI exit code `5`) | Not applicable |
@@ -307,11 +329,23 @@ connected-SpatialAnalyzer version evidence before the server started.
 
 ### SpatialAnalyzer `2024.1.0508.5`
 
-`Briosa.Cli.exe` and its lifecycle commands and MCP tools are not yet available
-for the SpatialAnalyzer `2024.1.0508.5` product (tracked in
-[spatialanalyzer/briosa#447](https://github.com/spatialanalyzer/briosa/issues/447)
-and
-[spatialanalyzer/briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)).
+`Briosa.Cli.exe` and its lifecycle commands and MCP tools first ship in the
+**Server 0.13.0** Windows package for SpatialAnalyzer `2024.1.0508.5` (Server
+`0.12.0` and earlier for SA `2024.1.0508.5` do not include `Briosa.Cli.exe`).
+Once you have `Briosa.Cli.exe` from the Server `0.13.0` (or later) SA
+`2024.1.0508.5` package, it works with earlier SA `2024.1.0508.5` servers as
+shown below. On SA `2024.1.0508.5`, the CLI, MCP server, and lifecycle
+commands are validated against fakes only and have not yet run against a
+licensed SpatialAnalyzer `2024.1.0508.5` installation (tracked in
+[spatialanalyzer/briosa#534](https://github.com/spatialanalyzer/briosa/issues/534)).
+
+| Server Version | `lifecycle status` / `briosa_lifecycle_status` | Changing Lifecycle Commands and Tools | Connect Readiness Requirement |
+| --- | --- | --- | --- |
+| Server 0.12.0 and 0.13.0 | Supported | Supported | Server `0.12.0` is the first release that reads the connected SpatialAnalyzer version at run time (currently **Provisional**) once the activated SDK is established as an exact match, so the connected-SpatialAnalyzer fields in Control Center **Connection setup** (or server configuration) can stay empty on a matching station. If the probe returns unrecognized version text, Connect reaches ready only when matching connected-SA version evidence is already configured (changing saved version evidence requires stopping and restarting the server). If the probe recognizes a different SA release, Connect always holds back MP work regardless of saved evidence. |
+| Server 0.10.2 through 0.11.0 | Supported | Supported | Connect reaches ready only where the operator saved matching connected-SA version evidence before starting the server |
+| Server 0.10.1 | Supported | Refused (`server_incompatible`; CLI exit code `5`) | Not applicable |
+| Server 0.10.0 | Supported (lifecycle bounds are absent, so the CLI uses server defaults) | Refused (`server_incompatible`; CLI exit code `5`) | Not applicable |
+| Server 0.9.x and earlier | Refused (`server_incompatible`; CLI exit code `5`) | Refused (`server_incompatible`; CLI exit code `5`) | Not applicable |
 
 ## Safety Limits and Shared-Station Rules
 
@@ -420,8 +454,10 @@ for `null` before reading `failure.kind` (which is `null` on a lifecycle
 failure object). The `data` members used in this guide are `allowed`, `request`
 (`null` for `lifecycle status` / `briosa_lifecycle_status`), `sdk_state`,
 `spatial_analyzer_state`, `state_source`, `server_info`, `server_info_read`,
-and `grpc_requests` (along with one internal format marker; see the
-[Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#lifecycle-results)
+and `grpc_requests` (along with `lifecycle_version`, currently `1`; see the
+[SA `2026.1.0529.7` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#lifecycle-results)
+and
+[SA `2024.1.0508.5` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-cli.md#lifecycle-results)
 for the complete schema). On MCP, `exit_code` is omitted; read `outcome`,
 `failure`, and `data` inside `structuredContent` (or parse the second text
 block in `content`).
@@ -470,14 +506,20 @@ and the warning `lifecycle-refresh-failed` is added. Call `lifecycle status` /
 `briosa_lifecycle_status` whenever you need a fresh observation of the
 station's current state.
 
+How a cancelled command is reported follows the version of `Briosa.Cli.exe` in
+use, not the version of the server it connects to. Where this page says "Server
+`0.13.0` and later" or "Server `0.12.0`" about cancellation, read it as the
+`Briosa.Cli.exe` from that server package, including when it connects to an
+older server it works with.
+
 | CLI Exit Code | Outcome | MCP `isError` | MCP `mcp.do_not_retry` | Meaning |
 | ---: | --- | --- | --- | --- |
 | `0` | `succeeded` | `false` | `false` | For `lifecycle status` / `briosa_lifecycle_status`, the state read succeeded (even if the SDK is stopped or warnings are present). For a changing command, the request was accepted, ended, and state shows the requested goal. |
-| `3` | `rejected_locally` | `true` | `false` | Refused locally before the changing request was sent (for example, missing grant, operator action required, application not identified, generation not shown in the MCP attachment, invalid session, unrecognized state, a local pre-send cancellation check, or caller-cancelled discovery). |
+| `3` | `rejected_locally` | `true` | `false` | Refused locally before the changing request was sent (for example, missing grant, operator action required, application not identified, generation not shown in the MCP attachment, invalid session, unrecognized state, a local pre-send cancellation check, caller-cancelled discovery, or—in Server `0.13.0` and later on both targets—a caller-cancelled lifecycle state read, including `lifecycle status` / `briosa_lifecycle_status`). |
 | `13` | `lifecycle_refused` | `true` | `false` | A typed server refusal established that this changing request was not accepted (`acceptance: "not_accepted"`). Read current state before choosing another change. |
 | `14` | `lifecycle_failed` | `false` | `true` | An accepted or attempted request ended and failed. Read lifecycle state before acting again. |
 | `15` | `lifecycle_continuing` | `false` | `true` | An accepted change may still be continuing, including when the server stopped waiting at the application startup or shutdown bound (`server_stopped_waiting`). Read lifecycle state; do not resend. |
-| `16` | `lifecycle_outcome_unknown` | `false` | `true` | The caller cannot establish whether the changing request was accepted or what its final outcome is. A server reply or typed error may still have arrived (for example, a revision-dependent SDK refusal whose revision changed, a withdrawal diagnostic, or conflicting evidence); delivery itself is also uncertain when no trustworthy reply arrived (such as a bare gRPC status or dropped connection after hand-off). Read lifecycle state, inspect the station after an uncertain Close, and never resend the change to discover its result. |
+| `16` | `lifecycle_outcome_unknown` | `false` | `true` | The caller cannot establish whether the changing request was accepted or what its final outcome is. A server reply or typed error may still have arrived (for example, a revision-dependent SDK refusal whose revision changed, a withdrawal diagnostic, or conflicting evidence); delivery itself is also uncertain when no trustworthy reply arrived (such as a bare gRPC status or dropped connection after hand-off). In Server `0.13.0` and later (both targets), caller cancellation after hand-off ending with a bare gRPC status reports `failure.diagnostic_code` as `transport-cancelled` while `transport.status` and `data.grpc_requests` keep the observed gRPC status; a typed reply, an OK response, a malformed error trailer, or a blocked resend that arrived first keeps its own report. Read lifecycle state, inspect the station after an uncertain Close, and never resend the change to discover its result. |
 
 On MCP, `exit_code` is not present, and `isError: false` with
 `mcp.do_not_retry: true` is identical for `lifecycle_failed`,
@@ -491,15 +533,22 @@ Existing outcomes keep their meanings—use these next steps when you see them:
   MCP, `mcp.argument_error` names the rule broken); nothing was sent.
 - `rejected_locally` (CLI exit `3`): check `failure.diagnostic_code`. Caller
   cancellation during discovery (`GetServerInfo` or `ListCapabilities`) returns
-  exit `3` (`client-cancelled-before-send`). For `lifecycle-state-not-understood`,
-  retain the diagnostic and obtain a clean `lifecycle status` read before
-  considering any change.
+  exit `3` (`client-cancelled-before-send`). In Server `0.13.0` and later (both
+  targets), caller cancellation during a lifecycle state read
+  (`GetSpatialAnalyzerSdkState` or `GetSpatialAnalyzerState`, including
+  `lifecycle status` / `briosa_lifecycle_status`) before any changing request is
+  sent also returns exit `3` (`client-cancelled-before-send`), while
+  `transport.status` and `data.grpc_requests` keep the gRPC status the client
+  observed. For `lifecycle-state-not-understood`, retain the diagnostic and
+  obtain a clean `lifecycle status` read before considering any change.
 - `server_unreachable` (CLI exit `4`): restore server reachability and repeat a
-  **read** (`lifecycle status` / `briosa_lifecycle_status`) first. A
-  caller-cancelled lifecycle state read (`GetSpatialAnalyzerSdkState` or
-  `GetSpatialAnalyzerState`) on the CLI can also report exit `4`
+  **read** (`lifecycle status` / `briosa_lifecycle_status`) first. A failed
+  lifecycle state read that was not cancelled by the caller reports exit `4`
   (`lifecycle-read-failed`), with `data.request.request_sent: false` on a
-  changing command or `data.request: null` on `lifecycle status`.
+  changing command or `data.request: null` on `lifecycle status`. (In Server
+  `0.12.0` on SA `2026.1.0529.7`, a caller-cancelled lifecycle state read could
+  also return exit `4` with `lifecycle-read-failed` instead of exit `3` with
+  `client-cancelled-before-send`.)
 - `server_incompatible` (CLI exit `5`): fix the exact SpatialAnalyzer target or
   server version selection.
 - `internal_error` (CLI exit `1`): retain the diagnostic and obtain a
@@ -583,22 +632,50 @@ deadline.
 
 ### What a Cancelled Call Leaves Behind
 
-If a host cancels a tool call (for example when its own timeout expires):
+If a caller or AI host cancels a command or tool call (for example with `Ctrl+C`
+on the CLI or when an AI host's timeout sends `notifications/cancelled`):
 
 - **Cancelled while queued or before the changing request was handed off:** no
-  lifecycle change was sent. On the CLI, a local pre-send cancellation check or
-  caller-cancelled discovery returns exit `3` (`rejected_locally`,
-  `client-cancelled-before-send`), while a caller-cancelled lifecycle state
-  read can return exit `4` (`server_unreachable`, `lifecycle-read-failed`, with
-  `data.request.request_sent: false` on a changing command or `data.request: null`
-  on `lifecycle status`). On MCP, a cancelled tool call receives no tool
-  response.
-- **Cancelled after hand-off:** the host receives no tool response, and
-  **hand-off does not establish delivery or acceptance**. The changing request
-  may or may not have reached the server, may still be running under the
-  server's bounds, or may already have finished for every program using the
-  station (including if cancellation arrived during the post-reply refresh,
-  which preserves the completed change on the server).
+  lifecycle change was sent.
+  - In **Server `0.13.0` and later** (both SA `2026.1.0529.7` and SA
+    `2024.1.0508.5`), a local pre-send cancellation check, caller-cancelled
+    discovery, or a caller-cancelled lifecycle state read (including
+    `lifecycle status` / `briosa_lifecycle_status`) returns `rejected_locally`
+    (CLI exit `3`) with `failure.source: "cli"` and
+    `failure.diagnostic_code: "client-cancelled-before-send"`, while
+    `transport.status` and `data.grpc_requests` keep the gRPC status the client
+    observed. On MCP, a cancelled tool call receives no tool response, and
+    standard error logs the outcome (for example
+    `briosa_lifecycle_status: rejected_locally (client-cancelled-before-send)`).
+  - In **Server `0.12.0`** (SA `2026.1.0529.7`), a local pre-send cancellation
+    check or caller-cancelled discovery returns exit `3` (`rejected_locally`,
+    `client-cancelled-before-send`), while a caller-cancelled lifecycle state
+    read could return exit `4` (`server_unreachable`, `lifecycle-read-failed`,
+    with `data.request.request_sent: false` on a changing command or
+    `data.request: null` on `lifecycle status`).
+- **Cancelled after hand-off:** **hand-off does not establish delivery or
+  acceptance**. The changing request may or may not have reached the server, may
+  still be running under the server's bounds, or may already have finished for
+  every program using the station (including if cancellation arrived during the
+  post-reply refresh, which preserves the outcome established by the terminal
+  reply).
+  - In **Server `0.13.0` and later** (both targets), if the changing request
+    ends with a bare gRPC status (no typed lifecycle error, no malformed error
+    trailer, and no blocked resend), the outcome is `lifecycle_outcome_unknown`
+    (CLI exit `16`) with `failure.diagnostic_code: "transport-cancelled"`, while
+    `transport.status` and `data.grpc_requests` keep the gRPC status the client
+    actually observed—which can be `INTERNAL` or `UNAVAILABLE` when the
+    cancellation lands as the response begins to arrive. A typed reply, an OK
+    response, a malformed error trailer (`lifecycle-evidence-conflict`), or a
+    blocked resend (`request-resend-blocked`) that arrived first keeps its own
+    report. On MCP, the host receives no tool response, and standard error logs
+    the outcome, for example
+    `briosa_start_spatial_analyzer_sdk: lifecycle_outcome_unknown (transport-cancelled)`.
+  - In **Server `0.12.0`** (SA `2026.1.0529.7`), a bare gRPC status after
+    cancellation still reported `lifecycle_outcome_unknown` (CLI exit `16`),
+    but `failure.diagnostic_code` was derived directly from the gRPC status the
+    client observed (such as `transport-internal` or `transport-unavailable`
+    instead of `transport-cancelled`).
 - **Session invalidation:** abandoning an in-flight request after Briosa began
   sending it invalidates the MCP session's verified connection. In observed
   ASP.NET Core 10.0.15 behavior (not a vendor guarantee), aborting an HTTP/2
@@ -627,10 +704,12 @@ If a host cancels a tool call (for example when its own timeout expires):
 
 ## Walk-Through: Step Sequences
 
-Both sequences below use `Briosa.Cli.exe` from the Server 0.12.0 package against
-a running Briosa Server `0.10.2` or later for SpatialAnalyzer `2026.1.0529.7` on
-`http://127.0.0.1:50051`. On Servers `0.10.2` through `0.11.0`, save matching
-connected-SpatialAnalyzer version evidence before starting the server (see
+Both sequences below use `Briosa.Cli.exe` from Server `0.12.0` or later for
+SpatialAnalyzer `2026.1.0529.7`, or Server `0.13.0` or later for
+SpatialAnalyzer `2024.1.0508.5`, against a running exact-target Briosa Server
+`0.10.2` or later on `http://127.0.0.1:50051`. On Servers `0.10.2` through
+`0.11.0`, save matching connected-SpatialAnalyzer version evidence before
+starting the server (see
 [Set Up Version Evidence](./control-center.md#set-up-version-evidence) for
 Control Center's **Connection setup** while stopped, or server configuration for
 a manually or client-launched server).
@@ -687,15 +766,17 @@ whenever a result is not `succeeded` or server continuity or station state is in
 doubt (a status read supplements a step that succeeded and never replaces an
 unconfirmed one). For the complete member schemas and everything
 `outcome == "succeeded"` already enforces, see the
-[Briosa CLI guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#lifecycle-results)
-and the
-[Briosa MCP server guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md#results).
+[SA `2026.1.0529.7` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#lifecycle-results),
+[SA `2024.1.0508.5` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-cli.md#lifecycle-results),
+[SA `2026.1.0529.7` MCP server guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md#results),
+and
+[SA `2024.1.0508.5` MCP server guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-mcp.md#results).
 
 ### Case 1: Already-Open SpatialAnalyzer (`sdk-lifecycle`)
 
-One licensed copy of SpatialAnalyzer `2026.1.0529.7` is already open as the sole
-eligible instance serving SDK ports (externally owned), the SDK is stopped, and
-`--allow sdk-lifecycle` is granted.
+One licensed copy of the matching SpatialAnalyzer release (`2026.1.0529.7` or
+`2024.1.0508.5`) is already open as the sole eligible instance serving SDK ports
+(externally owned), the SDK is stopped, and `--allow sdk-lifecycle` is granted.
 
 1. **Read initial status (no grant)**
    - **CLI:** `.\Briosa.Cli.exe lifecycle status`
@@ -818,35 +899,61 @@ The station is dedicated and independently confirmed empty, and both
 
 ## Current Validation Status
 
-On December 4, 2026, two runs against the signed Server 0.12.0 Windows package
-for SpatialAnalyzer `2026.1.0529.7` passed on one licensed station (see the
-[December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):
-Run A exercised `lifecycle status`, Start, Connect, one read-only MP query, and
-Stop against an already-open SpatialAnalyzer through the CLI and through MCP,
-and Run B exercised `lifecycle status`, Launch (minimized), Start, Connect,
-Stop, and Close through the CLI. Those are observations from one station on
-SpatialAnalyzer `2026.1.0529.7` (one run each) and establish nothing for
-SpatialAnalyzer `2024.1.0508.5`. Separately, the licensed Server 0.12.0 smoke
-check covered ordinary status, discovery, and six read-only MP operations on
-SpatialAnalyzer `2026.1.0529.7`, three through the CLI and three through MCP,
-and ran no lifecycle command or lifecycle tool.
+SpatialAnalyzer `2026.1.0529.7` and SpatialAnalyzer `2024.1.0508.5` are
+separate products; validation results from one release do not carry over to the
+other.
 
-Every observed lifecycle call returned `succeeded` (CLI exit code `0`), so
-other lifecycle outcomes and exit codes (`13` to `16`) were not observed on a
-licensed station. Reconnect, Recover, Launch and Close over MCP, and the
-failure, dialog, contention, server-restart, and older-server cases listed in
-the record have not been run against a licensed SpatialAnalyzer and are covered
-only by portable tests (an in-process fake server and, for selected scenarios,
-the packaged Briosa server with a fake worker and a fake SpatialAnalyzer
-application). Do not treat those fake-worker tests as licensed SpatialAnalyzer
-validation for the cases that remain.
+- **SpatialAnalyzer `2026.1.0529.7`:** On December 4, 2026, two runs against the
+  signed Server `0.12.0` Windows package for SpatialAnalyzer `2026.1.0529.7`
+  passed on one licensed station (see the
+  [December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):
+  Run A exercised `lifecycle status`, Start, Connect, one read-only MP query,
+  and Stop against an already-open SpatialAnalyzer through the CLI and through
+  MCP, and Run B exercised `lifecycle status`, Launch (minimized), Start,
+  Connect, Stop, and Close through the CLI. Those are observations from one
+  station on SpatialAnalyzer `2026.1.0529.7` (one run each) and establish
+  nothing for SpatialAnalyzer `2024.1.0508.5`. Separately, the licensed Server
+  `0.12.0` smoke check covered ordinary status, discovery, and six read-only MP
+  operations on SpatialAnalyzer `2026.1.0529.7`, three through the CLI and three
+  through MCP, and ran no lifecycle command or lifecycle tool. Every observed
+  lifecycle call returned `succeeded` (CLI exit code `0`), so other lifecycle
+  outcomes and exit codes (`13` to `16`)—including the Server `0.13.0`
+  caller-cancellation paths—were not observed on a licensed station. Reconnect,
+  Recover, Launch and Close over MCP, and the failure, dialog, contention,
+  server-restart, and older-server cases listed in the record have not been run
+  against a licensed SpatialAnalyzer and are covered only by portable tests (an
+  in-process fake server and, for selected scenarios, the packaged Briosa server
+  with a fake worker and a fake SpatialAnalyzer application).
+- **SpatialAnalyzer `2024.1.0508.5`:** On SpatialAnalyzer `2024.1.0508.5`
+  (where `Briosa.Cli.exe` first ships in Server `0.13.0`), the CLI, MCP server,
+  read-only queries, and all SDK and application lifecycle commands and tools
+  are validated against fakes only: portable tests against an in-process fake
+  server, lifecycle contract tests against the `2024.1.0508.5` target's own
+  coordinators with a fake worker and a fake SpatialAnalyzer process, and
+  packaged scenarios against the `2024.1.0508.5` packaged server with a fake
+  worker and a fake SpatialAnalyzer application. No licensed run of
+  `Briosa.Cli.exe` or its MCP server has been made on SpatialAnalyzer
+  `2024.1.0508.5` (tracked in
+  [spatialanalyzer/briosa#534](https://github.com/spatialanalyzer/briosa/issues/534));
+  both runs of the
+  [SA `2024.1.0508.5` licensed CLI lifecycle procedure](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/testing/licensed-cli-lifecycle.md)
+  await separate authorization.
+
+Do not treat fake-server or fake-worker tests as licensed SpatialAnalyzer
+validation for any target or case that has not been run on a licensed station.
 
 ## Reference Guides
 
 - [Briosa CLI and MCP Server](./cli-and-mcp.md)
 - [Manage Briosa, SDK, and SpatialAnalyzer Lifecycles](../concepts/client-lifecycle.md)
 - [Windows Control Center](./control-center.md)
-- [Briosa CLI guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#sdk-lifecycle-commands)
-- [Briosa MCP server guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md#sdk-lifecycle-grant)
-- [Workflow isolation guide (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/workflow-isolation.md#lifecycle-changes-on-a-shared-station)
-- [Threat model (v0.12.0)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/security/threat-model.md)
+- SA `2026.1.0529.7` (v0.13.0):
+  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md#sdk-lifecycle-commands) ·
+  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md#sdk-lifecycle-grant) ·
+  [Workflow isolation guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/workflow-isolation.md#lifecycle-changes-on-a-shared-station) ·
+  [Threat model](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/security/threat-model.md)
+- SA `2024.1.0508.5` (v0.13.0):
+  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-cli.md#sdk-lifecycle-commands) ·
+  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-mcp.md#sdk-lifecycle-grant) ·
+  [Workflow isolation guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/workflow-isolation.md#lifecycle-changes-on-a-shared-station) ·
+  [Threat model](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/security/threat-model.md)
