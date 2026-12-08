@@ -549,7 +549,7 @@ Existing outcomes keep their meanings—use these next steps when you see them:
   **read** (`lifecycle status` / `briosa_lifecycle_status`) first. A failed
   lifecycle state read that was not cancelled by the caller reports exit `4`
   (`lifecycle-read-failed`), with `data.request.request_sent: false` on a
-  changing command or `data.request: null` on `lifecycle status`. (In Server
+  changing command or `data.request: null` on `lifecycle status`. (With CLI
   `0.12.0` on SA `2026.1.0529.7`, a caller-cancelled lifecycle state read could
   also return exit `4` with `lifecycle-read-failed` instead of exit `3` with
   `client-cancelled-before-send`.)
@@ -670,12 +670,13 @@ on the CLI or when an AI host's timeout sends `notifications/cancelled`):
     MCP, a cancelled tool call receives no tool response, and
     standard error logs the outcome (for example
     `briosa_lifecycle_status: rejected_locally (client-cancelled-before-send)`).
-  - In **Server `0.12.0`** (SA `2026.1.0529.7`), a local pre-send cancellation
+  - With **CLI `0.12.0`** on SA `2026.1.0529.7`, a local pre-send cancellation
     check or caller-cancelled discovery returns exit `3` (`rejected_locally`,
-    `client-cancelled-before-send`), while a caller-cancelled lifecycle state
-    read could return exit `4` (`server_unreachable`, `lifecycle-read-failed`,
-    with `data.request.request_sent: false` on a changing command or
-    `data.request: null` on `lifecycle status`).
+    `client-cancelled-before-send`). A caller-cancelled lifecycle state read
+    could return exit `4` (`server_unreachable`, `lifecycle-read-failed`), with
+    `data.request.request_sent: false` on a changing command or
+    `data.request: null` on `lifecycle status`. An MCP host that cancels the
+    tool call receives no tool response.
 - **Cancelled after hand-off:** **hand-off does not establish delivery or
   acceptance**. The changing request may or may not have reached the server, may
   still be running under the server's bounds, or may already have finished for
@@ -691,8 +692,9 @@ on the CLI or when an AI host's timeout sends `notifications/cancelled`):
     cancellation lands as the response begins to arrive. An OK response or typed
     reply keeps its own outcome. A malformed trailer reports
     `lifecycle-evidence-conflict`. For a bare status, a blocked resend takes
-    precedence and reports `request-resend-blocked`. On MCP, the host receives
-    no tool response, and standard error logs the outcome, for example
+    precedence and reports `request-resend-blocked`. An MCP host that cancels
+    the call receives no tool response. The MCP server writes a tool outcome
+    line to standard error only when the tool did not succeed, for example
     `briosa_start_spatial_analyzer_sdk: lifecycle_outcome_unknown (transport-cancelled)`.
   - With CLI 0.12.0 on SA 2026.1.0529.7, a cancelled change ending with a bare
     gRPC status also produced `lifecycle_outcome_unknown` (CLI exit `16`). A
