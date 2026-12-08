@@ -255,15 +255,16 @@ licensed and portable validation coverage on each target):
 | `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` keeps result data and free-form server text out of the inline tool result and routes them to a local file). |
 
 In Server `0.13.0` and later (both targets), `Briosa.Cli.exe mcp` builds all 25
-generated protocol descriptors on one thread before opening standard input and
-output, preventing a concurrent first-request static cache race in
+generated protocol descriptors on one thread before opening standard input or
+serving any MCP request, preventing a concurrent first-request static cache race in
 `Google.Protobuf` `3.36.2` (one-shot CLI commands keep building descriptors on
 demand and are unaffected). If descriptor initialization fails, `mcp` fails
 closed before opening standard input, writing
 `briosa-cli mcp: internal_error (mcp-server-failed)` to standard error and
 exiting with code `1`. This moves descriptor construction from the first catalog
 tool call to start-up: in unsigned before-and-after measurements on SA
-`2026.1.0529.7` (15 alternating fresh-process runs on one Windows machine), the
+`2026.1.0529.7` (15 fresh-process runs per build, alternating between the two
+builds, on one Windows machine), the
 median time to the `initialize` response rose from **223 ms to 1,140 ms**
 (~0.9 s added); in separate signed `0.13.0` package acceptance checks on the
 same machine (5 alternating fresh-process samples per target, measured with

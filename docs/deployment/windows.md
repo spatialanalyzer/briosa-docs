@@ -96,7 +96,8 @@ preventing a concurrent first-request static cache race in `Google.Protobuf`
 descriptor initialization fails, the server fails closed before binding its
 listener and names the failing type. This adds about 1 second to server
 start-up: in unsigned before-and-after measurements on SA `2026.1.0529.7` (15
-alternating fresh-process runs on one Windows machine, Desktop off, console
+fresh-process runs per build, alternating between the two builds, on one Windows
+machine, Desktop off, console
 logging off, to the loopback listener), median start-up rose from **1,018 ms to
 2,033 ms**; in separate signed `0.13.0` package acceptance checks on the same
 machine (5 alternating fresh-process samples per target, measured with

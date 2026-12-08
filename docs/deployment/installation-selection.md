@@ -147,10 +147,11 @@ prerelease opt-in. An ID and executable path are mutually exclusive. Invalid
 explicit choices fail; the client does not silently choose another installation.
 
 The selection remains fixed for the session. Recovery uses the same distribution.
-A newly installed release becomes eligible only on a fresh explicit startup. For
-example, with Servers 0.12.0 and 0.13.0 both installed for the same target, the
-published 0.5.0, 0.5.1, and 0.5.2 clients select 0.13.0 on a fresh start unless
-the application selects a version explicitly. An application that pins
+A newly installed release becomes eligible only on a fresh explicit startup. On
+a fresh start with automatic selection, .NET, JavaScript/TypeScript, and Python
+clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, choose Server
+0.13.0 when it is the newest eligible installed server for their exact SA
+target. An application that pins
 `0.12.0` keeps that server until you update its pin.
 
 ## Find the SpatialAnalyzer Application

@@ -98,15 +98,17 @@ installed for applications using client 0.4.0.
   SDK and application lifecycle commands
   ([briosa#523](https://github.com/spatialanalyzer/briosa/issues/523)): after
   transport hand-off on a bare gRPC status (no typed lifecycle error and no
-  malformed error trailer), it reports `lifecycle_outcome_unknown` (exit `16`)
+  malformed error trailer), it reports `lifecycle_outcome_unknown` (CLI exit `16`)
   with `failure.diagnostic_code` `"transport-cancelled"` unless the CLI blocked
   a resend, in which case it reports `"request-resend-blocked"`, while keeping
   the client-observed gRPC status in `transport.status` and
   `data.grpc_requests`. Caller cancellation during a lifecycle state read
   before any change is sent (including `lifecycle status` /
   `briosa_lifecycle_status`; Launch and Close perform no prerequisite state
-  read before sending) reports `rejected_locally` (exit `3`, source `cli`,
-  `client-cancelled-before-send`). How a cancelled command is reported follows
+  read before sending) reports `rejected_locally` (CLI exit `3`, source `cli`,
+  `client-cancelled-before-send`). If an MCP host cancels either tool call, it
+  receives no tool response. The MCP server writes the outcome and diagnostic
+  code to standard error. How a cancelled command is reported follows
   the version of `Briosa.Cli.exe` in use, not the version of the server it
   connects to.
 - **Long-path awareness on the five Briosa executables (both targets).**
@@ -255,12 +257,13 @@ codes `15` and `16` and lifecycle cancellation remain unit-test coverage),
 passed the 260-character `Briosa.Cli.deps.json` check with `LongPathsEnabled`
 set to `1` (long-path starts of `Briosa.Worker.exe` and Control Center were not
 exercised; embedded manifests of all five Briosa executables were verified to
-set `longPathAware=true` and both copies of `createdump.exe` did not), passed
-three signed mixed-version CLI/server pairs (SA `2024` CLI `0.13.0` with Server
-`0.12.0`; SA `2026` CLI `0.13.0` with Server `0.12.0`; SA `2026` CLI `0.12.0`
-with Server `0.13.0`), and recorded five-sample signed start-up medians on both
-targets (`2,046 ms` server and `1,138 ms` `mcp` on SA `2026.1.0529.7`; `2,047
-ms` server and `1,106 ms` `mcp` on SA `2024.1.0508.5`). The Installer and
+set `longPathAware=true` and both copies of `createdump.exe` did not). Across
+both targets, three signed CLI/server pairs passed with a fake worker. CLI
+0.13.0 worked with Server 0.12.0 on both SA 2024.1.0508.5 and SA 2026.1.0529.7.
+CLI 0.12.0 also worked with Server 0.13.0 on SA 2026.1.0529.7. Separate
+five-sample runs recorded the signed start-up medians for each target (`2,046
+ms` server and `1,138 ms` `mcp` on SA `2026.1.0529.7`; `2,047 ms` server and
+`1,106 ms` `mcp` on SA `2024.1.0508.5`). The Installer and
 Control Center windows and real per-user registry (`HKCU`) registration were
 not exercised.
 

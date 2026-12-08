@@ -520,7 +520,7 @@ older server it works with.
 | `13` | `lifecycle_refused` | `true` | `false` | A typed server refusal established that this changing request was not accepted (`acceptance: "not_accepted"`). Read current state before choosing another change. |
 | `14` | `lifecycle_failed` | `false` | `true` | An accepted or attempted request ended and failed. Read lifecycle state before acting again. |
 | `15` | `lifecycle_continuing` | `false` | `true` | An accepted change may still be continuing, including when the server stopped waiting at the application startup or shutdown bound (`server_stopped_waiting`). Read lifecycle state; do not resend. |
-| `16` | `lifecycle_outcome_unknown` | `false` | `true` | The caller cannot establish whether the changing request was accepted or what its final outcome is. A server reply or typed error may still have arrived (for example, a revision-dependent SDK refusal whose revision changed, a withdrawal diagnostic, or conflicting evidence); delivery itself is also uncertain when no trustworthy reply arrived (such as a bare gRPC status or dropped connection after hand-off). In Server `0.13.0` and later (both targets), caller cancellation after hand-off ending with a bare gRPC status reports `failure.diagnostic_code` as `transport-cancelled` while `transport.status` and `data.grpc_requests` keep the observed gRPC status; a typed reply, an OK response, a malformed error trailer, or a blocked resend that arrived first keeps its own report. Read lifecycle state, inspect the station after an uncertain Close, and never resend the change to discover its result. |
+| `16` | `lifecycle_outcome_unknown` | `false` | `true` | The caller cannot establish whether the changing request was accepted or what its final outcome is. A server reply or typed error may still have arrived (for example, a revision-dependent SDK refusal whose revision changed, a withdrawal diagnostic, or conflicting evidence); delivery itself is also uncertain when no trustworthy reply arrived (such as a bare gRPC status or dropped connection after hand-off). In Server `0.13.0` and later (both targets), caller cancellation after hand-off ending with a bare gRPC status reports `failure.diagnostic_code` as `transport-cancelled` while `transport.status` and `data.grpc_requests` keep the observed gRPC status. An OK response or typed reply keeps its own outcome. A malformed trailer reports `lifecycle-evidence-conflict`. For a bare status, a blocked resend takes precedence and reports `request-resend-blocked`. Read lifecycle state, inspect the station after an uncertain Close, and never resend the change to discover its result. |
 
 On MCP, `exit_code` is not present, and `isError: false` with
 `mcp.do_not_retry: true` is identical for `lifecycle_failed`,
@@ -534,13 +534,15 @@ Existing outcomes keep their meanings—use these next steps when you see them:
   MCP, `mcp.argument_error` names the rule broken); nothing was sent.
 - `rejected_locally` (CLI exit `3`): check `failure.diagnostic_code`. Caller
   cancellation during discovery (`GetServerInfo` or `ListCapabilities`) returns
-  exit `3` (`client-cancelled-before-send`). In Server `0.13.0` and later (both
+  CLI exit `3` (`client-cancelled-before-send`). In Server `0.13.0` and later (both
   targets), caller cancellation during a lifecycle state read
   (`GetSpatialAnalyzerSdkState` or `GetSpatialAnalyzerState`, including
   `lifecycle status` / `briosa_lifecycle_status`) before any changing request is
-  sent also returns exit `3` (`client-cancelled-before-send`), while
+  sent also returns CLI exit `3` (`client-cancelled-before-send`), while
   `transport.status` and `data.grpc_requests` keep the gRPC status the client
   observed (Launch and Close perform no prerequisite state read before sending).
+  If an MCP host cancels either tool call, it receives no tool response, and the
+  MCP server writes the outcome and diagnostic code to standard error.
   For `lifecycle-state-not-understood`, retain the diagnostic and
   obtain a clean `lifecycle status` read before considering any change.
 - `server_unreachable` (CLI exit `4`): restore server reachability and repeat a
@@ -633,13 +635,14 @@ long or interactive MP call already in flight can outlast the 55-second default
 deadline.
 
 In Server `0.13.0` and later (both targets), `Briosa.Cli.exe mcp` builds all 25
-generated protocol descriptors on one thread before opening standard input and
-output so concurrent first requests cannot hit a static cache race in
-`Google.Protobuf` `3.36.2` (one-shot CLI commands still build descriptors on
-demand). That adds about 0.9 seconds to `mcp` start-up and moves work from the
-first catalog tool call to start-up: in unsigned before-and-after measurements
-on SA `2026.1.0529.7` (15 alternating fresh-process runs on one Windows
-machine), the median time to the `initialize` response rose from **223 ms to
+generated protocol descriptors on one thread before opening standard input or
+serving any MCP request so concurrent first requests cannot hit a static cache
+race in `Google.Protobuf` `3.36.2` (one-shot CLI commands still build
+descriptors on demand). That adds about 0.9 seconds to `mcp` start-up and moves
+work from the first catalog tool call to start-up: in unsigned before-and-after
+measurements on SA `2026.1.0529.7` (15 fresh-process runs per build,
+alternating between the two builds, on one Windows machine), the median time to
+the `initialize` response rose from **223 ms to
 1,140 ms**; in separate signed `0.13.0` package acceptance checks on the same
 machine (5 alternating fresh-process samples per target, measured with
 different boundaries and not subtracted from the unsigned run), absolute
@@ -660,9 +663,11 @@ on the CLI or when an AI host's timeout sends `notifications/cancelled`):
     `lifecycle status` / `briosa_lifecycle_status`; Launch and Close perform no
     prerequisite state read before sending) returns `rejected_locally`
     (CLI exit `3`) with `failure.source: "cli"` and
-    `failure.diagnostic_code: "client-cancelled-before-send"`, while
-    `transport.status` and `data.grpc_requests` keep the gRPC status the client
-    observed. On MCP, a cancelled tool call receives no tool response, and
+    `failure.diagnostic_code: "client-cancelled-before-send"`. If cancellation
+    interrupts a discovery or lifecycle state RPC, `transport.status` and the
+    corresponding entry in `data.grpc_requests` record its observed gRPC status.
+    If no RPC started, `transport` is null and `data.grpc_requests` is empty. On
+    MCP, a cancelled tool call receives no tool response, and
     standard error logs the outcome (for example
     `briosa_lifecycle_status: rejected_locally (client-cancelled-before-send)`).
   - In **Server `0.12.0`** (SA `2026.1.0529.7`), a local pre-send cancellation
@@ -683,17 +688,17 @@ on the CLI or when an AI host's timeout sends `notifications/cancelled`):
     (CLI exit `16`) with `failure.diagnostic_code: "transport-cancelled"`, while
     `transport.status` and `data.grpc_requests` keep the gRPC status the client
     actually observed—which can be `INTERNAL` or `UNAVAILABLE` when the
-    cancellation lands as the response begins to arrive. A typed reply, an OK
-    response, a malformed error trailer (`lifecycle-evidence-conflict`), or a
-    blocked resend (`request-resend-blocked`) that arrived first keeps its own
-    report. On MCP, the host receives no tool response, and standard error logs
-    the outcome, for example
+    cancellation lands as the response begins to arrive. An OK response or typed
+    reply keeps its own outcome. A malformed trailer reports
+    `lifecycle-evidence-conflict`. For a bare status, a blocked resend takes
+    precedence and reports `request-resend-blocked`. On MCP, the host receives
+    no tool response, and standard error logs the outcome, for example
     `briosa_start_spatial_analyzer_sdk: lifecycle_outcome_unknown (transport-cancelled)`.
-  - In **Server `0.12.0`** (SA `2026.1.0529.7`), a bare gRPC status after
-    cancellation still reported `lifecycle_outcome_unknown` (CLI exit `16`),
-    but `failure.diagnostic_code` was derived directly from the gRPC status the
-    client observed (such as `transport-internal` or `transport-unavailable`
-    instead of `transport-cancelled`).
+  - With CLI 0.12.0 on SA 2026.1.0529.7, a cancelled change ending with a bare
+    gRPC status also produced `lifecycle_outcome_unknown` (CLI exit `16`). A
+    blocked resend produced `request-resend-blocked`. Otherwise the diagnostic
+    followed the observed gRPC status, for example `transport-internal` or
+    `transport-unavailable`.
 - **Session invalidation:** abandoning an in-flight request after Briosa began
   sending it invalidates the MCP session's verified connection. In observed
   ASP.NET Core 10.0.15 behavior (not a vendor guarantee), aborting an HTTP/2
