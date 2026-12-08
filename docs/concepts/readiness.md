@@ -32,7 +32,7 @@ only after all of these are true, in order:
    target by runtime reading or, if the returned text is unrecognized, by
    matching saved evidence.
 
-The Server 0.12.0 probe runs the worker-internal MP step `Make a System String`
+The Server 0.12.0 and later probe runs the worker-internal MP step `Make a System String`
 with `SA Version` (and no format string) through the normal serialized SDK path.
 It confirms MP code `2` and expected output shape, parses the canonical
 four-part version, and discards the raw probe text inside the worker without

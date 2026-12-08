@@ -130,4 +130,4 @@ Collector failure does not change command results.
 
 For complete configuration keys, event IDs, metric names, limits, and measured
 performance evidence, see the
-[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/server-observability.md).
+[server observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/server-observability.md).

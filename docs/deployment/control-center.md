@@ -13,7 +13,7 @@ high-contrast settings taking priority.
 Control Center is included in [Briosa 0.5.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.5.1)
 and later Windows server packages. Briosa Installer **0.2.0** and later provide
 the **Open Control Center** action. Get both through [Install Briosa](/install).
-Earlier server packages omit the companion. Server **0.12.0** includes Control Center for both **2024.1.0508.5** and **2026.1.0529.7** and works with published clients **0.5.0** and **0.5.1** (and JavaScript/TypeScript **0.5.2**); Client **0.4.0** keeps using Server **0.9.x**. Select the installed distribution matching your application. Control Center shares the server release version: use the Control Center from the same package as the server. Control Center 0.10.0 cannot read status from Server 0.10.1 or later (including Server 0.12.0) and shows **Status unavailable**.
+Earlier server packages omit the companion. Server **0.13.0** includes Control Center for both **2024.1.0508.5** and **2026.1.0529.7** and works with published clients **0.5.0** and **0.5.1** (and JavaScript/TypeScript **0.5.2**); Client **0.4.0** keeps using Server **0.9.x**. Select the installed distribution matching your application. Control Center shares the server release version: use the Control Center from the same package as the server. Control Center 0.10.0 cannot read status from Server 0.10.1 or later (including Server 0.13.0) and shows **Status unavailable**.
 :::
 
 ## Open Control Center
@@ -80,7 +80,7 @@ matching installation. Reading the connected version from `SA Version` remains
 **Provisional** on both targets until the vendor confirms the text format and
 its meaning.
 
-In Control Center 0.12.0, **Connection setup** holds two independent optional
+In Control Center 0.12.0 and later, **Connection setup** holds two independent optional
 fallbacks (collapsed by default):
 
 - Use the **activated SDK** fallback only if Briosa cannot read the activated
@@ -109,7 +109,7 @@ fallback values again after installing a new server version; they do not edit
 the installed package or another launcher's server. A server started by a client
 library or by hand reads fallback or earlier-server evidence from its own
 configuration (see the
-[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 Empty field pairs preserve existing server/environment configuration. Recheck
 saved evidence after changing SDK registration or the SA application.
 References are excluded from worker environments, logs, and support exports.
@@ -122,12 +122,12 @@ References are excluded from worker environments, logs, and support exports.
   Control Center never changes registration automatically. Start a new SDK
   generation afterward. Reconnect cannot change the activated executable or
   supply missing evidence.
-- **Connected SA mismatch verified at run time (Server 0.12.0):** Runtime
+- **Connected SA mismatch verified at run time (Server 0.12.0 and later):** Runtime
   evidence cannot be overridden by a saved value. Stop the SDK, make sure the
   matching SpatialAnalyzer release is the first eligible instance to open so it
   owns SDK communication, then start the SDK and connect again. The server can
   stay running.
-- **Connected SA identity unavailable while connected (Server 0.12.0):** Check
+- **Connected SA identity unavailable while connected (Server 0.12.0 and later):** Check
   the server log for `ConnectedSaVersionUnrecognized` (event `1204`) for the
   current SDK generation. That event confirms the probe succeeded with MP code
   `2` but Briosa could not recognize the version text. If you see it,
@@ -197,12 +197,12 @@ companion. Installation and updates remain separate from startup. Close Control
 Center and stop its server before repairing or removing an in-use package.
 
 Fake-worker and Windows user interface (UI) and package tests cover the desktop flow. A
-[2026-09-15 local licensed check](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/testing/evidence/control-center-local-2026-09-15.md)
+[2026-09-15 local licensed check](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/testing/evidence/control-center-local-2026-09-15.md)
 verified connection and read-only commands against SA `2026.1.0529.7`, and local
 licensed checks of unsigned packages on
-[2026-12-01 (SA `2026.1.0529.7`)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/testing/evidence/connected-sa-version-packaged-match-2026-12-01.md)
+[2026-12-01 (SA `2026.1.0529.7`)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/testing/evidence/connected-sa-version-packaged-match-2026-12-01.md)
 and
-[2026-12-02 (SA `2024.1.0508.5`)](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2024.1.0508.5/docs/testing/evidence/connected-sa-version-packaged-match-2026-12-02.md)
+[2026-12-02 (SA `2024.1.0508.5`)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/testing/evidence/connected-sa-version-packaged-match-2026-12-02.md)
 verified both the activated SDK and connected SA versions at run time and
 reached **Ready for commands** with both **Connection setup** groups empty. The
 readiness probe stays **Provisional** on both targets until the vendor confirms

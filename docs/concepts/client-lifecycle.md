@@ -17,14 +17,14 @@ This separation lets you keep the control plane available without starting SA,
 restart a failed SDK without restarting Briosa, and leave SpatialAnalyzer open
 when your client exits.
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.12.0]
+:::note[Clients 0.5.1 and 0.5.2 with Server 0.13.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
 Install the package matching your exact SA release: .NET or Python 0.5.1, or
 JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.12.0 for that target, Client 0.4.0 works with Server 0.9.x, and
+0.10.0 through 0.13.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
-0.12.0 for new installations. Before launch, client 0.5.x checks that
+0.13.0 for new installations. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
@@ -129,7 +129,7 @@ ambiguous or unconfirmed external SpatialAnalyzer.
 ## Connection and Readiness Are Separate Claims
 
 `ConnectEx` success proves only that the SDK attached to a SpatialAnalyzer
-application. On Server 0.12.0 (both targets), Connect rejects a known
+application. On Server 0.12.0 and later (both targets), Connect rejects a known
 activated-SDK mismatch before attachment. If `ConnectEx` succeeds, Briosa runs
 the connected-SA probe only after establishing an exact activated-SDK match.
 Otherwise the SDK can remain attached with MP work unavailable. The bounded
@@ -169,7 +169,7 @@ connection or readiness needs to be re-established. Reconnect calls
 
 Reconnect cannot change the activated SDK or supply missing identity evidence.
 Server 0.9.1 and later reject it while the generation is still connected but not ready
-for commands. On Server 0.12.0 (both targets), the readiness probe reads the
+for commands. On Server 0.12.0 and later (both targets), the readiness probe reads the
 connected SpatialAnalyzer version automatically on a matching station, so a
 connected generation is held back only when the probe recognizes a different
 SpatialAnalyzer release, returns unrecognized text with no matching saved

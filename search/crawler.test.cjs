@@ -159,7 +159,7 @@ test('the command index preserves one disposition per command and exact target',
       assert.ok(row.attr('hidden') !== undefined, href);
     }
   }
-  // Servers 0.10.0 through 0.12.0 register 987 SA 2024 operations; Server 0.10.0 retired nine.
+  // Servers 0.10.0 through 0.13.0 register 987 SA 2024 operations; Server 0.10.0 retired nine.
   assert.equal(statuses2024.current, 987);
   assert.equal(statuses2024.excluded, 179);
   assert.equal(statuses2024.uncommitted, 42);
