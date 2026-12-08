@@ -367,9 +367,10 @@ test('method pages render their contract as an operation panel with highlighted,
   // Copy and expand controls need JavaScript and are added after hydration, so
   // the served page and its search records carry no button text.
   assert.equal($('.api-contract button').length, 0);
-  // The current reference documents Server 0.12.0 directly.
-  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.12.0']);
-  assert.equal($('.api-same-contract').length, 0);
+  // The current reference names Server 0.13.0, which serves the 0.12.0 contract unchanged.
+  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.12.0', 'Same Contract 0.13.0']);
+  assert.equal($('.api-same-contract').text(), 'Server 0.13.0 serves this same contract; Release Status lists its changes.');
+  assert.equal($('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
   assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.12\.0\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
   // The earlier Server 0.10.2 reference keeps its historical Same Contract note for Server 0.11.0.
   const previous = read('/api/grpc/sa-2026.1.0529.7/0.10.2/file-operations');

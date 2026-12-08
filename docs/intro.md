@@ -139,20 +139,20 @@ the form each application expects. Briosa owns the SDK sequence, checks the MP
 result, retrieves the output, and translates failures into the selected
 client's documented error model.
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.12.0]
+:::note[Clients 0.5.1 and 0.5.2 with Server 0.13.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
 Install the package matching your exact SA release: .NET or Python 0.5.1, or
 JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.12.0 for that target, Client 0.4.0 works with Server 0.9.x, and
+0.10.0 through 0.13.0 for that target, Client 0.4.0 works with Server 0.9.x, and
 direct gRPC from the published protocol artifact is also supported. Use Server
-0.12.0 for new installations: it reads the connected SpatialAnalyzer version
-automatically on both targets, and its SA `2026.1.0529.7` package includes
-`Briosa.Cli.exe`—a Command-Line Interface (CLI) and local Model Context
-Protocol (MCP) server—for read-only session inspection and opt-in lifecycle
-controls (core paths checked on one licensed SA `2026.1.0529.7` station;
-remaining commands and failure cases covered by portable tests). Before launch,
-client 0.5.x checks
+0.13.0 for new installations: it reads the connected SpatialAnalyzer version
+automatically on both targets and ships `Briosa.Cli.exe`—a Command-Line
+Interface (CLI) and local Model Context Protocol (MCP) server—for read-only
+session inspection and opt-in lifecycle controls in both target packages (first
+shipped for SA `2024.1.0508.5` in 0.13.0 and validated against fakes only; core
+SA `2026.1.0529.7` paths checked on one licensed station against signed Server
+0.12.0; no licensed check on signed Server 0.13.0). Before launch, client 0.5.x checks
 that the installation matches the exact SA target and declares support for this
 client, and rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
@@ -220,7 +220,7 @@ commands Briosa currently supports. It shows which commands are Current, Next,
 Undecided, Uncommitted, Excluded, or unavailable through the SDK, along with
 the rationale and recommended alternatives where applicable.
 
-Briosa Server 0.12.0 provides independent distributions for SpatialAnalyzer
+Briosa Server 0.13.0 provides independent distributions for SpatialAnalyzer
 `2024.1.0508.5` and `2026.1.0529.7`. See the
 [gRPC API reference](/api/grpc) and [MP Command Catalog](/mp-command-catalog)
 for released operations, runtime admission rules, and validation qualifications.

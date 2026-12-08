@@ -32,8 +32,9 @@ SpatialAnalyzer product:
   [Briosa Server 0.12.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.12.0)
   (`Briosa.Cli.exe` reports version `0.12.0`) and continue in
   [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0)
-  (which updates caller-cancellation reporting and declares long-path awareness
-  on packaged executables).
+  (which updates caller-cancellation reporting, builds protocol descriptors at
+  `Briosa.Cli.exe mcp` start-up, and declares long-path awareness on its five
+  Briosa executables—Microsoft's bundled `createdump.exe` does not declare it).
 - **SpatialAnalyzer `2024.1.0508.5`:** `Briosa.Cli.exe`, its MCP server, and
   the lifecycle commands and MCP tools first ship in
   [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0).
@@ -539,7 +540,8 @@ Existing outcomes keep their meanings—use these next steps when you see them:
   `lifecycle status` / `briosa_lifecycle_status`) before any changing request is
   sent also returns exit `3` (`client-cancelled-before-send`), while
   `transport.status` and `data.grpc_requests` keep the gRPC status the client
-  observed. For `lifecycle-state-not-understood`, retain the diagnostic and
+  observed (Launch and Close perform no prerequisite state read before sending).
+  For `lifecycle-state-not-understood`, retain the diagnostic and
   obtain a clean `lifecycle status` read before considering any change.
 - `server_unreachable` (CLI exit `4`): restore server reachability and repeat a
   **read** (`lifecycle status` / `briosa_lifecycle_status`) first. A failed
@@ -630,6 +632,21 @@ post-request refresh; local startup and session queueing add time. On Stop, a
 long or interactive MP call already in flight can outlast the 55-second default
 deadline.
 
+In Server `0.13.0` and later (both targets), `Briosa.Cli.exe mcp` builds all 25
+generated protocol descriptors on one thread before opening standard input and
+output so concurrent first requests cannot hit a static cache race in
+`Google.Protobuf` `3.36.2` (one-shot CLI commands still build descriptors on
+demand). That adds about 0.9 seconds to `mcp` start-up and moves work from the
+first catalog tool call to start-up: in unsigned before-and-after measurements
+on SA `2026.1.0529.7` (15 alternating fresh-process runs on one Windows
+machine), the median time to the `initialize` response rose from **223 ms to
+1,140 ms**; in separate signed `0.13.0` package acceptance checks on the same
+machine (5 alternating fresh-process samples per target, measured with
+different boundaries and not subtracted from the unsigned run), absolute
+medians were **1,138 ms** on SA `2026.1.0529.7` and **1,106 ms** on SA
+`2024.1.0508.5`. Review custom MCP hosts that enforce a short start-up or
+`initialize` timeout around 1 to 2 seconds.
+
 ### What a Cancelled Call Leaves Behind
 
 If a caller or AI host cancels a command or tool call (for example with `Ctrl+C`
@@ -640,7 +657,8 @@ on the CLI or when an AI host's timeout sends `notifications/cancelled`):
   - In **Server `0.13.0` and later** (both SA `2026.1.0529.7` and SA
     `2024.1.0508.5`), a local pre-send cancellation check, caller-cancelled
     discovery, or a caller-cancelled lifecycle state read (including
-    `lifecycle status` / `briosa_lifecycle_status`) returns `rejected_locally`
+    `lifecycle status` / `briosa_lifecycle_status`; Launch and Close perform no
+    prerequisite state read before sending) returns `rejected_locally`
     (CLI exit `3`) with `failure.source: "cli"` and
     `failure.diagnostic_code: "client-cancelled-before-send"`, while
     `transport.status` and `data.grpc_requests` keep the gRPC status the client
@@ -903,10 +921,11 @@ SpatialAnalyzer `2026.1.0529.7` and SpatialAnalyzer `2024.1.0508.5` are
 separate products; validation results from one release do not carry over to the
 other.
 
-- **SpatialAnalyzer `2026.1.0529.7`:** On December 4, 2026, two runs against the
-  signed Server `0.12.0` Windows package for SpatialAnalyzer `2026.1.0529.7`
-  passed on one licensed station (see the
-  [December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/main/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):
+- **SpatialAnalyzer `2026.1.0529.7`:** No licensed check has been run against
+  the signed Server `0.13.0` package for SpatialAnalyzer `2026.1.0529.7`. On
+  December 4, 2026, two runs against the signed Server `0.12.0` Windows package
+  for SpatialAnalyzer `2026.1.0529.7` passed on one licensed station (see the
+  [December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):
   Run A exercised `lifecycle status`, Start, Connect, one read-only MP query,
   and Stop against an already-open SpatialAnalyzer through the CLI and through
   MCP, and Run B exercised `lifecycle status`, Launch (minimized), Start,

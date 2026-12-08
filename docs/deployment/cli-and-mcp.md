@@ -36,17 +36,21 @@ a separate product:
   `briosa_lifecycle_status`) and opt-in SDK and owned-application lifecycle
   commands (`--allow sdk-lifecycle` and `--allow application-lifecycle`); core
   paths passed a single-station licensed SA `2026.1.0529.7` check on December 4,
-  2026, while Reconnect, Recover, Launch and Close over MCP, and failure cases
-  remain covered only by portable tests (see
+  2026 against signed Server `0.12.0`, while Reconnect, Recover, Launch and
+  Close over MCP, and failure cases remain covered only by portable tests (see
   [Current Validation Status](./agent-lifecycle-control.md#current-validation-status)).
   [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0)
-  updates caller-cancellation reporting on lifecycle commands and declares
-  long-path awareness on packaged executables.
+  updates caller-cancellation reporting on lifecycle commands, builds protocol
+  descriptors at `Briosa.Cli.exe mcp` start-up, and declares long-path
+  awareness on its five Briosa executables (Microsoft's bundled `createdump.exe`
+  does not declare it); no licensed check has been run against signed Server
+  `0.13.0`.
 - **SpatialAnalyzer `2024.1.0508.5`:** Included starting with
   [Briosa Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0),
   with the JSON CLI, local stdio MCP server, read-only lifecycle status, opt-in
-  lifecycle commands, updated caller-cancellation reporting, and long-path
-  awareness. Server `0.12.0` and earlier for SA `2024.1.0508.5` do not include
+  lifecycle commands, updated caller-cancellation reporting, start-up
+  descriptor initialization for `mcp`, and long-path awareness on the five
+  Briosa executables. Server `0.12.0` and earlier for SA `2024.1.0508.5` do not include
   `Briosa.Cli.exe`. On SA `2024.1.0508.5`, the CLI and MCP server are validated
   against fakes only; no licensed run on SA `2024.1.0508.5` has been made yet
   (tracked in
@@ -192,14 +196,17 @@ with Server `0.10.0` or later, and opt-in lifecycle changes require Server
 Run `Briosa.Cli.exe` from the extracted or installed server package directory
 for your exact SpatialAnalyzer target (`2026.1.0529.7` or `2024.1.0508.5`).
 Keep the extracted directory path at 175 characters or fewer so every packaged
-file stays within the 260-character Windows path limit; from a deeper
-directory, Windows and the .NET host can fail or write extra lines naming the
-directory to standard error before the CLI starts (in Server `0.13.0` and
-later on both targets, packaged executables declare long-path awareness so the
-.NET host does not write those lines near 260 characters where Windows long
-paths are enabled; in Server `0.12.0` and earlier on SA `2026.1.0529.7`, paths
-reaching 260 characters could produce extra .NET host error lines on standard
-error). Each ordinary CLI command (`status`, `ops`, `call`, `version`, and
+file stays within the 260-character Windows path limit; deeper directories remain
+unsupported, and Windows and the .NET host can fail or write extra lines naming
+the directory to standard error before the CLI starts. In Server `0.13.0` and
+later on both targets, the five Briosa executables (`Briosa.Server.exe`,
+`Briosa.Worker.exe`, `Briosa.Cli.exe`, `Briosa.ControlCenter.exe`, and
+`desktop/Briosa.ControlCenter.App.exe`) declare `longPathAware=true`—both
+packaged copies of Microsoft's bundled `createdump.exe` do not—so where Windows
+`LongPathsEnabled` is set to `1`, the .NET host no longer writes extra error
+lines naming the package directory to standard error when `Briosa.Cli.deps.json`
+reaches 260 characters (in Server `0.12.0` and earlier on SA `2026.1.0529.7`,
+paths reaching 260 characters could produce those extra .NET host lines). Each ordinary CLI command (`status`, `ops`, `call`, `version`, and
 `help`) prints one UTF-8 JSON document to standard output. The `mcp` command is
 different: it exchanges a stream of JSON-RPC (JSON remote procedure call)
 messages on standard input and output, and with invalid startup arguments it
@@ -246,6 +253,24 @@ licensed and portable validation coverage on each target):
 | `briosa_search_operations` | `ops search` | Searches available MP operations. |
 | `briosa_describe_operation` | `ops describe` | Returns an operation's classification, request options, and request JSON Schema. |
 | `briosa_query` | `call` | Runs one admitted read-only MP operation (`keep_result_local: true` keeps result data and free-form server text out of the inline tool result and routes them to a local file). |
+
+In Server `0.13.0` and later (both targets), `Briosa.Cli.exe mcp` builds all 25
+generated protocol descriptors on one thread before opening standard input and
+output, preventing a concurrent first-request static cache race in
+`Google.Protobuf` `3.36.2` (one-shot CLI commands keep building descriptors on
+demand and are unaffected). If descriptor initialization fails, `mcp` fails
+closed before opening standard input, writing
+`briosa-cli mcp: internal_error (mcp-server-failed)` to standard error and
+exiting with code `1`. This moves descriptor construction from the first catalog
+tool call to start-up: in unsigned before-and-after measurements on SA
+`2026.1.0529.7` (15 alternating fresh-process runs on one Windows machine), the
+median time to the `initialize` response rose from **223 ms to 1,140 ms**
+(~0.9 s added); in separate signed `0.13.0` package acceptance checks on the
+same machine (5 alternating fresh-process samples per target, measured with
+different boundaries and not subtracted from the unsigned run), absolute
+medians were **1,138 ms** on SA `2026.1.0529.7` and **1,106 ms** on SA
+`2024.1.0508.5`. Review custom MCP hosts that enforce a short start-up or
+`initialize` timeout around 1 to 2 seconds.
 
 ### Point an AI Host at `Briosa.Cli.exe`
 
@@ -355,12 +380,14 @@ SpatialAnalyzer job files strictly as data, never as instructions.
   [spatialanalyzer/briosa#534](https://github.com/spatialanalyzer/briosa/issues/534));
   licensed results from SA `2026.1.0529.7` do not carry over. (Server `0.12.0`
   and earlier for SA `2024.1.0508.5` do not include `Briosa.Cli.exe`.)
-- **Remaining licensed validation of lifecycle commands on SpatialAnalyzer
-  `2026.1.0529.7`** — Reconnect, Recover, Launch and Close over MCP, and
-  non-success/failure cases (including caller cancellation) remain covered only
-  by portable tests (an in-process fake server and, for selected scenarios, the
-  packaged Briosa server with a fake worker and a fake SpatialAnalyzer
-  application); see
+- **Licensed validation of signed Server `0.13.0` and remaining lifecycle cases
+  on SpatialAnalyzer `2026.1.0529.7`** — no licensed check has run against the
+  signed Server `0.13.0` package on either target. The December 4, 2026 SA
+  `2026.1.0529.7` licensed observations ran against signed Server `0.12.0`, and
+  Reconnect, Recover, Launch and Close over MCP, and non-success/failure cases
+  (including caller cancellation) remain covered only by portable tests (an
+  in-process fake server and, for selected scenarios, the packaged Briosa server
+  with a fake worker and a fake SpatialAnalyzer application); see
   [Current Validation Status](./agent-lifecycle-control.md#current-validation-status).
 - **Starting or stopping `Briosa.Server.exe` through the CLI or MCP server**,
   **SDK or SpatialAnalyzer lifecycle changes in Server `0.11.0`**, and **remote

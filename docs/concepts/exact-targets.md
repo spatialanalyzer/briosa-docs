@@ -119,7 +119,7 @@ is unavailable (for example, unrecognized version text). On **Servers 0.10.x and
 0.11.0**, the server reads only the activated SDK at run time, and an operator
 must confirm the connected SpatialAnalyzer version before MP commands can run
 (see the
-[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 
 When the activated SA SDK version or the connected SpatialAnalyzer version is
 missing or does not match the server's exact target:
@@ -146,7 +146,7 @@ the release-specific implementation behind the client library.
 
 ## Released Targets
 
-Server 0.12.0 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7` (clients 0.5.0, 0.5.1, and JavaScript/TypeScript 0.5.2 work with Servers 0.10.0 through 0.12.0; client 0.4.0 keeps using Server 0.9.x). Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
+Server 0.13.0 and the current clients (.NET and Python 0.5.1, JavaScript/TypeScript 0.5.2) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7` (clients 0.5.0, 0.5.1, and JavaScript/TypeScript 0.5.2 work with Servers 0.10.0 through 0.13.0; client 0.4.0 keeps using Server 0.9.x). Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
 [version-specific MP Command Catalog](/mp-command-catalog/2026.1.0529.7/overview)
 shows the commands identified for that release and which ones Briosa currently
 supports.
@@ -154,4 +154,4 @@ supports.
 For the underlying readiness checks, see
 [Readiness is more than connection](./readiness). The authoritative target
 implementation lives in the
-[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets).
+[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.13.0/targets).

@@ -9,7 +9,8 @@
  * - SA 2024 dispositions: mp-command-catalog/2024.1.0508.5/overview.md
  *   (1,283 captured commands, 987 Current) and mp-command-catalog/overview.md.
  * - gRPC services: the gRPC 0.12.0 reference for SA 2026.1.0529.7
- *   (grpc_versioned_docs/version-0.12.0): 20 MP
+ *   (grpc_versioned_docs/version-0.12.0; Server 0.13.0 serves the same
+ *   contract): 20 MP
  *   operation services plus DiscoveryService, SpatialAnalyzerLifecycle, and
  *   SpatialAnalyzerSdkLifecycle.
  * - MP root groups: mp-command-catalog/2026.1.0529.7/group-hierarchy.md, the
@@ -17,7 +18,7 @@
  */
 
 export const versions = {
-  server: '0.12.0',
+  server: '0.13.0',
   // .NET and Python publish 0.5.1. JavaScript/TypeScript publishes 0.5.2, which
   // has the same API as its 0.5.1 and is the recommended JavaScript client.
   dotnet: '0.5.1',
