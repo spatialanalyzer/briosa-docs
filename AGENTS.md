@@ -83,3 +83,7 @@ repository settings.
 Start from an issue and use a short-lived branch named
 `<issue-number>-<short-description>`. Keep the change scoped to that issue.
 Use `Closes #<issue-number>` only when every acceptance criterion is met.
+
+See Briosa's [canonical software verification strategy](https://github.com/spatialanalyzer/briosa/blob/main/docs/architecture/verification-strategy.md).
+Documentation-only PRs merge on portable CI (`npm ci` and `npm run check`)
+without licensed SpatialAnalyzer runs or heavy verification-agent audits.
