@@ -484,7 +484,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-from-survey-target-center)</p>
 
-Requires a source Cloud, reference seed Point, result Point, and search diameter. `Survey Target Type` supports `Triangle` and `Circle`, defaults to `Triangle`, and the diameter defaults to `0.0`.
+Supply the source Cloud, reference seed Point and result Point.
+`Survey Target Type` accepts `Triangle` or `Circle` and defaults to
+`Triangle`. The search diameter defaults to `0.0`.
 
 ## Set Point Position in Working Coordinates
 
@@ -764,7 +766,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-from-cloud-point---runtime-select)</p>
 
-Prompt defaults to `Select cloud point`, point construction defaults to `false`, and the constructed Point Name uses the MP empty identity when omitted. The selected cloud-point coordinates are returned.
+Supply the constructed Point Name even when `Construct Point?` is `false`. The
+prompt defaults to `Select cloud point` and point construction defaults to
+`false`. The selected cloud-point coordinates are returned.
 
 ## Construct a Point at Circle Center
 
@@ -1382,7 +1386,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/get-gradient-at-projected-point-on-surface-edge)</p>
 
-Requires a Point, B-Spline edge, and Surface. Edge-offset direction defaults to zero, distance to `0.01`, and output-vector creation to `false`; the same four gradient vectors are returned.
+Supply a Point, B-Spline edge, Surface and edge-offset direction vector. The
+edge-offset distance defaults to `0.01` and output-vector creation defaults to
+`false`. The command returns four gradient vectors.
 
 ## Construct Points By Projecting Points On Mesh Along Direction
 
@@ -1703,7 +1709,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-from-surfaces-on-uv-grid)</p>
 
-Requires a Surface list. Defaults are group base name `UV Points`, combined group, five U grids, five V grids, and `Include Edges`.
+Supply a Surface list and an edge point mode. Select `Include Edges`
+explicitly to match the MP editor. By default the command uses the group base
+name `UV Points`, one combined group and five grids in each direction.
 
 ## Construct Point at Object Origin
 
@@ -1786,7 +1794,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-shifted-in-working-frame)</p>
 
-Requires original Points and a result Point Group. Shift Vector defaults to zero.
+Supply the original Points, the result Point Group and the Shift Vector. To
+request zero shift, supply a zero vector.
 
 ## Construct Points Cylindrically Shifted
 
@@ -1910,7 +1919,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-subset-with-greatest-spacing)</p>
 
-Requires Points to subsample. Subset size defaults to `10`; omitted result group uses `Spaced Points`.
+Supply the Points to subsample and the destination Point Group. To use the
+editor's suggested name, specify `Spaced Points`. Subset size defaults to
+`10`.
 
 ## Construct Points Layout on Grid
 

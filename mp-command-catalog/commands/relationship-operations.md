@@ -13,6 +13,13 @@ The MP Editor group paths and canonical command identities are preserved.
 Current entries are included in Briosa Server 0.13.0; runtime policy and readiness
 still apply. Documentation-only identities retain their SDK limitations.
 
+On both SA targets, Briosa Server 0.13.0 sends the literal word `Empty` when a
+caller omits the map name in the Points to Objects Map commands or the criteria
+in Get or Set Geom Relationship Criteria. On SA 2026.1.0529.7 the same applies
+to the measurement mode for Set Geom Relationship Auto Measure Nominal Feature
+and the Surface Face list for Make Cloud to Swatch Relationship. To send an
+empty string on that server version, supply `""` explicitly.
+
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
 
 <div className="catalog-context-grid">
@@ -3762,7 +3769,9 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### Briosa Disposition
 
-Selected because it exposes SpatialAnalyzer-owned state or behavior through a reviewed SDK-observed command.
+On SA 2026.1.0529.7, Briosa Server 0.13.0 sends `"Auto Vectors:"` when the
+prefix is omitted. To include the space observed in names created by SA,
+supply `"Auto Vectors: "` with one space after the colon.
 
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix)
@@ -5051,9 +5060,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Relationship between two SA Points. The tolerance defaults to every
-limit disabled at zero. The constraint defaults to the high and low X, Y, and Z
-limits enabled at zero, with both magnitude limits disabled.
+Creates a Relationship between two SA Points. Supply both vector tolerance and
+constraint settings. To use the initial limits shown in the MP editor, enter
+those settings explicitly.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-point-to-point-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-point-to-point-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-point-to-point-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-point-to-point-relationship)
 
@@ -5097,8 +5106,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Relationship between two SA Frames. The scalar orientation tolerance
-and vector position tolerance default to every limit disabled at zero.
+Creates a Relationship between two SA Frames. Both the scalar orientation
+tolerance and the vector position tolerance are required, even when every
+limit is disabled.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-frame-to-frame-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-frame-to-frame-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-frame-to-frame-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-frame-to-frame-relationship)
 
@@ -5196,10 +5206,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Accepts the Relationship identity, nominal and measured Point lists, optional
-Vector Group auto-update, and the exact vector tolerance and constraint
-options. Tolerance defaults to all limits disabled at zero. Constraint defaults
-to X, Y, and Z limits enabled at zero and magnitude limits disabled.
+Supply the Relationship identity, nominal and measured Point lists, vector
+tolerance and constraint settings. Vector Group auto-update defaults to
+`false`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-points-to-points-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-points-to-points-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-points-to-points-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-points-to-points-relationship)
 
@@ -5243,9 +5252,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Relationship from Point Groups to objects. Projection defaults to
-`Object To Probe Vectors` with all projection options disabled, and Vector
-Group auto-update defaults to `false`.
+Creates a Relationship from Point Groups to objects. Projection options are
+required. Vector Group auto-update defaults to `false`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-groups-to-objects-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-groups-to-objects-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-groups-to-objects-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-groups-to-objects-relationship)
 
@@ -5333,9 +5341,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Relationship from Point Clouds to objects. It uses the same exact
-projection and Vector Group auto-update defaults as the Points and Groups
-variants.
+Creates a Relationship from Point Clouds to objects. Projection options are
+required. Vector Group auto-update defaults to `false`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-point-clouds-to-objects-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-point-clouds-to-objects-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-point-clouds-to-objects-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-point-clouds-to-objects-relationship)
 
@@ -5380,8 +5387,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Relationship between two Point Groups. It preserves the same exact
-auto-update, tolerance, and constraint defaults as the Points-to-Points form.
+Creates a Relationship between two Point Groups. Supply both tolerance and
+constraint settings. Vector Group auto-update defaults to `false`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-group-to-group-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-group-to-group-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-group-to-group-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-group-to-group-relationship)
 
@@ -5432,11 +5439,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a nominal-to-measured Point Group Relationship. Closest-point matching
-defaults to enabled. The closest-point watch window, proximity view zooming,
-and threshold rejection default to disabled; the proximity threshold is
-`0.01`, the fit weight is `1`, and the tolerance and constraint defaults match
-the paired-Point Relationship.
+Creates a nominal-to-measured Point Group Relationship. Supply both tolerance
+and constraint settings. Closest-point matching defaults to enabled. The
+closest-point watch window, proximity view zooming and threshold rejection
+default to disabled. The proximity threshold defaults to `0.01` and the fit
+weight to `1`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-group-to-nominal-group-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-group-to-nominal-group-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-group-to-nominal-group-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-group-to-nominal-group-relationship)
 
@@ -5660,9 +5667,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Point using line/plane, cylinder/plane, cone/plane,
-three-plane, or perpendicular-midpoint geometry. The construction mode defaults
-to line/plane intersection. The third reference is optional except when the
-selected construction mode needs three geometries.
+three-plane or perpendicular-midpoint geometry. Briosa requires the
+construction mode and all three reference geometries for every mode.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-dynamic-point-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-dynamic-point-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-dynamic-point-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-dynamic-point-relationship)
 
@@ -5705,9 +5711,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Constructs a dynamic Line from the selected cone-axis, cylinder-axis,
-two-plane intersection, line-bisector, or Slot-centerline mode. The default is
-two-plane intersection.
+Supply a construction mode and two reference geometries to create a dynamic
+Line. Choose from cone axis, cylinder axis, two-plane intersection, line
+bisector or Slot centerline.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-dynamic-line-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-dynamic-line-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-dynamic-line-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-dynamic-line-relationship)
 
@@ -5752,9 +5758,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Plane using one of the eight exact construction modes.
-The default is bisecting two Planes and the offset defaults to `0`. One SA SDK
-choice literal misspells `Two` as `Twp`; Briosa uses a correctly named public
-enum value and maps it to the exact SDK literal internally.
+Supply the construction mode and both reference geometries. The offset
+defaults to `0`. One SDK choice spells `Two` as `Twp`. Briosa maps the
+correctly spelled public enum value to the SDK spelling.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-dynamic-plane-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-dynamic-plane-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-dynamic-plane-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-dynamic-plane-relationship)
 
@@ -5797,9 +5803,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Constructs a dynamic Circle using one of seven cylinder, cone, Plane, or Sphere
-intersection modes. The default holds the Plane normal for a cylinder/Plane
-intersection.
+Constructs a dynamic Circle. Supply both reference geometries and choose one
+of the seven cylinder, cone, Plane or Sphere intersection modes.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-dynamic-circle-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-dynamic-circle-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-dynamic-circle-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-dynamic-circle-relationship)
 
@@ -5842,8 +5847,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Constructs a dynamic Ellipse from either a cylinder/Plane or cone/Plane
-intersection. Cylinder/Plane is the default.
+Creates a dynamic Ellipse. Supply both reference geometries and choose either
+cylinder/Plane or cone/Plane intersection explicitly.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-dynamic-ellipse-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-dynamic-ellipse-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-dynamic-ellipse-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-dynamic-ellipse-relationship)
 
@@ -6231,10 +6236,11 @@ The 2024 signature has no `Enable Randomized Start` input. Retain the fit operat
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Fits the requested objects and instruments using Relationships in one
-Collection. The solver defaults to Gauss-Newton, all translational and
-rotational motion is allowed about the centroid, randomized start is disabled,
-and no fit dialog is shown. The result preserves the reference Transform,
-working and world Transforms with scale, and objective value.
+Collection. Supply nonempty object and instrument lists and specify the
+degrees of freedom under `Motion to allow`. By default the solver uses
+Gauss-Newton, randomized start is disabled and the fit dialog stays closed.
+The result preserves the reference Transform, working and world Transforms
+with scale, and objective value.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/do-relationship-fit) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/do-relationship-fit) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/do-relationship-fit) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/do-relationship-fit)
 
@@ -6277,9 +6283,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Moves named Collections by minimizing the supplied Relationships. It uses the
-same solver and motion defaults as Relationship fitting, keeps the fit dialog
-off, and uses the exact SA 2026.1 convergence-threshold default of `0`.
+Moves named Collections by minimizing the supplied Relationships. Supply the
+allowed motion explicitly. The solver defaults to Gauss-Newton, the fit dialog
+stays closed by default and the convergence threshold defaults to `0`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/move-collections-by-minimizing-relationships) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/move-collections-by-minimizing-relationships) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/move-collections-by-minimizing-relationships) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/move-collections-by-minimizing-relationships)
 
@@ -6668,8 +6674,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets the nominal and actual Point lists associated with a Points-to-Points
-Relationship. Each list is optional, `Ignore Empty Arguments?` defaults to
-`true`, and Briosa does not manage the pairing or subsequent SA state.
+Relationship. Supply both lists with at least one Point each.
+`Ignore Empty Arguments?` defaults to `true` and does not make either list
+optional.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-points-to-points-relationship-associated-data) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-points-to-points-relationship-associated-data) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-points-to-points-relationship-associated-data) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-points-to-points-relationship-associated-data)
 
@@ -6760,9 +6767,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This MP helper only constructs a proximity-settings value. It does not inspect
-or change SpatialAnalyzer state, so Briosa does not spend an RPC on it. The
-language clients expose an idiomatic `FilterProximitySettings` value with the
-same fields and defaults for use with the selected auto-filter operations.
+or change SpatialAnalyzer state, so Briosa does not spend an RPC on it. When
+constructing `FilterProximitySettings` in a language client, supply all 11
+fields. Use the MP editor values in the table as a guide when selecting
+settings.
 
 ## Auto Filter Clouds to Nominal Geometry 3D
 
@@ -6801,10 +6809,10 @@ The 2024 signature has no `Use Feature Specific Filter Settings?` input. Retain 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Filters supplied Point Clouds against target Relationships using the exact
-cloud-thinning and 3D proximity settings. Thinning defaults to every fifth
-Point, with a minimum of `100` and maximum of `20000`; feature-specific filter
-settings default to disabled.
+Filters Point Clouds against target Relationships. Supply the 3D proximity
+settings. Omitting cloud thinning settings selects no thinning, even though
+the MP editor suggests every fifth Point. Feature-specific filter settings
+default to disabled.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-3d) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-3d) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-3d) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-3d)
 
@@ -6846,10 +6854,10 @@ The 2024 signature has no `Use Feature Specific Filter Settings?` input. Retain 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Applies the 2D form of automatic Cloud filtering. It preserves the same exact
-thinning and proximity defaults, a separate geometry-extraction tolerance of
-`0.01`, and the SA 2026.1 `Use Feature Specific Filter Settings?` input with a
-default of `false`.
+Filters Point Clouds against target Relationships using the required 2D
+proximity settings. Omitting cloud thinning settings selects no thinning. The
+geometry-extraction tolerance defaults to `0.01`. On SA 2026.1.0529.7,
+`Use Feature Specific Filter Settings?` defaults to `false`.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-2d) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-2d) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-2d) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/auto-filter-clouds-to-nominal-geometry-2d)
 
@@ -6939,12 +6947,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Filters any supplied Points, Point Groups, and Point Clouds against required
-Surface faces. Surface and edge offsets default to `0.1`, direction defaults
-to `Both`, the per-face maximum is not enforced, cloud thinning uses its exact
-default, the output Cloud base name is `InspAutoFilteredCloud`, and Face IDs
-are used as suffixes. Briosa preserves the MP command's direct behavior without
-additional safeguards.
+Supply nonempty lists of Points, Point Groups, Point Clouds and Surfaces.
+Choose the offset direction explicitly. Surface and edge offsets default to
+`0.1`. With the optional settings omitted, Briosa requests no thinning or
+per-face limit and uses `InspAutoFilteredCloud` with Face IDs as suffixes.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/auto-filter-pointsgroupsclouds-to-surface-faces) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/auto-filter-pointsgroupsclouds-to-surface-faces) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/auto-filter-pointsgroupsclouds-to-surface-faces) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/auto-filter-pointsgroupsclouds-to-surface-faces)
 
@@ -7016,9 +7022,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a named SA lookup map between supplied Points or Point Groups and
-candidate objects using a proximity tolerance that defaults to `0`. Briosa
-does not retain, recreate, or otherwise manage the named map.
+Creates a named SA lookup map. Supply nonempty lists for Points, Point Groups
+and candidate objects. The proximity tolerance defaults to `0`. Briosa does
+not retain, recreate, or otherwise manage the named map.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/create-points-to-objects-map) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/create-points-to-objects-map) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/create-points-to-objects-map) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/create-points-to-objects-map)
 
@@ -7120,10 +7126,10 @@ native behavior without trying to restore or manage the Relationship state.
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates a Swatch Relationship from a Cloud, Surface Face list, reference Point,
-and cardinal Point Group. Maximum radial, minimum axial, and maximum axial
-offsets default to `0.125`, `-0.125`, and `0.125`. ObjectiveSA does not provide
-an implementation, so licensed validation requires a dedicated Swatch fixture.
+Supply a Cloud, a reference Point and a cardinal Point Group. Maximum radial,
+minimum axial, and maximum axial offsets default to `0.125`, `-0.125`, and
+`0.125`. ObjectiveSA does not provide an implementation, so licensed
+validation requires a dedicated Swatch fixture.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/make-cloud-to-swatch-relationship) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/make-cloud-to-swatch-relationship) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/make-cloud-to-swatch-relationship) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/make-cloud-to-swatch-relationship)
 

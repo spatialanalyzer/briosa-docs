@@ -869,10 +869,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/feature-inspection-auto-filter)</p>
 
-`Feature Inspection Auto Filter` preserves the MP defaults: surface and edge
-offsets `0.1`, both offset directions, cylinder-axis proximity disabled,
-maximum-points enforcement disabled, maximum points `0`, include datums
-enabled, and per-check cloud creation disabled.
+Supply nonempty lists of Points, Point Groups, Clouds and Feature Checks.
+Choose the offset direction explicitly. Surface and edge offsets default to
+`0.1`. By default, datums are included, cylinder-axis proximity and
+maximum-point enforcement are disabled, and no separate cloud is created for
+each check.
 
 ### Set Global Force Simultaneous Evaluation
 

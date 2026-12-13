@@ -238,11 +238,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-construction/make-gdt-feature-check-annotation)</p>
 
 Creates a GD&T Feature Check Annotation using the full 30-input MP contract.
-Feature type and tolerance-zone choices are typed. Object, Relationship, and
-Surface-face inputs remain independent so developers can use the same
-combinations supported by the MP command.
+Feature type and tolerance-zone choices are typed. Supply nonempty Object and
+Geometry Relationship lists, an auxiliary object and an auxiliary geometry
+relationship. Surface faces are optional.
 
-The API preserves the exact MP defaults, including `True Position`, disabled
+Defaults for optional settings include `True Position`, disabled
 automatic companion checks, 50-percent step-over values, nominal-based
 dimension tolerance, a range of `-0.1` to `0.1`, and no projected tolerance
 zone.
@@ -290,9 +290,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-construction/make-gdt-datum-annotation)</p>
 
-Creates a Datum Annotation from Objects, Geometry Relationships, Surface faces,
-and optional auxiliary references. Slot and force-surface-feature behavior both
-default to `false`.
+Supply Objects and Geometry Relationships along with an auxiliary object and
+an auxiliary geometry relationship. Surface faces are optional. Slot and
+force-surface-feature behavior both default to `false`.
 
 ## Make Feature Checks
 

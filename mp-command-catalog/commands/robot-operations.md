@@ -712,9 +712,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-base-transform)</p>
 
-Sets the selected machine's base transform relative to an SA Frame. Omitting
-the transform uses the exact identity-transform default; the number of steps
-defaults to `0`. Briosa adds no interpolation or kinematic preflight.
+Sets the machine's base transform relative to an SA Frame. Supply both the
+destination transform and the reference Frame. The number of steps defaults to
+`0`. Briosa adds no interpolation or kinematic preflight.
 
 ## Start Robot/Machine Interface
 
@@ -994,8 +994,8 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/delete-robot-calibration)</p>
 
-Deletes the named calibration without an added dependency or active-calibration
-preflight. The exact MP name default is an empty string.
+Deletes the named calibration without an added dependency or
+active-calibration preflight. Briosa requires a nonblank calibration name.
 
 ## Import Poses Match to Measurements
 
@@ -1302,8 +1302,8 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robot-calibration-tool-frame)</p>
 
-Sets the calibration tool Frame relative to the machine flange. Omitting the
-transform uses the exact identity-transform default.
+Sets the calibration tool Frame relative to the machine flange. Supply the
+tool Frame transform explicitly, including when it is the identity.
 
 ## Set Robot Calibration Measurement Offset In Tool Frame
 
@@ -1341,8 +1341,8 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robot-calibration-measurement-offset-in-tool-frame)</p>
 
-Sets the measurement Frame relative to the calibration tool. Omitting the
-transform uses the exact identity-transform default.
+Sets the measurement Frame relative to the calibration tool. Supply the
+measurement Frame transform explicitly, including when it is the identity.
 
 ## Get Robot Pose for a Frame
 

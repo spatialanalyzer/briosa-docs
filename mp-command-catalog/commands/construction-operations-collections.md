@@ -298,11 +298,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 | Output | `Num Failed` | Integer | - |
 
 Deletes collections whose names match a SpatialAnalyzer wildcard search and
-returns both the successful and failed deletion counts. Briosa requires a
-search-string field and keeps the MP default for `Allow Deleting all
-Collections`: `false`. Empty and other questionable search values are passed
-through to SpatialAnalyzer. Callers must opt in when a search is allowed to
-delete every collection. Briosa never automatically replays this destructive
-operation after an unknown execution outcome.
+returns both the successful and failed deletion counts. Supply a nonblank
+search string. `Allow Deleting all Collections` defaults to `false`. Callers
+must opt in when a search is allowed to delete every collection. Briosa never
+automatically replays this destructive operation after an unknown execution
+outcome.
 
 [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard)

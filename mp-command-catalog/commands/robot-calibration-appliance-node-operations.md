@@ -610,8 +610,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-offset-transform)</p>
 
-Sets the node's measurement offset transform. Omitting the transform uses the
-exact MP identity-transform default.
+Sets the node's measurement offset transform. Supply the transform explicitly,
+including when it is the identity.
 
 ## Set Calibration Appliance Node Measurement Point Group
 

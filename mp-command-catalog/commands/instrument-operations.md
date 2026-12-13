@@ -1308,9 +1308,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/build-target)</p>
 
-Guides measurement of a target relative to a nominal point. The component and
-magnitude tolerances all default to disabled with values of zero, matching the
-MP command. The optional HTML prompt is absent by default.
+Guides measurement of a target relative to a nominal point. Supply the
+tolerance settings even when all component and magnitude checks are disabled.
+The HTML prompt file is optional.
 
 ## Measure Existing Single Point
 
@@ -1845,8 +1845,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/delete-measurement-observation)</p>
 
-Deletes one indexed observation from a point. Observation index defaults to
-`0`, and deleting an empty point defaults to `false`.
+Deletes one indexed observation from a point. Supply the observation index
+explicitly. By default, the point remains when its last observation is
+deleted.
 
 ## Move Measurement Observation
 
@@ -1886,9 +1887,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/move-measurement-observation)</p>
 
-Moves one indexed observation between points. Observation index defaults to
-`0`, the now-empty source point is retained by default, and the moved
-observation is forced active by default.
+Moves one indexed observation between points. Supply the observation index
+explicitly. By default, the source point remains if empty and the moved
+observation becomes active.
 
 These destructive methods intentionally add no preflight, transaction,
 existence check, or other safeguard beyond normal SpatialAnalyzer results.
@@ -2382,9 +2383,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instrument-group-to-surface-quick-fit)</p>
 
 Locates an instrument from a measured Point Group, a Point Group containing
-surface points, and a Surface. Additional objects to transform default to an
-empty list. Both fit tolerances default to `0.0`, and the command returns the
-RMS and maximum absolute errors reported by SA.
+surface points, and a Surface. Briosa also requires a nonempty list of
+additional objects to transform. Both fit tolerances default to `0.0`, and the
+command returns the RMS and maximum absolute errors reported by SA.
 
 ## Multi Measurement Initiate
 
@@ -2552,9 +2553,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instruments-usmn)</p>
 
 Locates a network of instruments using USMN and returns its RMS and maximum
-errors. The nominal group is optional, the excluded-group list defaults empty,
-and numeric defaults follow the MP command. `Show USMN Dialog` defaults to
-`No` under Briosa's no-dialog policy.
+errors. The nominal group and excluded groups are optional. Supply
+`Show USMN Dialog` explicitly. Choose `No` for a run without that dialog.
 
 ## Locate Templated Instruments (USMN)
 
@@ -3283,9 +3283,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-weather-setting)</p>
 
-Sets the same three weather values. Each numeric value defaults to `0.0`, and
-automatic sensing defaults to `false`. When automatic sensing is enabled, SA
-ignores the supplied numeric values.
+Supply `Set Automatically` explicitly. For manual settings, supply
+temperature, pressure and relative humidity. With automatic sensing enabled,
+Briosa sends `0.0` for each omitted numeric value.
 
 ## Get Instrument Part Temperature
 
@@ -3402,8 +3402,8 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-multiply-instrument-scale-factor-caution)</p>
 
 Multiplies the selected instrument's current scale by the supplied factor. The
-MP default of `0.0` is preserved. Briosa documents the destructive potential
-but does not add a confirmation, range check, or other safeguard.
+factor is required. Review the value before sending it. Briosa adds no
+confirmation or range check.
 
 ## Set (absolute) Instrument Scale Factor (CAUTION!)
 
@@ -3440,9 +3440,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-absolute-instrument-scale-factor-caution)</p>
 
-Replaces the selected instrument's scale with the supplied value rather than
-multiplying it. The MP default of `0.0` and absence of additional safeguards
-are preserved.
+Sets the instrument scale to the supplied absolute value. The scale factor is
+required. Review the value before sending it. Briosa adds no confirmation or
+range check.
 
 ## Get Instrument Scale Factor
 
@@ -4169,9 +4169,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-target-computation-options)</p>
 
 Sets SA's application-global policy for computing points from multiple
-observations. The computation method defaults to `Use most recent shot from
-each face`, and ignoring distance measurements defaults to `false`. Briosa
-does not cache, restore, or otherwise manage this SA option.
+observations. Supply the computation method explicitly. Choose
+`Use most recent shot from each face` to match the MP editor. Ignoring
+distance measurements defaults to `false`. Briosa does not cache, restore, or
+otherwise manage this SA option.
 
 ## Set Observation Mirror Cube Shot Face
 
@@ -4252,9 +4253,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-observation-collimation-shot-options)</p>
 
 Marks a zero-based observation as a normal or collimation shot and associates
-the targeted instrument when applicable. The index defaults to `0` and
-collimation status to `false`; the targeted instrument may be omitted for a
-normal shot. Internally the server preserves the exact exported argument label
+the targeted instrument when applicable. Supply the targeted instrument even
+for a normal shot. The index defaults to `0` and collimation status to
+`false`. Internally the server preserves the exact exported argument label
 `Is Collimation Shot? (FALSE = Normal`.
 
 ## Collimation
@@ -4301,11 +4302,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/collimation)</p>
 
-Performs SA's multi-instrument collimation operation. Defaults are full
-collimation, baseline determined by value, no moving-instrument azimuth zero,
-and baseline distance `0.0`. Scale and known-point inputs apply according to
-the selected baseline method. Briosa passes omitted mode-specific points as
-empty MP values and leaves workflow validation to SA.
+Performs SA's multi-instrument collimation operation. Supply the tilt mode and
+baseline method. Both scale point references and both known point references
+are required for every baseline method. `Zero Moving Instrument` defaults to
+`false` and the baseline distance defaults to `0.0`.
 
 ## Get Instrument Target Status
 
@@ -4430,11 +4430,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/scan-within-perimeter)</p>
 
-Scans inside the supplied perimeter list while omitting the supplied exclusion
-perimeters. The parameter-set name and destination Point Group are required,
-and waiting for completion defaults to `true`. The exact SA 2026.1 SDK export
-includes the exclusion-perimeter input even though an older installed argument
-table omits it.
+Supply the scan perimeters, exclusion perimeters and destination Point Group.
+The scan excludes the specified areas. The parameter-set name defaults to an
+empty string and waiting for completion defaults to `true`. The exact SA
+2026.1 SDK export includes the exclusion-perimeter input even though an older
+installed argument table omits it.
 
 ## Edit Scan Perimeter Profile
 
@@ -5054,10 +5054,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-correspond-with-proximity-trigger)</p>
 
 Starts proximity-triggered measurement against a Point Group or Vector Group.
-Point and vector thresholds default to `0.5` and `0.25`, projection defaults to
-`false`, the Warbler ramp distance defaults to `12.0`, and the Watch window is
-hidden by default. Creating deviation vectors or an unmeasured group and
-limiting each point to one measurement all default off.
+Point and vector thresholds default to `0.5` and `0.25`, projection defaults
+to `false`, the Warbler ramp distance defaults to `12.0`, and the Watch window
+is hidden by default. Creating deviation vectors or an unmeasured group and
+limiting each point to one measurement all default off. Supply a deviation
+Vector Group name even when vector creation is off.
 
 ## Construct Mirror from Plane
 

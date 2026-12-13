@@ -460,9 +460,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 Builds planar or cylindrical sections from a required input-cloud list. The
 cross-section Cloud identity is required. Cylindrical mode, distances,
 thresholds, maximum section count, extent limit, radius limit, projection, and
-update mode preserve their zero or `false` MP defaults. The reference object
-is optional unless required by the chosen SpatialAnalyzer workflow. Cloud
-thinning uses the shared defaults.
+update mode preserve their zero or `false` MP defaults. Briosa requires a
+reference object in both modes. If you omit cloud thinning settings, Briosa
+requests no thinning.
 
 ## Construct Cross Section Cloud - User Select
 

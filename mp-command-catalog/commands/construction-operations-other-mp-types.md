@@ -1414,8 +1414,9 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 | Input | `Object Type` | Object Type | Any |
 | Output | `Resultant Collection Object Name` | Collection Object Name | — |
 
-Prompts the operator to select one live object, optionally constrained by
-object type. Cancellation does not prove that the interaction stopped.
+Prompts the operator to select one live object. Supply `Object Type`
+explicitly. Choose `Any` to allow all object types. Cancellation does not
+prove that the interaction stopped.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select)
 
@@ -1504,9 +1505,10 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Inputs are an optional empty `User Prompt` and `Object Type` defaulting to
-`Any`. The operation returns the operator-selected collection-object identities
-and retains the usual interactive cancellation caveat.
+`User Prompt` defaults to an empty string. Supply `Object Type` explicitly,
+using `Any` for an unrestricted selection. The operation returns the
+operator-selected collection-object identities and retains the usual
+interactive cancellation caveat.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select)
 
@@ -1548,8 +1550,8 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 `Collection Wildcard Criteria` and `Object Wildcard Criteria` both default to
-`*`; `Object Type` defaults to `Any`. The command returns matching live object
-identities in an undefined order.
+`*`. Supply `Object Type` explicitly, using `Any` to match all object types.
+The command returns matching live object identities in an undefined order.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection)
 
@@ -1589,8 +1591,9 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection` and accepts `Object Type` defaulting to `Any`. It returns
-matching live objects, possibly an empty list, in an undefined order.
+Requires `Collection` and `Object Type`. Choose `Any` to match all object
+types. It returns matching live objects, possibly an empty list, in an
+undefined order.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type)
 
@@ -1631,8 +1634,8 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection`; `Object Type` defaults to `Any` and `Object Color`
-defaults to red `(255, 0, 0)`, matching the MP editor. Only objects matching
+Requires `Collection` and `Object Type`. Choose `Any` to filter by color
+alone. `Object Color` defaults to red `(255, 0, 0)`. Only objects matching
 both filters are returned.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color)

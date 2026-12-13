@@ -136,9 +136,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 | Output | `Num Failed` | Integer | - |
 
 Deletes folders matching a SpatialAnalyzer wildcard search and returns both
-successful and failed deletion counts. The search value is passed through
-unchanged. The MP command itself fails when every folder matches while `Allow
-Deleting all Folders` is false. Briosa preserves that default and never
-automatically replays this destructive operation after an unknown outcome.
+successful and failed deletion counts. Supply a nonblank search string. Briosa
+passes it through unchanged. The MP command itself fails when every folder
+matches while `Allow Deleting all Folders` is false. Briosa preserves that
+default and never automatically replays this destructive operation after an
+unknown outcome.
 
 [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-folders/delete-folders-by-wildcard) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-folders/delete-folders-by-wildcard) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-folders/delete-folders-by-wildcard) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-folders/delete-folders-by-wildcard)

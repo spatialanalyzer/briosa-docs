@@ -359,7 +359,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 | Input | `Notes (blank for none)` | Edit Text |
 | Input | `Use default placement?` | Boolean |
 
-Selected with Cartesian coordinates by default. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout)
+Specify `Desired Coordinate System` in the request. Select Cartesian
+explicitly for a Cartesian display. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout)
 
 ## Create Point Comparison Callout
 
@@ -561,8 +562,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Inputs are the destination callout view, required edit-text lines, X/Y
-positions (defaults 0.4/0.6), and an optional anchor point. Included in Briosa Server 0.13.0.
+Supply the destination callout view. Briosa Server 0.13.0 skips the text
+setter when the list of lines is empty. The X and Y positions default to `0.4`
+and `0.6`. The anchor point is optional.
 [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-text-callout)
 
 ## Make a Callout View Ref List
