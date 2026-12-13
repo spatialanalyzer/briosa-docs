@@ -5,6 +5,71 @@ const os = require('node:os');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 
+function checkRelationshipInputs(pages, family, target) {
+  const method = (id) => pages.find((p) =>
+    p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
+  const checkMethod = (page, id) => {
+    assert.ok(page?.available, `${family}/${target} renders ${id}`);
+    assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));
+    assert.equal(page.related.length, 3);
+    for (const link of page.related) {
+      assert.equal(link.href, `/api/${link.family}/sa-${target}/relationship-operations/${id}`);
+    }
+    return page.html.replace(/<[^>]+>/g, '').replaceAll('&#x3C;', '<').replace(/\s+/g, ' ');
+  };
+  const checkList = (text, snake, camel, type) => {
+    const declaration = {
+      grpc: `${snake} optional ${type}List`,
+      dotnet: `${type}>? ${camel} = null`,
+      python: `${snake}: Iterable[${type}] | None = None`,
+      javascript: `${camel}?: Iterable<${type}> | undefined`,
+    }[family];
+    const start = text.indexOf(declaration);
+    assert.ok(start >= 0, `${family}/${target} documents ${snake} as optional`);
+    if (family === 'grpc') {
+      // The proto already marked these fields optional when the server required them.
+      assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.13\.0, optional in planned 0\.13\.1/);
+    }
+  };
+
+  const setId = 'set-relationship-associated-data';
+  const set = checkMethod(method(setId), setId);
+  checkList(set, 'individual_points', 'individualPoints', 'PointName');
+  checkList(set, 'point_groups', 'pointGroups', 'CollectionObjectName');
+  checkList(set, 'point_clouds', 'pointClouds', 'CollectionObjectName');
+  checkList(set, 'objects', 'objects', 'CollectionObjectName');
+  assert.match(set, /at least one/i);
+  assert.match(set, /empty list/i);
+  assert.match(set, /ignore_?empty_?arguments.*true.*false/i);
+  assert.match(set, /Server 0\.13\.1/);
+  assert.match(set, /Server 0\.13\.0/);
+  if (family === 'grpc') {
+    const getId = 'get-relationship-associated-data';
+    const get = checkMethod(method(getId), getId);
+    assert.match(get, /DataLoss/);
+    assert.match(get, /does not establish that the list was empty/);
+  }
+
+  const extractId = 'extract-geometry-from-point-clouds';
+  const extraction = method(extractId);
+  if (target === '2024.1.0508.5') {
+    assert.equal(extraction?.available, false);
+    assert.equal(extraction.html, '');
+    return;
+  }
+  const text = checkMethod(extraction, extractId);
+  checkList(text, 'bounding_points', 'boundingPoints', 'PointName');
+  assert.match(text, /Server 0\.13\.1/);
+  const [seeds, geometry] = {
+    grpc: ['seed_points repeated PointName Seed Points Required', 'geometry_type optional GeometryType Geometry Type Required'],
+    dotnet: ['IEnumerable<PointName> seedPoints,', 'GeometryType geometryType,'],
+    python: ['seed_points: Iterable[PointName],', 'geometry_type: GeometryType,'],
+    javascript: ['seedPoints: Iterable<PointName>;', 'geometryType: GeometryType;'],
+  }[family];
+  assert.ok(text.includes(seeds), `${family} requires seed points`);
+  assert.ok(text.includes(geometry), `${family} requires geometry type`);
+}
+
 test('working references render clean MP names and preserve qualifier meaning', async () => {
   const {compileReference, families} = await import('../plugins/api-reference/content.mjs');
   const fixture = await mkdtemp(path.join(os.tmpdir(), 'briosa-working-reference-'));
@@ -23,6 +88,7 @@ test('working references render clean MP names and preserve qualifier meaning', 
     const {pages} = await compileReference(fixture);
     for (const family of Object.keys(families)) {
       for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+        checkRelationshipInputs(pages, family, target);
         const page = pages.find((p) => p.path === `/api/${family}/sa-${target}/analysis-operations/angle-between-line-and-plane`);
         assert.ok(page, `${family}/${target} method is rendered`);
         assert.match(page.html, family === 'dotnet' || family === 'javascript' ? /angleTolerance/ : /angle_tolerance/);

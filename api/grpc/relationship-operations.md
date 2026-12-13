@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: gRPC 0.13.1 candidate operations, signatures and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/relationship-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This working reference covers **SA 2026.1.0529.7** and the **Server 0.13.1** candidate. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -3052,15 +3052,26 @@ message SetGroupToNominalGroupViewZoomingResult {
 
 `/briosa.RelationshipOperations/SetRelationshipAssociatedData` · Operation ID: `relationship_operations.set_relationship_associated_data`
 
+**Planned for Server 0.13.1.** Supply the relationship name and at least one
+nonempty list. For example, to send point groups alone, set `point_groups.values`
+and omit the other three list fields. Server 0.13.0 requires all four lists.
+
+The server skips the SDK setter for each omitted list. It rejects a present
+list with no entries before dispatch. `ignore_empty_arguments` controls the
+MP step, defaults to `true` and accepts an explicit `false`. Neither setting
+allows an empty list or a request with all four lists omitted.
+A skipped setter alone does not tell you whether SA
+preserved previous associations.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
-| Request | 2 | `individual_points` | `optional PointNameList` | Individual Points | Required |
-| Request | 3 | `point_groups` | `optional CollectionObjectNameList` | Point Groups | Required |
-| Request | 4 | `point_clouds` | `optional CollectionObjectNameList` | Point Clouds | Required |
-| Request | 5 | `objects` | `optional CollectionObjectNameList` | Objects | Required |
+| Request | 2 | `individual_points` | `optional PointNameList` | Individual Points | Required in 0.13.0, optional in planned 0.13.1 |
+| Request | 3 | `point_groups` | `optional CollectionObjectNameList` | Point Groups | Required in 0.13.0, optional in planned 0.13.1 |
+| Request | 4 | `point_clouds` | `optional CollectionObjectNameList` | Point Clouds | Required in 0.13.0, optional in planned 0.13.1 |
+| Request | 5 | `objects` | `optional CollectionObjectNameList` | Objects | Required in 0.13.0, optional in planned 0.13.1 |
 | Request | 6 | `ignore_empty_arguments` | `optional bool` | Ignore Empty Arguments? | true |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -3086,6 +3097,12 @@ message SetRelationshipAssociatedDataResult {
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data)
 
 `/briosa.RelationshipOperations/GetRelationshipAssociatedData` · Operation ID: `relationship_operations.get_relationship_associated_data`
+
+Server 0.13.0 and the 0.13.1 candidate report `DataLoss` if a list getter
+refuses to return its output after the MP step completes.
+That failure does not establish that the list was empty.
+Check the execution details. Do not repeat a completed operation to recover
+the missing output.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -3316,6 +3333,11 @@ message AutoFilterPointsGroupsCloudsToSurfaceFacesResult {
 
 `/briosa.RelationshipOperations/ExtractGeometryFromPointClouds` · Operation ID: `relationship_operations.extract_geometry_from_point_clouds`
 
+**Planned for Server 0.13.1.** To skip the boundary setter, omit
+`bounding_points`. If you include it, supply at least one point.
+The relationship name, cloud name, geometry type and at least one seed
+point remain required. Server 0.13.0 also requires bounding points.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -3323,7 +3345,7 @@ message AutoFilterPointsGroupsCloudsToSurfaceFacesResult {
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
 | Request | 2 | `geometry_type` | `optional GeometryType` | Geometry Type | Required |
 | Request | 3 | `cloud_name` | `optional CollectionObjectName` | Cloud Name | Required |
-| Request | 4 | `bounding_points` | `optional PointNameList` | Bounding Points | Required |
+| Request | 4 | `bounding_points` | `optional PointNameList` | Bounding Points | Required in 0.13.0, optional in planned 0.13.1 |
 | Request | 5 | `seed_points` | `repeated PointName` | Seed Points | Required |
 | Request | 6 | `tolerance` | `optional double` | Tolerance | 0.100000 |
 | Request | 7 | `reverse_normal` | `optional bool` | Reverse Normal | false |
@@ -3555,4 +3577,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2026.1.0529.7)

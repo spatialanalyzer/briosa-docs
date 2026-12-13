@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released dotnet 0.5.1 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: .NET 0.5.2 candidate operations, signatures and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/relationship-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.1**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This working reference covers **SA 2024.1.0508.5** and the **.NET 0.5.2** candidate. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -1588,16 +1588,24 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```csharp
 public Task SetRelationshipAssociatedDataAsync(
         CollectionItemName relationshipName,
-        IEnumerable<PointName> individualPoints,
-        IEnumerable<CollectionObjectName> pointGroups,
-        IEnumerable<CollectionObjectName> pointClouds,
-        IEnumerable<CollectionObjectName> objects,
+        IEnumerable<PointName>? individualPoints = null,
+        IEnumerable<CollectionObjectName>? pointGroups = null,
+        IEnumerable<CollectionObjectName>? pointClouds = null,
+        IEnumerable<CollectionObjectName>? objects = null,
         bool ignoreEmptyArguments = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
 
-The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+**Planned for .NET 0.5.2.** To supply just the point groups, call
+`await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`
+Supply at least one list. Omit unused lists or pass `null`. An empty sequence
+sends a present, empty list and fails server validation. The client sends
+`ignoreEmptyArguments` as `true` by default and preserves an explicit `false`.
+The flag does not change validation.
+
+Omission is planned for Server 0.13.1. Server 0.13.0 and .NET 0.5.1
+require all four lists.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -1855,4 +1863,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.1/targets/2024.1.0508.5)
+[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/aa206056fd192cde52ed9459007539af653c9a01/targets/2024.1.0508.5)
