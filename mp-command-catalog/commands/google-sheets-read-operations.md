@@ -43,7 +43,7 @@ Operations → Google Sheets Read Operations** in SA 2026.1.0529.7.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Reads a Boolean from the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library to read an
@@ -59,7 +59,7 @@ explicit cell or range instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Reads an Integer from the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library instead.
@@ -74,7 +74,7 @@ Sheets session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Reads a Double from the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library instead.
@@ -89,7 +89,7 @@ Sheets session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Reads a String from the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library instead.
@@ -104,7 +104,7 @@ Sheets session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Walks named cells and assigns their values to matching stored MP variables.
 The command returns no SDK result and is meaningful specifically to MP variable

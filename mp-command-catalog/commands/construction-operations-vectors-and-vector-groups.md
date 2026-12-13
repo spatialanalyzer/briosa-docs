@@ -155,7 +155,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-group---group-to-group-compare)</p>
 
 Constructs a Vector Group by comparing two Point Groups. The three deviation
 tolerances default to `0.0`, which disables their corresponding checks. The
@@ -198,7 +198,7 @@ The 2024 vector-group setter has three arguments, matching the exact SDK interfa
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-group---area-profile-check)</p>
 
 Constructs a resulting Vector Group from reference vectors and the Vector
 Groups to check. Area radius and area tolerance both preserve the MP default
@@ -237,7 +237,7 @@ The 2024 vector-group setter has three arguments, matching the exact SDK interfa
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-group-from-vector-name-ref-list)</p>
 
 Constructs a resulting Vector Group from an explicitly supplied Vector Name
 reference list.
@@ -280,7 +280,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-in-working-coordinatesbegindelta)</p>
 
 Constructs a named vector in a selected Vector Group from begin and delta
 values expressed in working coordinates. `Is Magnitude Negative` defaults to
@@ -324,7 +324,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-in-working-coordinatesbegindirectionmag)</p>
 
 Constructs a named vector from a working-coordinate begin value, direction,
 and signed magnitude. The signed magnitude preserves the MP default of `0.0`.
@@ -366,7 +366,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The exact SDK export does not provide a setter for `WildCard Selection Names`.
 A licensed SA 2026.1.0529.7 probe tested the documented point-name setter with
@@ -413,7 +413,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/construct-a-vector-group-from-a-relationship)</p>
 
 Constructs a named Vector Group from a selected Relationship.
 
@@ -452,7 +452,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/make-a-vector-name-ref-list-from-a-vector-group)</p>
 
 Returns the Vector Name reference list currently contained in a selected
 Vector Group.
@@ -490,7 +490,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Uncommitted in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. No operator could complete its selection on either exact target in a licensed session, so it is unverified. SpatialAnalyzer never rejected it. It can return in a later compatible server release once a licensed session verifies it. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -533,7 +533,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code 2 on both exact targets, but the selected vector groups could not be read back. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -576,7 +576,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-vectors-and-vector-groups/make-vector-names-unique-in-vector-group)</p>
 
 Renames duplicate vector names within a selected Vector Group so the names are
 unique. SpatialAnalyzer owns the mutation and resulting naming behavior.
@@ -614,7 +614,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Excluded because every supported client language can construct Briosa's
 detached `Vector` value directly from three numbers without an RPC or SA state.
@@ -652,7 +652,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Excluded because callers can read the three components directly from the
 detached `Vector` value.
@@ -688,7 +688,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Excluded in favor of the client language's ordinary vector-math facilities.
 This calculation does not require SpatialAnalyzer state.

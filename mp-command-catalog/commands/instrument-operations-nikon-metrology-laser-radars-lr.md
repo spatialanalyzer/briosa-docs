@@ -135,7 +135,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-hardware-connect)</p>
 
 Connects the selected SA laser-radar interface to the hardware host and port.
 This is an instrument connection managed by local SA; it does not expose the
@@ -173,7 +173,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-hardware-disconnect)</p>
 
 Disconnects that SA interface from its LR hardware.
 
@@ -210,7 +210,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-verify-hardware-connection)</p>
 
 Returns whether the selected SA interface is connected to its hardware.
 
@@ -247,7 +247,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-set-red-laser-intensity)</p>
 
 Sets red-laser intensity on SA's documented `0–100` scale. The exact MP default
 is `0`; Briosa does not prevalidate the range.
@@ -289,7 +289,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-get-most-recent-snr-info)</p>
 
 Returns the most recent signal-to-noise information: SNR, data-array size,
 peak index, peak value in dB, and measured range in meters. SA documents this
@@ -339,7 +339,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-self-test)</p>
 
 Runs the LR self-test and returns reference-arm and mirror statistics plus five
 threshold and overall pass indicators. Briosa preserves the MP's explicit inch
@@ -378,7 +378,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-self-test---linearization)</p>
 
 Runs the LR linearization test and returns linearity in kHz.
 
@@ -425,7 +425,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-self-test---flip-test)</p>
 
 Runs the flip test and returns front and back range, azimuth, elevation, and
 quality measurements plus the three front/back differences. Exact inch and
@@ -477,7 +477,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-self-test---lo-sep)</p>
 
 Runs the LR local-oscillator separation test and returns both oscillator
 indexes, measurement counts, range statistics in inches, and quality
@@ -521,7 +521,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-apdis-perform-mcm-calibration)</p>
 
 Performs an APDIS MCM calibration from a nominal point group, tooling-ball
 surface choice, and new calibration name. The exact MP default uses a matte
@@ -563,12 +563,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-apdis-activate-mcm-calibration)</p>
 
-Activates an APDIS MCM calibration by name, by ID, or through SA's automatic
-orientation-based lookup when both selectors retain their MP defaults. The
-operation returns the active MCM name and preserves the exact empty-name and
-`-1` ID defaults.
+Activates an APDIS MCM calibration and returns its name. The MP editor
+shows an empty name and ID `-1`. Briosa skips the SDK setter for each
+omitted selector. An explicit empty name or `-1` still reaches the SDK.
+Selection by name alone, by ID alone and automatic selection with both
+omitted remain at risk on both SA releases. Verifying the active calibration
+requires the instrument and a known test calibration.
 
 ## LR APDIS Get Active MCM Calibration
 
@@ -603,7 +605,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr/lr-apdis-get-active-mcm-calibration)</p>
 
 Returns the name of the MCM calibration currently active on the selected APDIS
 instrument.

@@ -84,17 +84,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cone Name` | Collection Object Name | Empty cone identity | Required |
-| Input | `Cone End Point (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cone Axis (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cone Length` | Double | 0 | Required |
-| Input | `Cone Theta Start` | Double | 0 | Required |
-| Input | `Cone Theta Span` | Double | 0 | Required |
-| Input | `Cone Included Angle` | Double | 0 | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cone Name` | Collection Object Name | Empty cone identity |
+| Input | `Cone End Point (in working coordinates)` | Vector | zero vector |
+| Input | `Cone Axis (in working coordinates)` | Vector | zero vector |
+| Input | `Cone Length` | Double | 0 |
+| Input | `Cone Theta Start` | Double | 0 |
+| Input | `Cone Theta Span` | Double | 0 |
+| Input | `Cone Included Angle` | Double | 0 |
 
 Briosa requires callers to supply the complete cone definition rather than
 silently applying the MP Editor's placeholders. The values are passed through
@@ -133,7 +133,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 This command has no MP arguments. The operator selects surface faces in
 SpatialAnalyzer while the request is active. Cancellation or a client deadline

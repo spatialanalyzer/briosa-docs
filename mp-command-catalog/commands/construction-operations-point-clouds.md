@@ -136,7 +136,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-clouds-from-existing-point-group)</p>
 
 Creates a cloud from a required Point Group identity and required destination
 Cloud identity. SpatialAnalyzer automatically sequences a duplicate cloud
@@ -176,7 +176,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-clouds-from-existing-cloud-points---runtime-select)</p>
 
 Accepts a required destination Cloud identity, then asks the operator to select
 cloud points in SpatialAnalyzer. Cancellation or a deadline does not prove the
@@ -220,15 +220,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-clouds-from-existing-clouds---uniform-spacing)</p>
 
-| Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- |
-| `Existing Point Cloud List` | Collection Object Name Ref List | Required |
-| `Desired Point Spacing` | Double | 0.02 |
-| `Minimum Points Per Output Point` | Integer | 3 |
-| `New Cloud Name` | Cloud Name | Required |
-| `Hide Original Point Clouds` | Boolean | true |
+| Exact MP Argument | MP Type |
+| --- | --- |
+| `Existing Point Cloud List` | Collection Object Name Ref List |
+| `Desired Point Spacing` | Double |
+| `Minimum Points Per Output Point` | Integer |
+| `New Cloud Name` | Cloud Name |
+| `Hide Original Point Clouds` | Boolean |
 
 The `0.02` spacing is the exact SA 2026.1 MP Editor default. It intentionally
 differs from ObjectiveSA's older `0.2` default.
@@ -270,15 +270,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-cloud-from-existing-clouds)</p>
 
-| Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- |
-| `Existing Point Cloud List` | Collection Object Name Ref List | Required |
-| `New Cloud Name` | Cloud Name | Required |
-| `Cloud Thinning Settings` | Cloud Thinning Options | Shared defaults |
-| `Hide Original Point Clouds` | Boolean | true |
-| `Set Cloud Point RGB from Voxels?` | Boolean | false |
+| Exact MP Argument | MP Type |
+| --- | --- |
+| `Existing Point Cloud List` | Collection Object Name Ref List |
+| `New Cloud Name` | Cloud Name |
+| `Cloud Thinning Settings` | Cloud Thinning Options |
+| `Hide Original Point Clouds` | Boolean |
+| `Set Cloud Point RGB from Voxels?` | Boolean |
 
 The RGB option was added in SA 2026.1 and is retained even though it is absent
 from ObjectiveSA's SA 2024.1 wrapper.
@@ -318,7 +318,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-cloud-from-visible-cloud-points)</p>
 
 Creates a destination cloud from only the currently visible points in a
 required source-cloud list. SpatialAnalyzer evaluates cloud and view clipping
@@ -359,7 +359,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-boundary-points-from-cloud)</p>
 
 Creates a destination cloud containing boundary points from a required source
 cloud. Validation requires suitable scan-stripe cloud data.
@@ -402,7 +402,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-point-cloud-limiting-probing-directions)</p>
 
 Accepts required source, direction-object, and destination identities. The
 acceptance angle defaults to `30.0`, and `Hide Source Cloud` defaults to
@@ -455,14 +455,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-cross-section-cloud)</p>
 
 Builds planar or cylindrical sections from a required input-cloud list. The
 cross-section Cloud identity is required. Cylindrical mode, distances,
 thresholds, maximum section count, extent limit, radius limit, projection, and
-update mode preserve their zero or `false` MP defaults. The reference object
-is optional unless required by the chosen SpatialAnalyzer workflow. Cloud
-thinning uses the shared defaults.
+update mode preserve their zero or `false` MP defaults. Briosa requires a
+reference object in both modes. If you omit cloud thinning settings, Briosa
+requests no thinning.
 
 ## Construct Cross Section Cloud - User Select
 
@@ -506,7 +506,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/construct-cross-section-cloud---user-select)</p>
 
 Builds sections from explicit reference-plane and input-cloud lists. Despite
 the MP title, the exact SDK binding contains no runtime-selection call. The
@@ -556,18 +556,18 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-point-clouds/extract-sphere-centers-from-point-cloud)</p>
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Cloud Name` | Cloud Name | Required |
-| Input | `Desired Diameter` | Double | 0.0 |
-| Input | `Extraction Tolerance` | Double | 0.0 |
-| Input | `Minimum Point Count` | Integer | 50 |
-| Input | `Group Name for Points` | Point Group Name | Required |
-| Input | `Perform Final Fit` | Boolean | true |
-| Input | `Final Fit Cone Angle` | Double | 120.0 |
-| Output | `Number of Points Extracted` | Integer | Returned |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Cloud Name` | Cloud Name |
+| Input | `Desired Diameter` | Double |
+| Input | `Extraction Tolerance` | Double |
+| Input | `Minimum Point Count` | Integer |
+| Input | `Group Name for Points` | Point Group Name |
+| Input | `Perform Final Fit` | Boolean |
+| Input | `Final Fit Cone Angle` | Double |
+| Output | `Number of Points Extracted` | Integer |
 
 The source must contain suitable raster-scanner sphere data. Briosa returns
 the exact extracted-point count reported by SpatialAnalyzer.
@@ -607,7 +607,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This command constructs an MP-local value rather than changing or querying
 SpatialAnalyzer. The SDK's direct cloud-thinning setter supports only part of

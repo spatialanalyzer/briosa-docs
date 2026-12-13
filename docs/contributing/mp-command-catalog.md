@@ -67,6 +67,17 @@ and stable command anchor. Then include the facts a user needs:
 - links to authoritative Briosa source, reviewed decisions, and safe curated
   evidence where they materially help the reader
 
+Use **MP Editor Default** for values shown in the SpatialAnalyzer editor.
+Leave that column out when there is no reviewed editor value. Keep required
+fields and Briosa defaults in the API reference. Link each supported command
+to its gRPC method for the exact SA target, keeping older releases' links
+separate from the latest signature.
+
+When a distinction matters to the workflow, explain what happens if a caller
+omits the field. Sending the editor value and skipping an SDK setter can have
+different effects. Identify which effects have been observed on each release
+and where a fixture or hardware check is still needed.
+
 Use **latest reviewed** rather than claiming that an unchanged command will
 remain compatible with unreviewed future SA releases. A group-only move may
 reference the same signature revision. A name, input, or output change requires

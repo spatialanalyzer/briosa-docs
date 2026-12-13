@@ -76,7 +76,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-spheres/construct-sphere)</p>
 
 Requires a Sphere identity, a center Vector in working coordinates, and a
 radius. Briosa adds no radius safeguards and preserves the MP outcome.
@@ -111,7 +111,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-spheres/construct-spheres-from-surface-faces---runtime-select)</p>
 
 Has no MP arguments and asks the operator to select CAD surface faces in
 SpatialAnalyzer. The exact MP step includes spaces around ` - ` even though the

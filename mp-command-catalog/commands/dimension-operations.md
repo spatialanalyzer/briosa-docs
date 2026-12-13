@@ -302,7 +302,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -313,10 +313,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -362,7 +362,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -373,11 +373,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Object` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Object` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -425,7 +425,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -436,13 +436,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `First Object` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Second Object` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Reference Frame Name` | Collection Object Name | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `First Object` | Collection Object Name | See MP definition |
+| Input | `Second Object` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
+| Input | `Reference Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -489,7 +489,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -500,12 +500,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Point` | Point Name | See MP definition | Not applicable |
-| Input | `Object` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Point` | Point Name | See MP definition |
+| Input | `Object` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -553,7 +553,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -564,13 +564,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `First Point` | Point Name | See MP definition | Not applicable |
-| Input | `Second Point` | Point Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Reference Frame Name` | Collection Object Name | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `First Point` | Point Name | See MP definition |
+| Input | `Second Point` | Point Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
+| Input | `Reference Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -616,7 +616,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -627,11 +627,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Object` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Object` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -675,7 +675,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -686,9 +686,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -739,7 +739,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -750,16 +750,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Required |
-| Output | `Dimensions Value` | Double | — | — |
-| Output | `Nominal Value Enabled?` | Boolean | — | — |
-| Output | `High Tolerance Enabled?` | Boolean | — | — |
-| Output | `Low Tolerance Enabled?` | Boolean | — | — |
-| Output | `Nominal Value` | Double | — | — |
-| Output | `High Tolerance` | Double | — | — |
-| Output | `Low Tolerance` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Output | `Dimensions Value` | Double | — |
+| Output | `Nominal Value Enabled?` | Boolean | — |
+| Output | `High Tolerance Enabled?` | Boolean | — |
+| Output | `Low Tolerance Enabled?` | Boolean | — |
+| Output | `Nominal Value` | Double | — |
+| Output | `High Tolerance` | Double | — |
+| Output | `Low Tolerance` | Double | — |
 
 ### Briosa Disposition
 
@@ -803,7 +803,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -814,11 +814,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Dimension Index` | Integer | 0 | Not applicable |
-| Output | `Resultant Item` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable |
+| Input | `Dimension Index` | Integer | 0 |
+| Output | `Resultant Item` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -863,7 +863,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -874,12 +874,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Dimension Index` | Integer | 0 | Not applicable |
-| Input | `Step to Jump at End of List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Output | `Resultant Item` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable |
+| Input | `Dimension Index` | Integer | 0 |
+| Input | `Step to Jump at End of List` | SDK-unavailable MP argument | Unavailable |
+| Output | `Resultant Item` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -922,7 +922,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -933,10 +933,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Output | `Total Count` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable |
+| Output | `Total Count` | Integer | — |
 
 ### Briosa Disposition
 
@@ -979,7 +979,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -990,10 +990,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Name` | Collection Name | Empty | Not applicable |
-| Input | `Dimension Ref List` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Name` | Collection Name | Empty |
+| Input | `Dimension Ref List` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1037,7 +1037,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1048,11 +1048,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Wildcard Criteria` | String | * | Not applicable |
-| Input | `Dimension Wildcard Criteria` | String | * | Not applicable |
-| Input | `Resultant Dimension Ref List` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Wildcard Criteria` | String | * |
+| Input | `Dimension Wildcard Criteria` | String | * |
+| Input | `Resultant Dimension Ref List` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1096,7 +1096,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1107,11 +1107,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Show? (Hide = FALSE)` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimensions List` | SDK-unavailable MP argument | Unavailable |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
+| Input | `Show? (Hide = FALSE)` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -1156,7 +1156,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1167,10 +1167,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1220,7 +1220,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1231,15 +1231,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Required |
-| Input | `Enable Nominal` | Boolean | false | false |
-| Input | `Enable High` | Boolean | false | false |
-| Input | `Enable Low` | Boolean | false | false |
-| Input | `Nominal` | Double | 0.000000 | 0.000000 |
-| Input | `High Tolerance` | Double | 0.000000 | 0.000000 |
-| Input | `Low Tolerance` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Enable Nominal` | Boolean | false |
+| Input | `Enable High` | Boolean | false |
+| Input | `Enable Low` | Boolean | false |
+| Input | `Nominal` | Double | 0.000000 |
+| Input | `High Tolerance` | Double | 0.000000 |
+| Input | `Low Tolerance` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -1284,7 +1284,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1295,10 +1295,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1343,7 +1343,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1354,10 +1354,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1403,7 +1403,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1414,11 +1414,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Reference Frame Name` | Collection Object Name | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
+| Input | `Reference Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -1463,7 +1463,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1474,10 +1474,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dimension Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dimension Name` | Collection Object Name | See MP definition |
+| Input | `Dimension Properties` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 

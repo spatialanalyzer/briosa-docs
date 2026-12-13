@@ -256,7 +256,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -267,10 +267,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Save?` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Save?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -290,7 +290,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -301,9 +301,9 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -347,7 +347,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -358,13 +358,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Output | `Absolute Position Worksheet Name` | String | — | — |
-| Output | `Absolute Position Column (A, B, C, ...)` | String | — | — |
-| Output | `Absolute Position Row (1, 2, 3, ...)` | Integer | — | — |
-| Output | `Auto Move # Cells` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Output | `Absolute Position Worksheet Name` | String | — |
+| Output | `Absolute Position Column (A, B, C, ...)` | String | — |
+| Output | `Absolute Position Row (1, 2, 3, ...)` | Integer | — |
+| Output | `Auto Move # Cells` | Integer | — |
 
 ### Briosa Disposition
 
@@ -406,7 +406,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -417,11 +417,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook File Path` | File Path or Embedded File | Empty | Not applicable |
-| Input | `Verify File Exists?` | Boolean | false | Not applicable |
-| Output | `Workbook Handle` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook File Path` | File Path or Embedded File | Empty |
+| Input | `Verify File Exists?` | Boolean | false |
+| Output | `Workbook Handle` | Integer | — |
 
 ### Briosa Disposition
 
@@ -462,7 +462,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -473,10 +473,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Output | `Resultant Data` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Output | `Resultant Data` | Double | — |
 
 ### Briosa Disposition
 
@@ -517,7 +517,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -528,10 +528,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Output | `Resultant Data` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Output | `Resultant Data` | Integer | — |
 
 ### Briosa Disposition
 
@@ -572,7 +572,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -583,10 +583,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Output | `Resultant Data` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Output | `Resultant Data` | String | — |
 
 ### Briosa Disposition
 
@@ -626,7 +626,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -637,9 +637,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -680,7 +680,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -691,10 +691,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Macro Name` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Macro Name` | String | Empty |
 
 ### Briosa Disposition
 
@@ -734,7 +734,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -745,9 +745,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -792,7 +792,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -803,14 +803,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Clear Comments` | Boolean | false | Not applicable |
-| Input | `Clear Formulas` | Boolean | false | Not applicable |
-| Input | `Clear Formats` | Boolean | false | Not applicable |
-| Input | `Clear Notes` | Boolean | false | Not applicable |
-| Input | `Clear Outline` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Clear Comments` | Boolean | false |
+| Input | `Clear Formulas` | Boolean | false |
+| Input | `Clear Formats` | Boolean | false |
+| Input | `Clear Notes` | Boolean | false |
+| Input | `Clear Outline` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -860,7 +860,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -871,19 +871,19 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Addressing Mode` | WorkbookAddressModeType | Empty | Not applicable |
-| Input | `Absolute Position Worksheet Name` | String | Empty | Not applicable |
-| Input | `Absolute Position Column (A, B, C, ...)` | String | Empty | Not applicable |
-| Input | `Absolute Position Row (1, 2, 3, ...)` | Integer | 0 | Not applicable |
-| Input | `Relative Move Direction` | MoveDirectionType | Empty | Not applicable |
-| Input | `Relative Move # Cells` | Integer | 0 | Not applicable |
-| Input | `Named Cell/Range in Workbook` | String | Empty | Not applicable |
-| Input | `Write Mode` | WriteModeType | Empty | Not applicable |
-| Input | `Auto Move Direction` | MoveDirectionType | Empty | Not applicable |
-| Input | `Auto Move # Cells` | Integer | 1 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Addressing Mode` | WorkbookAddressModeType | Empty |
+| Input | `Absolute Position Worksheet Name` | String | Empty |
+| Input | `Absolute Position Column (A, B, C, ...)` | String | Empty |
+| Input | `Absolute Position Row (1, 2, 3, ...)` | Integer | 0 |
+| Input | `Relative Move Direction` | MoveDirectionType | Empty |
+| Input | `Relative Move # Cells` | Integer | 0 |
+| Input | `Named Cell/Range in Workbook` | String | Empty |
+| Input | `Write Mode` | WriteModeType | Empty |
+| Input | `Auto Move Direction` | MoveDirectionType | Empty |
+| Input | `Auto Move # Cells` | Integer | 1 |
 
 ### Briosa Disposition
 
@@ -924,7 +924,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -935,10 +935,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Data to Write` | Double | 0.000000 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Data to Write` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -979,7 +979,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -990,10 +990,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Data to Write` | Integer | 0 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Data to Write` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -1036,7 +1036,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1047,10 +1047,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Picture Name` | Collection Object Name | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Picture Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -1091,7 +1091,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1102,10 +1102,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
-| Input | `Data to Write` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
+| Input | `Data to Write` | String | Empty |
 
 ### Briosa Disposition
 
@@ -1145,7 +1145,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1156,9 +1156,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Workbook Handle` | Integer | 0 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Workbook Handle` | Integer | 0 |
 
 ### Briosa Disposition
 

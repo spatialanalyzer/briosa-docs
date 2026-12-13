@@ -870,7 +870,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-last-instrument-index)</p>
 
 Returns both outputs exposed by the MP command: its integer instrument index
 and its structured Collection/Instrument identity. Briosa does not infer one
@@ -909,7 +909,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/rename-instrument)</p>
 
 Renames the selected instrument. SpatialAnalyzer remains the authority for
 name validation, uniqueness, and the resulting live model state.
@@ -947,7 +947,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-id-from-name)</p>
 
 Looks up an instrument by its MP `Name` string and returns the corresponding
 structured Collection/Instrument identity.
@@ -986,7 +986,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-model)</p>
 
 Returns the instrument name and model string reported by SpatialAnalyzer for
 the selected instrument.
@@ -1024,7 +1024,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/move-instrument-to-another-collection)</p>
 
 Moves the selected instrument into the named collection. Briosa does not cache
 or preflight collection membership; each call operates on current SA state.
@@ -1062,7 +1062,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/save-instrument-configuration)</p>
 
 Saves the selected instrument's configuration to the supplied `FileReference`.
 The reference identifies a path accessible to the local Briosa server.
@@ -1100,7 +1100,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/load-instrument-configuration)</p>
 
 Loads the selected instrument's configuration from the supplied
 `FileReference`. The reference identifies a path accessible to the local
@@ -1139,7 +1139,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/export-instrument-history-to-xml-file)</p>
 
 Exports the selected instrument's history to an XML file at the supplied
 `FileReference`.
@@ -1178,7 +1178,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/point-at-target)</p>
 
 Points the selected instrument at an existing target. An optional HTML prompt
 file is supported, but omitted by default so Briosa does not introduce a prompt
@@ -1219,7 +1219,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure-single-point-here)</p>
 
 Measures the selected target with the selected instrument. `Measure
 Immediately` retains the MP default of `false`, and the optional HTML prompt is
@@ -1264,7 +1264,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-current-instrument-position-update)</p>
 
 Returns X/R, Y/Theta, Z/Phi, time since the update, and the approximate
 timestamp reported by SA. The reporting frame defaults to `Instrument Base`;
@@ -1306,11 +1306,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/build-target)</p>
 
-Guides measurement of a target relative to a nominal point. The component and
-magnitude tolerances all default to disabled with values of zero, matching the
-MP command. The optional HTML prompt is absent by default.
+Guides measurement of a target relative to a nominal point. Supply the
+tolerance settings even when all component and magnitude checks are disabled.
+The HTML prompt file is optional.
 
 ## Measure Existing Single Point
 
@@ -1351,7 +1351,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure-existing-single-point)</p>
 
 Measures an existing target into a selected Point Group and returns the
 resulting point identity. Immediate measurement defaults to `false` and the
@@ -1396,7 +1396,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure-existing-single-point-manual-guide)</p>
 
 Provides the manual-guide form of the existing-point measurement workflow and
 returns the resulting point identity. It preserves the same defaults as the
@@ -1447,7 +1447,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure-existing-single-point-and-compare)</p>
 
 Measures an existing target, compares the result, and returns every SA
 2026.1 output: the vector representation, separate X, Y, Z, and magnitude
@@ -1492,7 +1492,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-probe-offset-frame-online-measure-raw-frame)</p>
 
 Measures a raw frame and applies the selected offset frame to a probe. Face ID
 defaults to `0`, measure-profile name defaults to empty, and the MP timeout
@@ -1536,7 +1536,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-probe-offset-frame-offline-select-previously-measured-frame)</p>
 
 Applies an offset frame using an existing raw measured frame instead of taking
 a new measurement. Face ID defaults to `0`.
@@ -1573,7 +1573,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/stop-active-measurement-mode)</p>
 
 Requests that the selected instrument leave its active measurement mode. This
 is exposed as an ordinary coordination operation, not only as error recovery.
@@ -1610,7 +1610,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/enabledisable-frame-set-scan-mode-all-instruments)</p>
 
 Controls whether 6D scans from all applicable instruments are recorded in
 Frame Sets rather than as individual frames. Enablement defaults to `true`.
@@ -1648,7 +1648,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/enabledisable-frame-set-scan-mode-by-instrument)</p>
 
 Controls Frame Set scan acquisition for one selected instrument. Enablement
 defaults to `true`.
@@ -1686,7 +1686,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/enabledisable-point-set-scan-mode)</p>
 
 Controls whether scans from the selected instrument are recorded in Point Sets
 rather than as individual points. Enablement defaults to `true`.
@@ -1724,7 +1724,7 @@ The 2024 instrument choices include `PMT Arm 4m 7 dof`, which is absent from the
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/add-new-instrument)</p>
 
 Adds the exact instrument type named by the caller and returns the resulting
 Collection/Instrument identity. Instrument-type names are version-specific,
@@ -1764,7 +1764,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/delete-instrument)</p>
 
 Deletes the selected instrument. Briosa defaults the confirmation prompt to
 `false` so unattended callers do not receive unexpected UI. Keeping resulting
@@ -1804,7 +1804,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/delete-measurements)</p>
 
 Deletes measurements made by one instrument from the selected point. Deleting
 the point when no measurements remain defaults to `false`.
@@ -1843,10 +1843,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/delete-measurement-observation)</p>
 
-Deletes one indexed observation from a point. Observation index defaults to
-`0`, and deleting an empty point defaults to `false`.
+Deletes one indexed observation from a point. Supply the observation index
+explicitly. By default, the point remains when its last observation is
+deleted.
 
 ## Move Measurement Observation
 
@@ -1884,11 +1885,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/move-measurement-observation)</p>
 
-Moves one indexed observation between points. Observation index defaults to
-`0`, the now-empty source point is retained by default, and the moved
-observation is forced active by default.
+Moves one indexed observation between points. Supply the observation index
+explicitly. By default, the source point remains if empty and the moved
+observation becomes active.
 
 These destructive methods intentionally add no preflight, transaction,
 existence check, or other safeguard beyond normal SpatialAnalyzer results.
@@ -1929,7 +1930,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/initiate-servo-guide)</p>
 
 Starts Servo-Guide for a selected instrument and nominal-point list. Group and
 target suffixes default to empty, and tolerance defaults to `0.0`.
@@ -1970,7 +1971,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/start-theodolite-interface)</p>
 
 Starts the selected theodolite interface using the exact Theodolite Manager
 type name. Communication port defaults to `0`, device IP is optional, and
@@ -2013,7 +2014,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/start-instrument-interface)</p>
 
 Starts the selected instrument interface. Initialization at startup, simulated
 operation, and starting without initialization requirements all default to
@@ -2055,7 +2056,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/stop-instrument-interface)</p>
 
 Stops the interface owned by the selected instrument.
 
@@ -2092,7 +2093,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/activatedeactivate-instrument-toolbar)</p>
 
 Controls the selected instrument toolbar. `Deactivate Toolbar?` defaults to
 `false`, so the default call activates it.
@@ -2130,7 +2131,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/verify-instrument-connection)</p>
 
 Executes the SA connection check and returns the MP `Connected?` result. This
 reports instrument-interface state, not Briosa's SDK connection state.
@@ -2172,7 +2173,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/configure-and-measure)</p>
 
 Configures the target and instrument-dependent measurement mode, then initiates
 measurement. Immediate measurement defaults to `false`, waiting for completion
@@ -2210,7 +2211,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure)</p>
 
 Triggers measurement using the selected instrument's current SA configuration.
 Briosa does not keep a parallel measurement-configuration model.
@@ -2250,7 +2251,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-xyz-reference-frame-instrument-base-anchor-frame)</p>
 
 Assigns an existing SA Frame as the anchor frame for the selected XYZ Reference
 Frame instrument base.
@@ -2288,7 +2289,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/dock-instrument-interface)</p>
 
 Controls whether the selected instrument interface is docked. `Dock Interface?`
 defaults to `false`.
@@ -2331,7 +2332,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instrument-ref-tie-in)</p>
 
 Guides measurement of actual points and locates the selected instrument from
 their fit to a reference Point Group. Tolerance defaults to `0.0`, and
@@ -2379,12 +2380,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instrument-group-to-surface-quick-fit)</p>
 
 Locates an instrument from a measured Point Group, a Point Group containing
-surface points, and a Surface. Additional objects to transform default to an
-empty list. Both fit tolerances default to `0.0`, and the command returns the
-RMS and maximum absolute errors reported by SA.
+surface points, and a Surface. Briosa also requires a nonempty list of
+additional objects to transform. Both fit tolerances default to `0.0`, and the
+command returns the RMS and maximum absolute errors reported by SA.
 
 ## Multi Measurement Initiate
 
@@ -2420,7 +2421,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/multi-measurement-initiate)</p>
 
 Initiates the selected measurement mode for a non-empty instrument list.
 Waiting for all measurements to complete defaults to `false`.
@@ -2457,7 +2458,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/multi-measurement-stop)</p>
 
 Stops multi-measurement activity for a non-empty instrument list. Briosa does
 not require that the activity was initiated through the same client or call.
@@ -2497,7 +2498,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/align-laser-projector)</p>
 
 Aligns the selected laser projector from an existing SA Point Group.
 
@@ -2549,12 +2550,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instruments-usmn)</p>
 
 Locates a network of instruments using USMN and returns its RMS and maximum
-errors. The nominal group is optional, the excluded-group list defaults empty,
-and numeric defaults follow the MP command. `Show USMN Dialog` defaults to
-`No` under Briosa's no-dialog policy.
+errors. The nominal group and excluded groups are optional. Supply
+`Show USMN Dialog` explicitly. Choose `No` for a run without that dialog.
 
 ## Locate Templated Instruments (USMN)
 
@@ -2604,7 +2604,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The command remains a candidate, but its required `USMN Instrument Template
 List` input is marked `NOT_SUPPORTED` by the exact-target SDK export and has no
@@ -2659,7 +2659,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/create-templated-instrument-usmn)</p>
 
 Creates a USMN template for an existing instrument. Overall and component
 weights default to `1.0`; moving, the six rigid-body degrees of freedom, and
@@ -2699,7 +2699,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This is an MP-only helper for creating a transient template-list value. Briosa
 clients use ordinary language-native collections for repeated values instead.
@@ -2741,7 +2741,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This command mutates the same MP-only transient list and is unnecessary in a
 network API whose clients can construct collections directly.
@@ -2804,7 +2804,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instrument-best-fit---group-to-group)</p>
 
 Locates from corresponding Point Groups and returns the complete best-fit
 solution. Briosa hides the interactive interface by default, leaves both
@@ -2864,7 +2864,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/locate-instrument-best-fit---nominal-geometry)</p>
 
 Locates the selected instrument from a non-empty list of nominal-geometry
 relationships and returns the same complete best-fit result. It uses the same
@@ -2906,7 +2906,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-transform)</p>
 
 Returns the selected instrument's transform expressed in a required SA Frame.
 
@@ -2947,7 +2947,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-transform)</p>
 
 Moves the selected instrument to a supplied transform expressed in a required
 SA Frame. Animation steps default to `0`.
@@ -2990,7 +2990,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-trackeredm-theodolite-uncertainties)</p>
 
 Returns theta and phi dispersion and threshold values plus distance PPM and
 distance threshold for the selected Tracker/EDM instrument. These exact-target
@@ -3034,7 +3034,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-trackeredm-theodolite-uncertainties)</p>
 
 Sets the same six uncertainty values. Defaults are `1.0` arcsecond for both
 dispersions, `0.001` for both linear thresholds, `2.5` distance PPM, and
@@ -3076,7 +3076,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-pcmm-instrument-xyz-uncertainties)</p>
 
 Returns X, Y, and Z uncertainty values in the instrument base frame for a PCMM
 instrument.
@@ -3116,7 +3116,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-pcmm-instrument-xyz-uncertainties)</p>
 
 Sets PCMM X, Y, and Z uncertainties, each defaulting to `0.001`. The exact SDK
 binding retains the exported `Y Uncertainty)` label while Briosa exposes a
@@ -3157,7 +3157,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-xyz-instrument-uncertainties)</p>
 
 Returns general instrument X, Y, and Z uncertainty values expressed in its base
 frame.
@@ -3197,7 +3197,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-xyz-instrument-uncertainties)</p>
 
 Sets general X, Y, and Z instrument uncertainties, each defaulting to `0.0005`.
 The exact SDK binding retains the exported `Z Uncertainty)` label while the
@@ -3239,7 +3239,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-weather-setting)</p>
 
 Returns the selected instrument's temperature in degrees Fahrenheit, pressure
 in mmHg, relative humidity percentage, and whether the values were set
@@ -3281,11 +3281,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-weather-setting)</p>
 
-Sets the same three weather values. Each numeric value defaults to `0.0`, and
-automatic sensing defaults to `false`. When automatic sensing is enabled, SA
-ignores the supplied numeric values.
+Supply `Set Automatically` explicitly. For manual settings, supply
+temperature, pressure and relative humidity. With automatic sensing enabled,
+Briosa sends `0.0` for each omitted numeric value.
 
 ## Get Instrument Part Temperature
 
@@ -3320,7 +3320,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-part-temperature)</p>
 
 Returns the selected instrument's part temperature in degrees Fahrenheit.
 
@@ -3359,7 +3359,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/compute-cte-scale-factor)</p>
 
 Computes SA's scale factor from material CTE, initial temperature, and final
 temperature, all expressed in the MP command's Fahrenheit-based units. All
@@ -3399,11 +3399,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-multiply-instrument-scale-factor-caution)</p>
 
 Multiplies the selected instrument's current scale by the supplied factor. The
-MP default of `0.0` is preserved. Briosa documents the destructive potential
-but does not add a confirmation, range check, or other safeguard.
+factor is required. Review the value before sending it. Briosa adds no
+confirmation or range check.
 
 ## Set (absolute) Instrument Scale Factor (CAUTION!)
 
@@ -3438,11 +3438,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-absolute-instrument-scale-factor-caution)</p>
 
-Replaces the selected instrument's scale with the supplied value rather than
-multiplying it. The MP default of `0.0` and absence of additional safeguards
-are preserved.
+Sets the instrument scale to the supplied absolute value. The scale factor is
+required. Review the value before sending it. Briosa adds no confirmation or
+range check.
 
 ## Get Instrument Scale Factor
 
@@ -3477,7 +3477,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-scale-factor)</p>
 
 Returns the selected instrument's current scale factor.
 
@@ -3518,7 +3518,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/transform-instrument---frame-to-frame)</p>
 
 Transforms the selected instrument by the six-degree-of-freedom delta between
 two existing SA Frames. Animation steps default to `0`.
@@ -3557,7 +3557,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/transform-instrument-by-delta)</p>
 
 Applies a supplied World Transform delta to the selected instrument. Applying
 the transform's scale component to the instrument defaults to `false`.
@@ -3596,7 +3596,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/transform-multiple-instruments-by-delta)</p>
 
 Applies the same World Transform delta to a non-empty instrument list. Applying
 the scale component defaults to `false`, and Briosa adds no transaction or
@@ -3635,7 +3635,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/instrument-operational-check)</p>
 
 Sends a required, instrument-specific `Check Type` string to the selected
 instrument. Briosa passes the string to SA without interpreting, restricting,
@@ -3674,7 +3674,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-number-of-observations-on-target)</p>
 
 Returns the number of observations recorded for an existing SA point.
 
@@ -3711,7 +3711,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instruments-with-observations-on-target)</p>
 
 Returns the Collection/Instrument identities that have observations on the
 selected point.
@@ -3749,7 +3749,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-targets-measured-by-instrument)</p>
 
 Returns the SA point identities measured by the selected instrument.
 
@@ -3787,7 +3787,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-observation-status)</p>
 
 Sets one observation active or inactive. Observation indexes are zero-based,
 and both the index and active flag preserve the MP defaults of `0` and `false`.
@@ -3834,7 +3834,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-observation-info)</p>
 
 Returns the source instrument, raw distance/azimuth/elevation values, active
 status, timestamp string, RMS error, temperature in degrees Fahrenheit,
@@ -3883,7 +3883,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/fabricate-observations)</p>
 
 Adds fabricated observations from a selected instrument to the constructed
 points in an SA Point Group. Introducing instrument error and limiting distance
@@ -3926,7 +3926,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-obscured-points-from-instrument)</p>
 
 Returns the obscured subset of a supplied point list as seen from the selected
 instrument. Showing obscured shot lines defaults to `false`.
@@ -3965,7 +3965,7 @@ The 2024 input is named `Instrument to set`, despite this being a getter. The 20
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-targets-and-modeprofiles)</p>
 
 Returns separate ordered string lists for the instrument's mode/profile values
 and target names. The exact SA 2026.1 SDK export binds the input as `Instrument
@@ -4005,7 +4005,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-measurement-modeprofile)</p>
 
 Passes a required mode/profile string directly to the selected instrument.
 Supported values and effects depend on the active instrument interface, and
@@ -4044,7 +4044,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-group-and-target)</p>
 
 Sets the collection, group, and target naming state used by the selected
 instrument interface for future measurements. Point-cloud instruments may use
@@ -4084,7 +4084,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-targeting)</p>
 
 Passes a required targeting or tooling name directly to the selected
 instrument. Supported names depend on the active instrument interface.
@@ -4099,7 +4099,7 @@ instrument. Supported names depend on the active instrument interface.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-measurement-modeprofile)</p>
 
 Returns the currently active measurement mode or profile string. This differs
 from `Get Instrument Targets and Mode/Profiles`, which returns available lists.
@@ -4114,7 +4114,7 @@ from `Get Instrument Targets and Mode/Profiles`, which returns available lists.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-group-and-target)</p>
 
 Returns the structured Collection/Group/Target point identity currently set in
 the selected instrument interface.
@@ -4129,7 +4129,7 @@ the selected instrument interface.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-targeting)</p>
 
 Returns the current instrument-specific targeting name.
 
@@ -4166,12 +4166,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-target-computation-options)</p>
 
 Sets SA's application-global policy for computing points from multiple
-observations. The computation method defaults to `Use most recent shot from
-each face`, and ignoring distance measurements defaults to `false`. Briosa
-does not cache, restore, or otherwise manage this SA option.
+observations. Supply the computation method explicitly. Choose
+`Use most recent shot from each face` to match the MP editor. Ignoring
+distance measurements defaults to `false`. Briosa does not cache, restore, or
+otherwise manage this SA option.
 
 ## Set Observation Mirror Cube Shot Face
 
@@ -4208,7 +4209,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-observation-mirror-cube-shot-face)</p>
 
 Marks a zero-based observation as a normal or mirror-cube shot. The observation
 index defaults to `0`, mirror-cube status to `false`, and cube face to `1`.
@@ -4249,12 +4250,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-observation-collimation-shot-options)</p>
 
 Marks a zero-based observation as a normal or collimation shot and associates
-the targeted instrument when applicable. The index defaults to `0` and
-collimation status to `false`; the targeted instrument may be omitted for a
-normal shot. Internally the server preserves the exact exported argument label
+the targeted instrument when applicable. Supply the targeted instrument even
+for a normal shot. The index defaults to `0` and collimation status to
+`false`. Internally the server preserves the exact exported argument label
 `Is Collimation Shot? (FALSE = Normal`.
 
 ## Collimation
@@ -4299,13 +4300,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/collimation)</p>
 
-Performs SA's multi-instrument collimation operation. Defaults are full
-collimation, baseline determined by value, no moving-instrument azimuth zero,
-and baseline distance `0.0`. Scale and known-point inputs apply according to
-the selected baseline method. Briosa passes omitted mode-specific points as
-empty MP values and leaves workflow validation to SA.
+Performs SA's multi-instrument collimation operation. Supply the tilt mode and
+baseline method. Both scale point references and both known point references
+are required for every baseline method. `Zero Moving Instrument` defaults to
+`false` and the baseline distance defaults to `0.0`.
 
 ## Get Instrument Target Status
 
@@ -4343,7 +4343,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-target-status)</p>
 
 Returns whether a laser tracker is locked, its current target name, the
 target's number of faces, and the locked face. SA documents this operation as
@@ -4382,7 +4382,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/make-surface-face-list-from-point-proximity)</p>
 
 Finds CAD surface faces near a supplied list of measured points and returns the
 selection as Briosa's opaque `SurfaceFaceList` value. The value can be passed
@@ -4428,13 +4428,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/scan-within-perimeter)</p>
 
-Scans inside the supplied perimeter list while omitting the supplied exclusion
-perimeters. The parameter-set name and destination Point Group are required,
-and waiting for completion defaults to `true`. The exact SA 2026.1 SDK export
-includes the exclusion-perimeter input even though an older installed argument
-table omits it.
+Supply the scan perimeters, exclusion perimeters and destination Point Group.
+The scan excludes the specified areas. The parameter-set name defaults to an
+empty string and waiting for completion defaults to `true`. The exact SA
+2026.1 SDK export includes the exclusion-perimeter input even though an older
+installed argument table omits it.
 
 ## Edit Scan Perimeter Profile
 
@@ -4474,7 +4474,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/edit-scan-perimeter-profile)</p>
 
 Edits the scan profile stored with supplied scan and exclusion perimeters. The
 instrument, parameter set, and profile name are required. Clearing the existing
@@ -4516,7 +4516,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-estimated-scan-time)</p>
 
 Returns SA's raw numeric estimate for a selected instrument and profile. The
 available SA documentation does not identify the result's unit, so Briosa does
@@ -4556,7 +4556,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/construct-perimeters-from-surface-face-list)</p>
 
 Constructs and returns separate scan-perimeter and exclusion-perimeter object
 lists from an opaque `SurfaceFaceList`. Briosa passes the caller's supplied
@@ -4599,7 +4599,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/scan-cad-faces)</p>
 
 Scans the supplied CAD faces with the selected instrument and parameter set.
 Exclusions and waiting for completion both default to `true`. The exact SA
@@ -4645,7 +4645,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/edge-scan-measurement)</p>
 
 Performs the laser-radar edge-search workflow using a point near the edge, a
 point defining the search direction, a parameter set, a destination Point
@@ -4693,7 +4693,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/track-tape-measurement)</p>
 
 Measures a linear target arrangement from four supplied points: a point on the
 tape, a point on the part, a direction point, and a termination point. The
@@ -4740,7 +4740,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-measure-points)</p>
 
 Automatically measures a reference Point Group into an actuals Point Group.
 Forcing an existing actuals group, showing the complete dialog, and automatic
@@ -4790,7 +4790,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-measure-vectors)</p>
 
 Automatically measures nominal vectors into an actuals Point Group. Projecting
 the measured point onto the vector defaults to `false`; angle, high, and low
@@ -4834,7 +4834,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-measure-surface-vector-intersections)</p>
 
 Measures the surface intersection represented by every vector in a Vector
 Group and places the measurements in a resulting Point Group. SA documents the
@@ -4878,7 +4878,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-measure-specified-geometry)</p>
 
 Automatically measures a supplied SA object using the selected instrument mode
 or profile. SA currently documents perimeters and circles as supported laser-
@@ -4918,7 +4918,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-measure-batch-of-features)</p>
 
 Measures a caller-supplied list of GR-Feature relationships with a laser radar
 or similar precision scanner. Briosa represents each relationship as a
@@ -4962,7 +4962,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-correspond-closest-point)</p>
 
 Starts SA's closest-point auto-correspond workflow for a reference Point Group
 and resulting actuals Point Group. Waiting defaults to `true`. When disabled,
@@ -5000,7 +5000,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/close-auto-correspond-closest-point-dialog)</p>
 
 Stops an active closest-point auto-correspond operation for the selected
 instrument. It is an independent coordination and recovery operation: Briosa
@@ -5051,13 +5051,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/auto-correspond-with-proximity-trigger)</p>
 
 Starts proximity-triggered measurement against a Point Group or Vector Group.
-Point and vector thresholds default to `0.5` and `0.25`, projection defaults to
-`false`, the Warbler ramp distance defaults to `12.0`, and the Watch window is
-hidden by default. Creating deviation vectors or an unmeasured group and
-limiting each point to one measurement all default off.
+Point and vector thresholds default to `0.5` and `0.25`, projection defaults
+to `false`, the Warbler ramp distance defaults to `12.0`, and the Watch window
+is hidden by default. Creating an unmeasured group and limiting each point
+to one measurement both default off. The deviation Vector Group name is
+required. Pass `""` to skip creating deviation vectors.
 
 ## Construct Mirror from Plane
 
@@ -5095,7 +5096,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/construct-mirror-from-plane)</p>
 
 Creates a named mirror in the selected laser-radar interface from an existing
 SA Plane.
@@ -5137,7 +5138,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/construct-mirror-from-two-points)</p>
 
 Constructs a mirror from one point measured directly and another measured
 through the mirror, then returns the resulting mirror Plane. Sending the mirror
@@ -5186,7 +5187,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/drift-check)</p>
 
 Runs SA's Drift Check workflow and returns maximum error, RMS error, whether a
 new instrument was added, and its identity when applicable. Tolerance and
@@ -5231,7 +5232,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/measure-nominal-feature)</p>
 
 Points a laser radar at a nominal feature, measures it, and stores the result
 under the caller-supplied Point Name. The measured object retains the nominal
@@ -5277,7 +5278,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/guide-objects-in-6d-based-on-point-measurements)</p>
 
 Guides one or more SA objects in six degrees of freedom from discrete point
 measurements. Destination and moving-reference Point Groups are required; an
@@ -5318,7 +5319,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/move-objects-in-6d-using-instrument-updates)</p>
 
 Applies live transformations from a 6-DOF instrument to a caller-supplied list
 of objects using the selected measurement-mode string. Briosa does not own or
@@ -5362,7 +5363,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/align-two-targets-with-axis-wcf---x)</p>
 
 Guides the operator through aligning two measured targets with the Working
 Coordinate Frame X axis. The initial Point Group is required and rotational
@@ -5402,7 +5403,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-interface-response-timeout)</p>
 
 Returns the selected instrument interface's current response timeout in seconds.
 
@@ -5439,7 +5440,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-interface-response-timeout)</p>
 
 Sets that timeout in seconds. Briosa preserves the MP default of `0.0` and adds
 no range check or interpretation.
@@ -5478,7 +5479,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-current-trapping-status)</p>
 
 Returns a live snapshot containing whether trapping is active and, when
 available, the focused relationship or feature-check identity and instrument.
@@ -5515,7 +5516,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/wait-for-trapping-to-complete)</p>
 
 Waits for active trapping to advance before allowing execution to continue. It
 returns immediately when trapping is inactive and may otherwise block
@@ -5555,7 +5556,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/jump-instrument-to-new-location)</p>
 
 Asks SA to stop a live instrument interface, create and start a new instrument
 at the next location, and optionally hide the previous instrument. Hiding
@@ -5597,7 +5598,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/quick-align)</p>
 
 Aligns one or more instruments and objects to visible CAD surfaces. Nominal
 points and their sequentially corresponding point-of-view names are optional.
@@ -5646,7 +5647,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/align-cloud-to-cad)</p>
 
 Computes cloud-to-surface alignment and returns RMS, average, and maximum
 absolute deviations plus the resulting transform in the Working frame. Maximum
@@ -5687,7 +5688,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/start-gdt-inspection-design)</p>
 
 Starts the GD&T inspection-design workflow for a collection. The filter accepts
 `ALL`, `CHECKS`, or `DATUMS` and defaults to `ALL`; the public clients expose
@@ -5726,7 +5727,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/start-gdt-inspection-rehearse)</p>
 
 Starts rehearsal for the selected collection with the same typed inspection
 filter and `ALL` default.
@@ -5765,7 +5766,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/start-gdt-inspection)</p>
 
 Starts the live inspection routine using the selected instrument, collection,
 and inspection filter. Briosa does not retain the inspection workflow state.
@@ -5780,7 +5781,7 @@ and inspection filter. Briosa does not retain the inspection workflow state.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-inspection-verification-mode)</p>
 
 Returns SA's current application-global inspection-verification setting. This
 command was added after ObjectiveSA's SA 2024.1 target.
@@ -5795,7 +5796,7 @@ command was added after ObjectiveSA's SA 2024.1 target.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-inspection-verification-mode)</p>
 
 Sets that application-global value. Verification defaults to `false`; Briosa
 does not cache or restore the prior setting.
@@ -5832,7 +5833,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-remeasure-failed-checks-only)</p>
 
 Clears points from failed feature checks in the selected collection, locks out
 passing checks, and starts trapping at the first failed check. Briosa adds no
@@ -5871,7 +5872,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/associate-objects-with-instrument)</p>
 
 Associates a supplied object list with the selected instrument. SA may report
 partial success when only some objects are found.
@@ -5908,7 +5909,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/disassociate-objects-from-instrument)</p>
 
 Disassociates the supplied objects using the exact SA 2026.1 binding, which has
 no Instrument ID input. The installed command-listing page claims that an
@@ -5948,7 +5949,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/make-collection-object-name-ref-list-from-objects-associated-with-instruments)</p>
 
 Queries live SA association state and returns the objects associated with the
 supplied instruments. Unlike MP-only transient-list helpers, this command
@@ -5989,7 +5990,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/combine-point-groups)</p>
 
 Creates a resulting Point Group that collects observations from commonly
 measured points in the supplied groups. SA remains responsible for group
@@ -6030,7 +6031,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/dissect-point-group)</p>
 
 Dissects a supplied Point Group into new groups using the caller-provided base
 name. Briosa preserves the exact MP argument binding, including SA's misspelled
@@ -6073,7 +6074,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/synchronized-measurement-masterslave)</p>
 
 Initiates synchronized measurement between a master and slave instrument. The
 slave-group suffix defaults to `_Slave`, locating one instrument defaults to
@@ -6115,7 +6116,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/create-new-dynamic-reference)</p>
 
 Creates a dynamic reference from a selected instrument, defining points, and a
 reference name. SA documents this operation specifically for AICON/Hexagon
@@ -6166,7 +6167,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/calculate-tcp-fixture-uncertainties)</p>
 
 Calculates a TCP Fixture uncertainty solution from the fixture, its transform
 in the Working frame, and measured TCP points. The result preserves solution
@@ -6210,7 +6211,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/construct-tcp-fixture)</p>
 
 Constructs a requested TCP Fixture and returns its resulting SA identity. Point
 match threshold defaults to `0.0` and replacing an existing fixture defaults
@@ -6261,7 +6262,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/add-nominal-point-to-tcp-fixture)</p>
 
 Adds a named nominal point, location, and symmetric 3x3 uncertainty covariance
 terms to a TCP Fixture. `Var XX`, `Var YY`, `Var ZZ`, `CoVar XY`, `CoVar XZ`,
@@ -6307,7 +6308,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-last-solved-tcp-fixture-uncertainty-covariance-matrix)</p>
 
 Returns the six-by-six covariance matrix from the fixture's last uncertainty
 solution. Briosa represents the six MP row arrays as one typed matrix without
@@ -6351,7 +6352,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-base-uncertainty-covariance-matrix-wrt-base)</p>
 
 Sets an instrument's six-by-six base uncertainty covariance matrix with respect
 to its Base frame. Briosa enforces only the required matrix shape and does not
@@ -6396,7 +6397,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-instrument-base-uncertainty-covariance-matrix-wrt-world)</p>
 
 Sets the corresponding matrix with respect to SA's WORLD frame under the same
 shape-only contract.
@@ -6439,7 +6440,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-instrument-base-uncertainty-covariance-matrix-wrt-world)</p>
 
 Returns the selected instrument's six-by-six base uncertainty covariance
 matrix with respect to the WORLD frame.
@@ -6476,7 +6477,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/construct-measured-point-uncertainty-ellipsoids)</p>
 
 Constructs SA uncertainty ellipsoids for the supplied measured points. The
 displayed uncertainty combines each measurement's uncertainty with its
@@ -6517,7 +6518,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/get-wrtl-channel-and-status)</p>
 
 Returns the selected WRTL instrument's connection status and active integer
 channel. The exact export and ObjectiveSA agree on the binding; the installed
@@ -6556,7 +6557,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations/set-wrtl-channel)</p>
 
 Sets the selected WRTL instrument's integer channel. Channel defaults to `0`.
 Briosa adds no range validation because the available exact-target evidence

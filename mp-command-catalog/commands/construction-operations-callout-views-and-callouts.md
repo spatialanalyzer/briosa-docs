@@ -209,20 +209,20 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Destination Callout View` | Collection Item Name (Callout View) | Required |
-| Input | `Vector Group Name` | Collection Object Name | Required |
-| Input | `Vector Name` | String | Required |
-| Input | `View X Position` / `View Y Position` | Double | 0 / 0 |
-| Input | `Show Collection?` / `Show Vector Group?` / `Show Vector Name?` | Boolean | false / false / true |
-| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean | true / true / true / true |
-| Input | `Show Tolerance Color?` / `Show Out of Tolerance Value?` / `Show Tolerance Range?` | Boolean | true / false / false |
-| Input | `Show Vector Color?` / `Show Start Point?` / `Show End Point?` / `Show Units?` | Boolean | false / false / false / false |
-| Input | `Additional Notes (blank for none)` | Edit Text | Omitted |
-| Input | `Attach Callout to End Point?` / `Use default placement?` | Boolean | false / false |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Destination Callout View` | Collection Item Name (Callout View) |
+| Input | `Vector Group Name` | Collection Object Name |
+| Input | `Vector Name` | String |
+| Input | `View X Position` / `View Y Position` | Double |
+| Input | `Show Collection?` / `Show Vector Group?` / `Show Vector Name?` | Boolean |
+| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean |
+| Input | `Show Tolerance Color?` / `Show Out of Tolerance Value?` / `Show Tolerance Range?` | Boolean |
+| Input | `Show Vector Color?` / `Show Start Point?` / `Show End Point?` / `Show Units?` | Boolean |
+| Input | `Additional Notes (blank for none)` | Edit Text |
+| Input | `Attach Callout to End Point?` / `Use default placement?` | Boolean |
 
 Selected with the exact MP display defaults. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-vector-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-vector-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-vector-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-vector-callout)
 
@@ -280,18 +280,18 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Destination Callout View` / `Vector Group Name` | Callout View / Collection Object Name | Required |
-| Input | `Number of vectors with Highest Mag?` / `Number of vectors with Lowest Mag?` | Integer | 1 / 1 |
-| Input | `Show Collection?` / `Show Vector Group?` / `Show Vector Name?` | Boolean | false / false / true |
-| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean | false / false / false / true |
-| Input | `Show Tolerance Color?` / `Tolerance Color Blue(+)/Green/Red(-)?` | Boolean | true / false |
-| Input | `Show Out of Tolerance Value?` / `Show Tolerance Range?` / `Show Vector Color?` | Boolean | true / false / true |
-| Input | `Show Start Point?` / `Show End Point?` / `Show Units?` | Boolean | false / false / false |
-| Input | `Attach Callout to End Point?` / `Use default placement?` | Boolean | true / false |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Destination Callout View` / `Vector Group Name` | Callout View / Collection Object Name |
+| Input | `Number of vectors with Highest Mag?` / `Number of vectors with Lowest Mag?` | Integer |
+| Input | `Show Collection?` / `Show Vector Group?` / `Show Vector Name?` | Boolean |
+| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean |
+| Input | `Show Tolerance Color?` / `Tolerance Color Blue(+)/Green/Red(-)?` | Boolean |
+| Input | `Show Out of Tolerance Value?` / `Show Tolerance Range?` / `Show Vector Color?` | Boolean |
+| Input | `Show Start Point?` / `Show End Point?` / `Show Units?` | Boolean |
+| Input | `Attach Callout to End Point?` / `Use default placement?` | Boolean |
 
 Selected with all MP display controls. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-minmax-vector-group-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-minmax-vector-group-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-minmax-vector-group-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-minmax-vector-group-callout)
 
@@ -346,20 +346,21 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Destination Callout View` / `Point` | Callout View / Point Name | Required |
-| Input | `View X Position` / `View Y Position` | Double | 0 / 0 |
-| Input | `Show Point Collection?` / `Show Point Group?` / `Show Point Target?` | Boolean | false / true / true |
-| Input | `Show X (R)?` / `Show Y (Theta)?` / `Show Z (Phi)?` / `Show Units?` | Boolean | true / true / true / false |
-| Input | `Show Ux (Ur)?` / `Show Uy (Utheta)?` / `Show Uz (Uphi)?` / `Show Umag?` | Boolean | false / false / false / false |
-| Input | `Desired Coordinate System` | Coordinate System Type | Cartesian |
-| Input | `Notes (blank for none)` | Edit Text | Omitted |
-| Input | `Use default placement?` | Boolean | false |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Destination Callout View` / `Point` | Callout View / Point Name |
+| Input | `View X Position` / `View Y Position` | Double |
+| Input | `Show Point Collection?` / `Show Point Group?` / `Show Point Target?` | Boolean |
+| Input | `Show X (R)?` / `Show Y (Theta)?` / `Show Z (Phi)?` / `Show Units?` | Boolean |
+| Input | `Show Ux (Ur)?` / `Show Uy (Utheta)?` / `Show Uz (Uphi)?` / `Show Umag?` | Boolean |
+| Input | `Desired Coordinate System` | Coordinate System Type |
+| Input | `Notes (blank for none)` | Edit Text |
+| Input | `Use default placement?` | Boolean |
 
-Selected with Cartesian coordinates by default. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout)
+Specify `Desired Coordinate System` in the request. Select Cartesian
+explicitly for a Cartesian display. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-callout)
 
 ## Create Point Comparison Callout
 
@@ -416,17 +417,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Destination Callout View` / `First Point` / `Second Point` | Callout View / Point Name | Required |
-| Input | `View X Position` / `View Y Position` | Double | 0 / 0 |
-| Input | First point collection / group / target / coordinates display flags | Boolean | false / true / true / false |
-| Input | Second point collection / group / target / coordinates display flags | Boolean | false / true / true / false |
-| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean | true / true / true / true |
-| Input | Additional X / Y / Z comments and notes | String / Edit Text | Omitted |
-| Input | `Use default placement?` | Boolean | false |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Destination Callout View` / `First Point` / `Second Point` | Callout View / Point Name |
+| Input | `View X Position` / `View Y Position` | Double |
+| Input | First point collection / group / target / coordinates display flags | Boolean |
+| Input | Second point collection / group / target / coordinates display flags | Boolean |
+| Input | `Show dX?` / `Show dY?` / `Show dZ?` / `Show dMag?` | Boolean |
+| Input | Additional X / Y / Z comments and notes | String / Edit Text |
+| Input | `Use default placement?` | Boolean |
 
 Selected with the exact MP comparison-display defaults. [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-comparison-callout) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-comparison-callout) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-comparison-callout) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-point-comparison-callout)
 
@@ -468,7 +469,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Inputs are `Destination Callout View`, `Relationship Name`, X/Y positions
 (default 0), and optional edit-text notes. Included in Briosa Server 0.13.0. [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-relationship-callout)
@@ -512,10 +513,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Inputs are the destination callout view, picture name, X/Y positions (defaults
-0.4/0.6), image scale percentage (default 100), and an optional anchor object.
+Choose a destination callout view, a picture, its position and an optional
+anchor object. The MP editor shows a scale of 100 percent. Briosa skips the
+scale setter when `scale_image_percent` is absent. The resulting scale is
+unverified on both SA releases until a callout view with a picture is
+available for comparison. Supply `100` to request that scale explicitly.
 Included in Briosa Server 0.13.0. [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-picture-callout)
 
 ## Create Text Callout
@@ -556,10 +560,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Inputs are the destination callout view, required edit-text lines, X/Y
-positions (defaults 0.4/0.6), and an optional anchor point. Included in Briosa Server 0.13.0.
+Supply the destination callout view. Briosa Server 0.13.0 skips the text
+setter when the list of lines is empty. The X and Y positions default to `0.4`
+and `0.6`. The anchor point is optional.
 [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/create-text-callout)
 
 ## Make a Callout View Ref List
@@ -594,7 +599,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This command only packages caller-supplied identities. Clients use their native
 collection types instead of asking the server to construct a transient MP list.
@@ -637,17 +642,17 @@ The exporter places `Resultant Callout View List` in its input position without 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code 2 on both exact targets, but the callout view list could not be read back. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
 **Recommended Alternative:** Make a Collection Item Name Reference List - WildCard Selection, with the callout-view item type, selects callout views through a different MP step. That item type has not been observed on a licensed run.
 
-| Direction | Exact MP Argument | MP Type | Briosa Default |
-| --- | --- | --- | --- |
-| Input | `Collection Wildcard Criteria` | String | `*` |
-| Input | `Callout View Wildcard Criteria` | String | `*` |
-| Output | `Resultant Callout View List` | Callout View Ref List | Returned as callout-view identities |
+| Direction | Exact MP Argument | MP Type |
+| --- | --- | --- |
+| Input | `Collection Wildcard Criteria` | String |
+| Input | `Callout View Wildcard Criteria` | String |
+| Output | `Resultant Callout View List` | Callout View Ref List |
 
 Unlike the local list helpers, this command queries live SA state. The exact
 export does not spell out the specialized output getter, so retrieving it
@@ -689,7 +694,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Clients append an identity to their native collection.
 
@@ -728,7 +733,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Clients sort their native collection with the requested case sensitivity and
 direction.
@@ -766,7 +771,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Clients read the length of their native collection.
 
@@ -804,7 +809,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Clients index their native collection. This differs from the retained callout
 position operations, which inspect live state inside a SpatialAnalyzer view.
@@ -850,7 +855,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Inputs define the default name, view recall flags, leader and border thickness
 and colors, text-divider behavior, and font. Exact defaults include gray leader
@@ -900,7 +905,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code -1 on both exact targets. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -946,7 +951,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Deletes a required callout view. This destructive operation is never replayed
 automatically. [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/delete-callout-view)
@@ -987,7 +992,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Renames one callout view. `Overwrite if exists?` defaults to false. [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/rename-callout-view)
 
@@ -1025,7 +1030,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Asks SpatialAnalyzer to arrange the callouts in a required callout view.
 [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/auto-arrange-callout-view)
@@ -1065,7 +1070,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the live `Callouts Count` for a required callout view. [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/get-number-of-callouts-in-callout-view)
 
@@ -1110,7 +1115,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts a callout view and zero-based index, then returns X/Y position, X/Y
 anchor position, width, and height as integers. This reads SA state rather than
@@ -1153,7 +1158,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts a callout view, zero-based index, and required integer X/Y position.
 [API contracts](/api/grpc/sa-2026.1.0529.7/construction-operations-callout-views-and-callouts/set-i-th-callout-position-in-callout-view)

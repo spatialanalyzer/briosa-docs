@@ -208,7 +208,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code -1 on both exact targets. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -223,12 +223,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object(s)` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Frame Name` | Collection Object Name | See MP definition | Required |
-| Input | `Frame Plane to Mirror Around` | MP Plane Type | Not exported | Required |
-| Input | `Copy? [FALSE = Move]` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object(s)` | Collection Object Name Ref List | See MP definition |
+| Input | `Frame Name` | Collection Object Name | See MP definition |
+| Input | `Frame Plane to Mirror Around` | MP Plane Type | Not exported |
+| Input | `Copy? [FALSE = Move]` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -279,7 +279,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -288,11 +288,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Object` | Collection Object Name | See MP definition | Required |
-| Input | `New Object Name` | Collection Object Name | See MP definition | Required |
-| Input | `Overwrite if exists?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Object` | Collection Object Name | See MP definition |
+| Input | `New Object Name` | Collection Object Name | See MP definition |
+| Input | `Overwrite if exists?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -333,7 +333,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -342,10 +342,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Objects` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Destination Collection Name` | Collection Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Objects` | Collection Object Name Ref List | See MP definition |
+| Input | `Destination Collection Name` | Collection Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -387,7 +387,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -396,10 +396,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Objects` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Destination Collection Name` | Collection Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Objects` | Collection Object Name Ref List | See MP definition |
+| Input | `Destination Collection Name` | Collection Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -442,7 +442,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -451,12 +451,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Objects to Copy` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `First Delta Point` | Point Name | See MP definition | Required |
-| Input | `Second Delta Point` | Point Name | See MP definition | Required |
-| Input | `Destination Collection Name (Optional)` | Collection Name | Empty | Omitted |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Objects to Copy` | Collection Object Name Ref List | See MP definition |
+| Input | `First Delta Point` | Point Name | See MP definition |
+| Input | `Second Delta Point` | Point Name | See MP definition |
+| Input | `Destination Collection Name (Optional)` | Collection Name | Empty |
 
 ### Briosa Disposition
 
@@ -499,7 +499,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -508,11 +508,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Objects to Move` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `First Delta Point` | Point Name | See MP definition | Required |
-| Input | `Second Delta Point` | Point Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Objects to Move` | Collection Object Name Ref List | See MP definition |
+| Input | `First Delta Point` | Point Name | See MP definition |
+| Input | `Second Delta Point` | Point Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -554,7 +554,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -563,11 +563,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Original Point Name` | Point Name | See MP definition | Required |
-| Input | `New Point Name` | Point Name | See MP definition | Required |
-| Input | `Overwrite if exists?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Original Point Name` | Point Name | See MP definition |
+| Input | `New Point Name` | Point Name | See MP definition |
+| Input | `Overwrite if exists?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -609,7 +609,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -618,11 +618,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point Names` | Point Name Ref List | See MP definition | Required |
-| Input | `Name Pattern` | String | `NewName_%d` | `NewName_%d` |
-| Input | `Start Value` | Integer | 1 | 1 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point Names` | Point Name Ref List | See MP definition |
+| Input | `Name Pattern` | String | `NewName_%d` |
+| Input | `Start Value` | Integer | 1 |
 
 ### Briosa Disposition
 
@@ -663,7 +663,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -672,10 +672,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Original Collection Name` | Collection Name | See MP definition | Required |
-| Input | `New Collection Name` | Collection Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Original Collection Name` | Collection Name | See MP definition |
+| Input | `New Collection Name` | Collection Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -719,7 +719,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -728,11 +728,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Original Object Name` | Collection Object Name | See MP definition | Required |
-| Input | `New Object Name` | Collection Object Name | See MP definition | Required |
-| Input | `Overwrite if exists?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Original Object Name` | Collection Object Name | See MP definition |
+| Input | `New Object Name` | Collection Object Name | See MP definition |
+| Input | `Overwrite if exists?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -778,7 +778,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -787,11 +787,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Original Item Name` | Collection Object Name (item domain) | See MP definition | Required |
-| Input | `New Item Name` | Collection Object Name (item domain) | See MP definition | Required |
-| Input | `Overwrite if exists?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Original Item Name` | Collection Object Name (item domain) | See MP definition |
+| Input | `New Item Name` | Collection Object Name (item domain) | See MP definition |
+| Input | `Overwrite if exists?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -834,7 +834,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -843,9 +843,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point Names` | Point Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point Names` | Point Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -887,7 +887,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -896,10 +896,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Groups to Delete From` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `WildCard Selection Names` | Point Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Groups to Delete From` | Collection Object Name Ref List | See MP definition |
+| Input | `WildCard Selection Names` | Point Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -947,7 +947,7 @@ This command has a distinct 2024 signature: seven Boolean inputs select planes, 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div><div><span>MP Group Path</span><strong>Construction Operations</strong></div>
@@ -956,10 +956,10 @@ This command has a distinct 2024 signature: seven Boolean inputs select planes, 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object Type` | Construct Object Type | Any | Required |
-| Input | `Point Offset` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object Type` | Construct Object Type | Any |
+| Input | `Point Offset` | Double | 0.000000 |
 
 ### Briosa Disposition
 

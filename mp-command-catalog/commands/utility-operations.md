@@ -993,7 +993,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1004,9 +1004,9 @@ The captured command has no SDK argument calls.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -1026,7 +1026,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1037,15 +1037,15 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA Server URL` | String | Empty | Not applicable |
-| Input | `Transaction Timeout (MSec)` | Integer | 5000 | Not applicable |
-| Input | `Session Timeout (MSec)` | Integer | 60000 | Not applicable |
-| Input | `Enable SA OPC UA Watchdog` | Boolean | false | Not applicable |
-| Input | `SA OPC UA Watchdog NodeId` | String | Empty | Not applicable |
-| Input | `SA OPC UA Watchdog Interval (MSec)` | Integer | 1000 | Not applicable |
-| Input | `SA OPC UA Watchdog Max Failed Writes` | Integer | 100 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA Server URL` | String | Empty |
+| Input | `Transaction Timeout (MSec)` | Integer | 5000 |
+| Input | `Session Timeout (MSec)` | Integer | 60000 |
+| Input | `Enable SA OPC UA Watchdog` | Boolean | false |
+| Input | `SA OPC UA Watchdog NodeId` | String | Empty |
+| Input | `SA OPC UA Watchdog Interval (MSec)` | Integer | 1000 |
+| Input | `SA OPC UA Watchdog Max Failed Writes` | Integer | 100 |
 
 ### Briosa Disposition
 
@@ -1089,7 +1089,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1100,11 +1100,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Time to delay` | Double | 0.000000 | Not applicable |
-| Input | `Time units` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Show progress dialog?` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Time to delay` | Double | 0.000000 |
+| Input | `Time units` | SDK-unavailable MP argument | Unavailable |
+| Input | `Show progress dialog?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -1146,7 +1146,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1157,9 +1157,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Folder Path` | String | Empty | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Folder Path` | String | Empty |
 
 ### Briosa Disposition
 
@@ -1201,7 +1201,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1212,9 +1212,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Item List` | Collection Object Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Item List` | Collection Object Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -1256,7 +1256,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1267,9 +1267,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object Names` | Collection Object Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object Names` | Collection Object Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -1289,7 +1289,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1300,9 +1300,9 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -1343,7 +1343,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1354,10 +1354,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Gaussian distributed?` | Boolean | true | Not applicable |
-| Output | `Random Number` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Gaussian distributed?` | Boolean | true |
+| Output | `Random Number` | Double | — |
 
 ### Briosa Disposition
 
@@ -1400,7 +1400,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1411,10 +1411,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Output | `Language File Name` | File Path or Embedded File | — | — |
-| Output | `Custom Language?` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Output | `Language File Name` | File Path or Embedded File | — |
+| Output | `Custom Language?` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1458,7 +1458,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1469,11 +1469,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Output | `Length` | String | — | — |
-| Output | `Angular` | String | — | — |
-| Output | `Temperature` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Output | `Length` | String | — |
+| Output | `Angular` | String | — |
+| Output | `Temperature` | String | — |
 
 ### Briosa Disposition
 
@@ -1515,7 +1515,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1526,9 +1526,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Output | `0-360, (FALSE = +/-180)` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Output | `0-360, (FALSE = +/-180)` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1571,7 +1571,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1582,10 +1582,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection` | Collection Name | Empty | Required |
-| Output | `Notes` | Edit Text | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection` | Collection Name | Empty |
+| Output | `Notes` | Edit Text | — |
 
 ### Briosa Disposition
 
@@ -1628,7 +1628,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1639,10 +1639,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Folder Path` | String | Empty | Empty |
-| Output | `Collection List` | String Ref List | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Folder Path` | String | Empty |
+| Output | `Collection List` | String Ref List | — |
 
 ### Briosa Disposition
 
@@ -1685,7 +1685,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1696,10 +1696,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Folder Path` | String | Empty | Empty |
-| Output | `Notes` | Edit Text | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Folder Path` | String | Empty |
+| Output | `Notes` | Edit Text | — |
 
 ### Briosa Disposition
 
@@ -1743,7 +1743,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1754,11 +1754,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Search String` | String | Empty | Empty |
-| Input | `Case Sensitive Search` | Boolean | true | true |
-| Output | `Folder List` | String Ref List | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Search String` | String | Empty |
+| Input | `Case Sensitive Search` | Boolean | true |
+| Output | `Folder List` | String Ref List | — |
 
 ### Briosa Disposition
 
@@ -1803,7 +1803,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1814,10 +1814,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object` | Collection Object Name | See MP definition | Required |
-| Output | `Notes` | Edit Text | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object` | Collection Object Name | See MP definition |
+| Output | `Notes` | Edit Text | — |
 
 ### Briosa Disposition
 
@@ -1860,7 +1860,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1871,10 +1871,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Output | `Value` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Output | `Value` | Double | — |
 
 ### Briosa Disposition
 
@@ -1917,7 +1917,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1928,10 +1928,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Output | `Value` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Output | `Value` | Integer | — |
 
 ### Briosa Disposition
 
@@ -1974,7 +1974,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1985,10 +1985,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Output | `Value` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Output | `Value` | String | — |
 
 ### Briosa Disposition
 
@@ -2008,7 +2008,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2019,20 +2019,20 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Output | `Name` | String | — | — |
-| Output | `Transform` | Transform | — | — |
-| Output | `Linear Units` | String | — | — |
-| Output | `Angular Units` | String | — | — |
-| Output | `Timestamp` | String | — | — |
-| Output | `Reference Frame` | String | — | — |
-| Output | `Status Code` | Integer | — | — |
-| Output | `Source Timestamp` | String | — | — |
-| Output | `Source Pico Seconds` | Integer | — | — |
-| Output | `Server Timestamp` | String | — | — |
-| Output | `Server Pico Seconds` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Output | `Name` | String | — |
+| Output | `Transform` | Transform | — |
+| Output | `Linear Units` | String | — |
+| Output | `Angular Units` | String | — |
+| Output | `Timestamp` | String | — |
+| Output | `Reference Frame` | String | — |
+| Output | `Status Code` | Integer | — |
+| Output | `Source Timestamp` | String | — |
+| Output | `Source Pico Seconds` | Integer | — |
+| Output | `Server Timestamp` | String | — |
+| Output | `Server Pico Seconds` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2052,7 +2052,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2063,15 +2063,15 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Output | `Value` | Double | — | — |
-| Output | `Status Code` | Integer | — | — |
-| Output | `Source Timestamp` | String | — | — |
-| Output | `Source Pico Seconds` | Integer | — | — |
-| Output | `Server Timestamp` | String | — | — |
-| Output | `Server Pico Seconds` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Output | `Value` | Double | — |
+| Output | `Status Code` | Integer | — |
+| Output | `Source Timestamp` | String | — |
+| Output | `Source Pico Seconds` | Integer | — |
+| Output | `Server Timestamp` | String | — |
+| Output | `Server Pico Seconds` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2091,7 +2091,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2102,15 +2102,15 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Output | `Value` | Integer | — | — |
-| Output | `Status Code` | Integer | — | — |
-| Output | `Source Timestamp` | String | — | — |
-| Output | `Source Pico Seconds` | Integer | — | — |
-| Output | `Server Timestamp` | String | — | — |
-| Output | `Server Pico Seconds` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Output | `Value` | Integer | — |
+| Output | `Status Code` | Integer | — |
+| Output | `Source Timestamp` | String | — |
+| Output | `Source Pico Seconds` | Integer | — |
+| Output | `Server Timestamp` | String | — |
+| Output | `Server Pico Seconds` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2130,7 +2130,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2141,15 +2141,15 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Output | `Value` | String | — | — |
-| Output | `Status Code` | Integer | — | — |
-| Output | `Source Timestamp` | String | — | — |
-| Output | `Source Pico Seconds` | Integer | — | — |
-| Output | `Server Timestamp` | String | — | — |
-| Output | `Server Pico Seconds` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Output | `Value` | String | — |
+| Output | `Status Code` | Integer | — |
+| Output | `Source Timestamp` | String | — |
+| Output | `Source Pico Seconds` | Integer | — |
+| Output | `Server Timestamp` | String | — |
+| Output | `Server Pico Seconds` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2192,7 +2192,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2203,10 +2203,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point` | Point Name | See MP definition | Required |
-| Output | `Notes` | Edit Text | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point` | Point Name | See MP definition |
+| Output | `Notes` | Edit Text | — |
 
 ### Briosa Disposition
 
@@ -2254,7 +2254,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2265,15 +2265,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Display (-1 = Primary)` | Integer | -1 | -1 |
-| Output | `Integer Window Top Left X Position` | Integer | — | — |
-| Output | `Integer Window Top Left Y Position` | Integer | — | — |
-| Output | `Integer Width` | Integer | — | — |
-| Output | `Integer Height` | Integer | — | — |
-| Output | `View Width` | Integer | — | — |
-| Output | `View Height` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Display (-1 = Primary)` | Integer | -1 |
+| Output | `Integer Window Top Left X Position` | Integer | — |
+| Output | `Integer Window Top Left Y Position` | Integer | — |
+| Output | `Integer Width` | Integer | — |
+| Output | `Integer Height` | Integer | — |
+| Output | `View Width` | Integer | — |
+| Output | `View Height` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2313,7 +2313,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2324,9 +2324,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Output | `Tick Count (secs)` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Output | `Tick Count (secs)` | Double | — |
 
 ### Briosa Disposition
 
@@ -2370,7 +2370,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2381,11 +2381,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Output | `Frame Name` | String | — | — |
-| Output | `Collection Name` | String | — | — |
-| Output | `Working Frame` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Output | `Frame Name` | String | — |
+| Output | `Collection Name` | String | — |
+| Output | `Working Frame` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -2405,7 +2405,7 @@ Implemented and callable for this exact target.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2416,10 +2416,10 @@ Implemented and callable for this exact target.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `cURL` | String | Not established | Not applicable |
-| Output | `Response` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `cURL` | String | Not established |
+| Output | `Response` | String | — |
 
 ### Briosa Disposition
 
@@ -2457,7 +2457,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2468,9 +2468,9 @@ The captured command has no SDK argument calls.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -2511,7 +2511,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2522,10 +2522,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `cURL` | String | Empty | Not applicable |
-| Output | `Response` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `cURL` | String | Empty |
+| Output | `Response` | String | — |
 
 ### Briosa Disposition
 
@@ -2569,7 +2569,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2580,11 +2580,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `'Base' Point Name` | Point Name | See MP definition | Required |
-| Input | `Increment` | Integer | 0 | 0 |
-| Output | `Resultant Point Name` | Point Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `'Base' Point Name` | Point Name | See MP definition |
+| Input | `Increment` | Integer | 0 |
+| Output | `Resultant Point Name` | Point Name | — |
 
 ### Briosa Disposition
 
@@ -2626,7 +2626,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2637,9 +2637,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Lock Items?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Lock Items?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -2683,7 +2683,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2694,11 +2694,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Item List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Instruments` | Collection Instrument ID Ref List | See MP definition | Required |
-| Input | `Lock Items?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Item List` | Collection Object Name Ref List | See MP definition |
+| Input | `Instruments` | Collection Instrument ID Ref List | See MP definition |
+| Input | `Lock Items?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -2743,7 +2743,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2754,12 +2754,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Ref List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Feature Check Ref List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Datum Ref List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Lock Out Trapping?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Ref List` | Collection Object Name Ref List | See MP definition |
+| Input | `Feature Check Ref List` | Collection Object Name Ref List | See MP definition |
+| Input | `Datum Ref List` | Collection Object Name Ref List | See MP definition |
+| Input | `Lock Out Trapping?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -2802,7 +2802,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2813,10 +2813,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection` | Collection Name | Empty | Required |
-| Input | `Folder Path` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection` | Collection Name | Empty |
+| Input | `Folder Path` | String | Empty |
 
 ### Briosa Disposition
 
@@ -2859,7 +2859,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2870,10 +2870,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Folder Path` | String | Empty | Empty |
-| Input | `Destination Folder Path` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Folder Path` | String | Empty |
+| Input | `Destination Folder Path` | String | Empty |
 
 ### Briosa Disposition
 
@@ -2915,7 +2915,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2926,9 +2926,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Instruments` | Collection Instrument ID Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Instruments` | Collection Instrument ID Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -2970,7 +2970,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2981,9 +2981,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Objects` | Collection Object Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Objects` | Collection Object Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -3003,7 +3003,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3014,11 +3014,11 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `MP Program Repository` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `MP Configuration File` | File Path or Embedded File | Empty | Not applicable |
-| Input | `MP Configuration Auto Run Mode` | String | Disabled | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `MP Program Repository` | SDK-unavailable MP argument | Unavailable |
+| Input | `MP Configuration File` | File Path or Embedded File | Empty |
+| Input | `MP Configuration Auto Run Mode` | String | Disabled |
 
 ### Briosa Disposition
 
@@ -3038,7 +3038,7 @@ The exact SDK cannot supply `MP Program Repository`, so Briosa cannot expose the
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3049,9 +3049,9 @@ The exact SDK cannot supply `MP Program Repository`, so Briosa cannot expose the
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -3071,7 +3071,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3082,14 +3082,14 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | MP Command Ready | Not applicable |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Initial Output State` | Boolean | false | Not applicable |
-| Input | `Timer Mode` | String | One Shot | Not applicable |
-| Input | `Update Interval (MSec)` | Integer | 0 | Not applicable |
-| Input | `Initialize Enabled` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | MP Command Ready |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Initial Output State` | Boolean | false |
+| Input | `Timer Mode` | String | One Shot |
+| Input | `Update Interval (MSec)` | Integer | 0 |
+| Input | `Initialize Enabled` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3109,7 +3109,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3120,11 +3120,11 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Update Interval (MSec)` | Integer | 0 | Not applicable |
-| Input | `Initialize Enabled` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Update Interval (MSec)` | Integer | 0 |
+| Input | `Initialize Enabled` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -3144,7 +3144,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3155,14 +3155,14 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | MP Select Echo | Not applicable |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Initial Output String` | String | Empty | Not applicable |
-| Input | `Timer Mode` | String | One Shot | Not applicable |
-| Input | `Update Interval (MSec)` | Integer | 0 | Not applicable |
-| Input | `Initialize Enabled` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | MP Select Echo |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Initial Output String` | String | Empty |
+| Input | `Timer Mode` | String | One Shot |
+| Input | `Update Interval (MSec)` | Integer | 0 |
+| Input | `Initialize Enabled` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3204,7 +3204,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3215,11 +3215,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Characters to remove` | String | \:*? | Not applicable |
-| Input | `String to process` | String | Empty | Not applicable |
-| Output | `Resultant String` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Characters to remove` | String | \:*? |
+| Input | `String to process` | String | Empty |
+| Output | `Resultant String` | String | — |
 
 ### Briosa Disposition
 
@@ -3239,7 +3239,7 @@ A reviewed product decision favors a client-side operation, typed value, lifecyc
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3250,9 +3250,9 @@ A reviewed product decision favors a client-side operation, typed value, lifecyc
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | Empty |
 
 ### Briosa Disposition
 
@@ -3295,7 +3295,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3306,10 +3306,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Objects` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Scale Factor` | Double | 0.000000 | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Objects` | Collection Object Name Ref List | See MP definition |
+| Input | `Scale Factor` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -3351,7 +3351,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3362,11 +3362,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `IP Address or computer name` | String | Empty | Not applicable |
-| Input | `Socket Port` | Integer | 0 | Not applicable |
-| Input | `Result` | Result | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `IP Address or computer name` | String | Empty |
+| Input | `Socket Port` | Integer | 0 |
+| Input | `Result` | Result | See MP definition |
 
 ### Briosa Disposition
 
@@ -3410,7 +3410,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3421,11 +3421,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `IP Address or computer name` | String | Empty | Not applicable |
-| Input | `Socket Port` | Integer | 0 | Not applicable |
-| Input | `Step ID` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `IP Address or computer name` | String | Empty |
+| Input | `Socket Port` | Integer | 0 |
+| Input | `Step ID` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -3468,7 +3468,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3479,10 +3479,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Language File Name` | File Path or Embedded File | Empty | Required |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Language File Name` | File Path or Embedded File | Empty |
+| Input | `Font` | Font | MS Shell Dlg |
 
 ### Briosa Disposition
 
@@ -3524,7 +3524,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3535,9 +3535,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Language Name` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Language Name` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -3584,7 +3584,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3595,14 +3595,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Length` | Distance Units | Inches | Inches |
-| Input | `Display Inch Fractions?` | Boolean | false | false |
-| Input | `Inch Fraction Denominator?` | Double | 16.000000 | 16.000000 |
-| Input | `Simplify Inch Fraction?` | Boolean | true | true |
-| Input | `Temperature` | Temperature Units | Fahrenheit | Fahrenheit |
-| Input | `Angular` | Angular Units | Degrees | Degrees |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Length` | Distance Units | Inches |
+| Input | `Display Inch Fractions?` | Boolean | false |
+| Input | `Inch Fraction Denominator?` | Double | 16.000000 |
+| Input | `Simplify Inch Fraction?` | Boolean | true |
+| Input | `Temperature` | Temperature Units | Fahrenheit |
+| Input | `Angular` | Angular Units | Degrees |
 
 ### Briosa Disposition
 
@@ -3644,7 +3644,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3655,9 +3655,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `0-360, (FALSE = +/-180)` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `0-360, (FALSE = +/-180)` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3699,7 +3699,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3710,9 +3710,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Active?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Active?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3755,7 +3755,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3766,10 +3766,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Auto Job File Restore Points Active?` | Boolean | true | true |
-| Input | `Auto Measurements Backup Active?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Auto Job File Restore Points Active?` | Boolean | true |
+| Input | `Auto Measurements Backup Active?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -3811,7 +3811,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3822,9 +3822,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Active?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Active?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3868,7 +3868,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3879,11 +3879,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection` | Collection Name | Empty | Required |
-| Input | `Notes` | Edit Text | See MP definition | Required |
-| Input | `Append? (FALSE = Overwrite)` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection` | Collection Name | Empty |
+| Input | `Notes` | Edit Text | See MP definition |
+| Input | `Append? (FALSE = Overwrite)` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -3929,7 +3929,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3940,13 +3940,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Length` | Integer | 0 | 4 |
-| Input | `Angle` | Integer | 0 | 4 |
-| Input | `Scale` | Integer | 0 | 6 |
-| Input | `Unit Vector` | Integer | 0 | 6 |
-| Input | `Weight` | Integer | 0 | 3 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Length` | Integer | 0 |
+| Input | `Angle` | Integer | 0 |
+| Input | `Scale` | Integer | 0 |
+| Input | `Unit Vector` | Integer | 0 |
+| Input | `Weight` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -3990,7 +3990,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4001,11 +4001,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Folder Path` | String | Empty | Empty |
-| Input | `Notes` | Edit Text | See MP definition | Required |
-| Input | `Append? (FALSE = Overwrite)` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Folder Path` | String | Empty |
+| Input | `Notes` | Edit Text | See MP definition |
+| Input | `Append? (FALSE = Overwrite)` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4049,7 +4049,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4060,11 +4060,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `SA Interaction Mode` | SAInteractionMode | Empty | Required |
-| Input | `Measurement Plan Interaction Mode` | MPInteractionMode | Empty | Required |
-| Input | `Measurement Plan Dialog Interaction Mode` | MPDialogInteractionMode | Empty | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `SA Interaction Mode` | SAInteractionMode | Empty |
+| Input | `Measurement Plan Interaction Mode` | MPInteractionMode | Empty |
+| Input | `Measurement Plan Dialog Interaction Mode` | MPDialogInteractionMode | Empty |
 
 ### Briosa Disposition
 
@@ -4106,7 +4106,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4117,9 +4117,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Active?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Active?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -4161,7 +4161,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4172,9 +4172,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `MP Step Mode` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `MP Step Mode` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -4216,7 +4216,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4227,9 +4227,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Prohibit Cancel?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Prohibit Cancel?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4275,7 +4275,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4286,11 +4286,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object` | Collection Object Name | See MP definition | Required |
-| Input | `Notes` | Edit Text | See MP definition | Required |
-| Input | `Append? (FALSE = Overwrite)` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object` | Collection Object Name | See MP definition |
+| Input | `Notes` | Edit Text | See MP definition |
+| Input | `Append? (FALSE = Overwrite)` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4333,7 +4333,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4344,10 +4344,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Input | `Value` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Input | `Value` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -4390,7 +4390,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4401,10 +4401,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Input | `Value` | Integer | 0 | 0 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Input | `Value` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -4447,7 +4447,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4458,10 +4458,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC Server DA Tag Name` | String | Empty | Empty |
-| Input | `Value` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC Server DA Tag Name` | String | Empty |
+| Input | `Value` | String | Empty |
 
 ### Briosa Disposition
 
@@ -4481,7 +4481,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4492,15 +4492,15 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Name` | String | Empty | Not applicable |
-| Input | `Transform` | Transform | See MP definition | Not applicable |
-| Input | `Linear Units` | Distance Units | Empty | Not applicable |
-| Input | `Angular Units` | Angular Units | Empty | Not applicable |
-| Input | `Timestamp` | String | Empty | Not applicable |
-| Input | `Reference Frame` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Name` | String | Empty |
+| Input | `Transform` | Transform | See MP definition |
+| Input | `Linear Units` | Distance Units | Empty |
+| Input | `Angular Units` | Angular Units | Empty |
+| Input | `Timestamp` | String | Empty |
+| Input | `Reference Frame` | String | Empty |
 
 ### Briosa Disposition
 
@@ -4520,7 +4520,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4531,10 +4531,10 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Value` | Double | 0.000000 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Value` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -4554,7 +4554,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4565,11 +4565,11 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Integer Value` | Integer | 0 | Not applicable |
-| Input | `Integer Type` | String | Int32 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Integer Value` | Integer | 0 |
+| Input | `Integer Type` | String | Int32 |
 
 ### Briosa Disposition
 
@@ -4589,7 +4589,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4600,10 +4600,10 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Value` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Value` | String | Empty |
 
 ### Briosa Disposition
 
@@ -4623,7 +4623,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4634,11 +4634,11 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | Empty | Not applicable |
-| Input | `Output State` | Boolean | false | Not applicable |
-| Input | `Set Enabled` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | Empty |
+| Input | `Output State` | Boolean | false |
+| Input | `Set Enabled` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4658,7 +4658,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4669,11 +4669,11 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | Empty | Not applicable |
-| Input | `Output String` | String | Empty | Not applicable |
-| Input | `Set Enabled` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | Empty |
+| Input | `Output String` | String | Empty |
+| Input | `Set Enabled` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4717,7 +4717,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4728,11 +4728,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point` | Point Name | See MP definition | Required |
-| Input | `Notes` | Edit Text | See MP definition | Required |
-| Input | `Append? (FALSE = Overwrite)` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point` | Point Name | See MP definition |
+| Input | `Notes` | Edit Text | See MP definition |
+| Input | `Append? (FALSE = Overwrite)` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4773,7 +4773,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4784,10 +4784,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Keyword` | String | Empty | Not applicable |
-| Input | `Enable Special Mode?` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Keyword` | String | Empty |
+| Input | `Enable Special Mode?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -4830,7 +4830,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4841,10 +4841,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Profile Name` | String | Default | Default |
-| Input | `Profile File Name (optional)` | File Path or Embedded File | Empty | Omitted |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Profile Name` | String | Default |
+| Input | `Profile File Name (optional)` | File Path or Embedded File | Empty |
 
 ### Briosa Disposition
 
@@ -4886,7 +4886,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4897,9 +4897,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Idle Count` | Integer | 0 | 0 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Idle Count` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -4941,7 +4941,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4952,9 +4952,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Auto Wrap Search String?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Auto Wrap Search String?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4998,7 +4998,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5009,9 +5009,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `New Working Frame Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `New Working Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -5031,7 +5031,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5042,9 +5042,9 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String to speak` | String | Not established | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String to speak` | String | Not established |
 
 ### Briosa Disposition
 
@@ -5064,7 +5064,7 @@ No complete useful exact-target SDK binding is available.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5075,9 +5075,9 @@ No complete useful exact-target SDK binding is available.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -5124,7 +5124,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5135,14 +5135,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Dialog Title` | String | Empty | Empty |
-| Input | `Text Message` | String | Empty | Empty |
-| Input | `Current Position` | Integer | 0 | 0 |
-| Input | `Upper Limit` | Integer | 0 | 0 |
-| Input | `Suppress Time Remaining?` | Boolean | true | true |
-| Input | `Close Dialog?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Dialog Title` | String | Empty |
+| Input | `Text Message` | String | Empty |
+| Input | `Current Position` | Integer | 0 |
+| Input | `Upper Limit` | Integer | 0 |
+| Input | `Suppress Time Remaining?` | Boolean | true |
+| Input | `Close Dialog?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -5162,7 +5162,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5173,9 +5173,9 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -5195,7 +5195,7 @@ No complete useful exact-target SDK binding is available.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5206,9 +5206,9 @@ No complete useful exact-target SDK binding is available.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -5228,7 +5228,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5239,13 +5239,13 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
-| Input | `Server Sampling Interval (MSec)` | Integer | 1000 | Not applicable |
-| Input | `Server Publishing Interval (MSec)` | Integer | 1000 | Not applicable |
-| Input | `Callback Action` | String | PLC Heartbeat | Not applicable |
-| Input | `Callback Argument NodeId` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
+| Input | `Server Sampling Interval (MSec)` | Integer | 1000 |
+| Input | `Server Publishing Interval (MSec)` | Integer | 1000 |
+| Input | `Callback Action` | String | PLC Heartbeat |
+| Input | `Callback Argument NodeId` | String | Empty |
 
 ### Briosa Disposition
 
@@ -5287,7 +5287,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5298,9 +5298,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Number of Entries to Keep` | Integer | 10 | 10 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Number of Entries to Keep` | Integer | 10 |
 
 ### Briosa Disposition
 
@@ -5344,7 +5344,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5355,13 +5355,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Local Port` | Integer | 0 | Not applicable |
-| Input | `Timeout (secs), 0 for none` | Integer | 0 | Not applicable |
-| Output | `Received String` | String | — | — |
-| Output | `Sender Host` | String | — | — |
-| Output | `Sender Port` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Local Port` | Integer | 0 |
+| Input | `Timeout (secs), 0 for none` | Integer | 0 |
+| Output | `Received String` | String | — |
+| Output | `Sender Host` | String | — |
+| Output | `Sender Port` | Integer | — |
 
 ### Briosa Disposition
 
@@ -5403,7 +5403,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5414,11 +5414,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Destination Host` | String | Empty | Not applicable |
-| Input | `Destination Port` | Integer | 0 | Not applicable |
-| Input | `String to Send` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Destination Host` | String | Empty |
+| Input | `Destination Port` | Integer | 0 |
+| Input | `String to Send` | String | Empty |
 
 ### Briosa Disposition
 
@@ -5438,7 +5438,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5449,9 +5449,9 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -5471,7 +5471,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5482,9 +5482,9 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Notification Service` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Notification Service` | String | Empty |
 
 ### Briosa Disposition
 
@@ -5504,7 +5504,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5515,9 +5515,9 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -5537,7 +5537,7 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5548,9 +5548,9 @@ Potentially useful, but deferred until its dependency, security, ownership, or i
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `OPC UA NodeId` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `OPC UA NodeId` | String | Empty |
 
 ### Briosa Disposition
 
@@ -5592,7 +5592,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -5603,9 +5603,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Log Entry` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Log Entry` | String | Empty |
 
 ### Briosa Disposition
 

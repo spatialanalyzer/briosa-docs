@@ -808,18 +808,6 @@
   font-size: 0.82rem;
 }
 
-.catalog-required {
-  display: inline-block;
-  padding: 2px 7px;
-  border: 1px solid color-mix(in srgb, var(--sl-st-uncommitted) 45%, transparent);
-  border-radius: 3px;
-  color: var(--sl-st-uncommitted);
-  font: 600 10px/1.4 var(--sl-f-display);
-  font-stretch: 118%;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 /* ==========================================================================
    CatalogFilter: live summary, point field, target switch, and filters.
    ========================================================================== */

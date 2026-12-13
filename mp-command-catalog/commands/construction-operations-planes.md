@@ -101,14 +101,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/construct-plane)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Plane Name` | Plane Name | Empty plane identity | Required |
-| Input | `Plane Center (in working coordinates)` | Vector | Zero vector | Required |
-| Input | `Plane Normal (in working coordinates)` | Vector | Zero vector | Required |
-| Input | `Plane Edge Dimension` | Double | 0.0 | 0.0 |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Plane Name` | Plane Name | Empty plane identity |
+| Input | `Plane Center (in working coordinates)` | Vector | Zero vector |
+| Input | `Plane Normal (in working coordinates)` | Vector | Zero vector |
+| Input | `Plane Edge Dimension` | Double | 0.0 |
 
 Constructs a plane from a center, normal, and displayed edge dimension. The
 normal must be nonzero for SpatialAnalyzer to succeed. Briosa does not add a
@@ -152,14 +152,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/construct-plane-normal-to-object-through-point)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resultant Plane Name` | Plane Name | Empty plane identity | Required |
-| Input | `'Normal to' Object Name` | Collection Object Name | Empty identity | Required |
-| Input | `'Through' Point Name` | Point Name | Empty identity | Required |
-| Input | `Plane Edge Dimension` | Double | 0.0 | 0.0 |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resultant Plane Name` | Plane Name | Empty plane identity |
+| Input | `'Normal to' Object Name` | Collection Object Name | Empty identity |
+| Input | `'Through' Point Name` | Point Name | Empty identity |
+| Input | `Plane Edge Dimension` | Double | 0.0 |
 
 Constructs a plane through the named point. SpatialAnalyzer derives its normal
 from the named object's Z-axis, or from a B-Spline's normal near the selected
@@ -205,16 +205,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/construct-planes-bounding-point-group)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Plane Name` | Plane Name | Empty plane identity | Required |
-| Input | `Group to bound` | Point Group Name | Empty point-group identity | Required |
-| Input | `Resulting 'High' Plane Name` | Plane Name | `HighPlane` | `HighPlane` |
-| Input | `Resulting 'Low' Plane Name` | Plane Name | `LowPlane` | `LowPlane` |
-| Input | `Override Target/Point Offsets` | Boolean | false | false |
-| Input | `Offset Value` | Double | 0.0 | 0.0 |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Plane Name` | Plane Name | Empty plane identity |
+| Input | `Group to bound` | Point Group Name | Empty point-group identity |
+| Input | `Resulting 'High' Plane Name` | Plane Name | `HighPlane` |
+| Input | `Resulting 'Low' Plane Name` | Plane Name | `LowPlane` |
+| Input | `Override Target/Point Offsets` | Boolean | false |
+| Input | `Offset Value` | Double | 0.0 |
 
 Constructs parallel planes on the high and low sides of a point group, using
 the reference plane for orientation. The offset value is used when offset
@@ -256,13 +256,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/construct-planes-bisect-2-planes)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resultant Plane Name` | Plane Name | Empty plane identity | Required |
-| Input | `First Plane` | Plane Name | Empty plane identity | Required |
-| Input | `Second Plane` | Plane Name | Empty plane identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resultant Plane Name` | Plane Name | Empty plane identity |
+| Input | `First Plane` | Plane Name | Empty plane identity |
+| Input | `Second Plane` | Plane Name | Empty plane identity |
 
 Constructs the plane that bisects the two named planes. SpatialAnalyzer
 validates the source identities and their geometry.
@@ -303,13 +303,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/shift-plane)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Plane` | Collection Object Name | Empty identity | Required Plane identity |
-| Input | `Shift Along Normal` | Double | 0.0 | 0.0 |
-| Input | `Grow Bounds by Factor` | Double | 0.0 | 0.0 |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Plane` | Collection Object Name | Empty identity |
+| Input | `Shift Along Normal` | Double | 0.0 |
+| Input | `Grow Bounds by Factor` | Double | 0.0 |
 
 Mutates the named plane by shifting it along its normal and scaling its
 displayed bounds. Negative shifts move opposite the normal. Briosa preserves
@@ -345,7 +345,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-planes/construct-planes-from-surface-faces---runtime-select)</p>
 
 This no-argument command asks the operator to select planar CAD surface faces
 inside SpatialAnalyzer and creates every available plane from that selection.

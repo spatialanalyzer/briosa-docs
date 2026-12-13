@@ -77,7 +77,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-scale-bars/construct-scale-bar)</p>
 
 Creates a named scale bar between two required Point Names. Length and
 uncertainty default to `0.0`. Relative tolerances default to enabled; high and

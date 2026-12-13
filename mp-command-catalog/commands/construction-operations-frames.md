@@ -172,12 +172,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-with-wizard)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `New Frame Name` | Collection Object Name | Empty frame identity | Required |
-| Input | `Wait for Completion` | Boolean | true | true |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `New Frame Name` | Collection Object Name | Empty frame identity |
+| Input | `Wait for Completion` | Boolean | true |
 
 Opens SpatialAnalyzer's frame-construction wizard. The call may remain active
 while an operator completes the wizard. Cancellation does not prove that the
@@ -218,15 +218,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `New Frame Name` | Collection Object Name | Empty frame identity | Required |
-| Input | `Transform in Working Coordinates` | Transform | Identity | Identity |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `New Frame Name` | Collection Object Name | Empty frame identity |
+| Input | `Transform in Working Coordinates` | Transform | Identity |
 
-Constructs a frame from a transform expressed in the current working
-coordinates.
+Constructs a frame in the current working coordinates. Supply the transform
+in the request, even when using the identity shown in the MP editor.
 
 ## Construct Frame From Transform In World
 
@@ -263,14 +263,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-from-transform-in-world)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `New Frame Name` | Collection Object Name | Empty frame identity | Required |
-| Input | `Transform in World Coordinates` | Transform | Identity | Identity |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `New Frame Name` | Collection Object Name | Empty frame identity |
+| Input | `Transform in World Coordinates` | Transform | Identity |
 
-Constructs a frame from a transform expressed in world coordinates.
+Constructs a frame in world coordinates. Supply the transform in the
+request, even when using the identity shown in the MP editor.
 
 ## Construct Frame on Instrument Base
 
@@ -305,12 +306,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-on-instrument-base)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Instrument ID` | Collection Instrument ID | Empty | Required |
-| Input | `Frame Name (Optional)` | Frame Name | Empty | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Instrument ID` | Collection Instrument ID | Empty |
+| Input | `Frame Name (Optional)` | Frame Name | Empty |
 
 Constructs a frame at the base of an existing instrument. Its validation needs
 an instrument fixture but the fixture dependency does not reduce the API
@@ -351,12 +352,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-on-object)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Object` | Collection Object Name | Empty, Any object type | Required |
-| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Object` | Collection Object Name | Empty, Any object type |
+| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity |
 
 Constructs a frame from an object's position and orientation.
 
@@ -396,15 +397,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-3-points)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Construction Method` | 3Pt Frame Construction Method | Empty | Required typed choice |
-| Input | `Origin Point` | Point Name | Empty | Required |
-| Input | `Primary Axis Point` | Point Name | Empty | Required |
-| Input | `Secondary Axis Point` | Point Name | Empty | Required |
-| Input | `Frame Name (Optional)` | Frame Name | Empty | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Construction Method` | 3Pt Frame Construction Method | Empty |
+| Input | `Origin Point` | Point Name | Empty |
+| Input | `Primary Axis Point` | Point Name | Empty |
+| Input | `Secondary Axis Point` | Point Name | Empty |
+| Input | `Frame Name (Optional)` | Frame Name | Empty |
 
 The construction-method type exposes the six exact SA choices documented by
 the MP type rather than accepting an arbitrary string.
@@ -444,14 +445,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-at-point-with-working-z-and-clocked-axis)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Origin Point` | Point Name | Empty | Required |
-| Input | `Clocked axis` | Axis Identifier | Empty | Required typed choice |
-| Input | `Clocking Point` | Point Name | Empty | Required |
-| Input | `Frame Name (Optional)` | Frame Name | Empty | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Origin Point` | Point Name | Empty |
+| Input | `Clocked axis` | Axis Identifier | Empty |
+| Input | `Clocking Point` | Point Name | Empty |
+| Input | `Frame Name (Optional)` | Frame Name | Empty |
 
 The clocked-axis choice includes positive and negative X, Y, and Z axes.
 
@@ -489,13 +490,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-pick-origin-and-point-on-x-axis---clock-z-along-working-z)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Origin Point` | Point Name | Empty | Required |
-| Input | `Point on X-Axis` | Point Name | Empty | Required |
-| Input | `Frame Name (Optional)` | Frame Name | Empty | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Origin Point` | Point Name | Empty |
+| Input | `Point on X-Axis` | Point Name | Empty |
+| Input | `Frame Name (Optional)` | Frame Name | Empty |
 
 Constructs a frame using two points while clocking its Z axis along the working
 Z direction.
@@ -540,17 +541,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-known-origin-object-direction-object-direction)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Known Point` | Point Name | Empty | Required |
-| Input | `Known Point Value in New Frame` | Vector | zero vector | Required |
-| Input | `Primary Axis Object` | Collection Object Name | Empty | Required |
-| Input | `Primary Axis Defines Which Axis` | Axis Identifier | Empty | Required typed choice |
-| Input | `Secondary Axis Object` | Collection Object Name | Empty | Required |
-| Input | `Secondary Axis Defines Which Axis` | Axis Identifier | Empty | Required typed choice |
-| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Known Point` | Point Name | Empty |
+| Input | `Known Point Value in New Frame` | Vector | zero vector |
+| Input | `Primary Axis Object` | Collection Object Name | Empty |
+| Input | `Primary Axis Defines Which Axis` | Axis Identifier | Empty |
+| Input | `Secondary Axis Object` | Collection Object Name | Empty |
+| Input | `Secondary Axis Defines Which Axis` | Axis Identifier | Empty |
+| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity |
 
 Briosa preserves both object directions and their independent signed-axis
 choices. Values are passed through for SpatialAnalyzer to evaluate.
@@ -595,17 +596,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-3-planes)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `X Plane` | Collection Object Name | Empty plane identity | Required |
-| Input | `X Value on PLane` | Double | 0 | Required |
-| Input | `Y Plane` | Collection Object Name | Empty plane identity | Required |
-| Input | `Y Value on PLane` | Double | 0 | Required |
-| Input | `Z Plane` | Collection Object Name | Empty plane identity | Required |
-| Input | `Z Value on Plane` | Double | 0 | Required |
-| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `X Plane` | Collection Object Name | Empty plane identity |
+| Input | `X Value on PLane` | Double | 0 |
+| Input | `Y Plane` | Collection Object Name | Empty plane identity |
+| Input | `Y Value on PLane` | Double | 0 |
+| Input | `Z Plane` | Collection Object Name | Empty plane identity |
+| Input | `Z Value on Plane` | Double | 0 |
+| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity |
 
 The unusual capitalization in `X Value on PLane` and `Y Value on PLane` is
 part of the exact MP binding and is preserved by the server mapping.
@@ -646,13 +647,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame---copy-and-make-left-handed)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Frame` | Collection Object Name | Empty frame identity | Required |
-| Input | `Frame Name (Optional)` | Collection Object Name | Empty | Omitted |
-| Input | `Axis to reverse` | Axis Identifier | Empty | Required X, Y, or Z choice |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Frame` | Collection Object Name | Empty frame identity |
+| Input | `Frame Name (Optional)` | Collection Object Name | Empty |
+| Input | `Axis to reverse` | Axis Identifier | Empty |
 
 Copies a frame and reverses one unsigned axis to make the result left handed.
 
@@ -691,12 +692,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame---average-of-other-object-frames)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Objects` | Collection Object Name Ref List | Empty | Required |
-| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity | Omitted |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Objects` | Collection Object Name Ref List | Empty |
+| Input | `Frame Name (Optional)` | Collection Object Name | Empty frame identity |
 
 Constructs a frame representing the average position and orientation of the
 supplied objects. Briosa does not add a minimum-list-size rule.
@@ -737,13 +738,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-at-robot-link)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Machine ID` | Collection Machine ID | Empty | Required |
-| Input | `Link Name` | String | Empty | Required |
-| Input | `Resulting Frame` | Collection Object Name | Empty frame identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Machine ID` | Collection Machine ID | Empty |
+| Input | `Link Name` | String | Empty |
+| Input | `Resulting Frame` | Collection Object Name | Empty frame identity |
 
 Constructs a frame at an existing robot link. Validation needs a configured
 robot or machine fixture.
@@ -781,12 +782,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frame-from-point-measurement-probing-frames)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point List` | Point Name Ref List | Empty | Required |
-| Input | `Show Frame? (Hide = FALSE)` | Boolean | false | false |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point List` | Point Name Ref List | Empty |
+| Input | `Show Frame? (Hide = FALSE)` | Boolean | false |
 
 Constructs probing frames for points whose measurements carry probing-frame
 metadata.
@@ -829,15 +830,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-mirror-cube-frame)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Mirror Cube Frame Name` | Collection Object Name | Empty frame identity | Required |
-| Input | `Point Name` | Point Name | Empty | Required |
-| Input | `Use Current Measurements Marked as Mirror Shots` | Boolean | true | true |
-| Input | `Nominal Cube Face Angle` | Double | 90 | 90 |
-| Output | `Total Angular Error` | Double | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Mirror Cube Frame Name` | Collection Object Name | Empty frame identity |
+| Input | `Point Name` | Point Name | Empty |
+| Input | `Use Current Measurements Marked as Mirror Shots` | Boolean | true |
+| Input | `Nominal Cube Face Angle` | Double | 90 |
+| Output | `Total Angular Error` | Double | - |
 
 Returns the exact angular-error result and requires a mirror-measurement
 fixture for licensed validation.
@@ -880,15 +881,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frames-by-projecting-frames-on-mesh-along-frame-direction)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty | Required |
-| Input | `Base Name For Projected Frames` | Collection Object Name | Empty frame identity | Required |
-| Input | `Bi-directional projection?` | Boolean | true | true |
-| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity | Required |
-| Output | `Resultant Frame Name List` | Collection Object Name Ref List | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty |
+| Input | `Base Name For Projected Frames` | Collection Object Name | Empty frame identity |
+| Input | `Bi-directional projection?` | Boolean | true |
+| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity |
+| Output | `Resultant Frame Name List` | Collection Object Name Ref List | - |
 
 Returns every frame constructed by projecting the source frames along their
 own directions.
@@ -932,16 +933,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/construct-frames-by-projecting-frames-on-mesh-along-reference-direction)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty | Required |
-| Input | `Base Name For Projected Frames` | Collection Object Name | Empty frame identity | Required |
-| Input | `Object Providing Direction Reference` | Collection Object Name | Empty, Any object type | Required |
-| Input | `Bi-directional projection?` | Boolean | true | true |
-| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity | Required |
-| Output | `Resultant Frame Name List` | Collection Object Name Ref List | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty |
+| Input | `Base Name For Projected Frames` | Collection Object Name | Empty frame identity |
+| Input | `Object Providing Direction Reference` | Collection Object Name | Empty, Any object type |
+| Input | `Bi-directional projection?` | Boolean | true |
+| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity |
+| Output | `Resultant Frame Name List` | Collection Object Name Ref List | - |
 
 Uses one supplied object's direction as the projection reference and returns
 the complete resultant-frame list.
@@ -986,17 +987,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-frames/add-surface-to-mesh-offset-along-reference-direction)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty | Required |
-| Input | `Surface for Offset Distance Computation` | Collection Object Name | Empty surface identity | Required |
-| Input | `Surface Offset Range` | Double | 10 | 10 |
-| Input | `Collection for Result Frames` | String | Empty | Required |
-| Input | `Object Providing Direction Reference` | Collection Object Name | Empty, Any object type | Required |
-| Input | `Bi-directional projection?` | Boolean | true | true |
-| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference Frame Names` | Collection Object Name Ref List | Empty |
+| Input | `Surface for Offset Distance Computation` | Collection Object Name | Empty surface identity |
+| Input | `Surface Offset Range` | Double | 10 |
+| Input | `Collection for Result Frames` | String | Empty |
+| Input | `Object Providing Direction Reference` | Collection Object Name | Empty, Any object type |
+| Input | `Bi-directional projection?` | Boolean | true |
+| Input | `Mesh Serving As Projection Target` | Collection Object Name | Empty scan-stripe mesh identity |
 
 Combines frame, surface, direction-reference, and mesh inputs to construct
 offset result frames. The group placement and exact command label are

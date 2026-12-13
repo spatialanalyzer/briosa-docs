@@ -506,7 +506,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's Boolean values instead of a server round trip.
 
@@ -541,7 +541,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's integer values directly.
 
@@ -576,7 +576,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's explicit integer parsing and error handling.
 
@@ -611,7 +611,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's floating-point values directly.
 
@@ -646,7 +646,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's numeric conversion facilities.
 
@@ -681,7 +681,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the host language's locale-aware or invariant floating-point parser.
 
@@ -715,7 +715,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct a native collection in the client language.
 
@@ -750,7 +750,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Append the value to the client's native collection.
 
@@ -785,7 +785,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Perform the conversion locally so the application's intended truth rule is
 explicit.
@@ -822,7 +822,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct or append strings in the client language.
 
@@ -858,7 +858,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use native integer formatting, including any required zero padding.
 
@@ -894,7 +894,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use native numeric formatting with an explicit precision and culture.
 
@@ -931,7 +931,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use a language or application formatting helper for angular display text.
 
@@ -966,7 +966,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Generate the incremented identifier locally. This command does not query SA
 state or guarantee uniqueness.
@@ -1005,13 +1005,13 @@ The 2024 choices include `User Name`. They do not include the later `License Use
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String Content` | System String | Empty | Required |
-| Input | `Format String (Optional)` | String | Empty | Omitted |
-| Output | `Resultant String` | String | — | Returned string |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String Content` | System String | Empty |
+| Input | `Format String (Optional)` | String | Empty |
+| Output | `Resultant String` | String | — |
 
 Returns SpatialAnalyzer, document, date/time, license-registration, Windows
 user, or computer information selected by `SystemString`. Date and time values
@@ -1051,7 +1051,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Join strings with the client language's native string APIs.
 
@@ -1085,7 +1085,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use a native string collection.
 
@@ -1120,7 +1120,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Join or otherwise convert the native collection locally.
 
@@ -1157,7 +1157,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The structured `PointName` client type already exposes its collection, group,
 and target components.
@@ -1197,7 +1197,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The structured `CollectionObjectName` client type already exposes its
 collection, object, and type components.
@@ -1235,12 +1235,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `User Prompt` | String | Empty | Empty |
-| Output | `Resultant Collection Name` | Collection Name | — | Returned identity |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `User Prompt` | String | Empty |
+| Output | `Resultant Collection Name` | Collection Name | — |
 
 Prompts the operator to select a live collection. The operation fails when the
 selection is cancelled. A cancelled or timed-out RPC does not prove that the
@@ -1281,7 +1281,7 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct the typed `CollectionItemName` value in the client language.
 
@@ -1320,14 +1320,14 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Wildcard Criteria` | String | `*` | `*` |
-| Input | `Item Wildcard Criteria` | String | `*` | `*` |
-| Input | `Item Type` | Collection Item Type | Any | Any |
-| Output | `Resultant Collection Item Name Reference List` | Collection Item Name Ref List | — | Returned identities |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Wildcard Criteria` | String | `*` |
+| Input | `Item Wildcard Criteria` | String | `*` |
+| Input | `Item Type` | Collection Item Type | Any |
+| Output | `Resultant Collection Item Name Reference List` | Collection Item Name Ref List | — |
 
 Queries the live SA tree for any matching item, including non-object items such
 as reports, charts, and annotations. The returned order is undefined and the
@@ -1368,7 +1368,7 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct `CollectionObjectName` locally.
 
@@ -1406,16 +1406,17 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `User Prompt` | String | Empty | Empty |
-| Input | `Object Type` | Object Type | Any | Any |
-| Output | `Resultant Collection Object Name` | Collection Object Name | — | Returned identity |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `User Prompt` | String | Empty |
+| Input | `Object Type` | Object Type | Any |
+| Output | `Resultant Collection Object Name` | Collection Object Name | — |
 
-Prompts the operator to select one live object, optionally constrained by
-object type. Cancellation does not prove that the interaction stopped.
+Prompts the operator to select one live object. Supply `Object Type`
+explicitly. Choose `Any` to allow all object types. Cancellation does not
+prove that the interaction stopped.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select)
 
@@ -1454,12 +1455,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input/Output | `Collection Object Name` | Collection Object Name | Empty | Required; returned after mutation |
-| Input | `Use Number Suffix?` | Boolean | false | false |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input/Output | `Collection Object Name` | Collection Object Name | Empty |
+| Input | `Use Number Suffix?` | Boolean | false |
 
 Asks SpatialAnalyzer to make the proposed object name unique. The MP modifies
 its first argument instead of declaring a separate return argument. Briosa
@@ -1502,11 +1503,12 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Inputs are an optional empty `User Prompt` and `Object Type` defaulting to
-`Any`. The operation returns the operator-selected collection-object identities
-and retains the usual interactive cancellation caveat.
+`User Prompt` defaults to an empty string. Supply `Object Type` explicitly,
+using `Any` for an unrestricted selection. The operation returns the
+operator-selected collection-object identities and retains the usual
+interactive cancellation caveat.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--runtime-select)
 
@@ -1545,11 +1547,11 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 `Collection Wildcard Criteria` and `Object Wildcard Criteria` both default to
-`*`; `Object Type` defaults to `Any`. The command returns matching live object
-identities in an undefined order.
+`*`. Supply `Object Type` explicitly, using `Any` to match all object types.
+The command returns matching live object identities in an undefined order.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-reference-list--wildcard-selection)
 
@@ -1587,10 +1589,11 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection` and accepts `Object Type` defaulting to `Any`. It returns
-matching live objects, possibly an empty list, in an undefined order.
+`Object Type` is required. Choose `Any` to match all object types. If the
+gRPC request omits `Collection`, the server sends `""` to SA. The result
+lists matching live objects in an undefined order and can be empty.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type)
 
@@ -1629,11 +1632,11 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection`; `Object Type` defaults to `Any` and `Object Color`
-defaults to red `(255, 0, 0)`, matching the MP editor. Only objects matching
-both filters are returned.
+`Object Type` is required. Choose `Any` to filter by color alone. If the
+gRPC request omits `Collection`, the server sends `""` to SA. `Object Color`
+defaults to red `(255, 0, 0)`. Only objects matching both filters are returned.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color)
 
@@ -1667,7 +1670,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use a native collection of `CollectionObjectName` values.
 
@@ -1703,7 +1706,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Concatenate the two native client collections.
 
@@ -1740,7 +1743,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Append the identity to the native client collection.
 
@@ -1777,7 +1780,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Collection Name` and returns all point-group object identities in
 that live collection. The result may be empty and its order is undefined.
@@ -1814,7 +1817,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use a native collection of `CollectionInstrumentId` values.
 
@@ -1850,7 +1853,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Read the collection and index components already carried by the structured
 `CollectionInstrumentId` value.
@@ -1888,7 +1891,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires the MP variable `Name` and returns its collection-instrument list.
 This is retained because it participates in MP state shared with automation
@@ -1929,7 +1932,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires the MP variable `Name` and a collection-instrument `Value`. It creates
 or replaces the MP variable in SpatialAnalyzer. Briosa does not retain a copy.
@@ -1967,7 +1970,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Append a caller-supplied instrument identity in the client language.
 
@@ -2005,7 +2008,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code 2 on both exact targets, but the instrument list could not be read back, and the MP documents no other output. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -2051,7 +2054,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts an optional empty `User Prompt` and returns the operator-selected
 instrument identities. Cancellation does not prove the interaction stopped.
@@ -2095,7 +2098,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Collection and relationship wildcard criteria default to `*`. The SDK export
 does not expose the MP's `Relationship Type Filter`, so the released server contract omits
@@ -2140,7 +2143,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts an optional empty `User Prompt`. The unavailable `Relationship Type
 Filter` is omitted, so the operator selects from the MP's default type scope.
@@ -2181,7 +2184,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Collection and event wildcard criteria default to `*`. Matching live event
 identities are returned in an undefined order.
@@ -2220,7 +2223,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Concatenate the native client collections.
 
@@ -2256,7 +2259,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct `CollectionInstrumentId` locally from its collection and index.
 
@@ -2293,7 +2296,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts an optional empty `User Prompt` and returns the operator-selected
 instrument identity.
@@ -2332,7 +2335,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct the structured machine identity locally.
 
@@ -2369,7 +2372,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Collection Name` and returns the live SA reports in that collection.
 
@@ -2408,7 +2411,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts an optional empty `User Prompt` and returns the operator-selected SA
 reports.
@@ -2445,7 +2448,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use a native collection when the caller already has the picture identities.
 
@@ -2482,7 +2485,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts an optional empty `User Prompt` and returns the operator-selected
 picture identities.
@@ -2519,7 +2522,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Use the client language's native collection for caller-supplied report items.
 
@@ -2561,13 +2564,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `X` / `Y` / `Z` | Double | 0 / 0 / 0 | 0 / 0 / 0 |
-| Input | `Rx (Roll)` / `Ry (Pitch)` / `Rz (Yaw)` | Double | 0 / 0 / 0 | 0 / 0 / 0 |
-| Output | `Resultant Transform` | Transform | — | Returned transform |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `X` / `Y` / `Z` | Double | 0 / 0 / 0 |
+| Input | `Rx (Roll)` / `Ry (Pitch)` / `Rz (Yaw)` | Double | 0 / 0 / 0 |
+| Output | `Resultant Transform` | Transform | — |
 
 Uses SpatialAnalyzer's Fixed XYZ transform convention. Briosa intentionally
 preserves all six MP defaults and does not substitute a client-side matrix
@@ -2614,13 +2617,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `X` / `Y` / `Z` | Double | 0 / 0 / 0 | 0 / 0 / 0 |
-| Input | `e1` / `e2` / `e3` / `e4` | Double | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
-| Output | `Resultant Transform` | Transform | — | Returned transform |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `X` / `Y` / `Z` | Double | 0 / 0 / 0 |
+| Input | `e1` / `e2` / `e3` / `e4` | Double | 0 / 0 / 0 / 0 |
+| Output | `Resultant Transform` | Transform | — |
 
 Uses SpatialAnalyzer's Euler-parameter convention and retains the exact MP
 defaults, including zero for all four Euler parameters.
@@ -2673,7 +2676,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct the shared 4-by-4 `Transform` value directly in the client. This
 command performs no SA-state query or SA-specific conversion.
@@ -2710,7 +2713,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Construct the shared `WorldTransform` value from its transform and scale in the
 client language.
@@ -2750,7 +2753,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Object Name` in the MP's `Any` object domain and returns the object's
 live transform in working coordinates using Fixed XYZ semantics.
@@ -2790,7 +2793,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Transform` and returns `Inverse Transform` using SpatialAnalyzer's
 transform semantics.
@@ -2835,7 +2838,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Input Transform` and returns `X`, `Y`, `Z`, `Rx (Roll)`, `Ry
 (Pitch)`, and `Rz (Yaw)` as one typed result.
@@ -2876,7 +2879,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Input Transform` and returns `Position in Working` and `Orientation
 in Working` vectors.
@@ -2919,7 +2922,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Transform` and returns its `Origin`, `X Axis`, `Y Axis`, and `Z Axis`
 vectors.
@@ -2972,7 +2975,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Read the 16 matrix elements from the shared `Transform` value locally.
 
@@ -3015,7 +3018,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Input World Transform Operator` and returns world-coordinate `X`,
 `Y`, `Z`, `Rx (Roll)`, `Ry (Pitch)`, `Rz (Yaw)`, and `Scale`.
@@ -3060,7 +3063,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, `Euler Rx`, `Euler Ry`, and `Euler Rz` from the required
 input transform.
@@ -3105,7 +3108,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, `Euler Rz`, `Euler Ry`, and `Euler Rx` from the required
 input transform.
@@ -3150,7 +3153,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, first `Euler Rz`, `Euler Ry`, and second `Euler Rz`.
 The API names the repeated outputs `first_rz` and `second_rz` without changing
@@ -3196,7 +3199,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, first `Euler Rz`, `Euler Rx`, and second `Euler Rz`.
 The repeated MP output names are disambiguated without changing their order.
@@ -3238,7 +3241,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Requires `Input World Transform Operator` and returns `Position in Working`,
 `Orientation in Working`, and `Scale`, preserving the MP's exact output labels.
@@ -3278,7 +3281,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Split the string locally with the host language's explicit index rules.
 
@@ -3316,7 +3319,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The exact SDK export marks the required `Pick Euler Angle Type` input as
 unsupported. A licensed SA 2026.1.0529.7 execution probe confirmed that
@@ -3360,7 +3363,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The standalone MP value constructor has unavailable choice and output bindings.
 Operations that consume projection settings should expose the shared typed
@@ -3396,7 +3399,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Parse or construct the typed axis identifier in the client language.
 
@@ -3433,7 +3436,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 The compound `UDP Settings` output has no usable exact-target SDK getter. Briosa
 also does not introduce a standalone network-settings constructor while its

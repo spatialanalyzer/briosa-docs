@@ -248,7 +248,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Count the Feature Checks in the returned client list.
 
@@ -284,7 +284,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned Feature Check list in the client language.
 
@@ -325,7 +325,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned list directly. Briosa does not reproduce MP step-jump
 control flow.
@@ -361,7 +361,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Count the Datums in the returned client list.
 
@@ -397,7 +397,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned Datum list in the client language.
 
@@ -436,7 +436,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned list directly. Briosa does not reproduce MP step-jump
 control flow.
@@ -473,7 +473,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned Annotation list in the client language.
 
@@ -512,7 +512,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Index the returned list directly. Briosa does not reproduce MP step-jump
 control flow.
@@ -571,7 +571,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-feature-check-datum-references)</p>
 
 `Get Feature Check Datum References` returns the three datum-reference slots,
 including reference text, CAD-face text, SA objects, auxiliary objects, and
@@ -613,7 +613,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-datum-measurements)</p>
 
 Returns the Point Names and Cloud Names assigned to a Datum.
 
@@ -654,7 +654,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-datum-measurements)</p>
 
 Assigns Point Names and Cloud Names to a Datum. `Replace Existing
 Measurements?` defaults to `false`.
@@ -695,7 +695,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-feature-check-measurements)</p>
 
 Returns the Point Names and Cloud Names assigned to a Feature Check.
 
@@ -736,7 +736,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-feature-check-measurements)</p>
 
 Assigns Point Names and Cloud Names to a Feature Check. `Replace Existing
 Measurements?` defaults to `false`.
@@ -777,7 +777,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-feature-check-cylinder-eval-options)</p>
 
 Returns whether actual-diameter override is enabled and its current value.
 
@@ -817,7 +817,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-feature-check-cylinder-eval-options)</p>
 
 Sets actual-diameter override behavior. The enable flag defaults to `false` and
 the override value defaults to `0.0`.
@@ -867,12 +867,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/feature-inspection-auto-filter)</p>
 
-`Feature Inspection Auto Filter` preserves the MP defaults: surface and edge
-offsets `0.1`, both offset directions, cylinder-axis proximity disabled,
-maximum-points enforcement disabled, maximum points `0`, include datums
-enabled, and per-check cloud creation disabled.
+Supply nonempty lists of Points, Point Groups, Clouds and Feature Checks.
+Choose the offset direction explicitly. Surface and edge offsets default to
+`0.1`. By default, datums are included, cylinder-axis proximity and
+maximum-point enforcement are disabled, and no separate cloud is created for
+each check.
 
 ### Set Global Force Simultaneous Evaluation
 
@@ -906,7 +907,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-global-force-simultaneous-evaluation)</p>
 
 Enables or disables SpatialAnalyzer's global force-simultaneous-evaluation
 setting.
@@ -966,7 +967,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/evaluate-feature-check)</p>
 
 Evaluates one Feature Check and returns the complete result supplied by the MP
 command.
@@ -1008,7 +1009,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/evaluate-feature-checks)</p>
 
 Evaluates a supplied Feature Check reference list.
 
@@ -1045,7 +1046,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/generate-feature-check-summary)</p>
 
 Generates the SpatialAnalyzer Feature Check summary for the supplied checks.
 
@@ -1085,7 +1086,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/startstop-feature-check-trapping)</p>
 
 Starts or stops Feature Check trapping for a selected instrument.
 
@@ -1127,7 +1128,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/enabledisable-datum-alignment-for-feature-check)</p>
 
 Changes Datum Alignment behavior for the selected Feature Check.
 
@@ -1168,7 +1169,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/datum-alignment)</p>
 
 Runs Datum Alignment with the supplied alignment and Feature Check inputs.
 
@@ -1215,7 +1216,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-gdt-options)</p>
 
 Returns all nine current-job GD&T options. A licensed read probe confirmed
 that SA 2026.1 returns the two values omitted from the MP Editor export as
@@ -1263,7 +1264,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-gdt-options)</p>
 
 Sets the same nine current-job GD&T options exposed by the getter.
 
@@ -1277,7 +1278,7 @@ Sets the same nine current-job GD&T options exposed by the getter.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-gdt-extended-options)</p>
 
 Sets the extended-options enable flag and the per-geometry evaluation methods.
 
@@ -1291,7 +1292,7 @@ Sets the extended-options enable flag and the per-geometry evaluation methods.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-gdt-extended-options)</p>
 
 Returns only `Use Extended Options`, matching this exact SDK command. It does
 not claim to return the nine selected geometry methods.
@@ -1330,7 +1331,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/refresh-datumsfeature-checks-from-annotations)</p>
 
 Refreshes a collection's Datums and Feature Checks from Annotations.
 
@@ -1369,7 +1370,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-feature-check-reporting-frame)</p>
 
 Sets the reporting Frame for a Feature Check.
 
@@ -1408,7 +1409,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-feature-check-reporting-frame)</p>
 
 Returns the reporting Frame for a Feature Check.
 
@@ -1455,7 +1456,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/set-feature-check-reporting-options)</p>
 
 Sets the seven Boolean reporting options the exact SDK can bind. The SDK cannot
 bind `Vector Creation`, so Briosa omits that field and leaves the existing
@@ -1504,7 +1505,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/gdt-analysis/get-feature-check-reporting-options)</p>
 
 Returns the same seven Boolean reporting options without claiming to return
 the unavailable `Vector Creation` value.

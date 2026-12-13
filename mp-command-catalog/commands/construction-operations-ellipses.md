@@ -41,15 +41,15 @@ Ellipses** in SA 2026.1.0529.7.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Ellipse Name` | Collection Object Name | Empty ellipse identity | Required |
-| Input | `Center Coordinate` | Vector | zero vector | Required |
-| Input | `Normal Direction` | Vector | zero vector | Required |
-| Input | `Major Axis Radius` | Double | 0 | Required |
-| Input | `Minor Axis Radius` | Double | 0 | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Ellipse Name` | Collection Object Name | Empty ellipse identity |
+| Input | `Center Coordinate` | Vector | zero vector |
+| Input | `Normal Direction` | Vector | zero vector |
+| Input | `Major Axis Radius` | Double | 0 |
+| Input | `Minor Axis Radius` | Double | 0 |
 
 Briosa requires callers to supply the complete ellipse definition and passes
 the values through without client- or server-side geometry validation.

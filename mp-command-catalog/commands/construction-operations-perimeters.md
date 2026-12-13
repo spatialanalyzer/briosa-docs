@@ -70,13 +70,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-perimeters/construct-perimeter-from-points)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting Perimeter Name` | Perimeter Name | Empty perimeter identity | Required |
-| Input | `Point List` | Point Name Ref List | Empty list | Required |
-| Input | `Open Perimeter?` | Boolean | false | false |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting Perimeter Name` | Perimeter Name | Empty perimeter identity |
+| Input | `Point List` | Point Name Ref List | Empty list |
+| Input | `Open Perimeter?` | Boolean | false |
 
 Creates a perimeter by connecting the supplied points in order. A false value
 creates a closed perimeter; true leaves it open. SpatialAnalyzer increments a

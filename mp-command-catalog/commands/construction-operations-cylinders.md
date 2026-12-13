@@ -90,15 +90,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cylinder Name` | Collection Object Name | Empty cylinder identity | Required |
-| Input | `Cylinder End Point (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cylinder Axis (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cylinder Diameter` | Double | 0 | Required |
-| Input | `Cylinder Length` | Double | 0 | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cylinder Name` | Collection Object Name | Empty cylinder identity |
+| Input | `Cylinder End Point (in working coordinates)` | Vector | zero vector |
+| Input | `Cylinder Axis (in working coordinates)` | Vector | zero vector |
+| Input | `Cylinder Diameter` | Double | 0 |
+| Input | `Cylinder Length` | Double | 0 |
 
 Briosa requires callers to supply the complete cylinder definition. It does
 not add client- or server-side geometry safeguards: zero or negative dimensions
@@ -144,14 +144,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cylinder Name` | Collection Object Name | Empty cylinder identity | Required |
-| Input | `Cylinder End Point A (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cylinder End Point B (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Cylinder Diameter` | Double | 0 | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cylinder Name` | Collection Object Name | Empty cylinder identity |
+| Input | `Cylinder End Point A (in working coordinates)` | Vector | zero vector |
+| Input | `Cylinder End Point B (in working coordinates)` | Vector | zero vector |
+| Input | `Cylinder Diameter` | Double | 0 |
 
 Briosa passes coincident endpoints and zero or negative diameters through to
 SpatialAnalyzer. This preserves MP-compatible behavior rather than introducing
@@ -189,7 +189,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 This command has no MP arguments. The operator selects surface faces in
 SpatialAnalyzer while the request is active. Cancellation or a client deadline

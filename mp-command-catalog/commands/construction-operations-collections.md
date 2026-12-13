@@ -101,11 +101,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Name` | Collection Name | Empty | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Name` | Collection Name | Empty |
 
 Sets the named collection as the active default collection. SpatialAnalyzer
 constructs the collection when it does not already exist. The collection-name
@@ -148,13 +148,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Name` | Collection Name | Empty | Required |
-| Input | `Folder Path` | String | Empty | Empty |
-| Input | `Make Default Collection?` | Boolean | false | false |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Name` | Collection Name | Empty |
+| Input | `Folder Path` | String | Empty |
+| Input | `Make Default Collection?` | Boolean | false |
 
 Constructs a collection, optionally places it under a folder path, and can make
 it the active default collection. The collection name is required; the other
@@ -194,7 +194,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 | Direction | Exact MP Argument | MP Type | Briosa Result |
 | --- | --- | --- | --- |
@@ -239,11 +239,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Name of Collection to Delete` | Collection Name | Empty | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Name of Collection to Delete` | Collection Name | Empty |
 
 Deletes one named collection. The collection-name field is required and passed
 through to SpatialAnalyzer. Briosa never automatically replays this destructive
@@ -287,22 +287,21 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Search String` | String | Empty | Required |
-| Input | `Case Sensitive Search` | Boolean | true | true |
-| Input | `Allow Deleting all Collections` | Boolean | false | false |
-| Output | `Num Deleted` | Integer | - | Returned |
-| Output | `Num Failed` | Integer | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Search String` | String | Empty |
+| Input | `Case Sensitive Search` | Boolean | true |
+| Input | `Allow Deleting all Collections` | Boolean | false |
+| Output | `Num Deleted` | Integer | - |
+| Output | `Num Failed` | Integer | - |
 
 Deletes collections whose names match a SpatialAnalyzer wildcard search and
-returns both the successful and failed deletion counts. Briosa requires a
-search-string field and keeps the MP default for `Allow Deleting all
-Collections`: `false`. Empty and other questionable search values are passed
-through to SpatialAnalyzer. Callers must opt in when a search is allowed to
-delete every collection. Briosa never automatically replays this destructive
-operation after an unknown execution outcome.
+returns both the successful and failed deletion counts. Supply a nonblank
+search string. `Allow Deleting all Collections` defaults to `false`. Callers
+must opt in when a search is allowed to delete every collection. Briosa never
+automatically replays this destructive operation after an unknown execution
+outcome.
 
 [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-collections/delete-collections-by-wildcard)

@@ -90,7 +90,6 @@ export function enhanceCatalogPage(): () => void {
   const article = document.querySelector('article');
   if (!article) return () => undefined;
   const attributes: Array<[Element, string]> = [];
-  const wrappers: HTMLElement[] = [];
   const chips: HTMLElement[] = [];
   const restores: Array<() => void> = [];
   const mark = (element: Element, name: string, value = ''): void => {
@@ -113,24 +112,15 @@ export function enhanceCatalogPage(): () => void {
     if (restore) restores.push(restore);
   }
 
-  // MP signature tables: direction rows and Required Briosa defaults.
+  // Mark input and output rows in MP signature tables.
   for (const table of article.querySelectorAll('table')) {
     const headers = Array.from(table.querySelectorAll('thead th'), (th) => text(th));
     if (headers[0] !== 'Direction') continue;
     mark(table, 'data-catalog-signature');
-    const required = headers.indexOf('Briosa Default');
     for (const row of table.querySelectorAll('tbody tr')) {
       const cells = row.querySelectorAll('td');
       const direction = text(cells[0]).toLowerCase();
       if (direction === 'input' || direction === 'output') mark(row, 'data-direction', direction);
-      const cell = required >= 0 ? cells[required] : undefined;
-      if (cell && text(cell) === 'Required' && !cell.querySelector('.catalog-required')) {
-        const pill = document.createElement('span');
-        pill.className = 'catalog-required';
-        pill.append(...Array.from(cell.childNodes));
-        cell.append(pill);
-        wrappers.push(pill);
-      }
     }
   }
 
@@ -159,7 +149,6 @@ export function enhanceCatalogPage(): () => void {
       chip.previousSibling?.remove();
       chip.remove();
     }
-    for (const pill of wrappers) pill.replaceWith(...Array.from(pill.childNodes));
     for (const [element, name] of attributes) element.removeAttribute(name);
   };
 }
