@@ -76,11 +76,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Folder Path` | String | Empty | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Folder Path` | String | Empty |
 
 Constructs a folder or a nested folder hierarchy in the SpatialAnalyzer tree.
 SpatialAnalyzer accepts one or two colons between path segments, such as
@@ -125,15 +125,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Search String` | String | Empty | Required |
-| Input | `Case Sensitive Search` | Boolean | true | true |
-| Input | `Allow Deleting all Folders` | Boolean | false | false |
-| Output | `Num Deleted` | Integer | - | Returned |
-| Output | `Num Failed` | Integer | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Search String` | String | Empty |
+| Input | `Case Sensitive Search` | Boolean | true |
+| Input | `Allow Deleting all Folders` | Boolean | false |
+| Output | `Num Deleted` | Integer | - |
+| Output | `Num Failed` | Integer | - |
 
 Deletes folders matching a SpatialAnalyzer wildcard search and returns both
 successful and failed deletion counts. The search value is passed through

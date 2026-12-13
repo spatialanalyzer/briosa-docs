@@ -344,7 +344,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -355,16 +355,16 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question to ask` | String | Empty | Empty |
-| Input | `Initial Value` | Double | 0.000000 | 0.000000 |
-| Input | `Enforce Min/Max Values?` | Boolean | false | false |
-| Input | `Min Value` | Double | 0.000000 | 0.000000 |
-| Input | `Max Value` | Double | 0.000000 | 0.000000 |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question to ask` | String | Empty |
+| Input | `Initial Value` | Double | 0.000000 |
+| Input | `Enforce Min/Max Values?` | Boolean | false |
+| Input | `Min Value` | Double | 0.000000 |
+| Input | `Max Value` | Double | 0.000000 |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | Double | — |
 
 ### Briosa Disposition
 
@@ -415,7 +415,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -426,16 +426,16 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question to ask` | String | Empty | Empty |
-| Input | `Initial Value` | Integer | 0 | 0 |
-| Input | `Enforce Min/Max Values?` | Boolean | false | false |
-| Input | `Min Value` | Integer | 0 | 0 |
-| Input | `Max Value` | Integer | 0 | 0 |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question to ask` | String | Empty |
+| Input | `Initial Value` | Integer | 0 |
+| Input | `Enforce Min/Max Values?` | Boolean | false |
+| Input | `Min Value` | Integer | 0 |
+| Input | `Max Value` | Integer | 0 |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | Integer | — |
 
 ### Briosa Disposition
 
@@ -483,7 +483,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -494,13 +494,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question to ask` | String | Empty | Empty |
-| Input | `Initial Value` | Point Name | See MP definition | Required |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | Point Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question to ask` | String | Empty |
+| Input | `Initial Value` | Point Name | See MP definition |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | Point Name | — |
 
 ### Briosa Disposition
 
@@ -549,7 +549,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -560,14 +560,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question to ask` | String | Empty | Empty |
-| Input | `Password Entry?` | Boolean | false | false |
-| Input | `Initial Answer` | String | Empty | Empty |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question to ask` | String | Empty |
+| Input | `Password Entry?` | Boolean | false |
+| Input | `Initial Answer` | String | Empty |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | String | — |
 
 ### Briosa Disposition
 
@@ -616,7 +616,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -627,14 +627,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question or Statement` | String Ref List | See MP definition | Required |
-| Input | `Possible Answers` | String Ref List | See MP definition | Required |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | String | — | — |
-| Output | `Answer Index` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question or Statement` | String Ref List | See MP definition |
+| Input | `Possible Answers` | String Ref List | See MP definition |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | String | — |
+| Output | `Answer Index` | Integer | — |
 
 ### Briosa Disposition
 
@@ -679,7 +679,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -690,12 +690,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question or Statement` | Edit Text | See MP definition | Not applicable |
-| Input | `Font` | Font | MS Shell Dlg | Not applicable |
-| Input | `Possible Answers` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question or Statement` | Edit Text | See MP definition |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Possible Answers` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -740,7 +740,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -751,12 +751,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question or Statement` | Edit Text | See MP definition | Not applicable |
-| Input | `Font` | Font | MS Shell Dlg | Not applicable |
-| Input | `Button Answers` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question or Statement` | Edit Text | See MP definition |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Button Answers` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -806,7 +806,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -817,15 +817,15 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Image File` | File Path or Embedded File | Empty | Required |
-| Input | `Image Map XML File` | File Path or Embedded File | Empty | Required |
-| Input | `Window Caption` | String | Empty | Empty |
-| Input | `Window Width (0 = default)` | Integer | 0 | 0 |
-| Input | `Window Height (0 = default)` | Integer | 0 | 0 |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `User Choice` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Image File` | File Path or Embedded File | Empty |
+| Input | `Image Map XML File` | File Path or Embedded File | Empty |
+| Input | `Window Caption` | String | Empty |
+| Input | `Window Width (0 = default)` | Integer | 0 |
+| Input | `Window Height (0 = default)` | Integer | 0 |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `User Choice` | String | — |
 
 ### Briosa Disposition
 
@@ -875,7 +875,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -886,15 +886,15 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Question or Statement` | Edit Text | See MP definition | Required |
-| Input | `Font` | Font | MS Shell Dlg | MS Shell Dlg |
-| Input | `Button1 Text (Empty to hide button)` | String | Empty | Empty |
-| Input | `Button2 Text (Empty to hide button)` | String | Empty | Empty |
-| Input | `Button3 Text (Empty to hide button)` | String | Empty | Empty |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Answer` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Question or Statement` | Edit Text | See MP definition |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Button1 Text (Empty to hide button)` | String | Empty |
+| Input | `Button2 Text (Empty to hide button)` | String | Empty |
+| Input | `Button3 Text (Empty to hide button)` | String | Empty |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
+| Output | `Answer` | String | — |
 
 ### Briosa Disposition
 
@@ -944,7 +944,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -955,17 +955,17 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Path to HTML File` | File Path or Embedded File | Empty | Not applicable |
-| Input | `Font` | Font | MS Shell Dlg | Not applicable |
-| Input | `Button1 Text` | String | Empty | Not applicable |
-| Input | `Button2 Text` | String | Empty | Not applicable |
-| Input | `Button3 Text` | String | Empty | Not applicable |
-| Input | `Step to jump to for Button1 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step to jump to for Button2 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step to jump to for Button3 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Path to HTML File` | File Path or Embedded File | Empty |
+| Input | `Font` | Font | MS Shell Dlg |
+| Input | `Button1 Text` | String | Empty |
+| Input | `Button2 Text` | String | Empty |
+| Input | `Button3 Text` | String | Empty |
+| Input | `Step to jump to for Button1 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step to jump to for Button2 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step to jump to for Button3 (-1 to hide button)` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step to jump to if Canceled (-1 will fail step on Cancel)` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1009,7 +1009,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1020,11 +1020,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Name to check` | Collection Name | Empty | Not applicable |
-| Input | `Step if Collection does exist` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Collection doesn't exist` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Name to check` | Collection Name | Empty |
+| Input | `Step if Collection does exist` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Collection doesn't exist` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1066,7 +1066,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1077,9 +1077,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Counter Value` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Counter Value` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1121,7 +1121,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1132,9 +1132,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1181,7 +1181,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1192,14 +1192,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Step in Range` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Last Step in Range` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Minor Error is OK?` | Boolean | false | Not applicable |
-| Input | `Message for Go` | String | Empty | Not applicable |
-| Input | `Message for No Go` | String | Empty | Not applicable |
-| Output | `Result` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Step in Range` | SDK-unavailable MP argument | Unavailable |
+| Input | `Last Step in Range` | SDK-unavailable MP argument | Unavailable |
+| Input | `Minor Error is OK?` | Boolean | false |
+| Input | `Message for Go` | String | Empty |
+| Input | `Message for No Go` | String | Empty |
+| Output | `Result` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1241,7 +1241,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1252,9 +1252,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1300,7 +1300,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1311,13 +1311,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Step in Range` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Last Step in Range` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Go` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Partial Go` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if No Go` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Step in Range` | SDK-unavailable MP argument | Unavailable |
+| Input | `Last Step in Range` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Go` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Partial Go` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if No Go` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1360,7 +1360,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1371,10 +1371,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `MP filename to Jump To` | File Path or Embedded File | Empty | Not applicable |
-| Input | `Step index to begin at` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `MP filename to Jump To` | File Path or Embedded File | Empty |
+| Input | `Step index to begin at` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1416,7 +1416,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1427,9 +1427,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Step to Jump To` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Step to Jump To` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1475,7 +1475,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1486,11 +1486,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object Name` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Step if Object does exist` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Object doesn't exist` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object Name` | Collection Object Name | See MP definition |
+| Input | `Step if Object does exist` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Object doesn't exist` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1535,7 +1535,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1546,10 +1546,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object Name` | Collection Object Name | See MP definition | Required |
-| Output | `Exists?` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object Name` | Collection Object Name | See MP definition |
+| Output | `Exists?` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1592,7 +1592,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1603,10 +1603,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Counter Value` | Integer | 0 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Counter Reference` | SDK-unavailable MP argument | Unavailable |
+| Input | `Counter Value` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -1651,7 +1651,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1662,12 +1662,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Step in question` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if success` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if partial success` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if failure` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Step in question` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if success` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if partial success` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if failure` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1709,7 +1709,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1720,9 +1720,9 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Steps to Await Completion` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Steps to Await Completion` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 

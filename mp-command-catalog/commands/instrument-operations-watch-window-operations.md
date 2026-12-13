@@ -112,7 +112,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-point-to-point)</p>
 
 Opens a live point-to-point watch window for the selected instrument and
 reference point using a `3D Template / Watch Window Template` object. The call
@@ -170,7 +170,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-point-to-objects)</p>
 
 Opens a live watch window comparing the instrument point with a caller-supplied
 object list using explicit projection options, a watch-window template, and a
@@ -221,7 +221,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-point-to-edge)</p>
 
 Compensates the active target against projection-reference objects, then
 reports the compensated point relative to measurement-reference objects. The
@@ -270,7 +270,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-closest-point)</p>
 
 Opens a closest-point watch window across a supplied list of point groups. The
 caller supplies the watch-window template and remains responsible for the live
@@ -316,7 +316,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-instrument)</p>
 
 Opens the selected instrument's point watch window using a watch-window
 template and explicit placement. `Pause MP Until Closed` defaults to `false`.
@@ -373,7 +373,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Creates a 3D watch-window template with precision, font, color, deviation,
 coordinate-system, UDP, frame, tolerance, display, and projection settings.
@@ -417,7 +417,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-watch-window-operations/watch-point-to-point-with-view-zooming)</p>
 
 Updates or closes the point-to-point view-zooming watch window. `Update(TRUE),
 Close(FALSE)` defaults to `true`. Briosa retains no workflow state; the caller

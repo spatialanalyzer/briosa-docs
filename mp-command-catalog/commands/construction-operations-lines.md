@@ -118,13 +118,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-2-points)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
-| Input | `First Point` | Point Name | Empty | Required |
-| Input | `Second Point` | Point Name | Empty | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
+| Input | `First Point` | Point Name | Empty |
+| Input | `Second Point` | Point Name | Empty |
 
 Constructs a directed line from the first named point to the second. Briosa
 passes coincident points through to SpatialAnalyzer.
@@ -165,13 +165,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-2-points-vector-notation)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
-| Input | `First Vector` | Vector | zero vector | Required |
-| Input | `Second Vector` | Vector | zero vector | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
+| Input | `First Vector` | Vector | zero vector |
+| Input | `Second Vector` | Vector | zero vector |
 
 Constructs the same directed line using two coordinate vectors. Vector values
 are passed through unchanged.
@@ -212,13 +212,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-normal-to-object)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
-| Input | `Line Length` | Double | 1 | 1 |
-| Input | `Object` | Collection Object Name | Empty, Any object type | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
+| Input | `Line Length` | Double | 1 |
+| Input | `Object` | Collection Object Name | Empty, Any object type |
 
 Constructs a line along the selected object's internal Z direction. Any line
 length is passed through for SpatialAnalyzer to evaluate.
@@ -259,13 +259,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line---project-line-to-object-reference-plane)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line To Create` | Collection Object Name | Empty line identity | Required |
-| Input | `Line To Project` | Collection Object Name | Empty line identity | Required |
-| Input | `Object to project to` | Collection Object Name | Empty, Any object type | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line To Create` | Collection Object Name | Empty line identity |
+| Input | `Line To Project` | Collection Object Name | Empty line identity |
+| Input | `Object to project to` | Collection Object Name | Empty, Any object type |
 
 The final input retains the MP's `Any` object domain. Briosa does not narrow it
 to planes or add a client-side object-type safeguard.
@@ -306,13 +306,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line---normal-to-object-through-point)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line To Create` | Collection Object Name | Empty line identity | Required |
-| Input | `Object Name` | Collection Object Name | Empty, Any object type | Required |
-| Input | `Point Name` | Point Name | Empty | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line To Create` | Collection Object Name | Empty line identity |
+| Input | `Object Name` | Collection Object Name | Empty, Any object type |
+| Input | `Point Name` | Point Name | Empty |
 
 Constructs a line through the named point using the selected object's internal
 Z direction.
@@ -353,13 +353,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-2-plane-intersection)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
-| Input | `First Plane` | Collection Object Name | Empty plane identity | Required |
-| Input | `Second Plane` | Collection Object Name | Empty plane identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
+| Input | `First Plane` | Collection Object Name | Empty plane identity |
+| Input | `Second Plane` | Collection Object Name | Empty plane identity |
 
 Parallel or otherwise unsuitable planes are passed to SpatialAnalyzer rather
 than rejected by Briosa.
@@ -394,7 +394,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-lines-from-surface-faces---runtime-select)</p>
 
 This operation has no MP arguments. It opens an interactive SpatialAnalyzer
 selection workflow. Cancellation does not prove that the interaction stopped,
@@ -435,12 +435,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-center-of-slot)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
-| Input | `Slot Name` | Collection Object Name | Empty slot identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
+| Input | `Slot Name` | Collection Object Name | Empty slot identity |
 
 Constructs a line at the center of an existing slot.
 
@@ -480,13 +480,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-lines/construct-line-from-instrument-shot)</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point Name` | Point Name | Empty | Required |
-| Input | `Observation Index` | Integer | 0 | 0 |
-| Input | `Line Name` | Collection Object Name | Empty line identity | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point Name` | Point Name | Empty |
+| Input | `Observation Index` | Integer | 0 |
+| Input | `Line Name` | Collection Object Name | Empty line identity |
 
 Constructs a line from the selected point observation. Licensed validation
 requires a suitable instrument-measurement fixture.

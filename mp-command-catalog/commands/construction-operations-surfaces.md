@@ -150,7 +150,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surfaces-from-objects)</p>
 
 Requires an Object list. SpatialAnalyzer constructs surfaces for the supplied
 objects and determines the resulting names and outcome.
@@ -190,7 +190,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-bsplines)</p>
 
 Requires a resulting Surface identity and a B-Spline list. The exact SA
 2026.1.0529.7 argument is `BSpline List`.
@@ -232,7 +232,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-cylinder)</p>
 
 Requires resulting Surface and source Cylinder identities. `Internal Cylinder?`
 defaults to `true`; `Use Theta Extent Mode?` defaults to `false`.
@@ -272,7 +272,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-plane)</p>
 
 Requires resulting Surface and source Plane identities.
 
@@ -311,7 +311,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-sphere)</p>
 
 Requires resulting Surface and source Sphere identities.
 
@@ -350,7 +350,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-cone)</p>
 
 Requires resulting Surface and source Cone identities.
 
@@ -393,7 +393,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-a-collection-of-surfaces)</p>
 
 Combines a required Surface list into a resulting Surface. Defaults are hide
 originals `true`, delete originals `false`, sewing disabled, and sewing
@@ -435,7 +435,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-fit-from-nominal-surfaces-and-actual-data)</p>
 
 Requires one nominal Surface, an actual-data Point Name list, and a resulting
 Surface. Despite the plural command label, the exact input argument is the
@@ -474,7 +474,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-by-dissecting-surfaces)</p>
 
 Requires an explicit dissection mode: `Entire Solid` or `Select Faces`. The
 operator completes the selection in SpatialAnalyzer. The created surfaces are
@@ -514,7 +514,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surfaces-by-dissecting-surfaces-from-ref-list)</p>
 
 Requires a Surface list and returns `Resultant Surfaces List`. Briosa passes the
 list through without adding volume or topology validation.
@@ -555,7 +555,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-point-groups)</p>
 
 Requires a Point Group list, B-Spline fit options, and a resulting Surface. The
 shared `BSplineFitOptions` defaults apply when options are omitted. SA requires
@@ -597,7 +597,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surfaces-by-projecting-points)</p>
 
 Requires a projection-target Object list, a Point Name list, and a resulting
 Surface identity.
@@ -636,7 +636,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-by-offsetting-a-surface)</p>
 
 Requires the exact `Reference Surface` list. `Surface offset` defaults to `0.0`
 and `Hide original surface?` defaults to `true`. The unusual MP command and
@@ -677,7 +677,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-surface-from-annotation-links)</p>
 
 Requires an Annotation list and a resulting Surface identity.
 
@@ -724,7 +724,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-surfaces/construct-geometry-from-surfaces)</p>
 
 This is a deliberately partial SA 2026.1 contract. Briosa accepts a Surface
 list, diameter bounds, optional reference frame and destination collection, and

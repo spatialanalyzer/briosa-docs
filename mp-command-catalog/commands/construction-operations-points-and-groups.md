@@ -403,7 +403,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-fit-to-points)</p>
 
 Fits a resulting point to a required Point Name list. Briosa passes the complete list to SpatialAnalyzer and preserves partial success when only part of the list resolves.
 
@@ -440,7 +440,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-a-point-in-working-coordinates)</p>
 
 Requires a Point Name and working-coordinate Vector. SpatialAnalyzer creates the point at that exact position.
 
@@ -482,7 +482,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-from-survey-target-center)</p>
 
 Requires a source Cloud, reference seed Point, result Point, and search diameter. `Survey Target Type` supports `Triangle` and `Circle`, defaults to `Triangle`, and the diameter defaults to `0.0`.
 
@@ -519,7 +519,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/set-point-position-in-working-coordinates)</p>
 
 Mutates a required Point to a required working-coordinate Vector.
 
@@ -556,7 +556,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/transform-points-by-delta-about-working-frame)</p>
 
 Mutates a required Point Name list by a required working-frame delta Vector.
 
@@ -595,7 +595,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-a-point-at-line-midpoint)</p>
 
 Requires a source Line identity and a resulting Point Name.
 
@@ -634,7 +634,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-group-from-point-name-ref-list)</p>
 
 Requires a Point Name list and result Point Group. SpatialAnalyzer copies the resolved points and may report partial success when only part of the list resolves.
 
@@ -674,9 +674,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-groups-from-vector-groups)</p>
 
-Requires a Vector Group list. Suffix defaults to an empty string, begin-point and end-point creation both default to `false`, and the created Point Group identities are returned.
+Supply a Vector Group list to create Point Groups and return their identities.
+The MP editor shows an empty group name suffix. If the request omits
+`optional_group_name_suffix`, Briosa skips the suffix setter. An explicit
+empty string still calls it. Omission succeeded on both SA 2026.1.0529.7 and
+SA 2024.1.0508.5.
 
 ## Construct Point Group from Point Cloud
 
@@ -719,7 +723,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-group-from-point-cloud)</p>
 
 Requires source Cloud and result Point Group identities. Defaults are prefix `pt`, starting number `0`, offset `0.0`, subsampling `false`, subsampling distance `0.5`, and show progress `false`. The exact SDK argument is `Sub-Sampling?`.
 
@@ -758,7 +762,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-from-cloud-point---runtime-select)</p>
 
 Prompt defaults to `Select cloud point`, point construction defaults to `false`, and the constructed Point Name uses the MP empty identity when omitted. The selected cloud-point coordinates are returned.
 
@@ -797,7 +801,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-a-point-at-circle-center)</p>
 
 Requires a Circle identity and resulting Point Name.
 
@@ -838,7 +842,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-intersection-of-planes)</p>
 
 Requires three Plane identities and a resulting Point Name.
 
@@ -878,7 +882,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-intersection-of-two-lines)</p>
 
 Requires two Line identities and a resulting Point Name.
 
@@ -918,7 +922,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-intersection-of-plane-and-line)</p>
 
 Requires a Plane, Line, and resulting Point Name.
 
@@ -958,7 +962,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-intersection-of-2-b-splines)</p>
 
 Requires two B-Spline identities and a resulting Point Name.
 
@@ -999,7 +1003,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-intersection-of-b-spline-and-surfaces)</p>
 
 Requires a B-Spline, Surface list, and resulting Point Name. Approximation tolerance defaults to `0.001`.
 
@@ -1039,7 +1043,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-intersection-of-circle-and-line)</p>
 
 Requires a Circle, Line, and base Point Name for the one or more results.
 
@@ -1080,9 +1084,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-intersection-of-principle-object-axes-and-surfaces)</p>
 
-Requires axis-object and Surface lists plus a resulting Point Group. Point suffix defaults to an empty string. The catalog retains SA's `Principle` spelling; Briosa API names use `Principal`.
+Supply axis-object and Surface lists and a destination Point Group. The MP
+editor shows an empty point suffix. Briosa skips the setter when
+`point_suffix` is absent and sends an explicitly supplied empty string.
+Omission succeeded on both SA 2026.1.0529.7 and SA 2024.1.0508.5.
+The MP heading uses `Principle` and the API uses `Principal`.
 
 ## Construct Points from Cylinder
 
@@ -1119,7 +1127,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-from-cylinder)</p>
 
 Requires a Cylinder and resulting Point Group identity.
 
@@ -1159,7 +1167,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-a-point-at-projection-of-point-onto-an-object)</p>
 
 Requires a source Point, target object, and resulting Point Name.
 
@@ -1200,7 +1208,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-projection-on-surfaces---parallel-to-wcf-axis)</p>
 
 Requires Surface and Point lists plus an X, Y, or Z WCF axis. Group name, point prefix, and suffix preserve their empty-string MP defaults.
 
@@ -1241,7 +1249,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-projection-on-surfaces---radial-from-wcf-axis)</p>
 
 Requires Surface and Point lists plus an X, Y, or Z WCF axis. Group name, point prefix, and suffix preserve their empty-string MP defaults.
 
@@ -1281,7 +1289,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-projection-on-surfaces---spherical-from-wcf-origin)</p>
 
 Requires Surface and Point lists. Group name, point prefix, and suffix preserve their empty-string MP defaults; Briosa maps prefix and suffix correctly rather than reproducing the prior wrapper's reversal.
 
@@ -1325,7 +1333,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/get-gradient-at-projected-point-on-surface)</p>
 
 Requires a Point and Surface. Output-vector creation defaults to `false`; the result contains projected point, normal, U direction, and V direction.
 
@@ -1372,7 +1380,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/get-gradient-at-projected-point-on-surface-edge)</p>
 
 Requires a Point, B-Spline edge, and Surface. Edge-offset direction defaults to zero, distance to `0.01`, and output-vector creation to `false`; the same four gradient vectors are returned.
 
@@ -1415,7 +1423,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-by-projecting-points-on-mesh-along-direction)</p>
 
 Requires reference Points, result Point Group, direction-reference object, and projection Mesh. Bidirectional projection defaults to `true`; the resulting Point Name list is returned.
 
@@ -1456,7 +1464,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-spaced-at-a-distance-on-curves)</p>
 
 Requires a B-Spline list and result Point Group. Distance defaults to `0.5` and point-name prefix to an empty string.
 
@@ -1497,7 +1505,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-n-spaced-on-curves)</p>
 
 Requires a B-Spline list and result Point Group. Point count defaults to `10` and point-name prefix to an empty string.
 
@@ -1540,7 +1548,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-on-curves-using-max-chordal-deviation)</p>
 
 Requires a B-Spline list and result Point Group. Chordal deviation defaults to `0.05`, trim-edge angle to `15.0`, maximum chord length to `0.0`, and prefix to empty.
 
@@ -1579,7 +1587,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-on-objects-vertices)</p>
 
 Requires an object list and resulting Point Group.
 
@@ -1618,7 +1626,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-on-surfaces-by-clicking)</p>
 
 Requires a result Point Group. First Point Name defaults to `p0`; the operator clicks surfaces in SpatialAnalyzer.
 
@@ -1652,7 +1660,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-from-surface-faces---runtime-select)</p>
 
 Has no MP arguments and asks the operator to select surface faces in SpatialAnalyzer.
 
@@ -1693,7 +1701,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-from-surfaces-on-uv-grid)</p>
 
 Requires a Surface list. Defaults are group base name `UV Points`, combined group, five U grids, five V grids, and `Include Edges`.
 
@@ -1736,7 +1744,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-point-at-object-origin)</p>
 
 Requires an object and resulting Point Name. Returns vector representation and the separate X, Y, and Z outputs.
 
@@ -1776,7 +1784,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-shifted-in-working-frame)</p>
 
 Requires original Points and a result Point Group. Shift Vector defaults to zero.
 
@@ -1819,7 +1827,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-cylindrically-shifted)</p>
 
 Requires a reference object, original Points, and result Point Group. Radial, theta-degree, and planar shifts default to `0.0`.
 
@@ -1860,7 +1868,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-wildcard-selection)</p>
 
 Requires source groups, wildcard Point Name components, and a result Point Group. `Include prior complete name` defaults to `false`.
 
@@ -1900,7 +1908,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-subset-with-greatest-spacing)</p>
 
 Requires Points to subsample. Subset size defaults to `10`; omitted result group uses `Spaced Points`.
 
@@ -1948,7 +1956,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-layout-on-grid)</p>
 
 Creates the exact-target `PointGrid` object. Defaults are prefix `p`; X 0–100 with 10 points, Y 0–50 with 10 points, and Z 0–0 with one point.
 
@@ -1989,7 +1997,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-auto-correspond-2-groups-proximity)</p>
 
 Requires reference, source, and result Point Groups. Same-point tolerance defaults to `0.25`.
 
@@ -2030,7 +2038,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-auto-correspond-2-groups-inter-point-distance)</p>
 
 Requires reference, source, and result Point Groups. Same-point tolerance defaults to `0.1`.
 
@@ -2075,7 +2083,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/average-a-set-of-groups)</p>
 
 Requires source groups and a result Point Group. All three tolerances default to `0.0` for none. Returns RMS, maximum absolute, and average deviations and preserves tolerance-failure partial success.
 
@@ -2113,7 +2121,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/copy-groups-excluding-obscured-points)</p>
 
 Requires an Instrument ID, source Point Groups, and destination Collection Name. SpatialAnalyzer evaluates live instrument visibility.
 
@@ -2150,7 +2158,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Constructs a portable Point Name from collection, group, and target strings. Clients create the value locally without an RPC.
 
@@ -2187,7 +2195,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/make-a-point-name---runtime-select)</p>
 
 Prompt defaults to empty and the selected Point Name is returned.
 
@@ -2224,7 +2232,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/make-a-point-name---ensure-unique)</p>
 
 Requires a Point Name, defaults `Use Number Suffix?` to `false`, and returns the resulting unique Point Name from the mutated argument.
 
@@ -2258,7 +2266,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Constructs an MP-local list from Point Names. Clients create the list locally.
 
@@ -2297,7 +2305,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/make-a-point-name-ref-list-from-a-group)</p>
 
 Requires a Point Group and returns its current Point Name list from live SpatialAnalyzer state.
 
@@ -2334,7 +2342,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/make-a-point-name-ref-list---runtime-select)</p>
 
 Prompt defaults to empty and the operator-selected Point Name list is returned.
 
@@ -2373,7 +2381,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/make-a-point-name-ref-list---wildcard-select)</p>
 
 Collection, group, and point wildcard criteria each default to `*`; the matching live Point Name list is returned.
 
@@ -2409,7 +2417,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Concatenates two portable Point Name lists. Clients perform this locally.
 
@@ -2445,7 +2453,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Subtracts one portable Point Name list from another. Clients perform this locally.
 
@@ -2479,7 +2487,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/clear-hidden-point-bar-database)</p>
 
 Deletes every Hidden Point Bar definition from the current job. It has no arguments or confirmation and is never automatically replayed.
 
@@ -2519,7 +2527,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/create-hidden-point-rod)</p>
 
 Requires a rod name. Target-to-target distance, target-to-tip distance, and inter-point tolerance default to `0.0`; the assigned rod index is returned.
 
@@ -2556,7 +2564,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/get-hidden-point-rod-index-by-name)</p>
 
 Requires a rod name and returns its current index.
 
@@ -2592,7 +2600,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/delete-hidden-point-rod)</p>
 
 Deletes the rod at the supplied index, which defaults to `0` exactly as in the MP Editor. Later rod indices may change.
 
@@ -2632,7 +2640,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/create-hidden-point)</p>
 
 Requires endpoint A, endpoint B, and result Point Names. Rod index defaults to `0` and overwrite defaults to `false`; a tolerance violation is preserved as partial success.
 

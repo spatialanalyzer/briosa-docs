@@ -133,7 +133,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -144,9 +144,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Event Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Event Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -191,7 +191,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -202,12 +202,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Event List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `File Path` | File Path or Embedded File | Empty | Required |
-| Input | `Decimal Precision` | Integer | 6 | 6 |
-| Input | `Overwrite existing file?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Event List` | Collection Object Name Ref List | See MP definition |
+| Input | `File Path` | File Path or Embedded File | Empty |
+| Input | `Decimal Precision` | Integer | 6 |
+| Input | `Overwrite existing file?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -251,7 +251,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -262,11 +262,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Event List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Event Index` | Integer | 0 | 0 |
-| Output | `Resultant Item` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Event List` | Collection Object Name Ref List | See MP definition |
+| Input | `Event Index` | Integer | 0 |
+| Output | `Resultant Item` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -315,7 +315,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -326,16 +326,16 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Reference List` | Collection Object Name Ref List | See MP definition | Not applicable |
-| Input | `Event Index` | Integer | 0 | Not applicable |
-| Input | `Step to Jump at End of List` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Output | `Collection` | String | — | — |
-| Output | `Event` | String | — | — |
-| Output | `Resultant Item` | Collection Object Name | — | — |
-| Output | `Date` | String | — | — |
-| Output | `Time` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Reference List` | Collection Object Name Ref List | See MP definition |
+| Input | `Event Index` | Integer | 0 |
+| Input | `Step to Jump at End of List` | SDK-unavailable MP argument | Unavailable |
+| Output | `Collection` | String | — |
+| Output | `Event` | String | — |
+| Output | `Resultant Item` | Collection Object Name | — |
+| Output | `Date` | String | — |
+| Output | `Time` | String | — |
 
 ### Briosa Disposition
 
@@ -378,7 +378,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -389,10 +389,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Event List` | Collection Object Name Ref List | See MP definition | Required |
-| Output | `Total Count` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Event List` | Collection Object Name Ref List | See MP definition |
+| Output | `Total Count` | Integer | — |
 
 ### Briosa Disposition
 
@@ -438,7 +438,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -449,11 +449,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Original Event Name` | Collection Object Name | See MP definition | Required |
-| Input | `New Event Name` | Collection Object Name | See MP definition | Required |
-| Input | `Overwrite if exists?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Original Event Name` | Collection Object Name | See MP definition |
+| Input | `New Event Name` | Collection Object Name | See MP definition |
+| Input | `Overwrite if exists?` | Boolean | false |
 
 ### Briosa Disposition
 

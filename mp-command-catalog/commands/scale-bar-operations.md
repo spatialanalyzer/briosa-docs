@@ -121,7 +121,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -132,9 +132,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Scale Bar Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Scale Bar Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -181,7 +181,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -192,12 +192,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Scale Bar Name` | Collection Object Name | See MP definition | Required |
-| Output | `Nominal Length` | Double | — | — |
-| Output | `Actual Length` | Double | — | — |
-| Output | `Deviation` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Scale Bar Name` | Collection Object Name | See MP definition |
+| Output | `Nominal Length` | Double | — |
+| Output | `Actual Length` | Double | — |
+| Output | `Deviation` | Double | — |
 
 ### Briosa Disposition
 
@@ -245,7 +245,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -256,15 +256,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `ScaleBar Point A` | Point Name | See MP definition | Required |
-| Input | `ScaleBar Point B` | Point Name | See MP definition | Required |
-| Input | `Current Temperature (F)` | Double | 0.000000 | 0.000000 |
-| Input | `Length of Bar at 68F` | Double | 0.000000 | 0.000000 |
-| Input | `Material CTE (PPM/F)` | Double | 0.000000 | 0.000000 |
-| Input | `Tolerance` | Double | 0.000000 | 0.000000 |
-| Output | `Deviation at 68F` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `ScaleBar Point A` | Point Name | See MP definition |
+| Input | `ScaleBar Point B` | Point Name | See MP definition |
+| Input | `Current Temperature (F)` | Double | 0.000000 |
+| Input | `Length of Bar at 68F` | Double | 0.000000 |
+| Input | `Material CTE (PPM/F)` | Double | 0.000000 |
+| Input | `Tolerance` | Double | 0.000000 |
+| Output | `Deviation at 68F` | Double | — |
 
 ### Briosa Disposition
 
@@ -309,7 +309,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -320,10 +320,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Object Name` | Collection Object Name | See MP definition | Required |
-| Input | `Inward Positive?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Object Name` | Collection Object Name | See MP definition |
+| Input | `Inward Positive?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -368,7 +368,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -379,10 +379,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Point Group` | Collection Object Name | See MP definition | Not applicable |
-| Input | `Point Group Sort Options` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Point Group` | Collection Object Name | See MP definition |
+| Input | `Point Group Sort Options` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 

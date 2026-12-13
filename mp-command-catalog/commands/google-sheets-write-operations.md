@@ -44,7 +44,7 @@ These entries cover the six commands observed under **Google Sheets Operations
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Writes a Boolean to the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library to write an
@@ -60,7 +60,7 @@ explicit cell or range instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Writes an Integer to the current cell in SpatialAnalyzer's stateful Google
 Sheets session. Use an official Google Sheets client library instead.
@@ -75,7 +75,7 @@ Sheets session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Writes a Double to the current cell in SpatialAnalyzer's stateful Google Sheets
 session. Use an official Google Sheets client library instead.
@@ -90,7 +90,7 @@ session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Writes a String to the current cell in SpatialAnalyzer's stateful Google Sheets
 session. Use an official Google Sheets client library instead.
@@ -105,7 +105,7 @@ session. Use an official Google Sheets client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Writes an image URL and requested pixel dimensions through SpatialAnalyzer's
 current-cell state. Use the Google Sheets and Google Drive APIs through an
@@ -121,7 +121,7 @@ official client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Walks stored MP variables and matching named cells. The command is coupled to
 MP variable and cursor state and returns no SDK result. Use an official Google

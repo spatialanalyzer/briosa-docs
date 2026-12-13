@@ -77,24 +77,22 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Ellipse Name` | Collection Object Name | Empty ellipsoid identity | Required |
-| Input | `X-Axis Radius` | Double | 5 | 5 |
-| Input | `Y-Axis Radius` | Double | 4 | 4 |
-| Input | `Z-Axis Radius` | Double | 3 | 3 |
-| Input | `Magnification` | Double | 1 | 1 |
-| Input | `Uncertainty Ellipsoid?` | Boolean | false | false |
-| Input | `Transform in Working Coordinates` | Transform | Identity | Identity |
-| Input | `Ellipse Color` | Color | RGB 255, 0, 255 | RGB 255, 0, 255 |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Ellipse Name` | Collection Object Name | Empty ellipsoid identity |
+| Input | `X-Axis Radius` | Double | 5 |
+| Input | `Y-Axis Radius` | Double | 4 |
+| Input | `Z-Axis Radius` | Double | 3 |
+| Input | `Magnification` | Double | 1 |
+| Input | `Uncertainty Ellipsoid?` | Boolean | false |
+| Input | `Transform in Working Coordinates` | Transform | Identity |
+| Input | `Ellipse Color` | Color | RGB 255, 0, 255 |
 
-Briosa preserves the exact MP argument label `Ellipse Name`, even though the
-constructed object is an Ellipsoid. It also preserves the exact target's
-magenta color default. ObjectiveSA uses the same bindings but supplies black
-when its color argument is omitted; exact SA 2026.1.0529.7 evidence takes
-precedence for Briosa. Supplied values are passed through without additional
-geometry validation.
+The MP argument `Ellipse Name` names the new Ellipsoid. Supply the transform
+explicitly, even for the identity transform. The SA 2026 MP editor shows
+magenta. To reproduce that color on Briosa Server 0.13.0, set `ellipse_color`
+explicitly. That release sends red when the color is absent.
 
 [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid)

@@ -363,7 +363,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -374,11 +374,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Name` | String | Empty | Empty |
-| Input | `Vector Name List` | Vector Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Input | `Vector Name` | String | Empty |
+| Input | `Vector Name List` | Vector Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -421,7 +421,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -432,10 +432,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Treat Individually?` | Boolean | false | false |
-| Input | `Colorization Options (Uses Mode Only)` | Color | Red | Red |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Treat Individually?` | Boolean | false |
+| Input | `Colorization Options (Uses Mode Only)` | Color | Red |
 
 ### Briosa Disposition
 
@@ -479,7 +479,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -490,11 +490,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Groups to be Set` | Collection Vector Group Name Ref List | See MP definition | Required |
-| Input | `Treat Individually?` | Boolean | false | false |
-| Input | `Colorization Options (Uses Mode Only)` | Color | Red | Red |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Groups to be Set` | Collection Vector Group Name Ref List | See MP definition |
+| Input | `Treat Individually?` | Boolean | false |
+| Input | `Colorization Options (Uses Mode Only)` | Color | Red |
 
 ### Briosa Disposition
 
@@ -539,7 +539,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -550,10 +550,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Index` | Integer | 0 | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Input | `Vector Index` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -598,7 +598,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -609,10 +609,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Name` | String | Empty | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Input | `Vector Name` | String | Empty |
 
 ### Briosa Disposition
 
@@ -654,7 +654,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -665,9 +665,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Name List` | Vector Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Name List` | Vector Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -718,7 +718,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -729,16 +729,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Index` | Integer | 0 | 0 |
-| Output | `Vector Name` | String | — | — |
-| Output | `Begin in Working` | Vector | — | — |
-| Output | `End in Working` | Vector | — | — |
-| Output | `Total Delta in Working` | Vector | — | — |
-| Output | `ijk Unit Vector in Working` | Vector | — | — |
-| Output | `Magnitude` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Input | `Vector Index` | Integer | 0 |
+| Output | `Vector Name` | String | — |
+| Output | `Begin in Working` | Vector | — |
+| Output | `End in Working` | Vector | — |
+| Output | `Total Delta in Working` | Vector | — |
+| Output | `ijk Unit Vector in Working` | Vector | — |
+| Output | `Magnitude` | Double | — |
 
 ### Briosa Disposition
 
@@ -788,7 +788,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -799,17 +799,17 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Name List` | Vector Name Ref List | See MP definition | Required |
-| Input | `Vector Index` | Integer | 0 | 0 |
-| Output | `Vector Group Name` | Collection Object Name | — | — |
-| Output | `Vector Name` | String | — | — |
-| Output | `Begin in Working` | Vector | — | — |
-| Output | `End in Working` | Vector | — | — |
-| Output | `Total Delta in Working` | Vector | — | — |
-| Output | `ijk Unit Vector in Working` | Vector | — | — |
-| Output | `Magnitude` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Name List` | Vector Name Ref List | See MP definition |
+| Input | `Vector Index` | Integer | 0 |
+| Output | `Vector Group Name` | Collection Object Name | — |
+| Output | `Vector Name` | String | — |
+| Output | `Begin in Working` | Vector | — |
+| Output | `End in Working` | Vector | — |
+| Output | `Total Delta in Working` | Vector | — |
+| Output | `ijk Unit Vector in Working` | Vector | — |
+| Output | `Magnitude` | Double | — |
 
 ### Briosa Disposition
 
@@ -854,7 +854,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -865,10 +865,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Output | `Total Count` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Output | `Total Count` | Integer | — |
 
 ### Briosa Disposition
 
@@ -911,7 +911,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -922,10 +922,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Name List` | Vector Name Ref List | See MP definition | Required |
-| Output | `Total Count` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Name List` | Vector Name Ref List | See MP definition |
+| Output | `Total Count` | Integer | — |
 
 ### Briosa Disposition
 
@@ -975,7 +975,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -986,15 +986,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Name` | String | Empty | Empty |
-| Output | `Begin in Working` | Vector | — | — |
-| Output | `End in Working` | Vector | — | — |
-| Output | `Total Delta in Working` | Vector | — | — |
-| Output | `ijk Unit Vector in Working` | Vector | — | — |
-| Output | `Magnitude` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Input | `Vector Name` | String | Empty |
+| Output | `Begin in Working` | Vector | — |
+| Output | `End in Working` | Vector | — |
+| Output | `Total Delta in Working` | Vector | — |
+| Output | `ijk Unit Vector in Working` | Vector | — |
+| Output | `Magnitude` | Double | — |
 
 ### Briosa Disposition
 
@@ -1036,7 +1036,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1047,9 +1047,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -1111,7 +1111,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1122,31 +1122,31 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Colorization Options` | Color | Red | Not applicable |
-| Output | `Draw Arrowheads?` | Boolean | — | — |
-| Output | `Indicate Values?` | Boolean | — | — |
-| Output | `Vector Magnification` | Double | — | — |
-| Output | `Vector Width` | Integer | — | — |
-| Output | `Draw Color Blotches?` | Boolean | — | — |
-| Output | `Blotch Size` | Double | — | — |
-| Output | `Show Out of Tolerance Only?` | Boolean | — | — |
-| Output | `Show Color Bar in View?` | Boolean | — | — |
-| Output | `Show Color Bar Percentages?` | Boolean | — | — |
-| Output | `Show Color Bar Fractions?` | Boolean | — | — |
-| Output | `High Saturation Limit` | Double | — | — |
-| Output | `Low Saturation Limit` | Double | — | — |
-| Output | `High Tolerance` | Double | — | — |
-| Output | `Low Tolerance` | Double | — | — |
-| Output | `High Warning` | Double | — | — |
-| Output | `Low Warning` | Double | — | — |
-| Output | `Draw Tubes?` | Boolean | — | — |
-| Output | `Render in 2D?` | Boolean | — | — |
-| Output | `Draw Trifoils?` | Boolean | — | — |
-| Output | `Trifoil Magnification` | Double | — | — |
-| Output | `Absolute Trifoil Values?` | Boolean | — | — |
-| Output | `Show Zero Trifoil Values?` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Colorization Options` | Color | Red |
+| Output | `Draw Arrowheads?` | Boolean | — |
+| Output | `Indicate Values?` | Boolean | — |
+| Output | `Vector Magnification` | Double | — |
+| Output | `Vector Width` | Integer | — |
+| Output | `Draw Color Blotches?` | Boolean | — |
+| Output | `Blotch Size` | Double | — |
+| Output | `Show Out of Tolerance Only?` | Boolean | — |
+| Output | `Show Color Bar in View?` | Boolean | — |
+| Output | `Show Color Bar Percentages?` | Boolean | — |
+| Output | `Show Color Bar Fractions?` | Boolean | — |
+| Output | `High Saturation Limit` | Double | — |
+| Output | `Low Saturation Limit` | Double | — |
+| Output | `High Tolerance` | Double | — |
+| Output | `Low Tolerance` | Double | — |
+| Output | `High Warning` | Double | — |
+| Output | `Low Warning` | Double | — |
+| Output | `Draw Tubes?` | Boolean | — |
+| Output | `Render in 2D?` | Boolean | — |
+| Output | `Draw Trifoils?` | Boolean | — |
+| Output | `Trifoil Magnification` | Double | — |
+| Output | `Absolute Trifoil Values?` | Boolean | — |
+| Output | `Show Zero Trifoil Values?` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1207,7 +1207,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1218,26 +1218,26 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Group Name` | Collection Object Name | See MP definition | Required |
-| Output | `Total Vectors` | Integer | — | — |
-| Output | `Vectors In Tolerance` | Integer | — | — |
-| Output | `Vectors Out Of Tolerance` | Integer | — | — |
-| Output | `Invalid Vectors` | Integer | — | — |
-| Output | `% Vectors In Tolerance` | Double | — | — |
-| Output | `% Vectors Out Of Tolerance` | Double | — | — |
-| Output | `Absolute Max Magnitude` | Double | — | — |
-| Output | `Absolute Min Magnitude` | Double | — | — |
-| Output | `Max Magnitude` | Double | — | — |
-| Output | `Min Magnitude` | Double | — | — |
-| Output | `Standard Deviation From Zero` | Double | — | — |
-| Output | `Standard Deviation From Mean` | Double | — | — |
-| Output | `Avg Magnitude` | Double | — | — |
-| Output | `Avg of Abs Magnitude` | Double | — | — |
-| Output | `High Tolerance Value` | Double | — | — |
-| Output | `Low Tolerance Value` | Double | — | — |
-| Output | `RMS Value` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Group Name` | Collection Object Name | See MP definition |
+| Output | `Total Vectors` | Integer | — |
+| Output | `Vectors In Tolerance` | Integer | — |
+| Output | `Vectors Out Of Tolerance` | Integer | — |
+| Output | `Invalid Vectors` | Integer | — |
+| Output | `% Vectors In Tolerance` | Double | — |
+| Output | `% Vectors Out Of Tolerance` | Double | — |
+| Output | `Absolute Max Magnitude` | Double | — |
+| Output | `Absolute Min Magnitude` | Double | — |
+| Output | `Max Magnitude` | Double | — |
+| Output | `Min Magnitude` | Double | — |
+| Output | `Standard Deviation From Zero` | Double | — |
+| Output | `Standard Deviation From Mean` | Double | — |
+| Output | `Avg Magnitude` | Double | — |
+| Output | `Avg of Abs Magnitude` | Double | — |
+| Output | `High Tolerance Value` | Double | — |
+| Output | `Low Tolerance Value` | Double | — |
+| Output | `RMS Value` | Double | — |
 
 ### Briosa Disposition
 
@@ -1279,7 +1279,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1290,9 +1290,9 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Colorization Options` | Color | Red | Red |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Colorization Options` | Color | Red |
 
 ### Briosa Disposition
 
@@ -1335,7 +1335,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1346,10 +1346,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector Groups to be Set` | Collection Vector Group Name Ref List | See MP definition | Required |
-| Input | `Colorization Options` | Color | Red | Red |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector Groups to be Set` | Collection Vector Group Name Ref List | See MP definition |
+| Input | `Colorization Options` | Color | Red |
 
 ### Briosa Disposition
 
@@ -1416,7 +1416,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1427,36 +1427,36 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Draw Arrowheads?` | Boolean | true | Not applicable |
-| Input | `Indicate Values?` | Boolean | false | Not applicable |
-| Input | `Vector Magnification` | Double | 100.000000 | Not applicable |
-| Input | `Vector Width` | Integer | 1 | Not applicable |
-| Input | `Draw Color Blotches?` | Boolean | false | Not applicable |
-| Input | `Blotch Size` | Double | 1.000000 | Not applicable |
-| Input | `Show Out of Tolerance Only?` | Boolean | false | Not applicable |
-| Input | `Show Color Bar in View?` | Boolean | false | Not applicable |
-| Input | `Show Color Bar Percentages?` | Boolean | true | Not applicable |
-| Input | `Show Color Bar Fractions?` | Boolean | true | Not applicable |
-| Input | `High Saturation Limit Type` | SaturationLimitType | Deviation | Not applicable |
-| Input | `High Saturation Limit` | Double | 0.500000 | Not applicable |
-| Input | `Low Saturation Limit Type` | SaturationLimitType | Deviation | Not applicable |
-| Input | `Low Saturation Limit` | Double | -0.500000 | Not applicable |
-| Input | `High Tolerance` | Double | 0.030000 | Not applicable |
-| Input | `Low Tolerance` | Double | -0.030000 | Not applicable |
-| Input | `High Warning` | Double | 0.022500 | Not applicable |
-| Input | `Low Warning` | Double | -0.022500 | Not applicable |
-| Input | `Color Ranging Method` | Color | Continuous | Not applicable |
-| Input | `Base High Color` | Color | Blue | Not applicable |
-| Input | `Base Mid Color` | Color | Green | Not applicable |
-| Input | `Base Low Color` | Color | Red | Not applicable |
-| Input | `Draw Tubes?` | Boolean | false | Not applicable |
-| Input | `Render in 2D?` | Boolean | true | Not applicable |
-| Input | `Draw Trifoils?` | Boolean | false | Not applicable |
-| Input | `Trifoil Magnification` | Double | 1.000000 | Not applicable |
-| Input | `Absolute Trifoil Values?` | Boolean | false | Not applicable |
-| Input | `Show Zero Trifoil Values?` | Boolean | true | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Draw Arrowheads?` | Boolean | true |
+| Input | `Indicate Values?` | Boolean | false |
+| Input | `Vector Magnification` | Double | 100.000000 |
+| Input | `Vector Width` | Integer | 1 |
+| Input | `Draw Color Blotches?` | Boolean | false |
+| Input | `Blotch Size` | Double | 1.000000 |
+| Input | `Show Out of Tolerance Only?` | Boolean | false |
+| Input | `Show Color Bar in View?` | Boolean | false |
+| Input | `Show Color Bar Percentages?` | Boolean | true |
+| Input | `Show Color Bar Fractions?` | Boolean | true |
+| Input | `High Saturation Limit Type` | SaturationLimitType | Deviation |
+| Input | `High Saturation Limit` | Double | 0.500000 |
+| Input | `Low Saturation Limit Type` | SaturationLimitType | Deviation |
+| Input | `Low Saturation Limit` | Double | -0.500000 |
+| Input | `High Tolerance` | Double | 0.030000 |
+| Input | `Low Tolerance` | Double | -0.030000 |
+| Input | `High Warning` | Double | 0.022500 |
+| Input | `Low Warning` | Double | -0.022500 |
+| Input | `Color Ranging Method` | Color | Continuous |
+| Input | `Base High Color` | Color | Blue |
+| Input | `Base Mid Color` | Color | Green |
+| Input | `Base Low Color` | Color | Red |
+| Input | `Draw Tubes?` | Boolean | false |
+| Input | `Render in 2D?` | Boolean | true |
+| Input | `Draw Trifoils?` | Boolean | false |
+| Input | `Trifoil Magnification` | Double | 1.000000 |
+| Input | `Absolute Trifoil Values?` | Boolean | false |
+| Input | `Show Zero Trifoil Values?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -1508,7 +1508,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1519,19 +1519,19 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Vectors` | Vector Name Ref List | See MP definition | Required |
-| Input | `Sort Method` | String | Magnitude | Magnitude |
-| Input | `Coordinate System` | CoordinateSystemType | Cartesian | Cartesian |
-| Input | `Primary Sort Coordinate` | String | X (R) | X (R) |
-| Input | `Secondary Sort Coordinate` | String | Y (Theta) | Y (Theta) |
-| Input | `Tertiary Sort Coordinate` | String | Z (Phi) | Z (Phi) |
-| Input | `Primary Coordinate Granularity` | Double | 0.000000 | 0.000000 |
-| Input | `Secondary Coordinate Granularity` | Double | 0.000000 | 0.000000 |
-| Input | `Tertiary Coordinate Granularity` | Double | 0.000000 | 0.000000 |
-| Input | `Ascending?` | Boolean | false | false |
-| Output | `Sorted Vectors` | Vector Name Ref List | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Vectors` | Vector Name Ref List | See MP definition |
+| Input | `Sort Method` | String | Magnitude |
+| Input | `Coordinate System` | CoordinateSystemType | Cartesian |
+| Input | `Primary Sort Coordinate` | String | X (R) |
+| Input | `Secondary Sort Coordinate` | String | Y (Theta) |
+| Input | `Tertiary Sort Coordinate` | String | Z (Phi) |
+| Input | `Primary Coordinate Granularity` | Double | 0.000000 |
+| Input | `Secondary Coordinate Granularity` | Double | 0.000000 |
+| Input | `Tertiary Coordinate Granularity` | Double | 0.000000 |
+| Input | `Ascending?` | Boolean | false |
+| Output | `Sorted Vectors` | Vector Name Ref List | — |
 
 ### Briosa Disposition
 
@@ -1573,7 +1573,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1584,11 +1584,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Vector` | Vector | See MP definition | Not applicable |
-| Input | `Second Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Vector` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Vector` | Vector | See MP definition |
+| Input | `Second Vector` | Vector | See MP definition |
+| Output | `Resultant Vector` | Vector | — |
 
 ### Briosa Disposition
 
@@ -1630,7 +1630,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1641,11 +1641,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Vector` | Vector | See MP definition | Not applicable |
-| Input | `Second Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Vector` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Vector` | Vector | See MP definition |
+| Input | `Second Vector` | Vector | See MP definition |
+| Output | `Resultant Vector` | Vector | — |
 
 ### Briosa Disposition
 
@@ -1687,7 +1687,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1698,11 +1698,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Vector` | Vector | See MP definition | Not applicable |
-| Input | `Second Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Value` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Vector` | Vector | See MP definition |
+| Input | `Second Vector` | Vector | See MP definition |
+| Output | `Resultant Value` | Double | — |
 
 ### Briosa Disposition
 
@@ -1743,7 +1743,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1754,10 +1754,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Value` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector` | Vector | See MP definition |
+| Output | `Resultant Value` | Double | — |
 
 ### Briosa Disposition
 
@@ -1798,7 +1798,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1809,10 +1809,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Vector` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector` | Vector | See MP definition |
+| Output | `Resultant Vector` | Vector | — |
 
 ### Briosa Disposition
 
@@ -1854,7 +1854,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1865,11 +1865,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Vector` | Vector | See MP definition | Not applicable |
-| Input | `Scale Factor` | Double | 0.000000 | Not applicable |
-| Output | `Resultant Vector` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Vector` | Vector | See MP definition |
+| Input | `Scale Factor` | Double | 0.000000 |
+| Output | `Resultant Vector` | Vector | — |
 
 ### Briosa Disposition
 
@@ -1911,7 +1911,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1922,11 +1922,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Vector` | Vector | See MP definition | Not applicable |
-| Input | `Second Vector` | Vector | See MP definition | Not applicable |
-| Output | `Resultant Vector` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Vector` | Vector | See MP definition |
+| Input | `Second Vector` | Vector | See MP definition |
+| Output | `Resultant Vector` | Vector | — |
 
 ### Briosa Disposition
 

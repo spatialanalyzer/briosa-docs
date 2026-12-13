@@ -314,7 +314,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -325,12 +325,12 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Boolean A` | Boolean | false | Not applicable |
-| Input | `Boolean B` | Boolean | false | Not applicable |
-| Input | `Step if Same` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Different` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Boolean A` | Boolean | false |
+| Input | `Boolean B` | Boolean | false |
+| Input | `Step if Same` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Different` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -372,7 +372,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -383,11 +383,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Boolean A` | Boolean | false | Not applicable |
-| Input | `Boolean B` | Boolean | false | Not applicable |
-| Output | `Resultant Value` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Boolean A` | Boolean | false |
+| Input | `Boolean B` | Boolean | false |
+| Output | `Resultant Value` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -429,7 +429,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -440,11 +440,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String` | String | Empty | Not applicable |
-| Input | `Upper Case?` | Boolean | false | Not applicable |
-| Output | `Resultant String` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String` | String | Empty |
+| Input | `Upper Case?` | Boolean | false |
+| Output | `Resultant String` | String | — |
 
 ### Briosa Disposition
 
@@ -492,7 +492,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -503,15 +503,15 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Color A` | Color | RGB 255, 0, 0 | Not applicable |
-| Input | `Color B` | Color | RGB 255, 0, 0 | Not applicable |
-| Input | `Allowable Deviation (Red)` | Integer | 0 | Not applicable |
-| Input | `Allowable Deviation (Green)` | Integer | 0 | Not applicable |
-| Input | `Allowable Deviation (Blue)` | Integer | 0 | Not applicable |
-| Input | `Step if Same` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if Different` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Color A` | Color | RGB 255, 0, 0 |
+| Input | `Color B` | Color | RGB 255, 0, 0 |
+| Input | `Allowable Deviation (Red)` | Integer | 0 |
+| Input | `Allowable Deviation (Green)` | Integer | 0 |
+| Input | `Allowable Deviation (Blue)` | Integer | 0 |
+| Input | `Step if Same` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if Different` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -556,7 +556,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -567,14 +567,14 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Color A` | Color | RGB 255, 0, 0 | Not applicable |
-| Input | `Color B` | Color | RGB 255, 0, 0 | Not applicable |
-| Input | `Allowable Deviation (Red)` | Integer | 0 | Not applicable |
-| Input | `Allowable Deviation (Green)` | Integer | 0 | Not applicable |
-| Input | `Allowable Deviation (Blue)` | Integer | 0 | Not applicable |
-| Output | `Resultant Value` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Color A` | Color | RGB 255, 0, 0 |
+| Input | `Color B` | Color | RGB 255, 0, 0 |
+| Input | `Allowable Deviation (Red)` | Integer | 0 |
+| Input | `Allowable Deviation (Green)` | Integer | 0 |
+| Input | `Allowable Deviation (Blue)` | Integer | 0 |
+| Output | `Resultant Value` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -621,7 +621,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -632,14 +632,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String to Check` | String | Empty | Not applicable |
-| Input | `Sub-String` | String | Empty | Not applicable |
-| Input | `Case sensitive?` | Boolean | true | Not applicable |
-| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Output | `First Character index` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String to Check` | String | Empty |
+| Input | `Sub-String` | String | Empty |
+| Input | `Case sensitive?` | Boolean | true |
+| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable |
+| Output | `First Character index` | Integer | — |
 
 ### Briosa Disposition
 
@@ -680,7 +680,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -691,10 +691,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Double In` | Double | 0.000000 | Not applicable |
-| Output | `Double Result` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Double In` | Double | 0.000000 |
+| Output | `Double Result` | Double | — |
 
 ### Briosa Disposition
 
@@ -737,7 +737,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -748,12 +748,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Input Ang Units` | Angular Units | Degrees | Not applicable |
-| Input | `Input Angle Double` | Double | 0.000000 | Not applicable |
-| Input | `Output Ang Units` | Angular Units | Degrees | Not applicable |
-| Output | `Output Angle Double` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Input Ang Units` | Angular Units | Degrees |
+| Input | `Input Angle Double` | Double | 0.000000 |
+| Input | `Output Ang Units` | Angular Units | Degrees |
+| Output | `Output Angle Double` | Double | — |
 
 ### Briosa Disposition
 
@@ -799,7 +799,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -810,13 +810,13 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Double A` | Double | 0.000000 | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `Double B` | Double | 0.000000 | Not applicable |
-| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Double A` | Double | 0.000000 |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `Double B` | Double | 0.000000 |
+| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -859,7 +859,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -870,12 +870,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Double A` | Double | 0.000000 | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `Double B` | Double | 0.000000 | Not applicable |
-| Output | `Resultant Value` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Double A` | Double | 0.000000 |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `Double B` | Double | 0.000000 |
+| Output | `Resultant Value` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -918,7 +918,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -929,12 +929,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Value` | Double | 0.000000 | Not applicable |
-| Input | `Operation` | MathOperation | Empty | Not applicable |
-| Input | `Second Value` | Double | 0.000000 | Not applicable |
-| Output | `Resultant Value` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Value` | Double | 0.000000 |
+| Input | `Operation` | MathOperation | Empty |
+| Input | `Second Value` | Double | 0.000000 |
+| Output | `Resultant Value` | Double | — |
 
 ### Briosa Disposition
 
@@ -975,7 +975,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -986,10 +986,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Double In` | Double | 0.000000 | Not applicable |
-| Output | `Double Result` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Double In` | Double | 0.000000 |
+| Output | `Double Result` | Double | — |
 
 ### Briosa Disposition
 
@@ -1030,7 +1030,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1041,10 +1041,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Integer In` | Integer | 0 | Not applicable |
-| Output | `Integer Result` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Integer In` | Integer | 0 |
+| Output | `Integer Result` | Integer | — |
 
 ### Briosa Disposition
 
@@ -1091,7 +1091,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1102,14 +1102,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Integer A` | Integer | 0 | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `Integer B` | Integer | 0 | Not applicable |
-| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Use for % complete` | Boolean | false | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Integer A` | Integer | 0 |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `Integer B` | Integer | 0 |
+| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable |
+| Input | `Use for % complete` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -1152,7 +1152,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1163,12 +1163,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Integer A` | Integer | 0 | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `Integer B` | Integer | 0 | Not applicable |
-| Output | `Resultant Value` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Integer A` | Integer | 0 |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `Integer B` | Integer | 0 |
+| Output | `Resultant Value` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1211,7 +1211,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1222,12 +1222,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `First Value` | Integer | 0 | Not applicable |
-| Input | `Operation` | MathOperation | Empty | Not applicable |
-| Input | `Second Value` | Integer | 0 | Not applicable |
-| Output | `Resultant Value` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `First Value` | Integer | 0 |
+| Input | `Operation` | MathOperation | Empty |
+| Input | `Second Value` | Integer | 0 |
+| Output | `Resultant Value` | Integer | — |
 
 ### Briosa Disposition
 
@@ -1269,7 +1269,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1280,11 +1280,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Function` | LogarithmicFunction | Empty | Not applicable |
-| Input | `X Double In` | Double | 0.000000 | Not applicable |
-| Output | `Double Result` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Function` | LogarithmicFunction | Empty |
+| Input | `X Double In` | Double | 0.000000 |
+| Output | `Double Result` | Double | — |
 
 ### Briosa Disposition
 
@@ -1326,7 +1326,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1337,11 +1337,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Double In` | Double | 0.000000 | Not applicable |
-| Input | `Decimal Precision` | Integer | 0 | Not applicable |
-| Output | `Double Result` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Double In` | Double | 0.000000 |
+| Input | `Decimal Precision` | Integer | 0 |
+| Output | `Double Result` | Double | — |
 
 ### Briosa Disposition
 
@@ -1388,7 +1388,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1399,14 +1399,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String A` | String | Empty | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `String B` | String | Empty | Not applicable |
-| Input | `Case sensitive?` | Boolean | true | Not applicable |
-| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable | Not applicable |
-| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String A` | String | Empty |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `String B` | String | Empty |
+| Input | `Case sensitive?` | Boolean | true |
+| Input | `Step if TRUE` | SDK-unavailable MP argument | Unavailable |
+| Input | `Step if FALSE` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1450,7 +1450,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1461,13 +1461,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `String A` | String | Empty | Not applicable |
-| Input | `Comparison Type` | NumComparisonType | Empty | Not applicable |
-| Input | `String B` | String | Empty | Not applicable |
-| Input | `Case sensitive?` | Boolean | true | Not applicable |
-| Output | `Resultant Value` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `String A` | String | Empty |
+| Input | `Comparison Type` | NumComparisonType | Empty |
+| Input | `String B` | String | Empty |
+| Input | `Case sensitive?` | Boolean | true |
+| Output | `Resultant Value` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1511,7 +1511,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1522,13 +1522,13 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Function` | TrigFunction | Empty | Not applicable |
-| Input | `Angular Units` | Angular Units | Degrees | Not applicable |
-| Input | `X Double In` | Double | 0.000000 | Not applicable |
-| Input | `Y Double In` | Double | 0.000000 | Not applicable |
-| Output | `Double Result` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Function` | TrigFunction | Empty |
+| Input | `Angular Units` | Angular Units | Degrees |
+| Input | `X Double In` | Double | 0.000000 |
+| Input | `Y Double In` | Double | 0.000000 |
+| Output | `Double Result` | Double | — |
 
 ### Briosa Disposition
 

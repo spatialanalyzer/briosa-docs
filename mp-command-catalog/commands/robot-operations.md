@@ -258,7 +258,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/add-robotmachine-samachine)</p>
 
 Adds a robot or machine model from a `.SAMachine` file or embedded file. The
 file is resolved by the local SpatialAnalyzer application.
@@ -295,7 +295,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/add-robotmachine-manipkin)</p>
 
 Adds a robot or machine model from a `.ManipKin` file or embedded file. The
 file is resolved by the local SpatialAnalyzer application.
@@ -332,7 +332,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/delete-robotmachine)</p>
 
 Deletes the selected Robot/Machine from the live SA job. Briosa intentionally
 adds no dependency preflight beyond the MP command's behavior.
@@ -375,7 +375,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/move-robotmachine-to-frame)</p>
 
 Moves the selected Robot/Machine to an SA Frame and returns the actual transform
 in working coordinates. The exact MP defaults disable SA kinematics and arrival
@@ -417,7 +417,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/move-robotmachine-through-path)</p>
 
 Moves the selected Robot/Machine through a caller-supplied Frame path. The exact
 MP defaults enable SA kinematics, disable linear segments, and acknowledge
@@ -458,7 +458,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/move-robotmachine-to-named-destination)</p>
 
 Moves the selected Robot/Machine to a controller-defined named destination and
 returns the actual transform in working coordinates. Arrival acknowledgement is
@@ -498,7 +498,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-parameter)</p>
 
 Sets a machine-specific named parameter. Briosa passes the parameter name and
 value through without maintaining a machine-specific allowlist.
@@ -537,7 +537,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-robotmachine-parameter)</p>
 
 Returns a machine-specific named parameter value. The public API uses a
 Robot/Machine identity even though the exact SDK binding uses its structurally
@@ -601,7 +601,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-model-link-parameters)</p>
 
 Sets the complete model-link configuration exposed by the MP command. Briosa
 uses typed link and joint-component choices but adds no kinematic validation.
@@ -667,7 +667,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-robotmachine-model-link-parameters)</p>
 
 Returns the complete exact-target model-link output, including `Encoder Value`.
 The public 6DOF Z field maps internally from the exact SDK literal
@@ -710,7 +710,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robotmachine-base-transform)</p>
 
 Sets the selected machine's base transform relative to an SA Frame. Omitting
 the transform uses the exact identity-transform default; the number of steps
@@ -750,7 +750,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/start-robotmachine-interface)</p>
 
 Starts the selected machine's interface. `Interface Type` remains a raw,
 machine-specific integer; its exact default `0` runs the SARobotDriver.
@@ -788,7 +788,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/stop-robotmachine-interface)</p>
 
 Stops the selected machine's interface without Briosa retaining its prior or
 resulting interface state.
@@ -831,7 +831,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/compute-robotmachine-adjusted-goal-frame)</p>
 
 Creates a modified goal Frame from the original goal, previous adjusted goal,
 and actual measured Frame, and returns the computed transform. The caller owns
@@ -876,7 +876,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/move-robotmachine-to-joint-pose-6dof)</p>
 
 Moves a six-degree-of-freedom Robot/Machine using six caller-provided joint
 values. Every exact MP joint default is `0.0`, and Briosa adds no range or
@@ -916,7 +916,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/simulate-robotmachine-path-output-csv-file)</p>
 
 Simulates motion through a caller-supplied Frame path and writes the resulting
 joint settings to a CSV file or embedded file resolved by local SA.
@@ -954,7 +954,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/create-robot-calibration)</p>
 
 Creates a named calibration for the selected Robot/Machine. The exact MP name
 default is an empty string.
@@ -992,7 +992,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/delete-robot-calibration)</p>
 
 Deletes the named calibration without an added dependency or active-calibration
 preflight. The exact MP name default is an empty string.
@@ -1032,7 +1032,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/import-poses-match-to-measurements)</p>
 
 Associates poses from a CSV joint-set file with caller-supplied SA Point Names
 for the selected calibration.
@@ -1072,7 +1072,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/import-poses-match-to-frames)</p>
 
 Associates poses from a CSV joint-set file with caller-supplied SA Frames for
 the selected calibration.
@@ -1125,7 +1125,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/perform-robot-calibration)</p>
 
 Calculates the selected calibration and returns the seven exact error and
 robustness metrics. The SA 2026.1 SDK export marks the composite `Degrees of
@@ -1181,7 +1181,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/perform-robot-calibration-alternate)</p>
 
 Calculates the selected calibration with separate Base, Robot, and Tool degrees
 of freedom strings and returns the same seven metrics. This is the recommended
@@ -1223,7 +1223,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/startstop-robot-calibration-trapping)</p>
 
 Starts or stops calibration measurement trapping with the selected instrument.
 The exact MP default is to stop. Briosa retains no trapping state.
@@ -1261,7 +1261,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-active-robot-calibration)</p>
 
 Sets the named calibration active for the selected Robot/Machine without an
 added calibration-state preflight.
@@ -1300,7 +1300,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robot-calibration-tool-frame)</p>
 
 Sets the calibration tool Frame relative to the machine flange. Omitting the
 transform uses the exact identity-transform default.
@@ -1339,7 +1339,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-robot-calibration-measurement-offset-in-tool-frame)</p>
 
 Sets the measurement Frame relative to the calibration tool. Omitting the
 transform uses the exact identity-transform default.
@@ -1381,7 +1381,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-robot-pose-for-a-frame)</p>
 
 Returns the machine pose for an SA goal Frame. An empty reference pose tells SA
 to use the current robot pose. The caller supplies the expected goal-pose count
@@ -1420,7 +1420,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-calibration-appliance-integer-value)</p>
 
 Returns the appliance integer value at the caller-selected index offset. The
 exact default is `0`; Briosa adds no bounds preflight.
@@ -1458,7 +1458,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-calibration-appliance-integer-value)</p>
 
 Sets an appliance integer value at the caller-selected index offset. Both exact
 defaults are `0`; Briosa adds no bounds preflight.
@@ -1496,7 +1496,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-calibration-appliance-real-value)</p>
 
 Returns the appliance real value at the caller-selected index offset. The exact
 default is `0`; Briosa adds no bounds preflight.
@@ -1534,7 +1534,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-calibration-appliance-real-value)</p>
 
 Sets an appliance real value at the caller-selected index offset. The offset
 and value both default to `0`; Briosa adds no bounds preflight.
@@ -1574,7 +1574,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/get-calibration-appliance-data)</p>
 
 Returns the appliance real-value array. The caller supplies the expected array
 length because the SDK requires the output dimension in advance. The SA 2026.1
@@ -1616,7 +1616,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-operations/set-calibration-appliance-data)</p>
 
 Sets the appliance real-value array, which defaults to empty. The SA 2026.1 SDK
 export marks `Integer Values` unavailable, so Briosa intentionally exposes a

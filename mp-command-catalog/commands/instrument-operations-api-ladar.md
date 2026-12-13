@@ -44,7 +44,7 @@ API - LADAR** in SA 2026.1.0529.7.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-automeas-point)</p>
 
 Selects the LADAR surface-point automatic-measurement mode and configures its
 sample time in milliseconds. The exact MP default is `0`, even though the MP
@@ -61,7 +61,7 @@ value and lets SA accept or reject it.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-automeas-sphere)</p>
 
 Selects automatic sphere measurement and configures the expected sphere
 radius, scan-line spacing, and which results SA receives. Defaults are
@@ -78,7 +78,7 @@ disabled.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-featuremeas-sphere)</p>
 
 Configures the LADAR Sphere feature-measurement mode. Scan-line spacing
 defaults to `0.05`.
@@ -93,7 +93,7 @@ defaults to `0.05`.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-featuremeas-circle)</p>
 
 Configures Circle feature measurement. Scan-line spacing defaults to `0.05`
 and extra scan-area width defaults to `0.0`.
@@ -108,7 +108,7 @@ and extra scan-area width defaults to `0.0`.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-featuremeas-slot)</p>
 
 Configures Slot feature measurement with the same spacing and extra-area
 defaults.
@@ -123,7 +123,7 @@ defaults.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-api-ladar/set-ladar-featuremeas-cylinder)</p>
 
 Configures Cylinder feature measurement with the same spacing and extra-area
 defaults. Briosa does not convert units or impose additional ranges on these

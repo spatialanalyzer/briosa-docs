@@ -212,7 +212,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/add-calibration-appliance-node)</p>
 
 Adds a named Calibration Appliance Node to the live SA job.
 
@@ -250,7 +250,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/delete-calibration-appliance-node)</p>
 
 Deletes the selected Calibration Appliance Node. Briosa intentionally adds no
 dependency or usage preflight beyond the MP command's behavior.
@@ -290,7 +290,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/connectdisconnect-calibration-appliance-node)</p>
 
 Connects or disconnects the selected node. The exact MP default is to connect.
 
@@ -329,7 +329,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-instrument)</p>
 
 Assigns an existing SA instrument to the selected Calibration Appliance Node.
 The caller remains responsible for coordinating node, instrument, and hardware
@@ -370,7 +370,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-profile)</p>
 
 Sets the measurement-profile name for the selected node. The exact MP default
 is an empty string.
@@ -410,7 +410,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-target)</p>
 
 Sets the measurement-target name for the selected node. The exact MP default is
 an empty string.
@@ -450,7 +450,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/enabledisable-calibration-appliance-node-instrument-auto-point)</p>
 
 Enables or disables instrument auto point for the selected node. The exact MP
 default is enabled.
@@ -490,7 +490,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-instrument-dwell-time)</p>
 
 Sets the measurement dwell time in seconds. Briosa passes the value through
 without adding a range restriction; the exact MP default is `0.0`.
@@ -529,7 +529,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/skip-calibration-appliance-node-measurement)</p>
 
 Advances the selected node past its current measurement. Briosa does not retain
 or validate the node's workflow state before issuing the MP command.
@@ -569,7 +569,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-frame)</p>
 
 Assigns an existing SA Frame as the node's measurement reference frame.
 
@@ -608,7 +608,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-offset-transform)</p>
 
 Sets the node's measurement offset transform. Omitting the transform uses the
 exact MP identity-transform default.
@@ -648,7 +648,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-measurement-point-group)</p>
 
 Assigns an existing SA Point Group to the node's measurement workflow.
 
@@ -687,7 +687,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-calibration-appliance-ip-address)</p>
 
 Sets the calibration appliance address used by the selected node. The exact SA
 2026.1 MP default is `0.0.0.0`. This configures hardware through the local SA
@@ -728,7 +728,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-trapping-node-id)</p>
 
 Sets the trapping node ID. Briosa passes the integer through without adding a
 range restriction; the exact MP default is `0`.
@@ -768,7 +768,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/enabledisable-calibration-appliance-node-trap-manager)</p>
 
 Enables or disables the selected node's trap manager. The exact MP default is
 enabled.
@@ -807,7 +807,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/clear-calibration-appliance-node-trap-manager-requests)</p>
 
 Clears the selected node's trap-manager requests without Briosa retaining or
 preflighting the node's workflow state.
@@ -848,7 +848,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-integer-value)</p>
 
 Sets an integer value at the caller-selected index offset. The exact MP defaults
 for both the offset and value are `0`; Briosa adds no bounds preflight.
@@ -889,7 +889,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/get-calibration-appliance-node-integer-value)</p>
 
 Returns the integer value at the caller-selected index offset. The exact MP
 offset default is `0`; Briosa adds no bounds preflight.
@@ -930,7 +930,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-real-value)</p>
 
 Sets a real value at the caller-selected index offset. The exact MP defaults for
 both the offset and value are `0`; Briosa adds no bounds preflight.
@@ -971,7 +971,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/get-calibration-appliance-node-real-value)</p>
 
 Returns the real value at the caller-selected index offset. The exact MP offset
 default is `0`; Briosa adds no bounds preflight.
@@ -1014,7 +1014,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-data)</p>
 
 Sets the real-value data array exposed by the SA SDK. SA 2026.1 marks the MP
 command's `Integer Values` input as unavailable through the SDK, so the Briosa
@@ -1059,7 +1059,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/get-calibration-appliance-node-data)</p>
 
 Returns the real-value data array exposed by the SA SDK. The caller supplies the
 expected real-value count because the SDK requires the output dimension in
@@ -1101,7 +1101,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/set-calibration-appliance-node-display-robot)</p>
 
 Assigns an existing SA Machine as the display robot for the selected node.
 
@@ -1140,7 +1140,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/update-calibration-appliance-node-display-robot-joints)</p>
 
 Enables or disables display-robot joint updates. The exact MP default is
 enabled.
@@ -1181,7 +1181,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/robot-calibration-appliance-node-operations/get-calibration-appliance-node-status)</p>
 
 Returns whether the selected node reports its instrument and calibration
 appliance as connected. This is a point-in-time SA status snapshot, not a

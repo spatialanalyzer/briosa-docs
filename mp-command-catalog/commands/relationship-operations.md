@@ -1136,7 +1136,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1147,10 +1147,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationships` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Enable?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationships` | Collection Object Name Ref List | See MP definition |
+| Input | `Enable?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -1197,7 +1197,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1208,10 +1208,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable | Not exposed |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -1255,7 +1255,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1266,9 +1266,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -1317,7 +1317,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1328,14 +1328,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Auto Vectors Nominal (AVN) - Enabled?` | Boolean | — | — |
-| Output | `Auto Vectors Nominal (AVN) - Name` | Collection Object Name | — | — |
-| Output | `Auto Vectors Fit (AVF) - Enabled?` | Boolean | — | — |
-| Output | `Auto Vectors Fit (AVF) - Name` | Collection Object Name | — | — |
-| Output | `Points Type` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Auto Vectors Nominal (AVN) - Enabled?` | Boolean | — |
+| Output | `Auto Vectors Nominal (AVN) - Name` | Collection Object Name | — |
+| Output | `Auto Vectors Fit (AVF) - Enabled?` | Boolean | — |
+| Output | `Auto Vectors Fit (AVF) - Name` | Collection Object Name | — |
+| Output | `Points Type` | String | — |
 
 ### Briosa Disposition
 
@@ -1380,7 +1380,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1391,10 +1391,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Cardinal Point Name List` | Point Name Ref List | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Cardinal Point Name List` | Point Name Ref List | — |
 
 ### Briosa Disposition
 
@@ -1449,7 +1449,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1460,20 +1460,20 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Criteria` | String | Empty | Empty |
-| Output | `Nominal` | Double | — | — |
-| Output | `Measured` | Double | — | — |
-| Output | `Delta` | Double | — | — |
-| Output | `Low Tolerance` | Double | — | — |
-| Output | `High Tolerance` | Double | — | — |
-| Output | `Optimization: Delta Weight` | Double | — | — |
-| Output | `Optimization: Out of Tolerance Weight` | Double | — | — |
-| Output | `Is within Tolerance?` | String | — | — |
-| Output | `Has Uncertainty?` | Boolean | — | — |
-| Output | `Uncertainty` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Criteria` | String | Empty |
+| Output | `Nominal` | Double | — |
+| Output | `Measured` | Double | — |
+| Output | `Delta` | Double | — |
+| Output | `Low Tolerance` | Double | — |
+| Output | `High Tolerance` | Double | — |
+| Output | `Optimization: Delta Weight` | Double | — |
+| Output | `Optimization: Out of Tolerance Weight` | Double | — |
+| Output | `Is within Tolerance?` | String | — |
+| Output | `Has Uncertainty?` | Boolean | — |
+| Output | `Uncertainty` | Double | — |
 
 ### Briosa Disposition
 
@@ -1518,7 +1518,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1529,10 +1529,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Measured Average Point` | Point Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Measured Average Point` | Point Name | — |
 
 ### Briosa Disposition
 
@@ -1577,7 +1577,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1588,10 +1588,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Measured Geometry` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Measured Geometry` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -1636,7 +1636,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1647,10 +1647,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Nominal Average Point` | Point Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Nominal Average Point` | Point Name | — |
 
 ### Briosa Disposition
 
@@ -1695,7 +1695,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1706,10 +1706,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Nominal Geometry` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Nominal Geometry` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -1756,7 +1756,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1767,12 +1767,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `All Points` | Point Name Ref List | — | — |
-| Output | `Used Points` | Point Name Ref List | — | — |
-| Output | `Ignored Points` | Point Name Ref List | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `All Points` | Point Name Ref List | — |
+| Output | `Used Points` | Point Name Ref List | — |
+| Output | `Ignored Points` | Point Name Ref List | — |
 
 ### Briosa Disposition
 
@@ -1817,7 +1817,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1828,10 +1828,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Projection Plane Name` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Projection Plane Name` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -1879,7 +1879,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1890,13 +1890,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Pipe 1 - Cut Available?` | Boolean | — | — |
-| Output | `Pipe 1 - Cut Active?` | Boolean | — | — |
-| Output | `Pipe 2 - Cut Available?` | Boolean | — | — |
-| Output | `Pipe 2 - Cut Active?` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Pipe 1 - Cut Available?` | Boolean | — |
+| Output | `Pipe 1 - Cut Active?` | Boolean | — |
+| Output | `Pipe 2 - Cut Available?` | Boolean | — |
+| Output | `Pipe 2 - Cut Active?` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -1950,7 +1950,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1961,19 +1961,19 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Pipe 1 - Object Name` | Collection Object Name | — | — |
-| Output | `Pipe 1 - Inner Diameter` | Double | — | — |
-| Output | `Pipe 1 - Outer Diameter` | Double | — | — |
-| Output | `Pipe 1 - Cut Begin` | Double | — | — |
-| Output | `Pipe 1 - Cut End` | Double | — | — |
-| Output | `Pipe 2 - Object Name` | Collection Object Name | — | — |
-| Output | `Pipe 2 - Inner Diameter` | Double | — | — |
-| Output | `Pipe 2 - Outer Diameter` | Double | — | — |
-| Output | `Pipe 2 - Cut Begin` | Double | — | — |
-| Output | `Pipe 2 - Cut End` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Pipe 1 - Object Name` | Collection Object Name | — |
+| Output | `Pipe 1 - Inner Diameter` | Double | — |
+| Output | `Pipe 1 - Outer Diameter` | Double | — |
+| Output | `Pipe 1 - Cut Begin` | Double | — |
+| Output | `Pipe 1 - Cut End` | Double | — |
+| Output | `Pipe 2 - Object Name` | Collection Object Name | — |
+| Output | `Pipe 2 - Inner Diameter` | Double | — |
+| Output | `Pipe 2 - Outer Diameter` | Double | — |
+| Output | `Pipe 2 - Cut Begin` | Double | — |
+| Output | `Pipe 2 - Cut End` | Double | — |
 
 ### Briosa Disposition
 
@@ -2025,7 +2025,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2036,17 +2036,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Overall Weight` | Double | — | — |
-| Output | `Axis Offset` | Double | — | — |
-| Output | `Axis Alignment` | Double | — | — |
-| Output | `Center Pull` | Double | — | — |
-| Output | `Out of material - Weight` | Double | — | — |
-| Output | `Out of material - Static Offset` | Double | — | — |
-| Output | `Constrain Region at OD` | Boolean | — | — |
-| Output | `Constrain ID/OD overlap` | Boolean | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Overall Weight` | Double | — |
+| Output | `Axis Offset` | Double | — |
+| Output | `Axis Alignment` | Double | — |
+| Output | `Center Pull` | Double | — |
+| Output | `Out of material - Weight` | Double | — |
+| Output | `Out of material - Static Offset` | Double | — |
+| Output | `Constrain Region at OD` | Boolean | — |
+| Output | `Constrain ID/OD overlap` | Boolean | — |
 
 ### Briosa Disposition
 
@@ -2095,7 +2095,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2106,14 +2106,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Use High Tolerance?` | Boolean | — | — |
-| Output | `High Tolerance` | Double | — | — |
-| Output | `Use Low Tolerance?` | Boolean | — | — |
-| Output | `Low Tolerance` | Double | — | — |
-| Output | `Fit Constraint Options` | FitConstraintScalarOptions | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Use High Tolerance?` | Boolean | — |
+| Output | `High Tolerance` | Double | — |
+| Output | `Use Low Tolerance?` | Boolean | — |
+| Output | `Low Tolerance` | Double | — |
+| Output | `Fit Constraint Options` | FitConstraintScalarOptions | — |
 
 ### Briosa Disposition
 
@@ -2164,7 +2164,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2175,14 +2175,14 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable | Not exposed |
-| Output | `Use High Limit?` | Boolean | — | — |
-| Output | `High Limit` | Double | — | — |
-| Output | `Use Low Limit?` | Boolean | — | — |
-| Output | `Low Limit` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable |
+| Output | `Use High Limit?` | Boolean | — |
+| Output | `High Limit` | Double | — |
+| Output | `Use Low Limit?` | Boolean | — |
+| Output | `Low Limit` | Double | — |
 
 ### Briosa Disposition
 
@@ -2231,7 +2231,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2242,14 +2242,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Ignore Edge Projections?` | Boolean | — | — |
-| Output | `Probe Offsets - Override Target Values?` | Boolean | — | — |
-| Output | `Probe Offsets - Override Value` | Double | — | — |
-| Output | `Add Extra Material?` | Boolean | — | — |
-| Output | `Extra Material Thickness` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Ignore Edge Projections?` | Boolean | — |
+| Output | `Probe Offsets - Override Target Values?` | Boolean | — |
+| Output | `Probe Offsets - Override Value` | Double | — |
+| Output | `Add Extra Material?` | Boolean | — |
+| Output | `Extra Material Thickness` | Double | — |
 
 ### Briosa Disposition
 
@@ -2294,7 +2294,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2305,10 +2305,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Reporting Frame` | Collection Object Name | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Reporting Frame` | Collection Object Name | — |
 
 ### Briosa Disposition
 
@@ -2328,7 +2328,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2339,17 +2339,17 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Output | `Use Sigmoidal Gap Constraints` | Boolean | — | — |
-| Output | `Minimum Gap Boundary` | Double | — | — |
-| Output | `Minimum Gap Weight` | Double | — | — |
-| Output | `Maximum Gap Boundary` | Double | — | — |
-| Output | `Maximum Gap Weight` | Double | — | — |
-| Output | `Nominal Gap` | Double | — | — |
-| Output | `Nominal Gap Weight` | Double | — | — |
-| Output | `Gradient Steepness Factor` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Output | `Use Sigmoidal Gap Constraints` | Boolean | — |
+| Output | `Minimum Gap Boundary` | Double | — |
+| Output | `Minimum Gap Weight` | Double | — |
+| Output | `Maximum Gap Boundary` | Double | — |
+| Output | `Maximum Gap Weight` | Double | — |
+| Output | `Nominal Gap` | Double | — |
+| Output | `Nominal Gap Weight` | Double | — |
+| Output | `Gradient Steepness Factor` | Double | — |
 
 ### Briosa Disposition
 
@@ -2398,7 +2398,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2409,13 +2409,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Use every i-th point` | Boolean | — | — |
-| Output | `i value` | Integer | — | — |
-| Output | `Use no more than n points` | Boolean | — | — |
-| Output | `n value` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Use every i-th point` | Boolean | — |
+| Output | `i value` | Integer | — |
+| Output | `Use no more than n points` | Boolean | — |
+| Output | `n value` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2464,7 +2464,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2475,14 +2475,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Use High Tolerance?` | Boolean | — | — |
-| Output | `High Tolerance` | Double | — | — |
-| Output | `Use Low Tolerance?` | Boolean | — | — |
-| Output | `Low Tolerance` | Double | — | — |
-| Output | `Tolerance Options` | ToleranceScalarOptions | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Use High Tolerance?` | Boolean | — |
+| Output | `High Tolerance` | Double | — |
+| Output | `Use Low Tolerance?` | Boolean | — |
+| Output | `Low Tolerance` | Double | — |
+| Output | `Tolerance Options` | ToleranceScalarOptions | — |
 
 ### Briosa Disposition
 
@@ -2543,7 +2543,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2554,26 +2554,26 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Use High X Tolerance?` | Boolean | — | — |
-| Output | `High X Tolerance` | Double | — | — |
-| Output | `Use High Y Tolerance?` | Boolean | — | — |
-| Output | `High Y Tolerance` | Double | — | — |
-| Output | `Use High Z Tolerance?` | Boolean | — | — |
-| Output | `High Z Tolerance` | Double | — | — |
-| Output | `Use High Mag Tolerance?` | Boolean | — | — |
-| Output | `High Mag Tolerance` | Double | — | — |
-| Output | `Use Low X Tolerance?` | Boolean | — | — |
-| Output | `Low X Tolerance` | Double | — | — |
-| Output | `Use Low Y Tolerance?` | Boolean | — | — |
-| Output | `Low Y Tolerance` | Double | — | — |
-| Output | `Use Low Z Tolerance?` | Boolean | — | — |
-| Output | `Low Z Tolerance` | Double | — | — |
-| Output | `Use Low Mag Tolerance?` | Boolean | — | — |
-| Output | `Low Mag Tolerance` | Double | — | — |
-| Output | `Vector Tolerance` | Vector | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Use High X Tolerance?` | Boolean | — |
+| Output | `High X Tolerance` | Double | — |
+| Output | `Use High Y Tolerance?` | Boolean | — |
+| Output | `High Y Tolerance` | Double | — |
+| Output | `Use High Z Tolerance?` | Boolean | — |
+| Output | `High Z Tolerance` | Double | — |
+| Output | `Use High Mag Tolerance?` | Boolean | — |
+| Output | `High Mag Tolerance` | Double | — |
+| Output | `Use Low X Tolerance?` | Boolean | — |
+| Output | `Low X Tolerance` | Double | — |
+| Output | `Use Low Y Tolerance?` | Boolean | — |
+| Output | `Low Y Tolerance` | Double | — |
+| Output | `Use Low Z Tolerance?` | Boolean | — |
+| Output | `Low Z Tolerance` | Double | — |
+| Output | `Use Low Mag Tolerance?` | Boolean | — |
+| Output | `Low Mag Tolerance` | Double | — |
+| Output | `Vector Tolerance` | Vector | — |
 
 ### Briosa Disposition
 
@@ -2618,7 +2618,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2629,10 +2629,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Relationship Type` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Relationship Type` | String | — |
 
 ### Briosa Disposition
 
@@ -2677,7 +2677,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2688,10 +2688,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Output | `Weight` | Double | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Output | `Weight` | Double | — |
 
 ### Briosa Disposition
 
@@ -2737,7 +2737,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2748,11 +2748,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 1 - Object Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 2 - Object Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 1 - Object Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 2 - Object Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -2802,7 +2802,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2813,15 +2813,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 1 - Make Cut` | Boolean | true | true |
-| Input | `Pipe 1 - Create Frame` | Boolean | false | false |
-| Input | `Pipe 1 - Frame Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 2 - Make Cut` | Boolean | true | true |
-| Input | `Pipe 2 - Create Frame` | Boolean | false | false |
-| Input | `Pipe 2 - Frame Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 1 - Make Cut` | Boolean | true |
+| Input | `Pipe 1 - Create Frame` | Boolean | false |
+| Input | `Pipe 1 - Frame Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 2 - Make Cut` | Boolean | true |
+| Input | `Pipe 2 - Create Frame` | Boolean | false |
+| Input | `Pipe 2 - Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -2869,7 +2869,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2880,13 +2880,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 1 - Force Cut to Frame?` | Boolean | true | true |
-| Input | `Pipe 1 - Frame Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 2 - Force Cut to Frame?` | Boolean | true | true |
-| Input | `Pipe 2 - Frame Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 1 - Force Cut to Frame?` | Boolean | true |
+| Input | `Pipe 1 - Frame Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 2 - Force Cut to Frame?` | Boolean | true |
+| Input | `Pipe 2 - Frame Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -2906,7 +2906,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2917,13 +2917,13 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Not established | Not applicable |
-| Output | `Use every i-th point` | Boolean | — | — |
-| Output | `i value` | Integer | — | — |
-| Output | `Use no more than n points` | Boolean | — | — |
-| Output | `n value` | Integer | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Not established |
+| Output | `Use every i-th point` | Boolean | — |
+| Output | `i value` | Integer | — |
+| Output | `Use no more than n points` | Boolean | — |
+| Output | `n value` | Integer | — |
 
 ### Briosa Disposition
 
@@ -2943,7 +2943,7 @@ No complete useful exact-target SDK binding is available.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2954,12 +2954,12 @@ No complete useful exact-target SDK binding is available.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Trap Clouds? (FALSE = Geometry)` | Boolean | true | true |
-| Input | `Instrument ID` | Collection Instrument ID | See MP definition | Required |
-| Input | `Measurement Mode` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Trap Clouds? (FALSE = Geometry)` | Boolean | true |
+| Input | `Instrument ID` | Collection Instrument ID | See MP definition |
+| Input | `Measurement Mode` | String | Empty |
 
 ### Briosa Disposition
 
@@ -3005,7 +3005,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3016,13 +3016,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Create Auto Vectors AVN` | Boolean | false | false |
-| Input | `Points Type` | PointFilterInputType | Cardinal Points | Cardinal Points |
-| Input | `Use Vector Group Custom Prefix?` | Boolean | false | false |
-| Input | `Vector Group Custom Prefix` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Create Auto Vectors AVN` | Boolean | false |
+| Input | `Points Type` | PointFilterInputType | Cardinal Points |
+| Input | `Use Vector Group Custom Prefix?` | Boolean | false |
+| Input | `Vector Group Custom Prefix` | String | Empty |
 
 ### Briosa Disposition
 
@@ -3069,7 +3069,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3080,12 +3080,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Create Cardinal Pts when Fitting?` | Boolean | true | true |
-| Input | `Prefix Cardinal Pts name with Rel name?` | Boolean | true | true |
-| Input | `Cardinal Pts Group Name` | String | GR-Cardinal Pts | GR-Cardinal Pts |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Create Cardinal Pts when Fitting?` | Boolean | true |
+| Input | `Prefix Cardinal Pts name with Rel name?` | Boolean | true |
+| Input | `Cardinal Pts Group Name` | String | GR-Cardinal Pts |
 
 ### Briosa Disposition
 
@@ -3134,7 +3134,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3145,14 +3145,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Criteria` | String | Empty | Empty |
-| Input | `Show in Report` | Boolean | true | true |
-| Input | `Tolerance Options` | ToleranceScalarOptions | 0.000000 | Both limits disabled |
-| Input | `Optimization: Delta Weight` | Double | 0.000000 | 0.000000 |
-| Input | `Optimization: Out of Tolerance Weight` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Criteria` | String | Empty |
+| Input | `Show in Report` | Boolean | true |
+| Input | `Tolerance Options` | ToleranceScalarOptions | 0.000000 |
+| Input | `Optimization: Delta Weight` | Double | 0.000000 |
+| Input | `Optimization: Out of Tolerance Weight` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -3197,7 +3197,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3208,10 +3208,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Measured Geometry` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Measured Geometry` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -3257,7 +3257,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3268,11 +3268,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Compare To Nominal?` | Boolean | true | true |
-| Input | `Nominal Average Point` | Point Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Compare To Nominal?` | Boolean | true |
+| Input | `Nominal Average Point` | Point Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -3318,7 +3318,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3329,11 +3329,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Compare To Nominal?` | Boolean | true | true |
-| Input | `Nominal Geometry` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Compare To Nominal?` | Boolean | true |
+| Input | `Nominal Geometry` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -3379,7 +3379,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3390,11 +3390,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Project to Plane?` | Boolean | true | true |
-| Input | `Projection Plane Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Project to Plane?` | Boolean | true |
+| Input | `Projection Plane Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -3440,7 +3440,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3451,11 +3451,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Angle Between Vectors Fit Constraints` | FitConstraintScalarOptions | 0.000000 | Both limits disabled |
-| Input | `Mutual Perpendicular Length Fit Constraints` | FitConstraintScalarOptions | 0.000000 | Both limits disabled |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Angle Between Vectors Fit Constraints` | FitConstraintScalarOptions | 0.000000 |
+| Input | `Mutual Perpendicular Length Fit Constraints` | FitConstraintScalarOptions | 0.000000 |
 
 ### Briosa Disposition
 
@@ -3501,7 +3501,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3512,11 +3512,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Angle Between Vectors Tolerances` | Tolerance Options (Scalar Type) | Both limits disabled at 0 | Exact MP default |
-| Input | `Mutual Perpendicular Length Tolerances` | Tolerance Options (Scalar Type) | Both limits disabled at 0 | Exact MP default |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Angle Between Vectors Tolerances` | Tolerance Options (Scalar Type) | Both limits disabled at 0 |
+| Input | `Mutual Perpendicular Length Tolerances` | Tolerance Options (Scalar Type) | Both limits disabled at 0 |
 
 ### Briosa Disposition
 
@@ -3568,7 +3568,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3579,17 +3579,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Pipe 1 - Inner Diameter` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 1 - Outer Diameter` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 1 - Cut Begin` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 1 - Cut End` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 2 - Inner Diameter` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 2 - Outer Diameter` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 2 - Cut Begin` | Double | 0.000000 | 0.000000 |
-| Input | `Pipe 2 - Cut End` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Pipe 1 - Inner Diameter` | Double | 0.000000 |
+| Input | `Pipe 1 - Outer Diameter` | Double | 0.000000 |
+| Input | `Pipe 1 - Cut Begin` | Double | 0.000000 |
+| Input | `Pipe 1 - Cut End` | Double | 0.000000 |
+| Input | `Pipe 2 - Inner Diameter` | Double | 0.000000 |
+| Input | `Pipe 2 - Outer Diameter` | Double | 0.000000 |
+| Input | `Pipe 2 - Cut Begin` | Double | 0.000000 |
+| Input | `Pipe 2 - Cut End` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -3641,7 +3641,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3652,17 +3652,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Overall Weight` | Double | 1.000000 | 1.000000 |
-| Input | `Axis Offset` | Double | 2.000000 | 2.000000 |
-| Input | `Axis Alignment` | Double | 1.000000 | 1.000000 |
-| Input | `Center Pull` | Double | 0.100000 | 0.100000 |
-| Input | `Out of material - Weight` | Double | 10.000000 | 10.000000 |
-| Input | `Out of material - Offset` | Double | 1.000000 | 1.000000 |
-| Input | `Constrain Region at OD` | Boolean | false | false |
-| Input | `Constrain ID/OD overlap` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Overall Weight` | Double | 1.000000 |
+| Input | `Axis Offset` | Double | 2.000000 |
+| Input | `Axis Alignment` | Double | 1.000000 |
+| Input | `Center Pull` | Double | 0.100000 |
+| Input | `Out of material - Weight` | Double | 10.000000 |
+| Input | `Out of material - Offset` | Double | 1.000000 |
+| Input | `Constrain Region at OD` | Boolean | false |
+| Input | `Constrain ID/OD overlap` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3707,7 +3707,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3718,12 +3718,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Create Auto Vectors AVF` | Boolean | false | false |
-| Input | `Use Vector Group Custom Prefix?` | Boolean | false | false |
-| Input | `Vector Group Custom Prefix` | String | Empty | Empty |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Create Auto Vectors AVF` | Boolean | false |
+| Input | `Use Vector Group Custom Prefix?` | Boolean | false |
+| Input | `Vector Group Custom Prefix` | String | Empty |
 
 ### Briosa Disposition
 
@@ -3743,7 +3743,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3754,11 +3754,11 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Geom Rel AVN VG Default Prefix` | String | GR-AVN- | GR-AVN- |
-| Input | `Geom Rel AVF VG Default Prefix` | String | GR-AVF- | GR-AVF- |
-| Input | `Non-Geom Rel VG Default Prefix` | String | Auto Vectors:  | Auto Vectors:  |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Geom Rel AVN VG Default Prefix` | String | GR-AVN- |
+| Input | `Geom Rel AVF VG Default Prefix` | String | GR-AVF- |
+| Input | `Non-Geom Rel VG Default Prefix` | String | Auto Vectors:  |
 
 ### Briosa Disposition
 
@@ -3803,7 +3803,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3814,10 +3814,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Desired Measurement Count` | Integer | 0 | 0 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Desired Measurement Count` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -3860,7 +3860,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3871,10 +3871,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationships` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Dormant Status` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationships` | Collection Object Name Ref List | See MP definition |
+| Input | `Dormant Status` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -3919,7 +3919,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3930,10 +3930,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Fit Constraint Options` | FitConstraintScalarOptions | 0.000000 | Both limits disabled |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Fit Constraint Options` | FitConstraintScalarOptions | 0.000000 |
 
 ### Briosa Disposition
 
@@ -3978,7 +3978,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -3989,10 +3989,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Orientation Vector Constraint` | Vector | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Orientation Vector Constraint` | Vector | See MP definition |
 
 ### Briosa Disposition
 
@@ -4039,7 +4039,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4050,10 +4050,10 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable | Not exposed |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Outlier Rejection Options` | SDK-unavailable MP argument | Unavailable |
 
 ### Briosa Disposition
 
@@ -4098,7 +4098,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4109,10 +4109,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Position Vector Constraint` | Vector | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Position Vector Constraint` | Vector | See MP definition |
 
 ### Briosa Disposition
 
@@ -4157,7 +4157,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4168,10 +4168,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Projection Options` | ProjectionOptions | Object To Probe Vectors | Object To Probe Vectors |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Projection Options` | ProjectionOptions | Object To Probe Vectors |
 
 ### Briosa Disposition
 
@@ -4216,7 +4216,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4227,10 +4227,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Reporting Frame` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Reporting Frame` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -4250,7 +4250,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4261,10 +4261,10 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Use Sigmoidal Gap Constraints` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Use Sigmoidal Gap Constraints` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -4312,7 +4312,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4323,13 +4323,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Use every i-th point` | Boolean | false | false |
-| Input | `i value` | Integer | 20 | 20 |
-| Input | `Use no more than n points` | Boolean | true | true |
-| Input | `n value` | Integer | 10000 | 10000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Use every i-th point` | Boolean | false |
+| Input | `i value` | Integer | 20 |
+| Input | `Use no more than n points` | Boolean | true |
+| Input | `n value` | Integer | 10000 |
 
 ### Briosa Disposition
 
@@ -4374,7 +4374,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4385,10 +4385,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Tolerance Options` | ToleranceScalarOptions | 0.000000 | Both limits disabled |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Tolerance Options` | ToleranceScalarOptions | 0.000000 |
 
 ### Briosa Disposition
 
@@ -4433,7 +4433,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4444,10 +4444,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Vector Tolerance` | Vector | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Vector Tolerance` | Vector | See MP definition |
 
 ### Briosa Disposition
 
@@ -4498,7 +4498,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4509,16 +4509,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Enable Voxel Cloud Display?` | Boolean | true | true |
-| Input | `Voxel Size (-1.0 autodetect)` | Double | -1.000000 | -1.000000 |
-| Input | `Min Pts Count Per Voxel` | Integer | 3 | 3 |
-| Input | `Voxel Rendering Diameter % (-1.0 fast)` | Double | 125.000000 | 125.000000 |
-| Input | `Surface Analysis Mode` | SurfaceAnalysisMode | Relationship | Relationship |
-| Input | `Colorization Options` | Color | Red | Red |
-| Input | `Show Color Bar in View?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Enable Voxel Cloud Display?` | Boolean | true |
+| Input | `Voxel Size (-1.0 autodetect)` | Double | -1.000000 |
+| Input | `Min Pts Count Per Voxel` | Integer | 3 |
+| Input | `Voxel Rendering Diameter % (-1.0 fast)` | Double | 125.000000 |
+| Input | `Surface Analysis Mode` | SurfaceAnalysisMode | Relationship |
+| Input | `Colorization Options` | Color | Red |
+| Input | `Show Color Bar in View?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -4563,7 +4563,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4574,10 +4574,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | See MP definition | Required |
-| Input | `Weight` | Double | 0.000000 | 0.000000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | See MP definition |
+| Input | `Weight` | Double | 0.000000 |
 
 ### Briosa Disposition
 
@@ -4620,7 +4620,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -4631,10 +4631,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Collection Name` | Collection Name | Empty | Required |
-| Input | `Pick Weighting Mode` | RelWeightingMode | Normalize on equation count | Normalize on equation count |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Collection Name` | Collection Name | Empty |
+| Input | `Pick Weighting Mode` | RelWeightingMode | Normalize on equation count |
 
 ### Briosa Disposition
 
@@ -4676,12 +4676,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Ref List` | Collection Object Name Ref List | Empty | Required |
-| Input | `Summary Table Name` | String | Geometry Relationship Summary | Geometry Relationship Summary |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Ref List` | Collection Object Name Ref List | Empty |
+| Input | `Summary Table Name` | String | Geometry Relationship Summary |
 
 Builds an SA geometry-relationship summary table for the supplied Relationships.
 
@@ -4722,12 +4722,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Point Edit Mode` | Point List Mode | Point List | Point List |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Point Edit Mode` | Point List Mode | Point List |
 
 The available modes are `Point List`, `Point Graph`, and `Sub-Sampler
 Settings`. This command intentionally opens an SA dialog and waits for the
@@ -4783,17 +4783,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Sigma Threshold` | Double | 3 | 3 |
-| Input | `Modify Existing Input Clouds` | Boolean | false | false |
-| Output | First-pass RMS, maximum, minimum, and average errors | Double | — | Returned |
-| Output | Final-pass RMS, maximum, minimum, and average errors | Double | — | Returned |
-| Output | `Total Input Point Count` | Integer | — | Returned |
-| Output | `Exclude Point Count` | Integer | — | Returned |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Sigma Threshold` | Double | 3 |
+| Input | `Modify Existing Input Clouds` | Boolean | false |
+| Output | First-pass RMS, maximum, minimum, and average errors | Double | — |
+| Output | Final-pass RMS, maximum, minimum, and average errors | Double | — |
+| Output | `Total Input Point Count` | Integer | — |
+| Output | `Exclude Point Count` | Integer | — |
 
 Returns all ten exact-target filter metrics. Briosa does not add a cloud-size
 or mutation preflight.
@@ -4831,7 +4831,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Returns the length of a caller-owned Relationship list. Use the normal
 collection-length operation in the client language instead.
@@ -4868,7 +4868,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Returns one item from a caller-owned Relationship list by zero-based index. Use
 normal collection indexing in the client language instead.
@@ -4910,7 +4910,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This MP iterator combines ordinary list indexing with an MP step jump that the
 SA SDK marks unavailable. Briosa exposes neither MP control flow nor redundant
@@ -4949,7 +4949,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 Sorts a caller-owned list using case-sensitivity and ascending-order flags.
 Use the client language's collection sorting tools instead.
@@ -5001,13 +5001,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Creates an SA Relationship Watch Window Template with linear precision `4`,
-angular precision `3`, `MS Shell Dlg` 8-point regular font, blue text, white
-background, red highlighting, all four deviation fields shown, and visible
-units on an opaque background. UDP transmission defaults to disabled,
-broadcast enabled, an empty IP address, and port `10000`.
+Creates a Relationship Watch Window Template. The SA 2026 MP editor shows
+blue text on white with red highlighting. Set the colors explicitly when
+using Briosa Server 0.13.0. If the request omits both text and background
+colors, that release sends red for both and the text can disappear against
+an opaque background.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template)
 
@@ -5049,7 +5049,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship between two SA Points. The tolerance defaults to every
 limit disabled at zero. The constraint defaults to the high and low X, Y, and Z
@@ -5095,7 +5095,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship between two SA Frames. The scalar orientation tolerance
 and vector position tolerance default to every limit disabled at zero.
@@ -5140,15 +5140,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Points in Relationship` | Point Name Ref List | Empty | Required |
-| Input | `Objects in Relationship` | Collection Object Name Ref List | Empty | Required |
-| Input | `Projection Options` | Projection Options | Object To Probe Vectors; all options disabled | Exact MP default |
-| Input | `Auto Update a Vector Group?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Points in Relationship` | Point Name Ref List | Empty |
+| Input | `Objects in Relationship` | Collection Object Name Ref List | Empty |
+| Input | `Projection Options` | Projection Options | Object To Probe Vectors; all options disabled |
+| Input | `Auto Update a Vector Group?` | Boolean | false |
 
 Creates a Relationship between selected Points and SA objects. Briosa does not
 retain the lists or preflight their compatibility.
@@ -5194,7 +5194,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Accepts the Relationship identity, nominal and measured Point lists, optional
 Vector Group auto-update, and the exact vector tolerance and constraint
@@ -5241,7 +5241,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship from Point Groups to objects. Projection defaults to
 `Object To Probe Vectors` with all projection options disabled, and Vector
@@ -5286,7 +5286,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a directional Relationship between two SA objects. `Nominal Angle`
 defaults to `0`.
@@ -5331,7 +5331,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship from Point Clouds to objects. It uses the same exact
 projection and Vector Group auto-update defaults as the Points and Groups
@@ -5378,7 +5378,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship between two Point Groups. It preserves the same exact
 auto-update, tolerance, and constraint defaults as the Points-to-Points form.
@@ -5430,7 +5430,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a nominal-to-measured Point Group Relationship. Closest-point matching
 defaults to enabled. The closest-point watch window, proximity view zooming,
@@ -5477,7 +5477,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates an average-Point Relationship from a Point list. The Average Point and
 Nominal Point identities are independently optional.
@@ -5522,7 +5522,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Fits one or more Point Groups to a required geometry type. The resulting object
 identity and fit-profile name are optional. Briosa preserves an MP partial
@@ -5568,7 +5568,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Fits one or more Point Groups and compares the fit to required nominal
 geometry. The resulting object and fit-profile inputs are optional, and partial
@@ -5612,7 +5612,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship that compares required nominal and measured SA geometry
 without fitting either object.
@@ -5657,7 +5657,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Point using line/plane, cylinder/plane, cone/plane,
 three-plane, or perpendicular-midpoint geometry. The construction mode defaults
@@ -5703,7 +5703,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Line from the selected cone-axis, cylinder-axis,
 two-plane intersection, line-bisector, or Slot-centerline mode. The default is
@@ -5749,7 +5749,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Plane using one of the eight exact construction modes.
 The default is bisecting two Planes and the offset defaults to `0`. One SA SDK
@@ -5795,7 +5795,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Circle using one of seven cylinder, cone, Plane, or Sphere
 intersection modes. The default holds the Plane normal for a cylinder/Plane
@@ -5840,7 +5840,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Constructs a dynamic Ellipse from either a cylinder/Plane or cone/Plane
 intersection. Cylinder/Plane is the default.
@@ -5884,7 +5884,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Vector Group comparison Relationship. Opposing Vector Group polarity
 defaults to `true`.
@@ -5928,7 +5928,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets radial, minimum axial, and maximum axial offsets. Exact defaults are `1`,
 `-10`, and `10`.
@@ -5975,7 +5975,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets minimum, maximum, and nominal gaps with their fit weights. Exact defaults
 are gaps `0`, minimum and maximum weights `10`, and nominal weight `1`.
@@ -6017,7 +6017,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets the fit-weight transition gradient factor, which defaults to `50`.
 
@@ -6058,7 +6058,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets an existing Vector Group Relationship to opposing polarity by default;
 passing `false` selects same-direction analysis.
@@ -6099,7 +6099,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Deletes the named SA Relationship. Briosa preserves the MP command's direct,
 destructive behavior and adds no confirmation or preflight safeguard.
@@ -6138,7 +6138,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets SA's maximum number of step-size reductions for Relationship optimization.
 The exact default is `5`.
@@ -6179,7 +6179,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets global length perturbation `0.0001`, angular perturbation `0.0001`, and
 damping `1` by default. These values alter SA-owned optimizer state; Briosa does
@@ -6228,7 +6228,7 @@ The 2024 signature has no `Enable Randomized Start` input. Retain the fit operat
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Fits the requested objects and instruments using Relationships in one
 Collection. The solver defaults to Gauss-Newton, all translational and
@@ -6275,7 +6275,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Moves named Collections by minimizing the supplied Relationships. It uses the
 same solver and motion defaults as Relationship fitting, keeps the fit dialog
@@ -6322,7 +6322,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns absolute maximum deviation, RMS, whether signed deviation applies, and
 the signed maximum and minimum deviations.
@@ -6372,7 +6372,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns absolute maximum, maximum, minimum, average, and RMS deviations plus
 candidate, sampled, rejected, used, and out-of-tolerance Point counts. The
@@ -6417,7 +6417,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Starts or stops trapping for a Relationship and instrument. The exact default
 is `false`, which stops trapping.
@@ -6463,7 +6463,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns X, Y, Z, and magnitude deltas together with the reporting Reference
 Frame.
@@ -6509,16 +6509,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Use Closest Point` | Boolean | true | true |
-| Input | `Show Closest Point Watch Window` | Boolean | false | false |
-| Input | `Use View Zooming` | Boolean | true | true |
-| Input | `Ignore Points Beyond Threshold` | Boolean | true | true |
-| Input | `Proximity Threshold` | Double | 0.01 | 0.01 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Use Closest Point` | Boolean | true |
+| Input | `Show Closest Point Watch Window` | Boolean | false |
+| Input | `Use View Zooming` | Boolean | true |
+| Input | `Ignore Points Beyond Threshold` | Boolean | true |
+| Input | `Proximity Threshold` | Double | 0.01 |
 
 Updates the display and proximity behavior of an existing Group-to-Nominal-
 Group Relationship. Briosa does not retain these settings outside SA.
@@ -6564,20 +6564,21 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Individual Points` | Point Name Ref List | Empty | Omitted |
-| Input | `Point Groups` | Collection Object Name Ref List | Empty | Omitted |
-| Input | `Point Clouds` | Collection Object Name Ref List | Empty | Omitted |
-| Input | `Objects` | Collection Object Name Ref List | Empty | Omitted |
-| Input | `Ignore Empty Arguments?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Individual Points` | Point Name Ref List | Empty |
+| Input | `Point Groups` | Collection Object Name Ref List | Empty |
+| Input | `Point Clouds` | Collection Object Name Ref List | Empty |
+| Input | `Objects` | Collection Object Name Ref List | Empty |
+| Input | `Ignore Empty Arguments?` | Boolean | true |
 
-Sets the SA-owned objects associated with a Relationship. Each list is
-independently optional so a caller can omit categories that should not be
-changed. Briosa forwards the supplied lists and does not retain a copy.
+Sets the objects associated with a Relationship. Briosa Server 0.13.0
+requires all four lists to be present and nonempty. On both SA releases,
+the tested geometry relationship rejected that combination. See the
+gRPC reference for the list requirements of your server version.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data)
 
@@ -6620,7 +6621,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the Relationship type plus its individual Points, Point Groups, Point
 Clouds, and other associated objects.
@@ -6664,7 +6665,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Sets the nominal and actual Point lists associated with a Points-to-Points
 Relationship. Each list is optional, `Ignore Empty Arguments?` defaults to
@@ -6708,7 +6709,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the nominal and actual Point lists currently associated with the named
 Points-to-Points Relationship.
@@ -6756,7 +6757,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 This MP helper only constructs a proximity-settings value. It does not inspect
 or change SpatialAnalyzer state, so Briosa does not spend an RPC on it. The
@@ -6798,7 +6799,7 @@ The 2024 signature has no `Use Feature Specific Filter Settings?` input. Retain 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Filters supplied Point Clouds against target Relationships using the exact
 cloud-thinning and 3D proximity settings. Thinning defaults to every fifth
@@ -6843,7 +6844,7 @@ The 2024 signature has no `Use Feature Specific Filter Settings?` input. Retain 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Applies the 2D form of automatic Cloud filtering. It preserves the same exact
 thinning and proximity defaults, a separate geometry-extraction tolerance of
@@ -6886,7 +6887,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Filters supplied Points against target Relationships using the exact 3D
 proximity settings. Briosa adds no Relationship or Point preflight.
@@ -6936,7 +6937,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Filters any supplied Points, Point Groups, and Point Clouds against required
 Surface faces. Surface and edge offsets default to `0.1`, direction defaults
@@ -6957,22 +6958,23 @@ additional safeguards.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity | Required |
-| Input | `Geometry Type` | Geometry Type | Circle | Circle |
-| Input | `Cloud Name` | Collection Object Name | Empty Cloud identity | Required |
-| Input | `Bounding Points` | Point Name Ref List | Empty | Omitted |
-| Input | `Seed Points` | Point Name Ref List | Empty | Required |
-| Input | `Tolerance` | Double | 0.1 | 0.1 |
-| Input | `Reverse Normal` | Boolean | false | false |
-| Input | `Planar Point Count` | Integer | 1000 | 1000 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Relationship Name` | Collection Object Name | Empty Relationship identity |
+| Input | `Geometry Type` | Geometry Type | Circle |
+| Input | `Cloud Name` | Collection Object Name | Empty Cloud identity |
+| Input | `Bounding Points` | Point Name Ref List | Empty |
+| Input | `Seed Points` | Point Name Ref List | Empty |
+| Input | `Tolerance` | Double | 0.1 |
+| Input | `Reverse Normal` | Boolean | false |
+| Input | `Planar Point Count` | Integer | 1000 |
 
-Extracts geometry from a Point Cloud using existing seed Points and optional
-boundary Points. This operation was added after ObjectiveSA's SA 2024.1 target;
-the contract follows the complete exact SA 2026.1 SDK binding.
+Extracts geometry from a Point Cloud. Supply **Geometry Type** and a
+nonempty **Seed Points** list. The MP editor shows Circle and an empty
+list, but the gRPC request requires both inputs. Briosa Server 0.13.0
+also requires a nonempty **Bounding Points** list on this SA release.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds)
 
@@ -7012,7 +7014,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a named SA lookup map between supplied Points or Point Groups and
 candidate objects using a proximity tolerance that defaults to `0`. Briosa
@@ -7054,7 +7056,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the objects associated with a supplied Point list in a named map. The
 installed prose describes an older singular-Point form; Briosa follows the
@@ -7097,7 +7099,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Computes uncertainty for the named geometry Relationship. `Display Results`
 defaults to `false`, so Briosa does not show the results dialog by default. SA
@@ -7116,7 +7118,7 @@ native behavior without trying to restore or manage the Relationship state.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Swatch Relationship from a Cloud, Surface Face list, reference Point,
 and cardinal Point Group. Maximum radial, minimum axial, and maximum axial
@@ -7161,7 +7163,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the criteria names currently available for a geometry Relationship.
 `Include All Criteria?` defaults to `false`. The exact SDK binding returns the
@@ -7208,7 +7210,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns SA's raw `Dormant`, `Success`, `Measured`, `Failed`, and `Unmeasured`
 flags. Briosa preserves the five independent values rather than inventing a

@@ -91,7 +91,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr-cloud-viewer-operations/clear-cloud-viewer)</p>
 
 Clears the selected instrument interface's cloud viewer. The instrument must be
 in the active collection and its interface must be active.
@@ -129,7 +129,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr-cloud-viewer-operations/send-cloud-to-sa)</p>
 
 Adds every point currently visible in the selected cloud viewer to the active
 SA collection under the supplied cloud name.
@@ -167,7 +167,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr-cloud-viewer-operations/set-filter)</p>
 
 Sets the cloud-viewer quality threshold. SA describes a `0–100` scale and the
 exact MP default is `0`; Briosa adds no range validation.
@@ -206,7 +206,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr-cloud-viewer-operations/save-point-cloud-file)</p>
 
 Saves the cloud viewer's points to a path on the local Briosa and SA machine.
 Binary output is the default; callers may request ASCII. This target does not
@@ -245,7 +245,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-nikon-metrology-laser-radars-lr-cloud-viewer-operations/load-point-cloud-file)</p>
 
 Loads a local point-cloud file into the selected instrument's cloud viewer. SA
 detects ASCII or binary format automatically.

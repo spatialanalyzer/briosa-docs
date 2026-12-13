@@ -354,7 +354,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -365,10 +365,10 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Thin (Draw Increment)` | Integer | 1 | 1 |
-| Input | `Point Size` | Integer | 1 | 1 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Thin (Draw Increment)` | Integer | 1 |
+| Input | `Point Size` | Integer | 1 |
 
 ### Briosa Disposition
 
@@ -427,7 +427,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -438,23 +438,23 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Cloud Box Type` | String Choice | World Axis Aligned Box | World Axis Aligned Box |
-| Input | `Show Bounding Box?` | Boolean | true | true |
-| Input | `Use All Points?` | Boolean | false | false |
-| Input | `Desired Point Count` | Integer | 1000 | 1000 |
-| Output | `X-Axis Dimension` | Double | - | - |
-| Output | `Y-Axis Dimension` | Double | - | - |
-| Output | `Z-Axis Dimension` | Double | - | - |
-| Output | `X-Axis (in WORLD)` | Vector | - | - |
-| Output | `Y-Axis (in WORLD)` | Vector | - | - |
-| Output | `Z-Axis (in WORLD)` | Vector | - | - |
-| Output | `Centroid (in WORLD)` | Vector | - | - |
-| Output | `Reference Transform (in WORLD)` | Transform | - | - |
-| Output | `Reference Transform (in WORKING)` | Transform | - | - |
-| Output | `Points Used for Bounding Box` | Integer | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Cloud Box Type` | String Choice | World Axis Aligned Box |
+| Input | `Show Bounding Box?` | Boolean | true |
+| Input | `Use All Points?` | Boolean | false |
+| Input | `Desired Point Count` | Integer | 1000 |
+| Output | `X-Axis Dimension` | Double | - |
+| Output | `Y-Axis Dimension` | Double | - |
+| Output | `Z-Axis Dimension` | Double | - |
+| Output | `X-Axis (in WORLD)` | Vector | - |
+| Output | `Y-Axis (in WORLD)` | Vector | - |
+| Output | `Z-Axis (in WORLD)` | Vector | - |
+| Output | `Centroid (in WORLD)` | Vector | - |
+| Output | `Reference Transform (in WORLD)` | Transform | - |
+| Output | `Reference Transform (in WORKING)` | Transform | - |
+| Output | `Points Used for Bounding Box` | Integer | - |
 
 ### Briosa Disposition
 
@@ -503,7 +503,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -514,13 +514,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Name` | Collection Object Name | See MP definition | Required |
-| Output | `Points Count` | Integer | - | - |
-| Output | `Planar Offset` | Double | - | - |
-| Output | `Radial Offset` | Double | - | - |
-| Output | `Active Clipping Planes` | Integer | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Name` | Collection Object Name | See MP definition |
+| Output | `Points Count` | Integer | - |
+| Output | `Planar Offset` | Double | - |
+| Output | `Radial Offset` | Double | - |
+| Output | `Active Clipping Planes` | Integer | - |
 
 ### Briosa Disposition
 
@@ -569,7 +569,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -580,11 +580,11 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Enable Cloud Clipping?` | Boolean | true | false |
-| Input | `Reference Object` | Collection Object Name | See MP definition | Omitted when disabling |
-| Input | `Clipping Options` | Clipping Entity Options | See MP definition | Uses SpatialAnalyzer defaults |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Enable Cloud Clipping?` | Boolean | true |
+| Input | `Reference Object` | Collection Object Name | See MP definition |
+| Input | `Clipping Options` | Clipping Entity Options | See MP definition |
 
 ### Briosa Disposition
 
@@ -636,7 +636,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -647,16 +647,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Edge Surface Name` | Collection Object Name | See MP definition | Required |
-| Input | `BSpline Edge List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Prefix for Output Groups` | Collection Object Name | See MP definition | Required |
-| Input | `Tolerance` | Double | 0.000000 | 0.000000 |
-| Input | `Minimum Number of Good Points per Unit Length` | Integer | 0 | 0 |
-| Input | `Maximum Percentage of Bad Points (0-100)` | Double | 0.000000 | 0.000000 |
-| Output | `Summary Result` | String | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Edge Surface Name` | Collection Object Name | See MP definition |
+| Input | `BSpline Edge List` | Collection Object Name Ref List | See MP definition |
+| Input | `Prefix for Output Groups` | Collection Object Name | See MP definition |
+| Input | `Tolerance` | Double | 0.000000 |
+| Input | `Minimum Number of Good Points per Unit Length` | Integer | 0 |
+| Input | `Maximum Percentage of Bad Points (0-100)` | Double | 0.000000 |
+| Output | `Summary Result` | String | - |
 
 ### Briosa Disposition
 
@@ -712,7 +712,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -723,20 +723,20 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Edge Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Edge Surface Name` | Collection Object Name | See MP definition | Required |
-| Input | `Edge BSpline Name` | Collection Object Name | See MP definition | Required |
-| Input | `Output Prefix` | Collection Object Name | See MP definition | Required |
-| Input | `Inspection Increment` | Double | 0.000000 | 0.000000 |
-| Input | `Proximity Filter Distance` | Double | 0.000000 | 0.000000 |
-| Input | `Edge Bias Value` | Double | 0.000000 | 0.000000 |
-| Input | `Error Tolerance` | Double | 0.000000 | 0.000000 |
-| Input | `Use Cosine Projection Method` | Boolean | false | false |
-| Input | `Minimum Number of Edge Points per segment` | Integer | 0 | 0 |
-| Input | `Intermediate Calculation Results File(optional)` | File Path | Empty | Omitted |
-| Output | `Summary Result` | String | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Edge Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Edge Surface Name` | Collection Object Name | See MP definition |
+| Input | `Edge BSpline Name` | Collection Object Name | See MP definition |
+| Input | `Output Prefix` | Collection Object Name | See MP definition |
+| Input | `Inspection Increment` | Double | 0.000000 |
+| Input | `Proximity Filter Distance` | Double | 0.000000 |
+| Input | `Edge Bias Value` | Double | 0.000000 |
+| Input | `Error Tolerance` | Double | 0.000000 |
+| Input | `Use Cosine Projection Method` | Boolean | false |
+| Input | `Minimum Number of Edge Points per segment` | Integer | 0 |
+| Input | `Intermediate Calculation Results File(optional)` | File Path | Empty |
+| Output | `Summary Result` | String | - |
 
 ### Briosa Disposition
 
@@ -757,7 +757,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -768,9 +768,9 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -815,7 +815,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -826,9 +826,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -875,7 +875,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -886,11 +886,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Cross Section ID` | Integer | 0 | 0 |
-| Input | `Enable (TRUE) / Disable (FALSE)?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Cross Section ID` | Integer | 0 |
+| Input | `Enable (TRUE) / Disable (FALSE)?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -936,7 +936,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -947,10 +947,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Cross Section ID` | Integer | 0 | 0 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Cross Section ID` | Integer | 0 |
 
 ### Briosa Disposition
 
@@ -996,7 +996,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1007,10 +1007,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition | Required |
-| Output | `Cross Section Count` | Integer | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cross Section Cloud Name` | Collection Object Name | See MP definition |
+| Output | `Cross Section Count` | Integer | - |
 
 ### Briosa Disposition
 
@@ -1060,7 +1060,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1071,14 +1071,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Filter Plane's Name` | Collection Object Name | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Allowable Offset Dir` | Offset Direction Type | Empty | Both |
-| Input | `Output Type` | String Choice | Empty | Points |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Filter Plane's Name` | Collection Object Name | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Proximity` | Double | 0.000000 |
+| Input | `Allowable Offset Dir` | Offset Direction Type | Empty |
+| Input | `Output Type` | String Choice | Empty |
 
 ### Briosa Disposition
 
@@ -1128,7 +1128,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1139,14 +1139,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Filter Group's Name` | Collection Object Name | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Proximity (0 for Closest Point only)` | Double | 0.000000 | 0.000000 |
-| Input | `Maximum Number of Points (0 for Unlimited)` | Integer | 0 | 0 |
-| Input | `Output Type` | String Choice | Points | Points |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Filter Group's Name` | Collection Object Name | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Proximity (0 for Closest Point only)` | Double | 0.000000 |
+| Input | `Maximum Number of Points (0 for Unlimited)` | Integer | 0 |
+| Input | `Output Type` | String Choice | Points |
 
 ### Briosa Disposition
 
@@ -1197,7 +1197,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1208,15 +1208,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Filter Surface's Name` | Collection Object Name | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Low Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `High Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Skip Factor` | Integer | 0 | 0 |
-| Input | `Output Type` | String Choice | Points | Points |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Filter Surface's Name` | Collection Object Name | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Low Proximity` | Double | 0.000000 |
+| Input | `High Proximity` | Double | 0.000000 |
+| Input | `Skip Factor` | Integer | 0 |
+| Input | `Output Type` | String Choice | Points |
 
 ### Briosa Disposition
 
@@ -1266,7 +1266,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1277,14 +1277,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Filter BSpline Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Minimum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Maximum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Output Type` | String Choice | Points | Points |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Filter BSpline Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Minimum Proximity` | Double | 0.000000 |
+| Input | `Maximum Proximity` | Double | 0.000000 |
+| Input | `Output Type` | String Choice | Points |
 
 ### Briosa Disposition
 
@@ -1335,7 +1335,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1346,15 +1346,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `First Line End Point` | Point Name | See MP definition | Required |
-| Input | `Second Line End Point` | Point Name | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Minimum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Maximum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Output Type` | String Choice | Points | Points |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `First Line End Point` | Point Name | See MP definition |
+| Input | `Second Line End Point` | Point Name | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Minimum Proximity` | Double | 0.000000 |
+| Input | `Maximum Proximity` | Double | 0.000000 |
+| Input | `Output Type` | String Choice | Points |
 
 ### Briosa Disposition
 
@@ -1406,7 +1406,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1417,17 +1417,17 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Vector Group Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Output Group Name` | Collection Object Name | See MP definition | Required |
-| Input | `Minimum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Maximum Proximity` | Double | 0.000000 | 0.000000 |
-| Input | `Maximum Distance From Vector Begin` | Double | 0.000000 | 0.000000 |
-| Input | `Minimum number of required points` | Integer | 0 | 0 |
-| Input | `Output Type` | String Choice | Points | Points |
-| Input | `Include Proximity Points?` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Vector Group Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Output Group Name` | Collection Object Name | See MP definition |
+| Input | `Minimum Proximity` | Double | 0.000000 |
+| Input | `Maximum Proximity` | Double | 0.000000 |
+| Input | `Maximum Distance From Vector Begin` | Double | 0.000000 |
+| Input | `Minimum number of required points` | Integer | 0 |
+| Input | `Output Type` | String Choice | Points |
+| Input | `Include Proximity Points?` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -1448,7 +1448,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1459,15 +1459,15 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Vector Group Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Radial Cutoff` | Double | 0.100000 | 0.100000 |
-| Input | `Lower Cutoff` | Double | -0.100000 | -0.100000 |
-| Input | `Upper Cutoff` | Double | 0.100000 | 0.100000 |
-| Input | `Output Collection Name` | Collection Name | Empty | Required |
-| Output | `Filtered Clouds` | Collection Object Name Ref List | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Vector Group Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Radial Cutoff` | Double | 0.100000 |
+| Input | `Lower Cutoff` | Double | -0.100000 |
+| Input | `Upper Cutoff` | Double | 0.100000 |
+| Input | `Output Collection Name` | Collection Name | Empty |
+| Output | `Filtered Clouds` | Collection Object Name Ref List | - |
 
 ### Briosa Disposition
 
@@ -1532,7 +1532,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1543,31 +1543,31 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Filter Name` | String | Default Filter | Default Filter |
-| Input | `Clouds To Be Filtered` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Red Enabled` | Boolean | true | true |
-| Input | `Red High Enabled` | Boolean | false | false |
-| Input | `Red High Threshold` | Integer | 255 | 255 |
-| Input | `Red Low Enabled` | Boolean | false | false |
-| Input | `Red Low Threshold` | Integer | 0 | 0 |
-| Input | `Green Enabled` | Boolean | true | true |
-| Input | `Green High Enabled` | Boolean | false | false |
-| Input | `Green High Threshold` | Integer | 255 | 255 |
-| Input | `Green Low Enabled` | Boolean | false | false |
-| Input | `Green Low Threshold` | Integer | 0 | 0 |
-| Input | `Blue Enabled` | Boolean | true | true |
-| Input | `Blue High Enabled` | Boolean | false | false |
-| Input | `Blue High Threshold` | Integer | 255 | 255 |
-| Input | `Blue Low Enabled` | Boolean | false | false |
-| Input | `Blue Low Threshold` | Integer | 0 | 0 |
-| Input | `Gray Scale Enabled` | Boolean | false | false |
-| Input | `Gray Scale High Enabled` | Boolean | false | false |
-| Input | `Gray Scale High Threshold` | Integer | 255 | 255 |
-| Input | `Gray Scale Low Enabled` | Boolean | false | false |
-| Input | `Gray Scale Low Threshold` | Integer | 0 | 0 |
-| Input | `RGB Filter Operation` | String Choice | Reset and Apply Filter | Reset and Apply Filter |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Filter Name` | String | Default Filter |
+| Input | `Clouds To Be Filtered` | Collection Object Name Ref List | See MP definition |
+| Input | `Red Enabled` | Boolean | true |
+| Input | `Red High Enabled` | Boolean | false |
+| Input | `Red High Threshold` | Integer | 255 |
+| Input | `Red Low Enabled` | Boolean | false |
+| Input | `Red Low Threshold` | Integer | 0 |
+| Input | `Green Enabled` | Boolean | true |
+| Input | `Green High Enabled` | Boolean | false |
+| Input | `Green High Threshold` | Integer | 255 |
+| Input | `Green Low Enabled` | Boolean | false |
+| Input | `Green Low Threshold` | Integer | 0 |
+| Input | `Blue Enabled` | Boolean | true |
+| Input | `Blue High Enabled` | Boolean | false |
+| Input | `Blue High Threshold` | Integer | 255 |
+| Input | `Blue Low Enabled` | Boolean | false |
+| Input | `Blue Low Threshold` | Integer | 0 |
+| Input | `Gray Scale Enabled` | Boolean | false |
+| Input | `Gray Scale High Enabled` | Boolean | false |
+| Input | `Gray Scale High Threshold` | Integer | 255 |
+| Input | `Gray Scale Low Enabled` | Boolean | false |
+| Input | `Gray Scale Low Threshold` | Integer | 0 |
+| Input | `RGB Filter Operation` | String Choice | Reset and Apply Filter |
 
 ### Briosa Disposition
 
@@ -1588,7 +1588,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1599,14 +1599,14 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `RGB Color Channel` | String Choice | Intensity | Intensity |
-| Output | `Low Value` | Integer | - | - |
-| Output | `High Value` | Integer | - | - |
-| Output | `Average Value` | Integer | - | - |
-| Output | `Standard Deviation` | Integer | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Cloud Name` | Collection Object Name | See MP definition |
+| Input | `RGB Color Channel` | String Choice | Intensity |
+| Output | `Low Value` | Integer | - |
+| Output | `High Value` | Integer | - |
+| Output | `Average Value` | Integer | - |
+| Output | `Standard Deviation` | Integer | - |
 
 ### Briosa Disposition
 
@@ -1627,7 +1627,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1638,16 +1638,16 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Single Point` | Point Name | See MP definition | Required |
-| Input | `Diameter` | Double | 10.000000 | 10.000000 |
-| Input | `RGB Color Channel` | String Choice | Intensity | Intensity |
-| Output | `Low Value` | Integer | - | - |
-| Output | `High Value` | Integer | - | - |
-| Output | `Average Value` | Integer | - | - |
-| Output | `Standard Deviation` | Integer | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Single Point` | Point Name | See MP definition |
+| Input | `Diameter` | Double | 10.000000 |
+| Input | `RGB Color Channel` | String Choice | Intensity |
+| Output | `Low Value` | Integer | - |
+| Output | `High Value` | Integer | - |
+| Output | `Average Value` | Integer | - |
+| Output | `Standard Deviation` | Integer | - |
 
 ### Briosa Disposition
 
@@ -1668,7 +1668,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1679,13 +1679,13 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Source Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Point Spacing` | Double | 0.000000 | 0.000000 |
-| Input | `Minimum Points Per Group` | Integer | 0 | 0 |
-| Input | `New Cloud Name` | Collection Object Name | See MP definition | Required |
-| Input | `Keep All Groups?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Source Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Point Spacing` | Double | 0.000000 |
+| Input | `Minimum Points Per Group` | Integer | 0 |
+| Input | `New Cloud Name` | Collection Object Name | See MP definition |
+| Input | `Keep All Groups?` | Boolean | true |
 
 ### Briosa Disposition
 
@@ -1731,7 +1731,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1742,12 +1742,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Points` | Point Name Ref List | See MP definition | Required |
-| Input | `Radius` | Double | 0.000000 | 0.000000 |
-| Input | `Delete Inside` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `Points` | Point Name Ref List | See MP definition |
+| Input | `Radius` | Double | 0.000000 |
+| Input | `Delete Inside` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -1799,7 +1799,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. With bounds set, SpatialAnalyzer returned MP code -1 on both exact targets and deleted no points. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
@@ -1814,16 +1814,16 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `X Min` | Optional Double | Ignore | Omitted |
-| Input | `X Max` | Optional Double | Ignore | Omitted |
-| Input | `Y Min` | Optional Double | Ignore | Omitted |
-| Input | `Y Max` | Optional Double | Ignore | Omitted |
-| Input | `Z Min` | Optional Double | Ignore | Omitted |
-| Input | `Z Max` | Optional Double | Ignore | Omitted |
-| Input | `Delete Inside` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Cloud Names` | Collection Object Name Ref List | See MP definition |
+| Input | `X Min` | Optional Double | Ignore |
+| Input | `X Max` | Optional Double | Ignore |
+| Input | `Y Min` | Optional Double | Ignore |
+| Input | `Y Max` | Optional Double | Ignore |
+| Input | `Z Min` | Optional Double | Ignore |
+| Input | `Z Max` | Optional Double | Ignore |
+| Input | `Delete Inside` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -1881,7 +1881,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1892,19 +1892,23 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Output Mesh Name` | Collection Object Name | See MP definition | Required |
-| Input | `Clouds to Mesh` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Maximum Triangle Size` | Double | 0.050000 | 0.050000 |
-| Input | `Smallest Hole Diameter` | Double | 0.250000 | 0.250000 |
-| Input | `Finalize` | Boolean | true | true |
-| Input | `Use Scan Direction For Point Normal` | Boolean | true | true |
-| Input | `JSON File(optional)` | File Path | Empty | Omitted |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Output Mesh Name` | Collection Object Name | See MP definition |
+| Input | `Clouds to Mesh` | Collection Object Name Ref List | See MP definition |
+| Input | `Maximum Triangle Size` | Double | 0.050000 |
+| Input | `Smallest Hole Diameter` | Double | 0.250000 |
+| Input | `Finalize` | Boolean | true |
+| Input | `Use Scan Direction For Point Normal` | Boolean | true |
+| Input | `JSON File(optional)` | File Path | Empty |
 
 ### Briosa Disposition
 
-Generates a scan-stripe mesh from one or more clouds and can optionally write a JSON file.
+Generates a scan-stripe mesh from one or more clouds. Supply the two mesh
+sizes explicitly when using Briosa Server 0.13.0. That release sends zero
+for either omitted size. On both SA releases, tests with a JSON path
+returned MP code 3. The named file stayed unchanged when present and
+was never created when absent. Whether SA reads that file remains open.
 
 Included in Briosa Server 0.13.0 because it exposes SpatialAnalyzer-owned cloud or
 mesh behavior through a reviewed exact-target SDK command.
@@ -1921,7 +1925,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1932,9 +1936,9 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Mesh` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Mesh` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -1982,7 +1986,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -1993,12 +1997,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Mesh` | Collection Object Name | See MP definition | Required |
-| Input | `Plane` | Collection Object Name | See MP definition | Required |
-| Output | `Above` | Double | - | - |
-| Output | `Below` | Double | - | - |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Mesh` | Collection Object Name | See MP definition |
+| Input | `Plane` | Collection Object Name | See MP definition |
+| Output | `Above` | Double | - |
+| Output | `Below` | Double | - |
 
 ### Briosa Disposition
 
@@ -2019,7 +2023,7 @@ mesh behavior through a reviewed exact-target SDK command.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -2030,13 +2034,13 @@ mesh behavior through a reviewed exact-target SDK command.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Mesh` | Collection Object Name | See MP definition | Required |
-| Input | `Maximum Triangle Length` | Double | -1.000000 | -1.000000 |
-| Input | `Tension` | Double | 0.000000 | 0.000000 |
-| Input | `Unconditional Filling?` | Boolean | false | false |
-| Input | `Fill All Holes?` | Boolean | true | true |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Mesh` | Collection Object Name | See MP definition |
+| Input | `Maximum Triangle Length` | Double | -1.000000 |
+| Input | `Tension` | Double | 0.000000 |
+| Input | `Unconditional Filling?` | Boolean | false |
+| Input | `Fill All Holes?` | Boolean | true |
 
 ### Briosa Disposition
 

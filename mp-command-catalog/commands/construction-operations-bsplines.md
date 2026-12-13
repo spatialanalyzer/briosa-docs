@@ -162,7 +162,7 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -238,15 +238,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `B-Spline Fit Options` | B-Spline Fit Options | SA defaults | `BSplineFitOptions` defaults |
-| Input | `Point List` | Point Name Ref List | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `B-Spline Fit Options` | B-Spline Fit Options | SA defaults |
+| Input | `Point List` | Point Name Ref List | See MP definition |
 
 ### Briosa Disposition
 
@@ -296,15 +296,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `B-Spline Fit Options` | B-Spline Fit Options | SA defaults | `BSplineFitOptions` defaults |
-| Input | `Point Set Container` | Collection Object Name | See MP definition | Required |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `B-Spline Fit Options` | B-Spline Fit Options | SA defaults |
+| Input | `Point Set Container` | Collection Object Name | See MP definition |
 
 ### Briosa Disposition
 
@@ -353,15 +353,15 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `B-Spline List` | Collection Object Name Ref List | See MP definition | Required |
-| Input | `Close Resulting B-Spline` | Boolean | false | false |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `B-Spline List` | Collection Object Name Ref List | See MP definition |
+| Input | `Close Resulting B-Spline` | Boolean | false |
 
 ### Briosa Disposition
 
@@ -411,16 +411,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `Plane Name` | Collection Object Name | See MP definition | Required |
-| Input | `Surface Name` | Collection Object Name | See MP definition | Required |
-| Input | `Approximation Tolerance` | Double | 0.0001 | 0.0001 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `Plane Name` | Collection Object Name | See MP definition |
+| Input | `Surface Name` | Collection Object Name | See MP definition |
+| Input | `Approximation Tolerance` | Double | 0.0001 |
 
 ### Briosa Disposition
 
@@ -470,16 +470,16 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `First Surface Name` | Collection Object Name | See MP definition | Required |
-| Input | `Second Surface Name` | Collection Object Name | See MP definition | Required |
-| Input | `Approximation Tolerance` | Double | 0.0001 | 0.0001 |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `First Surface Name` | Collection Object Name | See MP definition |
+| Input | `Second Surface Name` | Collection Object Name | See MP definition |
+| Input | `Approximation Tolerance` | Double | 0.0001 |
 
 ### Briosa Disposition
 
@@ -527,15 +527,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name prefix (Optional)` | String | Empty | Omitted |
-| Input | `Surface List` | Collection Object Name Ref List | See MP definition | Required |
-| Output | `B-Spline List` | Collection Object Name Ref List | - | Returned |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name prefix (Optional)` | String | Empty |
+| Input | `Surface List` | Collection Object Name Ref List | See MP definition |
+| Output | `B-Spline List` | Collection Object Name Ref List | - |
 
 ### Briosa Disposition
 
@@ -582,15 +582,15 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name prefix (Optional)` | String | Empty | Omitted |
-| Input | `Line List` | Collection Object Name Ref List | See MP definition | Required |
-| Output | `B-Spline List` | Collection Object Name Ref List | - | Returned |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name prefix (Optional)` | String | Empty |
+| Input | `Line List` | Collection Object Name Ref List | See MP definition |
+| Output | `B-Spline List` | Collection Object Name Ref List | - |
 
 ### Briosa Disposition
 
@@ -643,19 +643,19 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition | Required |
-| Input | `Plane Name` | Collection Object Name | See MP definition | Required |
-| Input | `Mesh Name` | Collection Object Name | See MP definition | Required |
-| Input | `Delete closed lines whose number of segment is less than this value` | Integer | 3 | 3 |
-| Input | `Delete unclosed lines whose number of segment is less than this value` | Integer | 3 | 3 |
-| Input | `Create Intersection Points?` | Boolean | true | true |
-| Output | `B-Spline List` | Collection Object Name Ref List | - | Returned |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Resulting B-Spline Name` | Collection Object Name | See MP definition |
+| Input | `Plane Name` | Collection Object Name | See MP definition |
+| Input | `Mesh Name` | Collection Object Name | See MP definition |
+| Input | `Delete closed lines whose number of segment is less than this value` | Integer | 3 |
+| Input | `Delete unclosed lines whose number of segment is less than this value` | Integer | 3 |
+| Input | `Create Intersection Points?` | Boolean | true |
+| Output | `B-Spline List` | Collection Object Name Ref List | - |
 
 ### Briosa Disposition
 

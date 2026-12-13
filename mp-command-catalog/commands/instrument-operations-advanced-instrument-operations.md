@@ -79,7 +79,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-advanced-instrument-operations/issue-instrument-actuator-command)</p>
 
 Sends an instrument-specific command string to an active instrument interface.
 The interface owns the output protocol; Briosa passes the command through
@@ -120,7 +120,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-advanced-instrument-operations/set-instrument-axes)</p>
 
 Sets an instrument's ordered axis or joint values, typically for a robot
 interface. The value count and meaning are interface-specific. Graphical
@@ -160,7 +160,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/instrument-operations-advanced-instrument-operations/set-alignment-projector)</p>
 
 Starts a projector alignment profile on the selected instrument. The optional
 user prompt defaults to an empty string, preserving the exact MP default and

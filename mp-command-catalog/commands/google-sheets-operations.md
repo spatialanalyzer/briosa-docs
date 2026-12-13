@@ -85,7 +85,7 @@ These canonical entries document the reviewed 2026.1.0529.7 command surface once
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -96,9 +96,9 @@ These canonical entries document the reviewed 2026.1.0529.7 command surface once
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| — | None | — | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| — | None | — | — |
 
 ### Briosa Disposition
 
@@ -119,7 +119,7 @@ official Google Sheets client library and manage its connections directly.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -130,9 +130,9 @@ official Google Sheets client library and manage its connections directly.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
 
 ### Briosa Disposition
 
@@ -153,7 +153,7 @@ an official Google Sheets client library and manage its connection directly.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -164,15 +164,15 @@ an official Google Sheets client library and manage its connection directly.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
-| Output | `Absolute Position Worksheet Name` | String | — | — |
-| Output | `Absolute Position Column (A, B, C, ...)` | String | — | — |
-| Output | `Absolute Position Row (1, 2, 3, ...)` | Integer | — | — |
-| Output | `Named Cell/Range in Workbook` | String | — | — |
-| Output | `Auto Move # Cells` | Integer | — | — |
-| Output | `Active Cell Address` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
+| Output | `Absolute Position Worksheet Name` | String | — |
+| Output | `Absolute Position Column (A, B, C, ...)` | String | — |
+| Output | `Absolute Position Row (1, 2, 3, ...)` | Integer | — |
+| Output | `Named Cell/Range in Workbook` | String | — |
+| Output | `Auto Move # Cells` | Integer | — |
+| Output | `Active Cell Address` | String | — |
 
 ### Briosa Disposition
 
@@ -192,7 +192,7 @@ No complete useful exact-target SDK binding is available.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -203,9 +203,9 @@ No complete useful exact-target SDK binding is available.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
 
 ### Briosa Disposition
 
@@ -226,7 +226,7 @@ Google Sheets client library to address the intended sheet and column directly.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -237,9 +237,9 @@ Google Sheets client library to address the intended sheet and column directly.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
 
 ### Briosa Disposition
 
@@ -260,7 +260,7 @@ Sheets client library to address the intended sheet and row directly.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -271,11 +271,11 @@ Sheets client library to address the intended sheet and row directly.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
-| Input | `Spreadsheet Function Script ID` | String | Empty | Not applicable |
-| Input | `Function Name` | String | Empty | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
+| Input | `Spreadsheet Function Script ID` | String | Empty |
+| Input | `Function Name` | String | Empty |
 
 ### Briosa Disposition
 
@@ -296,7 +296,7 @@ Google Apps Script API through an official client library instead.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -307,11 +307,11 @@ Google Apps Script API through an official client library instead.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
-| Input | `Spreadsheet Function Script ID` | String | Empty | Not applicable |
-| Input | `Redirect URL Port` | Integer | 8080 | Not applicable |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
+| Input | `Spreadsheet Function Script ID` | String | Empty |
+| Input | `Redirect URL Port` | Integer | 8080 |
 
 ### Briosa Disposition
 
@@ -333,7 +333,7 @@ an official Google client library and its supported authentication flow.
 </div>
 </div>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 <div className="catalog-command-meta">
   <div><span>Reviewed SA Target</span><strong>2026.1.0529.7</strong></div>
@@ -344,20 +344,20 @@ an official Google client library and its supported authentication flow.
 
 ### MP Signature
 
-| Direction | Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Spreadsheet ID` | String | Empty | Not applicable |
-| Input | `Addressing Mode` | WorkbookAddressModeType | Absolute Position | Not applicable |
-| Input | `Absolute Position Worksheet Name` | String | Empty | Not applicable |
-| Input | `Absolute Position Column (A, B, C, ...)` | String | A | Not applicable |
-| Input | `Absolute Position Row (1, 2, 3, ...)` | Integer | 1 | Not applicable |
-| Input | `Relative Move Direction` | MoveDirectionType | Down | Not applicable |
-| Input | `Relative Move # Cells` | Integer | 1 | Not applicable |
-| Input | `Named Cell/Range in Workbook` | String | Empty | Not applicable |
-| Input | `Write Mode` | WriteModeType | Overwrite | Not applicable |
-| Input | `Auto Move Direction` | MoveDirectionType | Down | Not applicable |
-| Input | `Auto Move # Cells` | Integer | 1 | Not applicable |
-| Output | `Active Cell Address` | String | — | — |
+| Direction | Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Spreadsheet ID` | String | Empty |
+| Input | `Addressing Mode` | WorkbookAddressModeType | Absolute Position |
+| Input | `Absolute Position Worksheet Name` | String | Empty |
+| Input | `Absolute Position Column (A, B, C, ...)` | String | A |
+| Input | `Absolute Position Row (1, 2, 3, ...)` | Integer | 1 |
+| Input | `Relative Move Direction` | MoveDirectionType | Down |
+| Input | `Relative Move # Cells` | Integer | 1 |
+| Input | `Named Cell/Range in Workbook` | String | Empty |
+| Input | `Write Mode` | WriteModeType | Overwrite |
+| Input | `Auto Move Direction` | MoveDirectionType | Down |
+| Input | `Auto Move # Cells` | Integer | 1 |
+| Output | `Active Cell Address` | String | — |
 
 ### Briosa Disposition
 

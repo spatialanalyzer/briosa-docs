@@ -89,14 +89,14 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Circle Name` | Collection Object Name | Empty circle identity | Required |
-| Input | `Circle Center (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Circle Normal (in working coordinates)` | Vector | zero vector | Required |
-| Input | `Circle Radius` | Double | 0 | Required |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Circle Name` | Collection Object Name | Empty circle identity |
+| Input | `Circle Center (in working coordinates)` | Vector | zero vector |
+| Input | `Circle Normal (in working coordinates)` | Vector | zero vector |
+| Input | `Circle Radius` | Double | 0 |
 
 Briosa requires callers to supply the geometry rather than silently applying
 the MP Editor's placeholders. The values are passed through to SpatialAnalyzer,
@@ -135,7 +135,7 @@ The captured command has no SDK argument calls.
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 This command has no MP arguments. The operator selects surface faces in
 SpatialAnalyzer while the request is active. Cancellation or a client deadline
@@ -186,23 +186,23 @@ A missing exported binding is recorded explicitly. Existing limitations retain t
 
 </details>
 
-<p className="catalog-reference-scope">Reference below: SA 2026.1.0529.7. API links and Briosa defaults apply to that target.</p>
+<p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
 **Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code -1 for both the Circle and the Line mode on both exact targets. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
 **Recommended Alternative:** No replacement extracts circles or lines from surfaces on these exact targets.
 
-| Direction | Exact MP Argument | MP Type | MP Editor Default | Briosa Default |
-| --- | --- | --- | --- | --- |
-| Input | `Surfaces` | Collection Object Name Ref List | Empty | Required |
-| Input | `Minimum Diameter` | Double | 0 | 0 |
-| Input | `Maximum Diameter` | Double | 0 | 0 |
-| Input | `Tolerance` | Double | 0.02 | 0.02 |
-| Input | `Single Surface?` | Boolean | false | false |
-| Input | `Circle Line Mode` | Circle Line Mode Type | Not exported | Required |
-| Input | `Destination Collection Name` | Collection Name | Empty | Omitted |
-| Input | `Base Name` | String | `Geometry Object` | `Geometry Object` |
-| Output | `Geometry Objects` | Collection Object Name Ref List | - | Returned |
+| Direction | Exact MP Argument | MP Type | MP Editor Default |
+| --- | --- | --- | --- |
+| Input | `Surfaces` | Collection Object Name Ref List | Empty |
+| Input | `Minimum Diameter` | Double | 0 |
+| Input | `Maximum Diameter` | Double | 0 |
+| Input | `Tolerance` | Double | 0.02 |
+| Input | `Single Surface?` | Boolean | false |
+| Input | `Circle Line Mode` | Circle Line Mode Type | Not exported |
+| Input | `Destination Collection Name` | Collection Name | Empty |
+| Input | `Base Name` | String | `Geometry Object` |
+| Output | `Geometry Objects` | Collection Object Name Ref List | - |
 
 The installed help omits `Single Surface?`, but exact-target SDK evidence
 includes it, so Briosa preserves it. `Circle Line Mode` is exposed as a
