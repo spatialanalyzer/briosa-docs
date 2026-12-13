@@ -5056,9 +5056,9 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 Starts proximity-triggered measurement against a Point Group or Vector Group.
 Point and vector thresholds default to `0.5` and `0.25`, projection defaults
 to `false`, the Warbler ramp distance defaults to `12.0`, and the Watch window
-is hidden by default. Creating deviation vectors or an unmeasured group and
-limiting each point to one measurement all default off. Supply a deviation
-Vector Group name even when vector creation is off.
+is hidden by default. Creating an unmeasured group and limiting each point
+to one measurement both default off. The deviation Vector Group name is
+required. Pass `""` to skip creating deviation vectors.
 
 ## Construct Mirror from Plane
 

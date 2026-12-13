@@ -13,12 +13,16 @@ The MP Editor group paths and canonical command identities are preserved.
 Current entries are included in Briosa Server 0.13.0; runtime policy and readiness
 still apply. Documentation-only identities retain their SDK limitations.
 
-On both SA targets, Briosa Server 0.13.0 sends the literal word `Empty` when a
-caller omits the map name in the Points to Objects Map commands or the criteria
-in Get or Set Geom Relationship Criteria. On SA 2026.1.0529.7 the same applies
-to the measurement mode for Set Geom Relationship Auto Measure Nominal Feature
-and the Surface Face list for Make Cloud to Swatch Relationship. To send an
-empty string on that server version, supply `""` explicitly.
+On both SA targets, Briosa Server 0.13.0 sends the literal word `Empty` to SA
+when a gRPC request omits the map name in the Points to Objects Map commands
+or the criteria in Get or Set Geom Relationship Criteria. On SA 2026.1.0529.7
+the same rule applies to the measurement mode for Set Geom Relationship Auto
+Measure Nominal Feature and the Surface Face list for Make Cloud to Swatch
+Relationship. To send an empty string, set the gRPC field to `""`.
+
+The .NET 0.5.1, Python 0.5.1 and JavaScript 0.5.2 clients supply `""` for
+criteria on both targets and for measurement mode on SA 2026.1.0529.7 if you
+leave those arguments out. The server passes that empty string through to SA.
 
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
 
@@ -3769,9 +3773,13 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 ### Briosa Disposition
 
-On SA 2026.1.0529.7, Briosa Server 0.13.0 sends `"Auto Vectors:"` when the
-prefix is omitted. To include the space observed in names created by SA,
-supply `"Auto Vectors: "` with one space after the colon.
+Selected because it exposes SpatialAnalyzer-owned state or behavior through a reviewed SDK-observed command.
+
+On SA 2026.1.0529.7, Briosa Server 0.13.0 sends `"Auto Vectors:"` when a
+gRPC request omits the non-geometry prefix. The .NET 0.5.1, Python 0.5.1
+and JavaScript 0.5.2 clients supply `"Auto Vectors: "` with one space after
+the colon when you omit that argument. Set the field explicitly to
+`"Auto Vectors: "` to get the same spacing in a direct gRPC request.
 
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix)

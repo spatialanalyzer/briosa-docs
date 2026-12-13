@@ -1591,9 +1591,9 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection` and `Object Type`. Choose `Any` to match all object
-types. It returns matching live objects, possibly an empty list, in an
-undefined order.
+`Object Type` is required. Choose `Any` to match all object types. If the
+gRPC request omits `Collection`, the server sends `""` to SA. The result
+lists matching live objects in an undefined order and can be empty.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type)
 
@@ -1634,9 +1634,9 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Requires `Collection` and `Object Type`. Choose `Any` to filter by color
-alone. `Object Color` defaults to red `(255, 0, 0)`. Only objects matching
-both filters are returned.
+`Object Type` is required. Choose `Any` to filter by color alone. If the
+gRPC request omits `Collection`, the server sends `""` to SA. `Object Color`
+defaults to red `(255, 0, 0)`. Only objects matching both filters are returned.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name-ref-list---by-type-and-color)
 
