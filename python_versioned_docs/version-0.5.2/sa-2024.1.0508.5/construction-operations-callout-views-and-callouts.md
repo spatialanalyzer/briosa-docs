@@ -211,6 +211,8 @@ async def create_picture_callout(
     ) -> None: ...
 ```
 
+Call `client.construction_operations.create_picture_callout` on a connected client.
+
 Omit `scale_image_percent` or pass `None` to skip the scale setter.
 Pass `100` explicitly to keep the Python 0.5.1 default. The resulting
 scale when omitted still needs licensed verification.

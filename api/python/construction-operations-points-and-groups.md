@@ -159,6 +159,8 @@ async def construct_point_groups_from_vector_groups(
     ) -> list[CollectionObjectName]: ...
 ```
 
+Call `client.construction_operations.construct_point_groups_from_vector_groups` on a connected client.
+
 Omit `optional_group_name_suffix` or pass `None` to skip the suffix setter.
 Pass `""` explicitly to send the empty suffix used by Python 0.5.1.
 
@@ -356,6 +358,8 @@ async def construct_points_at_intersection_of_principal_object_axes_and_surfaces
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
 ```
+
+Call `client.construction_operations.construct_points_at_intersection_of_principal_object_axes_and_surfaces` on a connected client.
 
 Omit `point_suffix` or pass `None` to skip the suffix setter.
 Pass `""` explicitly to send the empty suffix used by Python 0.5.1.

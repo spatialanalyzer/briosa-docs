@@ -253,6 +253,8 @@ async def lr_apdis_activate_mcm_calibration(
     ) -> str: ...
 ```
 
+Call `client.instrument_operations.lr_apdis_activate_mcm_calibration` on a connected client.
+
 Omit either selector or pass `None` to skip its setter. To reproduce the
 Python 0.5.1 defaults for this operation, pass `calibration_name=""` and
 `calibration_id=-1`. The effect of omitting these selectors still needs

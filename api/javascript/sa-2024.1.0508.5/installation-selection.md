@@ -26,8 +26,16 @@ export declare function discoverInstallations(
 
 export declare function resolveInstallation(
   selection?: BriosaServerSelection,
+  signal?: AbortSignal,
+  platform?: DiscoveryPlatform,
 ): Promise<BriosaInstallation>;
 ```
+
+Pass an `AbortSignal` as the second argument to cancel resolution, for example
+`await resolveInstallation(undefined, controller.signal)`. If the signal
+is already aborted, the promise rejects with the abort reason before
+discovery reads any installation records. Leave the third argument unset.
+The package uses it for testing and does not export `DiscoveryPlatform`.
 
 Discovery returns structurally valid installations, diagnostics for rejected or inaccessible locations, the selected compatible installation if one exists, and a selection failure code otherwise. A discovered installation is not necessarily eligible. Resolve returns the selected installation or raises `BriosaStartupError` with the selection code. Invalid selector values raise `TypeError`.
 

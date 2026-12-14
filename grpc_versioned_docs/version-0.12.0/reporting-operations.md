@@ -994,7 +994,7 @@ message MakeCustomTableResult {
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `new_sa_report_name` | `optional CollectionObjectName` | New SA Report Name | Required |
-| Request | 2 | `sa_report_template` | `optional CollectionObjectName` | SA Report Template (optional) | Required |
+| Request | 2 | `sa_report_template` | `optional CollectionObjectName` | SA Report Template (optional) | Omitted |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1014,7 +1014,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `sa_report_template` | Optional in the MP editor; the existing API presence and omission behavior is unchanged. |
+| `sa_report_template` | If you omit the template, the server skips the template setter. If you supply a template, its `object_name` must be nonblank. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 

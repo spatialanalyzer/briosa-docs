@@ -67,7 +67,7 @@ SA 2024.1.0508.5 and SA 2026.1.0529.7. Dates below are in UTC.
 - [Python 0.5.2](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.2)
   shipped on December 14, 2026. **Review earlier results that used the
   [eight affected enum choices](#python-enum-corrections).** The client also
-  returns all seven settings from `get_gdt_options()`. Missing
+  returns all seven settings from `client.gdt_operations.get_gdt_options()`. Missing
   `distance_between_mode` and `evaluation_method` values are `None`. A failed
   `async with` entry cleans up the session it started.
 - [Briosa Installer 0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2)
@@ -107,10 +107,10 @@ Python 0.5.2 also leaves the following inputs unset if you omit them or pass
 
 | Python Method | Argument | Former Value |
 | --- | --- | --- |
-| `construct_point_groups_from_vector_groups` | `optional_group_name_suffix` | `""` |
-| `construct_points_at_intersection_of_principal_object_axes_and_surfaces` | `point_suffix` | `""` |
-| `create_picture_callout` | `scale_image_percent` | `100` |
-| `lr_apdis_activate_mcm_calibration` | `calibration_name`, `calibration_id` | `""`, `-1` respectively |
+| `client.construction_operations.construct_point_groups_from_vector_groups` | `optional_group_name_suffix` | `""` |
+| `client.construction_operations.construct_points_at_intersection_of_principal_object_axes_and_surfaces` | `point_suffix` | `""` |
+| `client.construction_operations.create_picture_callout` | `scale_image_percent` | `100` |
+| `client.instrument_operations.lr_apdis_activate_mcm_calibration` | `calibration_name`, `calibration_id` | `""`, `-1` respectively |
 
 The effects of omitting the picture scale and calibration selectors still
 need verification with SpatialAnalyzer.

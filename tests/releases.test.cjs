@@ -174,3 +174,53 @@ test('the install guide and enum warning match the client and installer releases
   assert.match(warning, /0\.5\.0 and 0\.5\.1/);
   assert.match(warning, /TRANSFORMATION_MATRIX_TIMESTAMP\s*FRAME_NAME_TRANSFORMATION_MATRIX_TIMESTAMP/);
 });
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('the released JavaScript resolver accepts cancellation for SA ' + target, () => {
+    const selection = html('api/javascript/sa-' + target + '/installation-selection')('article');
+    assert.match(selection.find('pre').text(), /resolveInstallation\(\s*selection\?: BriosaServerSelection,\s*signal\?: AbortSignal,/);
+    assert.match(selection.text(), /abort reason/i);
+    assert.doesNotMatch(selection.find('pre').text(), /discoverInstallations\([^)]*signal/);
+  });
+
+  test('Python upgrade examples use the owning operation group for SA ' + target, () => {
+    const guide = html('docs/releases')('article').text();
+    const methods = [
+      ['gdt-analysis', 'gdt_operations', 'get_gdt_options'],
+      ['construction-operations-points-and-groups', 'construction_operations', 'construct_point_groups_from_vector_groups'],
+      ['construction-operations-points-and-groups', 'construction_operations', 'construct_points_at_intersection_of_principal_object_axes_and_surfaces'],
+      ['construction-operations-callout-views-and-callouts', 'construction_operations', 'create_picture_callout'],
+      ['instrument-operations-nikon-metrology-laser-radars-lr', 'instrument_operations', 'lr_apdis_activate_mcm_calibration'],
+    ];
+    for (const [group, owner, method] of methods) {
+      const call = 'client.' + owner + '.' + method;
+      // The MP label uses "Principle" where the Python method uses "principal".
+      const slug = method.replaceAll('_', '-').replace('principal', 'principle');
+      const page = html('api/python/sa-' + target + '/' + group + '/' + slug);
+      assert.ok(guide.includes(call), call);
+      assert.ok(page('.api-op').text().includes(call), call);
+    }
+  });
+
+  test('the .NET reference gives the distance result and target-specific members for SA ' + target, () => {
+    const page = html('api/dotnet/sa-' + target + '/value-types');
+    const types = page('article');
+    const records = types.find('pre').map((_, node) => page(node).text()).get();
+    const distance = records.find(code => code.includes('record GetPointToPointDistanceResult'));
+    assert.ok(distance);
+    for (const member of ['Vector VectorRepresentation', 'double XValue', 'double YValue', 'double ZValue', 'double Magnitude']) {
+      assert.ok(distance.includes('public required ' + member + ' { get; init; }'), member);
+    }
+    const url = 'https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.2/targets/' + target + '/src/Briosa.Client/OperationResults.cs';
+    assert.ok(types.find('a[href="' + url + '"]').length > 0);
+    assert.equal(records.some(code => code.includes('double CutLengthFromApex')), target === '2026.1.0529.7');
+  });
+
+  test('gRPC accepts an omitted report template for SA ' + target, () => {
+    const page = html('api/grpc/sa-' + target + '/reporting-operations/make-new-sa-report');
+    const field = name => page('.api-op tr').filter((_, row) => page(row).find('code').first().text() === name);
+    assert.equal(field('new_sa_report_name').find('td').last().text().trim(), 'Required');
+    assert.equal(field('sa_report_template').first().find('td').last().text().trim(), 'Omitted');
+    assert.match(page('.api-op').text(), /skips the template setter/);
+  });
+}
