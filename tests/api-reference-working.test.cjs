@@ -25,7 +25,7 @@ const partialRead = {
     strictFailure: /DataLoss/,
     optInSignature: 'message GetRelationshipAssociatedDataRequest { optional CollectionItemName relationship_name = 1; optional bool allow_partial_results = 2; }',
     optInCall: '{ "relationship_name": { "collection_name": "A", "item_name": "R1" }, "allow_partial_results": true }',
-    returnedList: '"individual_points": [ { "collection_name": "A", "group_name": "Nominals", "target_name": "P1" }, { "collection_name": "A", "group_name": "Nominals", "target_name": "P2" } ]',
+    returnedList: 'foreach ($point in $result.associated_data.individual_points) { $point.target_name }',
     unavailable: '{ "field_name": "point_groups", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" }',
     rows: '{ "field_name": "individual_points", "state": "OUTPUT_RETRIEVAL_STATE_RETRIEVED" }',
   },
@@ -120,7 +120,15 @@ function checkPartialRead(pages, family, target, get, html) {
   if (family === 'grpc') {
     assert.match(get, /does not establish that the list was empty/);
     assert.ok(get.includes('2 allow_partial_results optional bool'), `${where}: the request table lists the proposed field`);
-    assert.ok(get.includes('.\\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json'), `${where}: shows the CLI call`);
+    const call = '.\\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json';
+    assert.equal(get.split(call).length - 1, 1, where);
+    assert.ok(get.includes('$reply = ' + call + ' | ConvertFrom-Json'), where);
+    assert.ok(get.includes('$reply = $toolResult.structuredContent'), where);
+    assert.ok(get.includes('{ "operation_id": "relationship_operations.get_relationship_associated_data", "request": ' + expected.strictCall + ' }'), where);
+    assert.match(get, /if \(\$reply\.outcome -ne 'succeeded'\) \{ throw /, where);
+    assert.match(get, /\$reply\.data\.result_delivery -eq 'inline'\) \{ \$result = \$reply\.data\.result \}/, where);
+    assert.match(get, /\$reply\.data\.result_delivery -eq 'file'\) \{ \$result = Get-Content -LiteralPath \$reply\.data\.result_file\.path .*?\| ConvertFrom-Json/, where);
+    assert.ok(get.includes('"individual_points": [ { "collection_name": "A", "group_name": "Nominals", "target_name": "P1" }, { "collection_name": "A", "group_name": "Nominals", "target_name": "P2" } ]'), where);
     assert.ok(get.includes('briosa_query'), `${where}: names the MCP tool`);
     assert.ok(get.includes('{ "operation_id": "relationship_operations.get_relationship_associated_data", "request": { "relationship_name": { "collection_name": "A", "item_name": "R1" }, "allow_partial_results": true } }'), `${where}: shows the MCP arguments`);
     assert.ok(get.includes('execution.output_retrievals'), where);

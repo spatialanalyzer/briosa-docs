@@ -3039,14 +3039,59 @@ The 0.13.0 CLI and MCP reject `allow_partial_results` even when the value
 is `false`. They report `rejected_locally` with `input-unknown-field` before
 sending the operation. Use the first request with those tools.
 
-With the proposed CLI, save either request as `request.json` and run `call`.
+**Using the CLI.** For a strict read, save the first request as
+`request.json`. In PowerShell 7.5 or later, capture the reply once.
 
 ```powershell
-.\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json
+$reply = .\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json | ConvertFrom-Json -DateKind String -ErrorAction Stop
 ```
 
-With the proposed MCP server, pass the request in the `request` field of
+**Using MCP instead.** For the same strict read, pass these arguments to
 `briosa_query`.
+
+```json
+{
+  "operation_id": "relationship_operations.get_relationship_associated_data",
+  "request": {
+    "relationship_name": { "collection_name": "A", "item_name": "R1" }
+  }
+}
+```
+
+If `$toolResult` holds the decoded MCP tool result, take the reply from
+`structuredContent`.
+
+```powershell
+$reply = $toolResult.structuredContent
+```
+
+**Reading the points.** Use the reply from the one call you chose. This
+example prints target names for a successful MP code 2 read. For other
+outcomes, including MP code 4, inspect the execution details before using
+any data. With ordinary delivery, a large result can go to a file on the
+machine running the CLI or MCP server. Read that file only if you have
+access to it there. This example leaves `keep_result_local` unset.
+
+```powershell
+if ($reply.outcome -ne 'succeeded') {
+    throw 'Check the read outcome and execution details. Do not repeat the call.'
+}
+if ($reply.data.result_delivery -eq 'inline') {
+    $result = $reply.data.result
+} elseif ($reply.data.result_delivery -eq 'file') {
+    $result = Get-Content -LiteralPath $reply.data.result_file.path -Raw -Encoding utf8 -ErrorAction Stop |
+        ConvertFrom-Json -DateKind String -ErrorAction Stop
+} else {
+    throw 'Check the result delivery details.'
+}
+foreach ($point in $result.associated_data.individual_points) {
+    $point.target_name
+}
+```
+
+**Opting in with the proposed tools.** To allow a partial result for
+one read, use the second request for the CLI or these arguments for MCP.
+Choose the request before sending the call.
 
 ```json
 {
@@ -3063,8 +3108,9 @@ only. The MP step returns MP code 2. The relationship type is not blank.
 `individual_points` must contain at least one point. Every point must have
 a nonblank target name. The points come in the order returned with
 duplicates kept. The getters for `point_groups`, `point_clouds` and
-`objects` must all refuse. The following result uses placeholder names
-and type text.
+`objects` must all refuse. The following raw gRPC result uses placeholder
+names and type text. It is the value in `data.result` for inline delivery
+or the contents of the file for ordinary file delivery.
 
 ```json
 {
