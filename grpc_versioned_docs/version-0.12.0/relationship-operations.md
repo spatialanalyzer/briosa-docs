@@ -166,12 +166,19 @@ message GetGeomRelationshipCardinalPointsResult {
 
 `/briosa.RelationshipOperations/GetGeomRelationshipCriteria` · Operation ID: `relationship_operations.get_geom_relationship_criteria`
 
+When `criteria` is omitted, **Server 0.13.1** sends an empty string for the MP
+argument Criteria. Servers 0.12.0 and 0.13.0 sent the literal word `Empty`. An
+explicit `"Empty"` is passed through unchanged on every version, so send it
+explicitly to keep the earlier input on Server 0.13.1. The setter is still
+called in both cases. How SpatialAnalyzer treats each input is not established
+here.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
-| Request | 2 | `criteria` | `optional string` | Criteria | Empty |
+| Request | 2 | `criteria` | `optional string` | Criteria | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Result | 1 | `nominal` | `optional double` | Nominal | — |
 | Result | 2 | `measured` | `optional double` | Measured | — |
 | Result | 3 | `delta` | `optional double` | Delta | — |
@@ -206,6 +213,8 @@ message GetGeomRelationshipCriteriaResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Get Geom Relationship Measured Avg Point {/* #get-geom-relationship-measured-avg-point */}
 
@@ -935,6 +944,13 @@ message PipeRelationshipForceCutToFrameResult {
 
 `/briosa.RelationshipOperations/SetGeomRelationshipAutoMeasureNominalFeature` · Operation ID: `relationship_operations.set_geom_relationship_auto_measure_nominal_feature`
 
+When `measurement_mode` is omitted, **Server 0.13.1** sends an empty string
+for the MP argument Measurement Mode. Servers 0.12.0 and 0.13.0 sent the
+literal word `Empty`. An explicit `"Empty"` is passed through unchanged on
+every version, so send it explicitly to keep the earlier input on Server
+0.13.1. The setter is still called in both cases. How SpatialAnalyzer treats
+each input is not established here.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `device`, `full` · **Risk Flags:** `device_config` · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -942,7 +958,7 @@ message PipeRelationshipForceCutToFrameResult {
 | Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
 | Request | 2 | `trap_clouds` | `optional bool` | Trap Clouds? (FALSE = Geometry) | true |
 | Request | 3 | `instrument_id` | `optional CollectionInstrumentId` | Instrument ID | Required |
-| Request | 4 | `measurement_mode` | `optional string` | Measurement Mode | Empty |
+| Request | 4 | `measurement_mode` | `optional string` | Measurement Mode | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -965,6 +981,8 @@ Parameter and result notes:
 | Member | Meaning |
 | --- | --- |
 | `trap_clouds` | False selects geometry. |
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Set Geom Relationship Auto Vectors Nominal (AVN) {/* #set-geom-relationship-auto-vectors-nominal-avn */}
 
@@ -1036,12 +1054,19 @@ message SetGeomRelationshipCardinalPointsResult {
 
 `/briosa.RelationshipOperations/SetGeomRelationshipCriteria` · Operation ID: `relationship_operations.set_geom_relationship_criteria`
 
+When `criteria` is omitted, **Server 0.13.1** sends an empty string for the MP
+argument Criteria. Servers 0.12.0 and 0.13.0 sent the literal word `Empty`. An
+explicit `"Empty"` is passed through unchanged on every version, so send it
+explicitly to keep the earlier input on Server 0.13.1. The setter is still
+called in both cases. How SpatialAnalyzer treats each input is not established
+here.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
-| Request | 2 | `criteria` | `optional string` | Criteria | Empty |
+| Request | 2 | `criteria` | `optional string` | Criteria | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Request | 3 | `show_in_report` | `optional bool` | Show in Report | true |
 | Request | 4 | `tolerance_options` | `optional ToleranceScalarOptions` | Tolerance Options | 0.000000 |
 | Request | 5 | `optimization_delta_weight` | `optional double` | Optimization: Delta Weight | 0.000000 |
@@ -1064,6 +1089,8 @@ message SetGeomRelationshipCriteriaResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Set Geom Relationship Measured Geometry {/* #set-geom-relationship-measured-geometry */}
 
@@ -1356,13 +1383,21 @@ message SetRelationshipAutoVectorsFitAvfResult {
 
 `/briosa.RelationshipOperations/SetRelationshipAutoVectorsGroupDefaultPrefix` · Operation ID: `relationship_operations.set_relationship_auto_vectors_group_default_prefix`
 
+When `non_geom_rel_vg_default_prefix` is omitted, **Server 0.13.1** sends
+`Auto Vectors:` followed by one space. Servers 0.12.0 and 0.13.0 sent `Auto
+Vectors:` without the trailing space. To keep the earlier spelling on Server
+0.13.1, supply `Auto Vectors:` explicitly without a trailing space. An
+explicit value is sent as given on every version. In a licensed check on SA
+2026.1.0529.7, the auto-vectors group of a new relationship had a name that
+began with `Auto Vectors:` followed by a space.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `geom_rel_avn_vg_default_prefix` | `optional string` | Geom Rel AVN VG Default Prefix | GR-AVN- |
 | Request | 2 | `geom_rel_avf_vg_default_prefix` | `optional string` | Geom Rel AVF VG Default Prefix | GR-AVF- |
-| Request | 3 | `non_geom_rel_vg_default_prefix` | `optional string` | Non-Geom Rel VG Default Prefix | Auto Vectors: |
+| Request | 3 | `non_geom_rel_vg_default_prefix` | `optional string` | Non-Geom Rel VG Default Prefix | `Auto Vectors:` and one space in 0.13.1, no trailing space in 0.12.0 and 0.13.0 |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1378,6 +1413,8 @@ message SetRelationshipAutoVectorsGroupDefaultPrefixResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Set Relationship Desired Meas Count {/* #set-relationship-desired-meas-count */}
 
@@ -1813,6 +1850,11 @@ message SetRelationshipWeightsNormalizedResult {
 
 `/briosa.RelationshipOperations/GenerateGeometryRelationshipSummary` · Operation ID: `relationship_operations.generate_geometry_relationship_summary`
 
+**Server 0.13.1** sends the `item_type` of each entry in `relationship_ref_list`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -1833,6 +1875,8 @@ message GenerateGeometryRelationshipSummaryResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Edit Geometry Relationship Point List {/* #edit-geometry-relationship-point-list */}
 
@@ -1898,6 +1942,11 @@ message FilterGeometryRelationshipOutlierCloudPointsResult {
 
 `/briosa.RelationshipOperations/RelationshipWatchWindowTemplate` · Operation ID: `relationship_operations.relationship_watch_window_template`
 
+When a color is omitted, **Server 0.13.1** sends blue (0, 0, 255) for
+`text_color`, white (255, 255, 255) for `background_color` and red (255, 0, 0)
+for `highlight_color`. Servers 0.12.0 and 0.13.0 sent red (255, 0, 0) for each
+omitted color. An explicit color is sent as given on every version.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -1906,9 +1955,9 @@ message FilterGeometryRelationshipOutlierCloudPointsResult {
 | Request | 2 | `linear_precision` | `optional int32` | Linear Precision | 4 |
 | Request | 3 | `angular_precision` | `optional int32` | Angular Precision | 3 |
 | Request | 4 | `font` | `optional Font` | Font | Message defaults |
-| Request | 5 | `text_color` | `optional Color` | Text Color | Message defaults |
-| Request | 6 | `background_color` | `optional Color` | Background Color | Message defaults |
-| Request | 7 | `highlight_color` | `optional Color` | Highlight Color | Message defaults |
+| Request | 5 | `text_color` | `optional Color` | Text Color | Blue (0, 0, 255) in 0.13.1, red (255, 0, 0) in 0.12.0 and 0.13.0 |
+| Request | 6 | `background_color` | `optional Color` | Background Color | White (255, 255, 255) in 0.13.1, red (255, 0, 0) in 0.12.0 and 0.13.0 |
+| Request | 7 | `highlight_color` | `optional Color` | Highlight Color | Red (255, 0, 0) |
 | Request | 8 | `show_deviation_x` | `optional bool` | Show Deviation X (Rx)? | true |
 | Request | 9 | `show_deviation_y` | `optional bool` | Show Deviation Y (Ry)? | true |
 | Request | 10 | `show_deviation_z` | `optional bool` | Show Deviation Z (Rz)? | true |
@@ -1950,6 +1999,8 @@ Parameter and result notes:
 | `show_deviation_x` | MP qualifier: Rx. |
 | `show_deviation_y` | MP qualifier: Ry. |
 | `show_deviation_z` | MP qualifier: Rz. |
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Make Point to Point Relationship {/* #make-point-to-point-relationship */}
 
@@ -3052,15 +3103,48 @@ message SetGroupToNominalGroupViewZoomingResult {
 
 `/briosa.RelationshipOperations/SetRelationshipAssociatedData` · Operation ID: `relationship_operations.set_relationship_associated_data`
 
+**Server 0.13.1** accepts a request that supplies `relationship_name` and at
+least one of the four list wrappers `individual_points`, `point_groups`,
+`point_clouds` and `objects`. Servers 0.12.0 and 0.13.0 require all four
+wrappers. A request that supplies all four is sent as before.
+
+On Server 0.13.1, each wrapper has three possible states.
+
+- A wrapper with one or more `values` is sent through its SDK setter.
+- An omitted wrapper skips its SDK setter, so nothing is sent for that list.
+- A wrapper that is present without `values` fails before dispatch with
+  `InvalidArgument` and `NOT_EMPTY` on its `values` field, such as
+  `point_groups.values`.
+
+A request that omits all four wrappers also fails before dispatch with
+`InvalidArgument`. That failure has no `request_validation` detail because no
+single list is required. To send point groups alone, supply `relationship_name`,
+set `point_groups.values` and omit the other three list fields.
+
+`ignore_empty_arguments` sets the MP argument `Ignore Empty Arguments?`. An
+omitted field sends `true` and an explicit `false` is sent as given. Neither
+value admits an empty wrapper or a request without lists, and neither changes
+which setters the server skips.
+
+A skipped setter does not tell you whether SpatialAnalyzer kept or cleared
+that list's existing associations. The licensed checks did not establish
+either outcome. On SA 2026.1.0529.7, a single list of individual points, point
+groups or point clouds returned MP code 2 with the other three setters
+skipped. Objects alone, point groups with objects, and all four lists together
+returned MP code 3. SpatialAnalyzer can still reject a combination that the
+relationship does not support. Those checks ran the SDK sequence on a
+pre-release build against one plane-fit geometry relationship. The public call
+with omitted wrappers has portable test coverage only.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
-| Request | 2 | `individual_points` | `optional PointNameList` | Individual Points | Required |
-| Request | 3 | `point_groups` | `optional CollectionObjectNameList` | Point Groups | Required |
-| Request | 4 | `point_clouds` | `optional CollectionObjectNameList` | Point Clouds | Required |
-| Request | 5 | `objects` | `optional CollectionObjectNameList` | Objects | Required |
+| Request | 2 | `individual_points` | `optional PointNameList` | Individual Points | Required in 0.12.0 and 0.13.0, optional in 0.13.1 |
+| Request | 3 | `point_groups` | `optional CollectionObjectNameList` | Point Groups | Required in 0.12.0 and 0.13.0, optional in 0.13.1 |
+| Request | 4 | `point_clouds` | `optional CollectionObjectNameList` | Point Clouds | Required in 0.12.0 and 0.13.0, optional in 0.13.1 |
+| Request | 5 | `objects` | `optional CollectionObjectNameList` | Objects | Required in 0.12.0 and 0.13.0, optional in 0.13.1 |
 | Request | 6 | `ignore_empty_arguments` | `optional bool` | Ignore Empty Arguments? | true |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -3081,18 +3165,51 @@ message SetRelationshipAssociatedDataResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data)
 
 `/briosa.RelationshipOperations/GetRelationshipAssociatedData` · Operation ID: `relationship_operations.get_relationship_associated_data`
 
+The result binds five MP outputs to `associated_data`. In order, they are
+Relationship Type, Individual Points, Point Groups, Point Clouds and Objects.
+The server reads each output once after the MP step succeeds.
+
+The call returns a result only when all five reads succeed. A list that
+SpatialAnalyzer delivers without entries is a successful read and comes back
+as an empty list. If the step returns MP code 2 and the only retrieval
+problem is that one or more list getters return false, the call fails with
+`DataLoss`, failure kind `OPERATION_FAILURE_KIND_OUTPUT_RETRIEVAL_FAILURE` and
+diagnostic code `sdk-output-retrieval-failed`. The execution disposition is
+`Completed` and the MP result stays `Succeeded` with code 2. The error's
+`output_retrievals` name all five outputs and mark each one `Retrieved` or
+`Failed`. No partial `associated_data` is returned. A refusal does not establish
+that the list was empty. Servers 0.12.0, 0.13.0 and 0.13.1 all fail this way.
+
+On Server 0.13.1, if the worker reports a per-call SDK getter fault, that
+fault takes precedence even when other getters return false. The call
+reports `DataLoss` and `Completed` with failure kind
+`OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` and diagnostic code
+`sdk-output-getter-faulted`. In `output_retrievals`, only the faulted output
+carries that code. A refused list in the same call keeps
+`sdk-output-retrieval-failed`.
+
+In a licensed check on SA 2026.1.0529.7, a read of a newly created plane-fit
+geometry relationship retrieved the relationship type and the individual
+points, and the other three list getters refused. In every case above the MP
+step completed. Do not repeat the call to recover a missing list, and never
+retry it automatically. If the worker exits before replying, completion
+can be unknown. Check the returned replay guidance and application state
+before deciding whether to make a new call.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
-| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Objects | — |
+| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Relationship Type, Individual Points, Point Groups, Point Clouds, Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -3107,6 +3224,8 @@ message GetRelationshipAssociatedDataResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -3316,6 +3435,21 @@ message AutoFilterPointsGroupsCloudsToSurfaceFacesResult {
 
 `/briosa.RelationshipOperations/ExtractGeometryFromPointClouds` · Operation ID: `relationship_operations.extract_geometry_from_point_clouds`
 
+**Server 0.13.1** accepts a request without `bounding_points`. The server then
+skips the Bounding Points setter. Servers
+0.12.0 and 0.13.0 require `bounding_points`. If you supply the wrapper, give
+it at least one point. A wrapper that is present without `values` fails before
+dispatch with `InvalidArgument` and `NOT_EMPTY` on `bounding_points.values`.
+
+`relationship_name`, `geometry_type`, `cloud_name` and at least one entry in
+`seed_points` stay required on every server version. In a licensed check on SA
+2026.1.0529.7, the step returned MP code 2 and one matching relationship was
+found both with the boundary and with its setter skipped. Skipping the seed
+points returned MP code 3. Skipping the geometry type returned MP code 2, but
+the follow-up lookup under the expected name returned MP code 3. That check
+ran the SDK sequence on a pre-release build. The public call without
+`bounding_points` has portable test coverage only.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -3323,7 +3457,7 @@ message AutoFilterPointsGroupsCloudsToSurfaceFacesResult {
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
 | Request | 2 | `geometry_type` | `optional GeometryType` | Geometry Type | Required |
 | Request | 3 | `cloud_name` | `optional CollectionObjectName` | Cloud Name | Required |
-| Request | 4 | `bounding_points` | `optional PointNameList` | Bounding Points | Required |
+| Request | 4 | `bounding_points` | `optional PointNameList` | Bounding Points | Required in 0.12.0 and 0.13.0, optional in 0.13.1 |
 | Request | 5 | `seed_points` | `repeated PointName` | Seed Points | Required |
 | Request | 6 | `tolerance` | `optional double` | Tolerance | 0.100000 |
 | Request | 7 | `reverse_normal` | `optional bool` | Reverse Normal | false |
@@ -3349,11 +3483,20 @@ message ExtractGeometryFromPointCloudsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#create-points-to-objects-map)
 
 `/briosa.RelationshipOperations/CreatePointsToObjectsMap` · Operation ID: `relationship_operations.create_points_to_objects_map`
+
+When `points_to_objects_map_name` is omitted, **Server 0.13.1** sends an empty
+string for the MP argument Points to Objects Map Name. Servers 0.12.0 and
+0.13.0 sent the literal word `Empty`. An explicit `"Empty"` is passed through
+unchanged on every version, so send it explicitly to keep the earlier input on
+Server 0.13.1. The setter is still called in both cases. How SpatialAnalyzer
+treats each input is not established here.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -3363,7 +3506,7 @@ message ExtractGeometryFromPointCloudsResult {
 | Request | 2 | `groups` | `optional CollectionObjectNameList` | Groups | Required |
 | Request | 3 | `objects` | `repeated CollectionObjectName` | Objects | Required |
 | Request | 4 | `proximity_tolerance` | `optional double` | Proximity Tolerance | 0.000000 |
-| Request | 5 | `points_to_objects_map_name` | `optional string` | Points to Objects Map Name | Empty |
+| Request | 5 | `points_to_objects_map_name` | `optional string` | Points to Objects Map Name | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -3382,17 +3525,26 @@ message CreatePointsToObjectsMapResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Get Objects From Points to Objects Map (Point List) {/* #get-objects-from-points-to-objects-map-point-list */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-objects-from-points-to-objects-map-point-list)
 
 `/briosa.RelationshipOperations/GetObjectsFromPointsToObjectsMapPointList` · Operation ID: `relationship_operations.get_objects_from_points_to_objects_map_point_list`
 
+When `points_to_objects_map_name` is omitted, **Server 0.13.1** sends an empty
+string for the MP argument Points to Objects Map Name. Servers 0.12.0 and
+0.13.0 sent the literal word `Empty`. An explicit `"Empty"` is passed through
+unchanged on every version, so send it explicitly to keep the earlier input on
+Server 0.13.1. The setter is still called in both cases. How SpatialAnalyzer
+treats each input is not established here.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `points_to_objects_map_name` | `optional string` | Points to Objects Map Name | Empty |
+| Request | 1 | `points_to_objects_map_name` | `optional string` | Points to Objects Map Name | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Request | 2 | `points` | `repeated PointName` | Points | Required |
 | Result | 1 | `objects` | `repeated CollectionObjectName` | Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
@@ -3410,6 +3562,8 @@ message GetObjectsFromPointsToObjectsMapPointListResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Compute Geometry Relationship Uncertainties {/* #compute-geometry-relationship-uncertainties */}
 
@@ -3446,13 +3600,20 @@ message ComputeGeometryRelationshipUncertaintiesResult {
 
 `/briosa.RelationshipOperations/MakeCloudToSwatchRelationship` · Operation ID: `relationship_operations.make_cloud_to_swatch_relationship`
 
+When `surface_face_list` is omitted, **Server 0.13.1** sends an empty string
+for the MP argument Surface Face List. Servers 0.12.0 and 0.13.0 sent the
+literal word `Empty`. An explicit `"Empty"` is passed through unchanged on
+every version, so send it explicitly to keep the earlier input on Server
+0.13.1. The setter is still called in both cases. How SpatialAnalyzer treats
+each input is not established here.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
 | Request | 2 | `input_cloud_name` | `optional CollectionObjectName` | Input Cloud Name | Required |
-| Request | 3 | `surface_face_list` | `optional string` | Surface Face List | Empty |
+| Request | 3 | `surface_face_list` | `optional string` | Surface Face List | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Request | 4 | `reference_point` | `optional PointName` | Reference Point | Required |
 | Request | 5 | `maximum_radial_offset` | `optional double` | Maximum Radial Offset | 0.125000 |
 | Request | 6 | `minimum_axial_offset` | `optional double` | Minimum Axial Offset | -0.125000 |
@@ -3478,6 +3639,8 @@ message MakeCloudToSwatchRelationshipResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Get Geom Relationship Criteria Name List {/* #get-geom-relationship-criteria-name-list */}
 

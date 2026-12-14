@@ -92,7 +92,8 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 The MP argument `Ellipse Name` names the new Ellipsoid. Supply the transform
 explicitly, even for the identity transform. The SA 2026 MP editor shows
-magenta. To reproduce that color on Briosa Server 0.13.0, set `ellipse_color`
-explicitly. That release sends red when the color is absent.
+magenta. Server 0.13.1 uses magenta when `ellipse_color` is absent.
+Server 0.13.0 uses red. Supply the color explicitly to get the same
+result on both versions.
 
 [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid) · [JavaScript](/api/javascript/sa-2026.1.0529.7/construction-operations-ellipsoids/construct-ellipsoid)

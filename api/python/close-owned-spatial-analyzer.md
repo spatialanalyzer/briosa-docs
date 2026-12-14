@@ -27,6 +27,14 @@ async def close_owned_spatial_analyzer(
 
 The client supplies the latest application generation guard automatically.
 
+The guard comes from the application state the client last received from
+`get_spatial_analyzer_state()`, a launch or a close. With no retained state,
+the client reads it first. An
+[SDK application error](./lifecycle.md#application-state-on-sdk-application-errors)
+leaves the retained state unchanged. After such an error, call
+`get_spatial_analyzer_state()` before closing so the guard matches the
+current application.
+
 ## Returns
 
 On success, application state is `NOT_RUNNING`, ownership is `NONE`, and the

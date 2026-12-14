@@ -11,16 +11,20 @@ slug: /
 
 This reference documents **Briosa Server 0.12.0** for exact SpatialAnalyzer
 target **2026.1.0529.7**. It covers lifecycle services, MP operations,
-request and result types, and execution outcomes.
+request and result types, and execution outcomes. Servers **0.13.0** and
+**0.13.1** use the same wire schema. You can keep your generated bindings.
+The method pages identify the new behavior in Server 0.13.1, including
+which fields the server now lets you omit. See the
+[upgrade notes](/docs/releases#server-0131) for changes to runtime checks,
+startup failures and recovery.
 
 Download the server through [Install Briosa](/install). Use the
 [.NET](/api/dotnet), [Python](/api/python), or
 [JavaScript/TypeScript](/api/javascript) reference for the idiomatic client
-source APIs. The .NET and Python clients are published as version 0.5.1 and the
-JavaScript/TypeScript client as version 0.5.2, for both exact targets. For the
-matching SA target, Server 0.12.0 works with clients 0.5.0 and 0.5.1 in all
-three languages and with JavaScript/TypeScript client 0.5.2 (client 0.4.0 keeps
-using Server 0.9.x). No new client release accompanies Server 0.12.0.
+source APIs. For this target, use .NET or Python 0.5.2 or JavaScript 0.5.3.
+Earlier clients in the 0.5.x line also work with these servers. Upgrade
+Python for the [enum corrections](/docs/releases#client-and-installer-updates).
+Client 0.4.0 works with Server 0.9.x.
 
 :::warning[Local-Only API]
 
@@ -131,7 +135,7 @@ fixture-dependent operations retain their individual At Risk qualifications.
 See [Release Status](/docs/releases) for the current v1.0 gates.
 
 `RunCribSheet`, `ProjectObjects`, and `StopProjection` are documented proposals
-but are not exposed by the 0.12.0 service. Their reference pages state that limit.
+that remain unavailable in Servers 0.12.0, 0.13.0 and 0.13.1 for this target.
 
 The [released protobuf source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7/proto/briosa)
 and handwritten runtime registration define the implemented API. Catalog

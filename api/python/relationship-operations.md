@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released Python 0.5.2 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released Python 0.5.3 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/relationship-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -1868,11 +1868,13 @@ requires all four lists. Each supplied list must contain at least one item.
 For Server 0.13.0, use the original positional order, as in
 `await client.set_relationship_associated_data(relationship, [point], [group], [cloud], [obj])`.
 
-Updating just the point groups requires the changes planned for Server 0.13.1.
+With Server 0.13.1, you can supply just the point groups.
 The client call is `await client.set_relationship_associated_data(relationship, point_groups=[group])`.
 Supply at least one list. Leave out unused arguments or pass `None`.
 An empty list is sent and fails validation. `ignore_empty_arguments` defaults to `True` and accepts `False`.
-Neither value changes list validation.
+Neither value changes list validation. The server skips each omitted setter.
+Whether SpatialAnalyzer keeps or clears the corresponding associations
+has not been verified.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -1891,7 +1893,7 @@ async def get_relationship_associated_data(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**Python 0.5.2 with Server 0.13.0.** This read is strict.
+**Python 0.5.3 with Server 0.13.1.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call raises `BriosaOperationError` with kind
 `OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal does not show that
@@ -2118,7 +2120,7 @@ async def extract_geometry_from_point_clouds(
 
 **New in Python 0.5.2.** Server 0.13.0 requires a nonempty `bounding_points` list.
 To omit the boundary, leave out the argument or pass `None`. This
-requires the changes planned for Server 0.13.1.
+requires Server 0.13.1. A supplied boundary must contain at least one point.
 
 For example, `await client.extract_geometry_from_point_clouds(relationship, cloud, [seed], geometry_type=geometry_type)`
 sends no boundary. Always supply nonempty `seed_points` and the keyword-only `geometry_type` argument.
@@ -2262,4 +2264,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.3/targets/2026.1.0529.7)

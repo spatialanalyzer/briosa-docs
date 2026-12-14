@@ -49,7 +49,7 @@ underlying service contract, use the [gRPC API Reference](/api/grpc/sa-2024.1.05
 ## Server 0.10 and Client 0.5 Compatibility {/* #contract-major-3 */}
 
 Clients 0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, and 0.13.0 for the same exact SA target. Client 0.4.0
+0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Client 0.4.0
 works with Server 0.9.x. Before launch,
 client 0.5.x checks that the installation matches the exact SA target and
 declares support for this client, and rejects Server 0.9.x and earlier. Server

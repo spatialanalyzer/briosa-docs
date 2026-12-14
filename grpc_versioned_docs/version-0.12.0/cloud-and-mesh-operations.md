@@ -854,14 +854,30 @@ is available in this release. Server 0.9.2 and earlier keep it; its method histo
 
 `/briosa.CloudAndMeshOperations/GenerateGeneralMesh` · Operation ID: `cloud_and_mesh_operations.generate_general_mesh`
 
+When `maximum_triangle_size` or `smallest_hole_diameter` is omitted, **Server
+0.13.1** sends 0.05 or 0.25 for that field. Servers 0.12.0 and 0.13.0 sent 0
+for an omitted size. An explicit 0 is sent as 0 on every version, so send 0
+explicitly to keep the earlier input on Server 0.13.1.
+
+`json_file` names an external path. **Server 0.13.1** rejects `json_file` with
+`embedded_file` set to `true` before dispatch, with `InvalidArgument` and
+`SUPPORTED_CHOICE` on `json_file.embedded_file`. Servers 0.12.0 and 0.13.0
+sent the path as an external file whatever that flag said.
+
+In licensed checks on SA 2026.1.0529.7 with a pre-release build, the step
+created one mesh with MP code 2 both when the sizes were omitted and sent as 0
+and when they were sent as 0.05 and 0.25. A call that named a JSON file
+returned MP code 3 for a missing file and for an existing file, so no
+successful call with a JSON file has been observed.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `filesystem_read` · **Duration Class:** `long_running`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `output_mesh_name` | `optional CollectionObjectName` | Output Mesh Name | Required |
 | Request | 2 | `clouds_to_mesh` | `repeated CollectionObjectName` | Clouds to Mesh | Required |
-| Request | 3 | `maximum_triangle_size` | `optional double` | Maximum Triangle Size | 0.050000 |
-| Request | 4 | `smallest_hole_diameter` | `optional double` | Smallest Hole Diameter | 0.250000 |
+| Request | 3 | `maximum_triangle_size` | `optional double` | Maximum Triangle Size | 0.050000 in 0.13.1, 0 in 0.12.0 and 0.13.0 |
+| Request | 4 | `smallest_hole_diameter` | `optional double` | Smallest Hole Diameter | 0.250000 in 0.13.1, 0 in 0.12.0 and 0.13.0 |
 | Request | 5 | `finalize` | `optional bool` | Finalize | true |
 | Request | 6 | `use_scan_direction_for_point_normal` | `optional bool` | Use Scan Direction For Point Normal | true |
 | Request | 7 | `json_file` | `optional FileReference` | JSON File(optional) | Omitted |
@@ -884,6 +900,8 @@ message GenerateGeneralMeshResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Consolidate Mesh {/* #consolidate-mesh */}
 

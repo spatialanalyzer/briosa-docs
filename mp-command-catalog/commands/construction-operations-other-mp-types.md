@@ -1415,8 +1415,10 @@ The 2024 type choices omit `Enhanced Cloud`. Preserve the earlier choice domain:
 | Output | `Resultant Collection Object Name` | Collection Object Name | — |
 
 Prompts the operator to select one live object. Supply `Object Type`
-explicitly. Choose `Any` to allow all object types. Cancellation does not
-prove that the interaction stopped.
+explicitly. Choose `Any` to allow all object types. Server 0.13.1 reads
+the selected object's actual type. A plane selection returned the plane
+type with both the plane and `Any` filters on each target. Cancellation
+does not prove that the interaction stopped. A new call prompts again.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/make-a-collection-object-name---runtime-select)
 
@@ -2010,7 +2012,7 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">MP reference for SA 2026.1.0529.7</p>
 
-**Excluded in Briosa Server 0.13.0.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code 2 on both exact targets, but the instrument list could not be read back, and the MP documents no other output. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
+**Excluded in Briosa Server 0.13.1.** Server 0.10.0 and clients 0.5.0 removed this operation. SpatialAnalyzer returned MP code 2 on both exact targets, but the instrument list could not be read back, and the MP documents no other output. Server 0.9.2 and client 0.4.0 and earlier keep it; the API references in this entry lead to that contract.
 
 **Recommended Alternative:** A reference list is a client-side value in Briosa, so build the instrument list directly.
 
@@ -3156,8 +3158,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, first `Euler Rz`, `Euler Ry`, and second `Euler Rz`.
-The API names the repeated outputs `first_rz` and `second_rz` without changing
-their MP order.
+Server 0.13.1 checks `first_rz`, the middle angle and `second_rz` against
+the input rotation and can recover `second_rz` if the two Z reads repeat
+the first angle. Use the full matrix precision. A failed reconstruction
+returns `DataLoss` after completion. Do not replay the step. The revised
+public result still needs licensed confirmation on each target.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zyz) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zyz) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zyz) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zyz)
 
@@ -3202,7 +3207,11 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns `X`, `Y`, `Z`, first `Euler Rz`, `Euler Rx`, and second `Euler Rz`.
-The repeated MP output names are disambiguated without changing their order.
+Server 0.13.1 checks `first_rz`, the middle angle and `second_rz` against
+the input rotation and can recover `second_rz` if the two Z reads repeat
+the first angle. Use the full matrix precision. A failed reconstruction
+returns `DataLoss` after completion. Do not replay the step. The revised
+public result still needs licensed confirmation on each target.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zxz) · [.NET](/api/dotnet/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zxz) · [Python](/api/python/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zxz) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/construction-operations-other-mp-types/decompose-transform-into-doubles-euler-zxz)
 

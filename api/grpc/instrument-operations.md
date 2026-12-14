@@ -3175,6 +3175,11 @@ message AutoMeasureSpecifiedGeometryResult {
 
 `/briosa.InstrumentOperations/AutoMeasureBatchOfFeatures` · Operation ID: `instrument_operations.auto_measure_batch_of_features`
 
+**Server 0.13.1** sends the `item_type` of each entry in `features`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `device`, `full` · **Risk Flags:** `physical_motion`, `device_session` · **Duration Class:** `long_running`
 
 A request that sets `wait_for_complete` to false is denied under every setting, because the call would return before the work it starts has finished.
@@ -3199,6 +3204,8 @@ message AutoMeasureBatchOfFeaturesResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Auto-Correspond Closest Point {/* #auto-correspond-closest-point */}
 

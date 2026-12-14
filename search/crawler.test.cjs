@@ -159,7 +159,7 @@ test('the command index preserves one disposition per command and exact target',
       assert.ok(row.attr('hidden') !== undefined, href);
     }
   }
-  // Servers 0.10.0 through 0.13.0 register 987 SA 2024 operations; Server 0.10.0 retired nine.
+  // Servers 0.10.0 through 0.13.1 register 987 SA 2024 operations; Server 0.10.0 retired nine.
   assert.equal(statuses2024.current, 987);
   assert.equal(statuses2024.excluded, 179);
   assert.equal(statuses2024.uncommitted, 42);
@@ -212,7 +212,7 @@ test('product guides and landing pages use DocSearch selectors with page-level d
 test('API methods emit one clean contract record per target with real code spellings and no boilerplate spam', () => {
   for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
-      const release = {grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.2', javascript: '0.5.3'}[family];
+      const release = {grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.3', javascript: '0.5.3'}[family];
       const previous = family === 'grpc' ? '0.9.0' : '0.4.0';
       const route = `api/${family}/sa-${target}/construction-operations-points-and-groups/construct-a-point-in-working-coordinates`;
       const records = run(route);

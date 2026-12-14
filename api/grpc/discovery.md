@@ -11,7 +11,10 @@ description: Server 0.12.0 identity, compatibility, readiness, admission, and ca
 
 ## Compatibility and Runtime Identity
 
-Clients 0.5.0 and 0.5.1, and JavaScript client 0.5.2, work with Servers 0.10.0 through 0.12.0 for the exact target, and Client 0.4.0 works with Server 0.9.x; clients 0.4.x and earlier reject Server 0.10.x, 0.11.0, and 0.12.0, and clients 0.5.x reject Server 0.9.x and earlier. Direct gRPC from the published protocol artifact is also supported. Introduced in Server 0.7.0, `GetServerInfoResponse.compatibility` reports the running server's declaration for its exact SA target, independently of its product version and source revision. Server 0.12.0 reports `major` `3` and `revision` `3` (up from `revision` `2` in Servers 0.10.2 and 0.11.0). Before launch, clients check the installation metadata. Matching server-client compatibility does not bypass exact SA/SDK identity, ownership, runtime admission, or readiness checks. An unavailable runtime identity must not be inferred from the configured target.
+Clients 0.5.x work with Servers 0.10.0 through 0.13.1 for the same exact
+target. Client 0.4.0 works with Server 0.9.x. Clients 0.5.x reject Server
+0.9.x and earlier. Clients 0.4.x and earlier reject Servers 0.10.0 through
+0.13.1. Direct gRPC from the published protocol artifact is also supported. Introduced in Server 0.7.0, `GetServerInfoResponse.compatibility` reports the running server's declaration for its exact SA target, independently of its product version and source revision. Servers 0.12.0, 0.13.0 and 0.13.1 report `major` `3` and `revision` `3` (up from `revision` `2` in Servers 0.10.2 and 0.11.0). Before launch, clients check the installation metadata. Matching server-client compatibility does not bypass exact SA/SDK identity, ownership, runtime admission, or readiness checks. An unavailable runtime identity must not be inferred from the configured target.
 
 Starting with Server 0.12.0 on both targets, `connected_spatial_analyzer_identity` on a matching station normally reports `RUNTIME_IDENTITY_EVIDENCE_SOURCE_RUNTIME_VERIFICATION` and `RUNTIME_IDENTITY_MATCH_STATE_EXACT_MATCH` (with `connected_spatial_analyzer_version_state` set to `VERIFIED_MATCH`) from the server's `Make a System String` (`SA Version`) readiness probe (currently **Provisional**; raw probe text is discarded inside the worker and never published or logged). Runtime verification takes precedence over any configured operator attestation in both directions; an operator attestation applies only when runtime evidence is unavailable (for example, unrecognized probe text, which logs event `1204` `ConnectedSaVersionUnrecognized`). Earlier servers (`0.10.x` and `0.11.0`) reported `OPERATOR_ATTESTATION` and `OPERATOR_ATTESTED_MATCH`.
 
@@ -24,7 +27,7 @@ Server 0.10.1 adds two fields to `GetServerInfoResponse`. Both are available bef
 - `lifecycle_bounds` holds the lifecycle wait allowances, in milliseconds, that the server computes from its own effective configuration. Fields 1 to 6 cover individual lifecycle operations, fields 7 and 8 size a startup of several requests and are not server deadlines, and `host_graceful_shutdown` is the host's graceful shutdown window, either `finite_milliseconds` or `unbounded`. Each allowance covers only the server's own work, from the event named on its field, and excludes transport time. None promises that a response reaches the caller or that a process exits within it. Read an absent or zero allowance as unavailable, never as unbounded.
 - `configured_spatial_analyzer_interaction_mode` reports the SpatialAnalyzer interaction mode the server is configured to set after each verified Connect: `UNCHANGED`, `SILENT`, `AUTOMATIC`, or `MANUAL`. It is server configuration only. SpatialAnalyzer has no getter for its live mode, and an operator or a `SetInteractionMode` call can change that mode at any time, so this value never describes the mode SpatialAnalyzer is using now.
 
-Clients 0.5.1 and JavaScript/TypeScript client 0.5.2 size an unset startup timeout for the phases selected. When startup starts the SDK and connects, the client uses `startup_with_launch_milliseconds` or `startup_without_launch_milliseconds`. Without connection it uses the SDK start allowance, the application launch allowance, or their sum. It adds 20 seconds to the selected allowance and keeps a two-minute minimum. With no server phase selected or a required allowance missing, the default stays two minutes.
+Clients 0.5.1 and 0.5.2 and JavaScript/TypeScript client 0.5.3 size an unset startup timeout for the phases selected. When startup starts the SDK and connects, the client uses `startup_with_launch_milliseconds` or `startup_without_launch_milliseconds`. Without connection it uses the SDK start allowance, the application launch allowance, or their sum. It adds 20 seconds to the selected allowance and keeps a two-minute minimum. With no server phase selected or a required allowance missing, the default stays two minutes.
 
 ## Admission and Classification
 
@@ -179,6 +182,17 @@ message RequestValidationDetails {
 // In OperationError, field 12:
 optional RequestValidationDetails request_validation = 12;
 ```
+
+Server 0.13.1 checks values that Briosa joins with `::` for the SDK,
+including names in reference lists and embedded report destinations. A component that contains `::`, or that begins
+or ends with a colon, fails with `SUPPORTED_CHOICE` on that component, such as
+`point_names.collection_name`. A single colon inside a component is allowed.
+This rule applies only where Briosa joins components. It leaves standalone
+names and external report paths unchanged. A Boolean field also fails with `SUPPORTED_CHOICE` for a value the
+operation cannot carry out on the target, such as `json_file.embedded_file`
+set to `true` in `GenerateGeneralMeshRequest`. Servers 0.12.0 and 0.13.0 did
+not make these checks before dispatch. The enum values and message fields are
+unchanged.
 
 ## Released Contract
 

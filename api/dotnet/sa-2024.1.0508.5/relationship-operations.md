@@ -1602,11 +1602,13 @@ requires all four lists. Each supplied list must contain at least one item.
 For Server 0.13.0, use the original positional order, as in
 `await client.SetRelationshipAssociatedDataAsync(relationship, [point], [group], [cloud], [obj]);`.
 
-Updating just the point groups requires the changes planned for Server 0.13.1.
+With Server 0.13.1, you can supply just the point groups.
 The client call is `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
 Supply at least one list. Leave out unused arguments or pass `null`.
 An empty list is sent and fails validation. `ignoreEmptyArguments` defaults to `true` and accepts `false`.
-Neither value changes list validation.
+Neither value changes list validation. The server skips each omitted setter.
+Whether SpatialAnalyzer keeps or clears the corresponding associations
+has not been verified.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -1623,7 +1625,7 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**.NET 0.5.2 with Server 0.13.0.** This read is strict.
+**.NET 0.5.2 with Server 0.13.1.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call throws `BriosaOperationException` with kind `OutputRetrievalFailure`. A
 refusal does not show that the list is empty.

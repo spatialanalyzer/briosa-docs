@@ -1,6 +1,6 @@
 ---
 title: Server 0.10 and Client 0.5 Migration
-description: Move an application from client 0.4.0 and Server 0.9.x to client 0.5.x and Server 0.13.0.
+description: Move an application from client 0.4.0 and Server 0.9.x to client 0.5.x and Server 0.13.1.
 ---
 
 # Server 0.10 and Client 0.5 Migration
@@ -12,9 +12,9 @@ narrower, some request defaults changed, nine operations are gone, and inputs
 the server always required became required in the 0.5.0 signatures. Most
 breaks surface as compile or type errors rather than at run time.
 
-:::note[Use Server 0.13.0 and the Current Clients]
+:::note[Use Server 0.13.1 and the Current Clients]
 
-Server 0.13.0 is a compatible update to Servers 0.10.0 through 0.12.0 and works
+Server 0.13.1 is a compatible update to Servers 0.10.0 through 0.13.0 and works
 with the same client versions (including automatic runtime verification of the
 connected SpatialAnalyzer version on both targets from 0.12.0, `Briosa.Cli.exe`
 and its local MCP server with opt-in lifecycle commands in both target packages
@@ -24,17 +24,20 @@ initialization).
 Use it for new installations and move existing 0.10.0 installations to it: the
 Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, and Server 0.10.1 and later include them under
-`licenses/`. Install .NET or Python client 0.5.2 or JavaScript/TypeScript
-client 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
-before repeating earlier work. Server 0.13.0 still requires all four relationship
-lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs)
+`licenses/`. Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
+before repeating earlier work. With Server 0.13.1, .NET 0.5.2 and Python
+0.5.2 and later can omit unused relationship lists and the SA 2026 bounding
+points. Server 0.13.0
+and earlier compatible servers still require all four relationship
+lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs),
+the [Server 0.13.1 release notes](/docs/releases#server-0131)
 and the [Server 0.13.0 release notes](/docs/releases#server-0130).
 
 :::
 
 The current API references document Server 0.12.0 (same protobuf and public API
-schemas in Server 0.13.0), .NET and Python client
-0.5.2, and JavaScript/TypeScript client 0.5.3.
+schemas in Servers 0.13.0 and 0.13.1), .NET client 0.5.2, and Python and
+JavaScript/TypeScript client 0.5.3.
 Each method's history page keeps
 the Server 0.10.2 (same schemas in Server 0.11.0), Server 0.10.1, Server 0.10.0,
 and client 0.5.0 versions, and the Server
@@ -47,13 +50,13 @@ and [JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/ma
 ## Upgrade the Client and Server Together
 
 All published 0.5.x clients work with
-Servers 0.10.0 through 0.13.0, and Client 0.4.0 works with Server 0.9.x. Before
+Servers 0.10.0 through 0.13.1, and Client 0.4.0 works with Server 0.9.x. Before
 launch, client 0.5.x
 checks that the installation matches the exact SA target and declares support
 for this client; it rejects Server 0.9.x and earlier. Client 0.4.0 checks for a
 Server 0.9.x-compatible installation and rejects Server 0.10.x, 0.11.0, 0.12.0,
-and 0.13.0.
-Install Server 0.13.0 beside 0.9.2 for each exact target, and keep 0.9.2 until
+and 0.13.x.
+Install Server 0.13.1 beside 0.9.2 for each exact target, and keep 0.9.2 until
 every application that uses client 0.4.0 has migrated. A server minor release
 can keep the same compatible client versions, as Servers 0.11.0, 0.12.0, and
 0.13.0 do, or it can
@@ -62,10 +65,10 @@ require a client upgrade. To roll an application back, select the 0.9.2 and
 See [installation selection](/docs/deployment/installation-selection).
 
 First-party clients are not required: direct gRPC applications regenerate their
-bindings from the Server 0.13.0 (or 0.12.0 / 0.11.0 / 0.10.2)
+bindings from the Server 0.13.1 (or 0.13.0 / 0.12.0 / 0.11.0 / 0.10.2)
 [protocol artifact](/docs/deployment/protocol-artifacts) of the exact target.
-Bindings generated from the 0.10.0 through 0.12.0 artifacts also work with
-Server 0.13.0.
+Bindings generated from the 0.10.0 through 0.13.0 artifacts also work with
+Server 0.13.1.
 
 ## Configure Operation Admission
 
@@ -179,13 +182,16 @@ explicitly empty nominal object name is sent blank, and an empty
   pressure, and humidity are required only when it is `false`; when it is
   `true`, SpatialAnalyzer ignores them.
 
-**Check the server version before omitting lists.** In .NET and Python 0.5.2,
+**Check the server version before omitting lists.** In .NET 0.5.2 and in
+Python 0.5.2 and later,
 the signatures allow you to leave out individual lists for Set Relationship
 Associated Data and the bounding points for Extract Geometry From Point Clouds
-on SA 2026. Server 0.13.0 rejects those omissions. Keep supplying all four
-association lists and the bounding points. You can already omit the template
-for Make New SA Report. JavaScript/TypeScript 0.5.3 still requires the
-template and the lists.
+on SA 2026. Server 0.13.1 accepts those omissions when you supply at least
+one association list. Server 0.13.0 and earlier compatible servers reject
+them, so keep supplying all four association lists and the bounding points
+there. You can already omit the template for Make New SA Report.
+JavaScript/TypeScript 0.5.3 still requires the template, the lists and the
+bounding points. See [Optional Inputs](/docs/releases#optional-inputs).
 
 **Required in the clients.** Client 0.5.0 made the server's required inputs
 explicit on both targets. The clients no longer fill in an identity transform,
@@ -297,7 +303,7 @@ The client migration notes describe these fixes for each language.
 
 ## Installer and Examples
 
-Server 0.10.0 through 0.13.0 packages use the same schema-3 distribution format,
+Server 0.10.0 through 0.13.1 packages use the same schema-3 distribution format,
 so Briosa Installer 0.3.0 or later (use [0.4.2](/install)) installs them beside 0.9.2. The
 [Briosa tutorials](https://github.com/spatialanalyzer/briosa-examples) name the
 client and server versions they use in their README. Use the versions named by

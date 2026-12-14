@@ -146,7 +146,7 @@ the release-specific implementation behind the client library.
 
 ## Released Targets
 
-Server 0.13.0 and the current clients (.NET and Python 0.5.2, JavaScript/TypeScript 0.5.3) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0. Client 0.4.0 keeps using Server 0.9.x. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
+Server 0.13.1 and the current clients (.NET 0.5.2, Python and JavaScript/TypeScript 0.5.3) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1. Client 0.4.0 keeps using Server 0.9.x. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
 [version-specific MP Command Catalog](/mp-command-catalog/2026.1.0529.7/overview)
 shows the commands identified for that release and which ones Briosa currently
 supports.

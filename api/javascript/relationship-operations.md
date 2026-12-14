@@ -2157,7 +2157,7 @@ list and fails server validation. The client sends `ignoreEmptyArguments`
 as `true` by default and preserves an explicit `false`. The flag does not
 change validation.
 
-Omission is planned for Server 0.13.1. Server 0.13.0 and JavaScript 0.5.x
+Server 0.13.1 accepts omitted lists. Server 0.13.0 and JavaScript 0.5.x
 require all four lists. TypeScript code that reads an input object must check
 for absent lists before iterating over them.
 
@@ -2186,7 +2186,7 @@ export declare function getRelationshipAssociatedData(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**JavaScript 0.5.3 with Server 0.13.0.** This read is strict.
+**JavaScript 0.5.3 with Server 0.13.1.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
 refusal does not show that the list is empty.
@@ -2451,7 +2451,7 @@ export declare function extractGeometryFromPointClouds(
 or pass `undefined` to skip the boundary setter. Passing `null` raises a
 local `TypeError`. A supplied boundary must contain at least one point.
 Supply `relationshipName`, `cloudName`, `geometryType` and a nonempty
-`seedPoints` iterable. Omission is planned for Server 0.13.1.
+`seedPoints` iterable. Server 0.13.1 accepts an omitted boundary.
 Server 0.13.0 and JavaScript 0.5.x require bounding points.
 
 The linked development build still carries package version `0.5.3`. The

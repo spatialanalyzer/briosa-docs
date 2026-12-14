@@ -27,6 +27,13 @@ async def stop_spatial_analyzer_sdk(
 
 The client supplies the current SDK generation guard automatically.
 
+In Python 0.5.2, `timeout` covers the SDK state read and the stop request.
+The client skips the read if it has cached the SDK state. It uses the remaining
+time for the request. If the read uses up the timeout, the client raises
+`BriosaTransportError` with `transport-deadline-exceeded` without sending the
+stop request. If the server has already accepted the request, inspect SDK
+state before taking further action.
+
 ## Returns
 
 On success, SDK state is `STOPPED`, MP readiness is false, and there is no

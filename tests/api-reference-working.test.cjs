@@ -116,9 +116,9 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.ok(get.includes(`${expected.strictCall} ${expected.returnedList} ${strictPrint}`), `${where}: the strict read prints each point`);
     assert.ok(get.includes(`${expected.optInCall} ${expected.returnedList} ${optInPrint}`), `${where}: the opt-in read prints each point`);
     // The page states the released client that the strict read belongs to.
-    const released = family === 'javascript' ? '0.5.3' : '0.5.2';
+    const released = family === 'dotnet' ? '0.5.2' : '0.5.3';
     assert.ok(get.includes(`This reference covers SA ${target}, client ${released}`), `${where}: states released client ${released}`);
-    assert.ok(get.includes(`${client} ${released} with Server 0.13.0. This read is strict.`), where);
+    assert.ok(get.includes(`${client} ${released} with Server 0.13.1. This read is strict.`), where);
     const versions = [...get.matchAll(/(?:\.NET|Python|JavaScript|[Cc]lient) (\d+\.\d+(?:\.\w+)?)/g)].map((m) => m[1]);
     assert.deepEqual([...new Set(versions)], [released], `${where}: estimates no client version`);
   }
@@ -145,8 +145,7 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.match(get, /The signature above is the released contract/, where);
     assert.match(get, /allow_partial_results optional bool Not an MP argument false, proposed for Server 0\.14\.0/, where);
     assert.match(get, /associated_data optional RelationshipAssociatedData Relationship Type, Individual Points, Point Groups, Point Clouds and Objects/, where);
-    assert.match(get, /0\.13\.0 CLI and MCP.*rejected_locally.*input-unknown-field/, where);
-    assert.match(get, /even when the value is false/, where);
+    assert.match(get, /The CLI and MCP in both 0\.13\.0 and 0\.13\.1 reject allow_partial_results even when the value is false\. They report rejected_locally with input-unknown-field before sending the operation/, where);
   }
 
   // The rule, in the caller's terms.
@@ -161,7 +160,18 @@ function checkPartialRead(pages, family, target, get, html) {
   assert.match(get, /does not (?:establish|show) that (?:the|a) list (?:was|is) empty/, where);
 
   if (family === 'grpc') {
-    assert.match(get, /does not establish that the list was empty/);
+    const strict = get.slice(0, get.indexOf('Proposed for Server 0.14.0'));
+    assert.match(strict, /reads each output once.*only when all five reads succeed.*empty list/, where);
+    assert.match(strict, /MP code 2.*DataLoss.*OPERATION_FAILURE_KIND_OUTPUT_RETRIEVAL_FAILURE.*sdk-output-retrieval-failed.*Completed.*Succeeded with code 2/, where);
+    assert.match(strict, /output_retrievals name all five outputs.*Retrieved or Failed\. No partial associated_data is returned/, where);
+    assert.match(strict, /does not establish that the list was empty\. Servers 0\.12\.0, 0\.13\.0 and 0\.13\.1 all fail this way/, where);
+    assert.match(strict, /On Server 0\.13\.1, if the worker reports a per-call SDK getter fault, that fault takes precedence even when other getters return false\..*DataLoss and Completed.*OPERATION_FAILURE_KIND_SDK_CALL_FAULTED and diagnostic code sdk-output-getter-faulted\./, where);
+    assert.match(strict, /only the faulted output carries that code\. A refused list in the same call keeps sdk-output-retrieval-failed\./, where);
+    assert.ok(strict.includes(`In a licensed check on SA ${target}, a read of a newly created plane-fit geometry relationship retrieved the relationship type and the individual points, and the other three list getters refused.`), where);
+    assert.match(strict, /Do not repeat the call to recover a missing list, and never retry it automatically/, where);
+    assert.match(strict, /If the worker exits before replying, completion can be unknown\. Check the returned replay guidance and application state/, where);
+    assert.doesNotMatch(strict, /allow_partial_results|getter-refused|output-getters-refused|0\.14\.0/i, where);
+    assert.doesNotMatch(get, /0\.13\.1 candidate|planned for Server 0\.13\.1/i, where);
     assert.ok(get.includes('2 allow_partial_results optional bool'), `${where}: the request table lists the proposed field`);
     const call = '.\\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json';
     assert.equal(get.split(call).length - 1, 1, where);
@@ -248,9 +258,9 @@ function checkRelationshipInputs(pages, family, target) {
   const method = (id) => pages.find((p) =>
     p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
   const inputSource = {
-    grpc: '8ea31041b790d96a9991d658d9e4e538bef10e8e',
+    grpc: 'v0.13.1',
     dotnet: 'v0.5.2',
-    python: 'v0.5.2',
+    python: 'v0.5.3',
     javascript: '27ff6a08f83ef969588c1e8191a21bad00a0ee83',
   }[family];
   const checkMethod = (page, id, source = inputSource) => {
@@ -258,7 +268,7 @@ function checkRelationshipInputs(pages, family, target) {
       grpc: ['briosa', '0.12.0'],
       dotnet: ['briosa-dotnet', '0.5.2'],
       javascript: ['briosa-js', '0.5.3'],
-      python: ['briosa-py', '0.5.2'],
+      python: ['briosa-py', '0.5.3'],
     }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
     assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));
@@ -287,13 +297,17 @@ function checkRelationshipInputs(pages, family, target) {
     assert.ok(start >= 0, `${family}/${target} documents ${snake} as optional`);
     if (family === 'grpc') {
       // The proto already marked these fields optional when the server required them.
-      assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.13\.0, optional in planned 0\.13\.1/);
+      assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.12\.0 and 0\.13\.0, optional in 0\.13\.1/);
     }
     return start;
   };
 
   for (const id of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
-    const text = checkMethod(method(id), id, null);
+    const text = checkMethod(method(id), id, family === 'grpc' ? inputSource : null);
+    if (family === 'grpc') {
+      assert.match(text, /points_to_objects_map_name optional string Points to Objects Map Name Empty string in 0\.13\.1, the word Empty in 0\.12\.0 and 0\.13\.0/);
+      continue;
+    }
     assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|(?:New in|Planned for) (?:\.NET|Python) 0\.5\.2/);
   }
   const checkVersion = (text) => {
@@ -324,12 +338,18 @@ function checkRelationshipInputs(pages, family, target) {
   }[family];
   assert.ok(set.includes(singleGroup), `${family}/${target} shows the one-list call`);
   assert.match(set, /at least one/i);
-  assert.match(set, /empty list/i);
+  assert.match(set, /empty (?:list|wrapper)/i);
   assert.match(set, /ignore_?empty_?arguments.*true.*false/i);
   assert.match(set, /Server 0\.13\.1/);
-  assert.match(set, /Server 0\.13\.0/);
+  assert.match(set, /Servers? (?:0\.12\.0 and )?0\.13\.0/);
+  assert.doesNotMatch(set, /planned for Server 0\.13\.1/i);
   const getId = 'get-relationship-associated-data';
-  checkPartialRead(pages, family, target, checkMethod(method(getId), getId, partialReadSource[family]), method(getId).html);
+  const page = method(getId);
+  const get = checkMethod(page, getId, partialReadSource[family]);
+  checkPartialRead(pages, family, target, get, page.html);
+  if (family === 'grpc') {
+    checkMethod(method('get-geom-relationship-criteria-name-list'), 'get-geom-relationship-criteria-name-list', null);
+  }
 
   const extractId = 'extract-geometry-from-point-clouds';
   const extraction = method(extractId);
