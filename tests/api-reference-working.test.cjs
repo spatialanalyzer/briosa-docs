@@ -135,7 +135,7 @@ function checkPartialRead(pages, family, target, get, html) {
   const reported = client ? 'the failure kind is' : 'the CLI and MCP report failure.kind as';
   assert.ok(get.includes(`If the worker reports a per-call SDK getter fault, ${reported} ${fault} even if another getter refuses its output.`),
     `${where}: distinguish a handled fault from a refusal`);
-  assert.ok(get.includes('If the worker stops before replying, completion can be unknown. Do not repeat the read.'), where);
+  assert.ok(get.includes('If the worker stops before replying, completion can be unknown. Check the returned replay guidance and the current application state. Never retry automatically.'), where);
   if (client) {
     assert.ok(get.includes(`Released ${client} clients`), `${where}: states what released clients support`);
     if (family === 'javascript') {
@@ -168,6 +168,7 @@ function checkPartialRead(pages, family, target, get, html) {
     const powershell = [...html.matchAll(/<pre><code class="language-powershell">([\s\S]*?)<\/code><\/pre>/g)]
       .map((match) => match[1].trim().replace(/\s+/g, ' '));
     const capture = [
+      '$reply = $null',
       '$savedEncoding = [Console]::OutputEncoding',
       'try {',
       '[Console]::OutputEncoding = [Text.UTF8Encoding]::new()',

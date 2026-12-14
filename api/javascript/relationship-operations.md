@@ -2193,7 +2193,8 @@ refusal does not show that the list is empty.
 
 If the worker reports a per-call SDK getter fault, the failure kind is
 `sdkCallFaulted` even if another getter refuses its output. If the worker
-stops before replying, completion can be unknown. Do not repeat the read.
+stops before replying, completion can be unknown. Check the returned replay
+guidance and the current application state. Never retry automatically.
 
 ```ts
 const data = await getRelationshipAssociatedData(briosa, { relationshipName });

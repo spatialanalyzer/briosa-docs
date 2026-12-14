@@ -1899,8 +1899,9 @@ the list is empty.
 
 If the worker reports a per-call SDK getter fault, the failure kind is
 `OperationFailureKind.SDK_CALL_FAULTED` even if another getter refuses its
-output. If the worker stops before replying, completion can be unknown. Do not
-repeat the read.
+output. If the worker stops before replying, completion can be unknown. Check
+the returned replay guidance and the current application state. Never retry
+automatically.
 
 ```python
 data = await client.get_relationship_associated_data(relationship)

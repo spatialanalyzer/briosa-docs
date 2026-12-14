@@ -3177,6 +3177,7 @@ The CLI writes UTF-8. Use that encoding while reading the reply to preserve
 point names and file paths, then restore the previous console setting.
 
 ```powershell
+$reply = $null
 $savedEncoding = [Console]::OutputEncoding
 try {
     [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
@@ -3300,7 +3301,8 @@ completed. Do not replay it.
 If the worker reports a per-call SDK getter fault, the CLI and MCP report
 `failure.kind` as `OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` even if another
 getter refuses its output. If the worker stops before replying, completion can
-be unknown. Do not repeat the read.
+be unknown. Check the returned replay guidance and the current application
+state. Never retry automatically.
 
 An older server can ignore the field on a binary request from a newer
 client and still report the strict failure.
