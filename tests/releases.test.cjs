@@ -178,8 +178,10 @@ test('the install guide and enum warning match the client and installer releases
 for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
   test('the released JavaScript resolver accepts cancellation for SA ' + target, () => {
     const selection = html('api/javascript/sa-' + target + '/installation-selection')('article');
-    assert.match(selection.find('pre').text(), /resolveInstallation\(\s*selection\?: BriosaServerSelection,\s*signal\?: AbortSignal,/);
+    assert.match(selection.find('pre').text(), /resolveInstallation\(\s*selection\?: BriosaServerSelection,\s*signal\?: AbortSignal,\s*platform\?: DiscoveryPlatform,\s*\): Promise<BriosaInstallation>;/);
     assert.match(selection.text(), /abort reason/i);
+    const resolver = 'https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/' + target + '/src/serverDiscovery.ts#L283';
+    assert.equal(selection.find('a[href="' + resolver + '"]').length, 1);
     assert.doesNotMatch(selection.find('pre').text(), /discoverInstallations\([^)]*signal/);
   });
 
@@ -213,7 +215,9 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     }
     const url = 'https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.2/targets/' + target + '/src/Briosa.Client/OperationResults.cs';
     assert.ok(types.find('a[href="' + url + '"]').length > 0);
-    assert.equal(records.some(code => code.includes('double CutLengthFromApex')), target === '2026.1.0529.7');
+    const cone = records.find(code => code.includes('record GetConePropertiesResult'));
+    assert.ok(cone);
+    assert.equal(cone.includes('public required double CutLengthFromApex { get; init; }'), target === '2026.1.0529.7');
   });
 
   test('gRPC accepts an omitted report template for SA ' + target, () => {
