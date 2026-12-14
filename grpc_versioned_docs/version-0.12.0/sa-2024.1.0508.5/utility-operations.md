@@ -73,6 +73,10 @@ Parameter and result notes:
 
 `/briosa.UtilityOperations/DeleteItems` · Operation ID: `utility_operations.delete_items`
 
+**Server 0.13.1** rejects an entry whose name is empty or only whitespace. The
+request fails before dispatch with `InvalidArgument` and `NOT_BLANK` on
+`item_list.item_name`. Servers 0.12.0 and 0.13.0 did not make this check.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `destructive` · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -92,11 +96,17 @@ message DeleteItemsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+
 ## Delete Objects {/* #delete-objects */}
 
 [MP Catalog](/mp-command-catalog/commands/utility-operations#delete-objects)
 
 `/briosa.UtilityOperations/DeleteObjects` · Operation ID: `utility_operations.delete_objects`
+
+**Server 0.13.1** rejects an entry whose name is empty or only whitespace. The
+request fails before dispatch with `InvalidArgument` and `NOT_BLANK` on
+`object_names.object_name`. Servers 0.12.0 and 0.13.0 did not make this check.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `destructive` · **Duration Class:** `quick`
 
@@ -116,6 +126,8 @@ message DeleteObjectsResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
 
 ## Get Active Language {/* #get-active-language */}
 

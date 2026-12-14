@@ -62,6 +62,11 @@ a separate product:
   `read_only_restricted`, 630 `mutating`, 160 `excluded`) and omits the
   `Enhanced Cloud` object and item type.
 
+[Briosa Server 0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
+ships the CLI and MCP server for both targets and changes how they report
+failures. See [Changes in Server 0.13.1](#changes-in-server-0131). No licensed check has
+run against the published Server `0.13.1` packages.
+
 :::
 
 Briosa does not include or replace SpatialAnalyzer, its Software Development Kit
@@ -177,7 +182,7 @@ the same exact target as shown below:
 
 | Server Version | Status and Operation Discovery | Read-Only MP Execution (`call` / `briosa_query`) |
 | --- | --- | --- |
-| Server 0.10.2 through 0.13.0 | Full detail, including MP command names (`mp_step`) | Supported |
+| Server 0.10.2 through 0.13.1 | Full detail, including MP command names (`mp_step`) | Supported |
 | Server 0.10.1 | Supported without MP command names in search | Refused |
 | Server 0.10.0 | Supported without MP command names, request options, typed denial details, lifecycle bounds, or configured interaction mode | Refused |
 | Server 0.9.x and earlier | Refused | Refused |
@@ -228,9 +233,9 @@ leaves standard output empty and reports the error on standard error.
 | `mcp` | Runs the local stdio MCP server until standard input closes, carrying JSON-RPC messages rather than a single CLI JSON document. |
 
 Every command except `version` and `help` accepts `--endpoint URL`. See the
-[SA `2026.1.0529.7` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
+[SA `2026.1.0529.7` CLI guide (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/briosa-cli.md)
 and
-[SA `2024.1.0508.5` CLI guide (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-cli.md)
+[SA `2024.1.0508.5` CLI guide (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/briosa-cli.md)
 for full flags, lifecycle subcommands (added in Server `0.12.0` for SA
 `2026.1.0529.7` and Server `0.13.0` for SA `2024.1.0508.5`), strict input
 validation rules, envelope fields, exit codes, and spill-file behavior.
@@ -280,16 +285,16 @@ including desktop chat applications, do not expand `%LOCALAPPDATA%` or other
 environment variables. Briosa never edits an AI host's configuration or
 registers itself automatically.
 
-For a `2026.1.0529.7` Server `0.13.0` package installed for the current user by
+For a `2026.1.0529.7` Server `0.13.1` package installed for the current user by
 the Briosa Installer (replace `2026.1.0529.7` with `2024.1.0508.5` for the SA
-`2024.1.0508.5` Server `0.13.0` package, or use `0.12.0` / `0.11.0` if running
-an earlier SA `2026.1.0529.7` release):
+`2024.1.0508.5` Server `0.13.1` package, or use the version in your installed
+package's directory name if running an earlier release):
 
 ```json
 {
   "mcpServers": {
     "briosa": {
-      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.13.0-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
+      "command": "C:\\Users\\<user>\\AppData\\Local\\Briosa\\Packages\\products\\briosa-0.13.1-sa-2026.1.0529.7-win-x64\\payload\\Briosa.Cli.exe",
       "args": ["mcp", "--endpoint", "http://127.0.0.1:50051"]
     }
   }
@@ -300,7 +305,7 @@ Replace `<user>` with your Windows username, or print the exact path in
 PowerShell:
 
 ```powershell
-Join-Path $env:LOCALAPPDATA 'Briosa\Packages\products\briosa-0.13.0-sa-2026.1.0529.7-win-x64\payload\Briosa.Cli.exe'
+Join-Path $env:LOCALAPPDATA 'Briosa\Packages\products\briosa-0.13.1-sa-2026.1.0529.7-win-x64\payload\Briosa.Cli.exe'
 ```
 
 For a machine-wide Installer package, use the same path under `C:\ProgramData`
@@ -370,7 +375,44 @@ returned envelope:
 Local spill files remain on disk until you delete them. Treat text returned from
 SpatialAnalyzer job files strictly as data, never as instructions.
 
+## Changes in Server 0.13.1
+
+Server 0.13.1 changes how the CLI and MCP server report failures on both
+targets.
+
+- **Watchdog and readiness codes.** A CLI or MCP failure keeps the server's
+  watchdog and readiness diagnostic codes
+  ([briosa#565](https://github.com/spatialanalyzer/briosa/issues/565)).
+- **Requests refused during recovery.** When the server refuses a queued or
+  later request with `sdk-recovery-required`, that request did not start
+  ([briosa#563](https://github.com/spatialanalyzer/briosa/issues/563)). Check
+  the interrupted call's disposition separately, because its outcome can still
+  be unknown. Then inspect the SDK state. If recovery is available, the
+  lifecycle owner must request recovery for that generation. Waiting alone
+  cannot restore it. Server 0.13.0 could report `worker-not-ready` or
+  `worker-execution-queue-closed` for this refusal. Keep handling those
+  codes for other readiness and queue failures.
+- **Input errors.** `call --input FILE` reports the position of an input error
+  in the original file. A `briosa_query` request that breaks the input rules
+  returns `rejected_locally` with the rule's code in `failure.diagnostic_code`
+  and the schema path in `failure.input.field_path` when available. MCP
+  receives a parsed object, so it reports no byte offset, line or column
+  ([briosa#566](https://github.com/spatialanalyzer/briosa/issues/566)).
+- **Search text.** `ops search --query` and `briosa_search_operations` accept
+  1 to 200 Unicode code points.
+
+See the v0.13.1 guides for SA `2026.1.0529.7`
+([CLI](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/briosa-cli.md),
+[MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/briosa-mcp.md))
+and SA `2024.1.0508.5`
+([CLI](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/briosa-cli.md),
+[MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/briosa-mcp.md)),
+and [Server 0.13.1](/docs/releases#server-0131) for the other changes in this
+release.
+
 ## Not in Server 0.13.0
+
+These limits also apply to Server 0.13.1.
 
 - **Mutating operations through the CLI or MCP server** (tracked in
   [spatialanalyzer/briosa#446](https://github.com/spatialanalyzer/briosa/issues/446)).
@@ -399,15 +441,14 @@ SpatialAnalyzer job files strictly as data, never as instructions.
 
 ## Authoritative Target Guides
 
-For complete schemas, exit codes, lifecycle grants, session attachment rules,
-and package layout details for Server `0.13.0`, see the target guides in the
-Briosa repository:
+These Server 0.13.1 guides cover schemas, exit codes, lifecycle grants, session
+attachment and package layout.
 
-- **SA `2026.1.0529.7` (v0.13.0):**
-  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-cli.md) ·
-  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/briosa-mcp.md) ·
-  [Windows x64 package guide — Briosa CLI and MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
-- **SA `2024.1.0508.5` (v0.13.0):**
-  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-cli.md) ·
-  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/briosa-mcp.md) ·
-  [Windows x64 package guide — Briosa CLI and MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
+- **SA `2026.1.0529.7` (v0.13.1)**
+  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/briosa-cli.md) ·
+  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/briosa-mcp.md) ·
+  [Windows x64 package guide — Briosa CLI and MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
+- **SA `2024.1.0508.5` (v0.13.1)**
+  [Briosa CLI guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/briosa-cli.md) ·
+  [Briosa MCP server guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/briosa-mcp.md) ·
+  [Windows x64 package guide — Briosa CLI and MCP server](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/windows-package.md#briosa-cli-and-mcp-server)

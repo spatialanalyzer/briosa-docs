@@ -29,9 +29,9 @@ Set `server_selection` on `BriosaStartOptions`; its default is `BriosaServerSele
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
 Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, and 0.13.0 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and the earlier Server 0.6.1 legacy exception), are rejected before launch. Keep client 0.4.0 for applications that must run against Server 0.9.x. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
+0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and the earlier Server 0.6.1 legacy exception), are rejected before launch. Keep client 0.4.0 for applications that must run against Server 0.9.x. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
 
-On a fresh start, automatic selection chooses Server 0.13.0 when it is the
+On a fresh start, automatic selection chooses Server 0.13.1 when it is the
 newest eligible installation. An explicit version or executable path takes
 precedence and must still pass the same compatibility checks.
 
@@ -96,8 +96,11 @@ class BriosaDiscoveryReport:
 
 If the installation differs when the client checks it again before launch,
 `BriosaStartupError` reports `server-installation-changed`. If the owned
-server exits during discovery, Python 0.5.2 reports `server-process-exited`.
-Check the server logs for the cause.
+server exits during discovery, Python 0.5.2 reports `server-process-exited`
+even for Server 0.13.1 exit codes 2 and 3. Check the server's standard error
+if you captured it. Some configuration failures appear there only. Check
+the server logs if startup reached logging. See
+[Startup Refusals](/docs/deployment/windows#startup-refusals).
 
 ## Inspect a Selection Without Starting SA
 

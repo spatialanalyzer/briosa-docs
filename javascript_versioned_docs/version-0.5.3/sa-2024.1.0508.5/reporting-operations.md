@@ -771,7 +771,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `saReportTemplate` | JavaScript 0.5.3 requires a template even though Server 0.13.0 accepts requests without one. |
+| `saReportTemplate` | JavaScript 0.5.3 requires a template even though Servers 0.13.0 and 0.13.1 accept requests without one. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 

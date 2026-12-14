@@ -255,11 +255,36 @@ message HideObjectsResult {
 
 `/briosa.ViewControl/HighlightObjects` · Operation ID: `view_control.highlight_objects`
 
+On **Server 0.13.1**, the names and the flag combine as follows.
+
+| Names | `high_light_objects` | Effect |
+| --- | --- | --- |
+| One or more | `true` | Highlights the named objects. |
+| One or more | `false` or omitted | Removes the highlight from the named objects only. |
+| None | `false` or omitted | Clears all object highlights. The server skips the list setter and sends the flag alone. |
+| None | `true` | No verified effect. The server still sends an empty list. |
+
+An omitted flag sends `false`, so set `high_light_objects` to `true` to
+highlight.
+
+Servers 0.12.0 and 0.13.0 sent the list setter for every request. In licensed
+checks on SA 2024.1.0508.5, the SDK refused the empty list of a request with
+no names and the flag `false`. The call failed with `FailedPrecondition`,
+`sdk-argument-rejected` and disposition `NotStarted`, and the highlight stayed
+visible. On those servers, name the highlighted objects and send `false` to
+remove their highlights.
+
+The Server 0.13.1 sequence was checked through the worker on a pre-release
+build on SA 2024.1.0508.5. Sending the flag alone cleared two visible
+highlights. A clear by name removed the named highlight and left the other one
+in place. The public call still needs licensed confirmation. No check covered
+a clear when nothing is highlighted, or an empty list with the flag `true`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `object_names` | `repeated CollectionObjectName` | Object Names (Empty to clear all) | Required |
+| Request | 1 | `object_names` | `repeated CollectionObjectName` | Object Names (Empty to clear all) | Flag alone to clear all in 0.13.1, empty list in 0.12.0 and 0.13.0 |
 | Request | 2 | `high_light_objects` | `optional bool` | HighLight Objects? | false |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -281,6 +306,8 @@ Parameter and result notes:
 | Member | Meaning |
 | --- | --- |
 | `object_names` | An empty selection clears all highlights. |
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
 
 ## Highlight Point {/* #highlight-point */}
 
@@ -321,11 +348,36 @@ Parameter and result notes:
 
 `/briosa.ViewControl/HighlightRelationships` · Operation ID: `view_control.highlight_relationships`
 
+On **Server 0.13.1**, the names and the flag combine as follows.
+
+| Names | `high_light_relationships` | Effect |
+| --- | --- | --- |
+| One or more | `true` | Highlights the named relationships. |
+| One or more | `false` or omitted | Removes the highlight from the named relationships only. |
+| None | `false` or omitted | Clears all relationship highlights. The server skips the list setter and sends the flag alone. |
+| None | `true` | No verified effect. The server still sends an empty list. |
+
+An omitted flag sends `false`, so set `high_light_relationships` to `true` to
+highlight.
+
+Servers 0.12.0 and 0.13.0 sent the list setter for every request. In licensed
+checks on SA 2024.1.0508.5, the SDK refused the empty list of a request with
+no names and the flag `false`. The call failed with `FailedPrecondition`,
+`sdk-argument-rejected` and disposition `NotStarted`, and the highlight stayed
+visible. On those servers, name the highlighted relationships and send `false`
+to remove their highlights.
+
+The Server 0.13.1 sequence was checked through the worker on a pre-release
+build on SA 2024.1.0508.5. Sending the flag alone cleared two visible
+highlights. A clear by name removed the named highlight and left the other one
+in place. The public call still needs licensed confirmation. No check covered
+a clear when nothing is highlighted, or an empty list with the flag `true`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationships` | `repeated CollectionItemName` | Relationships (Empty to clear all) | Required |
+| Request | 1 | `relationships` | `repeated CollectionItemName` | Relationships (Empty to clear all) | Flag alone to clear all in 0.13.1, empty list in 0.12.0 and 0.13.0 |
 | Request | 2 | `high_light_relationships` | `optional bool` | HighLight Relationships? | false |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -347,6 +399,8 @@ Parameter and result notes:
 | Member | Meaning |
 | --- | --- |
 | `relationships` | An empty selection clears all highlights. |
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
 
 ## Load Ribbon Bar from XML File {/* #load-ribbon-bar-from-xml-file */}
 

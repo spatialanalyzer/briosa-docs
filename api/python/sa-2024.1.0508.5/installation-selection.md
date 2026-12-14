@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.5.2 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
+description: Client 0.5.3 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/python/installation-selection) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.5.2**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
+These APIs are released in client **0.5.3**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
 
 ## Discovery and Resolution
 
@@ -28,12 +28,18 @@ Set `server_selection` on `BriosaStartOptions`; its default is `BriosaServerSele
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, and 0.13.0 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and the earlier Server 0.6.1 legacy exception), are rejected before launch. Keep client 0.4.0 for applications that must run against Server 0.9.x. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
+Clients 0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2,
+0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and the earlier Server 0.6.1 legacy exception), are rejected before launch. Keep client 0.4.0 for applications that must run against Server 0.9.x. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
 
-On a fresh start, automatic selection chooses Server 0.13.0 when it is the
+On a fresh start, automatic selection chooses Server 0.13.1 when it is the
 newest eligible installation. An explicit version or executable path takes
 precedence and must still pass the same compatibility checks.
+
+An `executable_path` pin always has `portable` scope, including a path
+inside a package store. Include `"portable"` in `allowed_scopes` to allow it.
+A path pin bypasses the protection check that elevated automatic discovery
+applies to machine installations. To keep a store installation's own scope
+and that check, pin it with `installation_id`.
 
 `BRIOSA_SERVER_PATH` is ignored unless the legacy override flag is enabled and no direct selector is supplied. Prefer per-application selection. The chosen installation stays fixed for the session and recovery. Startup checks the live server identity against the selected evidence before SDK or SA activity; server-client compatibility never bypasses exact-target checks, policy, ownership, or readiness.
 
@@ -94,10 +100,92 @@ class BriosaDiscoveryReport:
 
 ## Startup Failures
 
+`resolve_installation()` and `start()` raise `BriosaStartupError` with the
+selection code when no installation is selected. `discover_installations()`
+returns the same code as `diagnostic_code`.
+
+| Situation | Diagnostic Code |
+| --- | --- |
+| The `executable_path` pin points to an installation with a missing required file or invalid metadata | `server-installation-invalid` |
+| The `executable_path` pin names a valid installation and `allowed_scopes` excludes `portable` | `server-installation-incompatible` |
+| No installation matches the `installation_id` pin and discovery found other installations | `server-installation-incompatible` |
+| Discovery found no installation and no errors | `server-distribution-not-found` |
+| The protection check alone excluded every installation in elevated discovery | `server-installation-unprotected` |
+
+The client reads an `executable_path` pin before it applies
+`allowed_scopes`, so a missing executable reports
+`server-installation-invalid` whatever the scopes are. When the pin is valid
+and `allowed_scopes` excludes `portable`, Client 0.5.3 adds guidance to the
+error message. The message says that a path pin requires `portable` and
+suggests `installation_id` for a store installation. It contains no path,
+and `diagnostic_code` stays `server-installation-incompatible`. A stale
+`installation_id` pin gets no such guidance.
+
+Excluding a scope during automatic installation discovery adds no diagnostic
+by itself. An invalid registration can still produce a diagnostic.
+
+Elevated automatic discovery considers machine installations only. Each
+otherwise valid installation that fails the protection check gets a
+`server-installation-unprotected` diagnostic in the report. Client 0.5.2
+dropped these installations without a diagnostic and reported
+`server-distribution-not-found` when none remained. If discovery finds no
+candidates and detects a missing required file or invalid server metadata,
+the selection code is `server-installation-invalid`.
+
+Discovery checks that the executable exists. A damaged executable can pass
+this check. If Windows refuses to launch it, `start()` reports
+`server-process-start-failed`.
+
+During a package store scan, the client recognizes the Briosa Installer's
+own product by its receipt and skips it. If that is all it finds, discovery
+reports `server-distribution-not-found`. Client 0.5.2 reported
+`server-installation-invalid` for that store. A server
+product whose executable is missing is still invalid.
+
 If the installation differs when the client checks it again before launch,
-`BriosaStartupError` reports `server-installation-changed`. If the owned
-server exits during discovery, Python 0.5.2 reports `server-process-exited`.
-Check the server logs for the cause.
+`BriosaStartupError` reports `server-installation-changed`.
+
+### Early Server Exits
+
+The installation search launches nothing. The checks in this section begin
+after `start()` launches the selected server. The client then calls
+`GetServerInfo` and `ListCapabilities` and watches the server process until
+it accepts both replies. If the client detects an exit before accepting both
+replies, it raises `BriosaStartupError` with the following diagnostic.
+
+| Server Exit Code | Diagnostic Code |
+| --- | --- |
+| 2 | `server-configuration-invalid` |
+| 3 | `server-endpoint-bind-failed` |
+| Any other, or unavailable | `server-process-exited` |
+
+Clients 0.5.0 through 0.5.2 report `server-process-exited` for every early
+exit they detect, including Server 0.13.1 exit codes 2 and 3. If your code
+handles `server-process-exited`, handle the two new codes as well.
+
+Server 0.13.1 exits with code 2 for invalid configuration and with code 3
+when it cannot bind its endpoint. Servers 0.10.0 through 0.13.0 use code 2
+only for invalid logging or telemetry settings and never use code 3. A busy
+port can therefore produce `server-process-exited` with those servers. A
+[logging override](./start.md#server-logging) that conflicts with the
+server's own limits is one cause of code 2.
+
+The early exit diagnostic carries no setting, path, port or
+server output. Check the server's standard error if you captured it. Some
+configuration failures appear there only. Check the server logs if startup
+reached logging. See
+[Startup Refusals](/docs/deployment/windows#startup-refusals).
+
+The client checks the process again before accepting the replies. If it
+observes an exit then, it reports the exit even if a listener answered.
+If nothing answers and the launched server keeps running, `start()` reports
+`startup-timeout` when the startup budget expires. Client 0.5.2 checked for
+an exit only between attempts and could report `startup-timeout` after its
+server had exited.
+
+The exit-code mapping ends when the client accepts both replies. A later
+failure is reported by the call that was in progress. For example, a
+transport failure while the SDK starts can raise `BriosaTransportError`.
 
 ## Inspect a Selection Without Starting SA
 
@@ -115,4 +203,4 @@ else:
 
 Diagnostic paths are explicitly requested local data. Avoid publishing them in logs or support reports. See [Installation Selection](/docs/deployment/installation-selection) and [Diagnostics](/docs/deployment/diagnostics) for deployment guidance.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/blob/v0.5.2/targets/2024.1.0508.5/src/briosa/installation_models.py)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/blob/v0.5.3/targets/2024.1.0508.5/src/briosa/installation_models.py)

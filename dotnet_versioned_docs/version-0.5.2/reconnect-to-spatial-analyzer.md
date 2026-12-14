@@ -9,7 +9,7 @@ description: Re-establish an unhealthy local SpatialAnalyzer connection using Br
 
 Calls `ConnectEx("localhost", ...)` again on the current live SDK generation
 after checking for a known activated-SDK mismatch, then proves execution readiness and
-verifies connected-SA identity (on Servers 0.12.0 and 0.13.0, through the readiness probe).
+verifies connected-SA identity (on Servers 0.12.0 through 0.13.1, through the readiness probe).
 
 ## Signature
 

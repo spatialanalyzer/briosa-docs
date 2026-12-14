@@ -322,6 +322,14 @@ message ConstructFrameThreePlanesResult {
 
 `/briosa.ConstructionOperations/ConstructFrameCopyAndMakeLeftHanded` · Operation ID: `construction_operations.construct_frame_copy_and_make_left_handed`
 
+**Server 0.13.1** sends `axis_to_reverse` as the unsigned axis name X, Y or Z.
+Servers 0.12.0 and 0.13.0 sent the signed positive name for the same choice.
+In licensed checks on SA 2026.1.0529.7, the signed name returned MP code 3 for
+each axis and the unsigned name returned MP code 2 for each axis. The copies
+kept the reference origin, but the transform reads did not confirm that the
+requested axis was reversed. Check the copied frame before you rely on its
+handedness. These checks used a pre-release build.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -344,6 +352,8 @@ message ConstructFrameCopyAndMakeLeftHandedResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Construct Frame - Average of Other Object Frames {/* #construct-frame---average-of-other-object-frames */}
 

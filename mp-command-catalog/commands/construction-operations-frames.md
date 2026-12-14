@@ -9,7 +9,7 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 # Construction Operations / Frames Commands
 
 These entries cover the 18 commands observed under **Construction Operations
-→ Frames** in SA 2026.1.0529.7. Every command is included in Briosa Server 0.13.0;
+→ Frames** in SA 2026.1.0529.7. Every command is included in Briosa Server 0.13.1;
 fixture notes describe validation coverage rather than reduced API commitment.
 
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
@@ -655,7 +655,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 | Input | `Frame Name (Optional)` | Collection Object Name | Empty |
 | Input | `Axis to reverse` | Axis Identifier | Empty |
 
-Copies a frame and reverses one unsigned axis to make the result left handed.
+Requests a left-handed copy of a frame. Server 0.13.1 sends the unsigned
+name of the requested axis. On each target the unsigned choices returned
+MP code 2 in the licensed check. The frame reads did not establish which
+axis was reversed. Verify the result before relying on its handedness.
 
 ## Construct Frame - Average of Other Object Frames
 

@@ -672,7 +672,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `sa_report_template` | Omit this argument or pass `None` to leave the template unset. Server 0.13.0 accepts `await client.make_new_sa_report(report)`. |
+| `sa_report_template` | Omit this argument or pass `None` to leave the template unset. Servers 0.13.0 and 0.13.1 accept `await client.make_new_sa_report(report)`. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 

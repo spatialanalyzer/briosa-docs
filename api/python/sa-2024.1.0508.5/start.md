@@ -143,6 +143,15 @@ Make this call in place of `start()` in the [example](#example) above.
 Additional fields are `category_levels`, `file_enabled`, `file_directory`,
 `max_age_days`, and `max_total_size_mib`. Levels use `BriosaLogLevel`.
 
+`max_total_size_mib` must be at least `max_file_size_mib`. When you set
+both, the client raises `ValueError` if the total is smaller. When you set one,
+the server checks it against the other limit in its own configuration. For
+example, `max_file_size_mib=300` conflicts with a server that keeps its
+default total of 200 MiB. The server then refuses to start with exit code 2,
+which Client 0.5.3 reports as `server-configuration-invalid`. Client 0.5.2
+reports `server-process-exited`. Servers 0.10.0 through 0.13.1 use exit
+code 2 for this conflict.
+
 These controls require builds containing
 [the observability implementation](https://github.com/spatialanalyzer/briosa/issues/165).
 Omitted fields preserve server configuration. Values are validated before
@@ -157,6 +166,9 @@ retention behavior, and the metadata boundary at every verbosity level.
 
 - Selects and launches the exact-target local server on an owned loopback
   endpoint.
+- Watches the launched server process until it accepts the replies to
+  `GetServerInfo` and `ListCapabilities`, and uses the exit code if it detects
+  an exit during those checks.
 - Verifies server and protocol identity.
 - Performs only the SDK-start, SpatialAnalyzer-launch, and connection phases
   selected in `BriosaStartOptions`, in that order.
@@ -181,14 +193,18 @@ a failed entry cleans it up automatically.
 
 ## Errors
 
-See [Startup Failures](./installation-selection.md#startup-failures) for diagnostics
-when the selected installation changes or the server exits during discovery.
+See [Startup Failures](./installation-selection.md#startup-failures) for the
+diagnostics reported when no installation is selected or the selected
+installation changes. [Early Server Exits](./installation-selection.md#early-server-exits)
+covers a launched server that exits before the client accepts its
+`GetServerInfo` and `ListCapabilities` replies.
 
 | Error | Meaning |
 | --- | --- |
-| `BriosaStartupError` | The server or default startup procedure could not complete; `startup-timeout` when the startup budget expires. |
-| `BriosaSpatialAnalyzerError` | A fresh exact-target application could not be launched. |
+| `BriosaStartupError` | The server or default startup procedure could not complete. The diagnostic is `startup-timeout` when the startup budget expires. It is `server-configuration-invalid`, `server-endpoint-bind-failed` or `server-process-exited` when the client detects an exit during the initial checks. |
+| `BriosaSpatialAnalyzerError` | A fresh exact-target application could not be launched, or the connection phase found no SpatialAnalyzer application. The second case carries a [derived state](./lifecycle.md#application-state-on-sdk-application-errors). |
 | `BriosaSpatialAnalyzerSdkError` | SDK startup or connection failed. |
+| `BriosaTransportError` | A request failed in transport. For example, the server may stop while the SDK starts, after the client has accepted the initial replies. |
 | `BriosaCompatibilityError` | Server, SDK, or connected SA identity does not match the package target. |
 | `BriosaLifecycleError` | The client is used from another event loop. |
 | `ValueError` | Startup options contain an invalid combination or malformed value. |

@@ -17,14 +17,14 @@ The Briosa server, SDK, and SpatialAnalyzer application still have independent
 lifecycles. Direct gRPC users can start and control each resource separately,
 and client applications can diagnose or recover the SDK without restarting SA.
 
-:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.0]
+:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3 for your exact SA
-release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0
+Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
+release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
-0.13.0 for new installations. Before launch, client 0.5.x checks that
+0.13.1 for new installations. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
@@ -41,8 +41,8 @@ and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-clien
   workstation
 - Close competing SDK clients and SpatialAnalyzer instances
 - Confirm version evidence only when required by your server release:
-  - **Servers 0.12.0 and 0.13.0 (SA `2026.1.0529.7` and `2024.1.0508.5`):** On
-    both targets, Servers 0.12.0 and 0.13.0 read the connected SpatialAnalyzer
+  - **Servers 0.12.0 through 0.13.1 (SA `2026.1.0529.7` and `2024.1.0508.5`):** On
+    both targets, Servers 0.12.0 through 0.13.1 read the connected SpatialAnalyzer
     version at run time (using
     `Make a System String` with `SA Version`, which remains **Provisional**
     until the vendor confirms the text format and its meaning) after
@@ -81,16 +81,17 @@ Each first-party client distribution identifies the exact SpatialAnalyzer
 release it supports. The package version remains an independent Briosa client
 version; it is not the SpatialAnalyzer version.
 
-Use Server **0.13.0** for the same exact target as your client. You can select
+Use Server **0.13.1** for the same exact target as your client. You can select
 compatible server updates without rebuilding the application. Keep each SA
 target in its own application environment.
 
-With Server 0.13.0, supply all four lists for **Set Relationship Associated
-Data** and the bounding points for **Extract Geometry From Point Clouds** on
-SA 2026. The .NET and Python clients let you omit these inputs, but the server
-changes needed for that are [planned for 0.13.1](/docs/releases#optional-inputs).
-You can already omit the report template in .NET and Python. JavaScript still
-requires the template and the lists.
+With Server 0.13.1, the .NET and Python clients can omit unused lists for
+**Set Relationship Associated Data** and the bounding points for **Extract
+Geometry From Point Clouds** on SA 2026. Supply at least one relationship
+list. Server 0.13.0 and earlier compatible servers still require all four
+lists and the bounding points. You can also omit the report template in .NET
+and Python. JavaScript still requires the template, the lists and the
+bounding points. See [Optional Inputs](/docs/releases#optional-inputs).
 
 <Tabs groupId="briosa-client-language" queryString="client-language">
   <TabItem value="dotnet" label=".NET (C#)" default>
@@ -108,17 +109,20 @@ use the stable `Briosa` namespace.
   <TabItem value="python" label="Python">
 
 ```powershell
-python -m pip install briosa-2026-1-0529-7==0.5.2
+python -m pip install briosa-2026-1-0529-7==0.5.3
 ```
 
-For SA 2024, use `python -m pip install briosa-2024-1-0508-5==0.5.2`.
+For SA 2024, use `python -m pip install briosa-2024-1-0508-5==0.5.3`.
 
 The distribution is target-specific, while Python source continues to use
 `import briosa`. Use separate virtual environments for different SA targets.
 
-Python 0.5.2 corrects [eight enum choices](/docs/releases#python-enum-corrections)
-that 0.5.0 and 0.5.1 could send incorrectly. Review earlier results before
-deciding whether to repeat an affected operation.
+Python 0.5.2 corrected [eight enum choices](/docs/releases#python-enum-corrections)
+that 0.5.0 and 0.5.1 could send incorrectly, and 0.5.3 keeps those
+corrections. Review earlier results before deciding whether to repeat an
+affected operation. Version 0.5.3 also reports
+[startup and discovery failures](/docs/releases#python-startup-and-discovery-diagnostics)
+in more detail.
 
   </TabItem>
   <TabItem value="typescript" label="JavaScript / TypeScript">

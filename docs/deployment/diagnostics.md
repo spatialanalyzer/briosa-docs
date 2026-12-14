@@ -34,6 +34,12 @@ Do not include hostnames, process IDs, SDK status codes, local paths,
 credentials, license information, evidence contents, raw Measurement Plan (MP) arguments, returned
 values, or complete logs.
 
+When a Python 0.5.3 SDK lifecycle call fails because no SpatialAnalyzer
+application was found, the error's application state comes from that failure.
+It shows `NOT_RUNNING` with no application generation. Python 0.5.2 could
+attach an earlier reading that still showed a running application. Read the
+application state again before acting on either.
+
 ## Client Installation Selection Failures
 
 Client 0.5.x checks installation evidence before starting SA. Use its inert discovery report to inspect candidate rejection codes and the overall selection result.
@@ -41,20 +47,37 @@ Client 0.5.x checks installation evidence before starting SA. Use its inert disc
 | Code | Action |
 | --- | --- |
 | `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or provide an explicit validated path. |
-| `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. |
-| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.0 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. |
+| `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. Python 0.5.2 also reports this code for the Briosa Installer's own product in a package store. Python 0.5.3 skips that product. |
+| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. A Python `executable_path` pin needs `"portable"` in `allowed_scopes`. Python 0.5.3 explains this when the scope excludes an otherwise valid pin. A missing executable fails first with `server-installation-invalid`. |
 | `server-installation-ambiguous` | Resolve conflicting installation identities or constrain the application to one valid installation. |
-| `server-installation-unprotected` | In .NET 0.5.2 and JavaScript/TypeScript 0.5.3, check the installation's permissions. Use a protected machine installation for an elevated client. |
+| `server-installation-unprotected` | In .NET 0.5.2, Python 0.5.3, and JavaScript/TypeScript 0.5.3, check the installation's permissions. Use a protected machine installation for an elevated client. Python 0.5.2 reports `server-distribution-not-found` when the protection check alone excludes every installation. |
 | `server-installation-changed` | The selected files changed before launch. Finish installation or repair, then start a new session and resolve again. |
 | `server-installation-identity-mismatch` | The live server does not match selected installation evidence. Stop it, verify the package and launch path, and resolve a fresh session. |
 | `server-sa-target-mismatch` | Use the server for the client package's exact SA target. |
 | `server-protocol-package-mismatch` | Verify the expected protocol identity and repair the mismatched distribution. |
 
-If a server launched by .NET 0.5.2 or JavaScript/TypeScript 0.5.3 exits during
-startup, the client maps exit code 2 to `server-configuration-invalid` and
-exit code 3 to `server-endpoint-bind-failed`. Servers 0.10.0 through 0.13.0
+When .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 detects an
+early exit of the server it launched, the client maps exit code 2 to
+`server-configuration-invalid` and
+exit code 3 to `server-endpoint-bind-failed`. Server 0.13.1 exits with 2 for
+invalid configuration and with 3 when it cannot bind its endpoint. See
+[Startup Refusals](./windows.md#startup-refusals). Servers 0.10.0 through 0.13.0
 use 2 only for invalid observability settings and never report 3. Check for a
-busy port if you see `server-process-exited`. Broader configuration checks
-and exit code 3 are planned for Server 0.13.1.
+busy port if you see `server-process-exited` from one of those servers.
+
+Python 0.5.3 applies this mapping until it accepts the first `GetServerInfo`
+and `ListCapabilities` replies from the server it launched. Any other early
+exit, or an exit whose code is unavailable, gives `server-process-exited`. If
+the server keeps running and nothing answers on its port, the client reports
+`startup-timeout` when the startup budget expires. After both replies, a
+transport failure in a later step such as starting the SDK can raise
+`BriosaTransportError`.
+
+Python 0.5.2 reports `server-process-exited` for both exit codes, including
+on Server 0.13.1. It can also report `startup-timeout` after its server has
+exited when another program holds the port without answering. Check the
+server's standard error if you captured it.
+Some configuration failures appear there only. If logging started, also
+look for the `StartupFailed` event (1002).
 
 Do not bypass a failed explicit selection by silently starting a different version. See [Installation Selection](./installation-selection) for migration from legacy environment overrides.

@@ -11,16 +11,20 @@ slug: /sa-2024.1.0508.5
 
 This reference documents **Briosa Server 0.12.0** for exact SpatialAnalyzer
 target **2024.1.0508.5**. It covers lifecycle services, MP operations,
-request and result types, and execution outcomes.
+request and result types, and execution outcomes. Servers **0.13.0** and
+**0.13.1** use the same wire schema. You can keep your generated bindings.
+The method pages identify the new behavior in Server 0.13.1, including
+which fields the server now lets you omit. See the
+[upgrade notes](/docs/releases#server-0131) for changes to runtime checks,
+startup failures and recovery.
 
 Download the server through [Install Briosa](/install). Use the
 [.NET](/api/dotnet/sa-2024.1.0508.5), [Python](/api/python/sa-2024.1.0508.5), or
 [JavaScript/TypeScript](/api/javascript/sa-2024.1.0508.5) reference for the idiomatic client
-source APIs. The .NET and Python clients are published as version 0.5.1 and the
-JavaScript/TypeScript client as version 0.5.2, for both exact targets. For the
-matching SA target, Server 0.12.0 works with clients 0.5.0 and 0.5.1 in all
-three languages and with JavaScript/TypeScript client 0.5.2 (client 0.4.0 keeps
-using Server 0.9.x). No new client release accompanies Server 0.12.0.
+source APIs. For this target, use .NET or Python 0.5.2 or JavaScript 0.5.3.
+Earlier clients in the 0.5.x line also work with these servers. Upgrade
+Python for the [enum corrections](/docs/releases#client-and-installer-updates).
+Client 0.4.0 works with Server 0.9.x.
 
 :::warning[Local-Only API]
 

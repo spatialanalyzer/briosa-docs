@@ -17,14 +17,14 @@ This separation lets you keep the control plane available without starting SA,
 restart a failed SDK without restarting Briosa, and leave SpatialAnalyzer open
 when your client exits.
 
-:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.0]
+:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3 for your exact SA
-release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0
+Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
+release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
-0.13.0 for new installations. Before launch, client 0.5.x checks that
+0.13.1 for new installations. Before launch, client 0.5.x checks that
 the installation matches the exact SA target and declares support for this client, and
 rejects Server 0.9.x and earlier. See
 [Release Status](/docs/releases) for package links and validation limits,
@@ -162,6 +162,14 @@ Use the language client's state method to inspect that information:
 | .NET | `GetSpatialAnalyzerSdkStateAsync()` |
 | Python | `get_spatial_analyzer_sdk_state()` |
 | JavaScript/TypeScript | `getSpatialAnalyzerSdkState()` |
+
+An SDK lifecycle call such as Connect or Reconnect can fail because no
+SpatialAnalyzer application was found. In Python 0.5.3, the application state
+on that `BriosaSpatialAnalyzerError` is derived from the failure. It shows
+`NOT_RUNNING` with `NONE` ownership and no application generation. Python 0.5.2 could attach an earlier reading
+that still showed a running application. Call `get_spatial_analyzer_state()`
+for a fresh reading before acting on either. See
+[Python Startup and Discovery Diagnostics](/docs/releases#python-startup-and-discovery-diagnostics).
 
 Use reconnect when the current SDK generation is still healthy but its SA
 connection or readiness needs to be re-established. Reconnect calls

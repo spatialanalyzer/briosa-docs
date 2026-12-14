@@ -2051,8 +2051,10 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-Supply all four lists. Each must contain at least one item. Server 0.13.0
-rejects an empty list even when `ignoreEmptyArguments` is `true`, the default.
+JavaScript 0.5.3 requires all four lists, even though Server 0.13.1 accepts
+a request with just one. Server 0.13.0 requires all four. Each supplied
+list must contain at least one item. Both servers reject an empty list
+even when `ignoreEmptyArguments` is `true`, the default.
 Pass `false` to send that value explicitly.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}

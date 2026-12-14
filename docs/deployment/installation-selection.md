@@ -12,11 +12,11 @@ for either target. Each application makes its own selection.
 
 :::note[Clients 0.5.2 and 0.5.3]
 
-This guide describes Server 0.13.0 and the current clients, .NET and Python
-0.5.2 and JavaScript/TypeScript 0.5.3, available for both exact SA targets. See
+This guide describes Server 0.13.1 and the current clients, .NET 0.5.2 and
+Python and JavaScript/TypeScript 0.5.3, available for both exact SA targets. See
 [Release Status](/docs/releases) for package links and validation. Client 0.4.0
 keeps selecting Server 0.9.x (such as 0.9.2) and rejects Server 0.10.x, 0.11.0,
-0.12.0, and 0.13.0, so keep 0.9.2 installed beside 0.13.0 until its applications
+0.12.0, and 0.13.x, so keep 0.9.2 installed beside 0.13.1 until its applications
 migrate.
 Published 0.1.1 clients keep their exact Server 0.6.1 pin; installing a newer
 server does not change those clients.
@@ -29,7 +29,7 @@ server does not change those clients.
 | --- | --- |
 | Client package SA target | Exactly matches the selected server product |
 | Activated software development kit (SDK) and connected SA | Each exactly matches the server target before execution |
-| Declared client compatibility | Server installation matches the exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.0 and Client 0.4.0 works with Server 0.9.x) |
+| Declared client compatibility | Server installation matches the exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x) |
 | Server package version | Meets the application's optional version constraints |
 | Generation artifact | Remains pinned for reproducible client builds |
 | Running server provenance | Matches the selected installation's manifest |
@@ -37,11 +37,11 @@ server does not change those clients.
 Server-client compatibility covers lifecycle, errors, execution outcomes,
 presence, capabilities, admission, and ownership. A matching protobuf package
 or version number alone is insufficient. All published **0.5.x** clients work with Servers **0.10.0** through
-**0.13.0**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through
+**0.13.1**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through
 0.9.2). Before launch, client 0.5.x
 checks that the installation matches the exact SA target and declares support
 for this client; it rejects Server 0.9.x and earlier, while client 0.4.0 rejects
-Server 0.10.x, 0.11.0, 0.12.0, and 0.13.0. A server minor release can keep the same
+Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x. A server minor release can keep the same
 compatible client versions, as Servers 0.11.0, 0.12.0, and 0.13.0 do, or it can require a
 client upgrade;
 each release's notes state which client versions work with it. Earlier pairings:
@@ -79,7 +79,7 @@ using Briosa;
 
 var selection = new BriosaServerSelection
 {
-    Version = "0.13.0",
+    Version = "0.13.1",
     SearchRoots = [@"D:\Briosa Packages"],
 };
 var report = BriosaInstallations.Discover(selection);
@@ -97,7 +97,7 @@ For Node.js with the exact-target package installed under the `briosa` alias:
 ```typescript
 import { createBriosaClient, discoverInstallations } from 'briosa';
 
-const serverSelection = { version: '0.13.0' };
+const serverSelection = { version: '0.13.1' };
 const report = await discoverInstallations(serverSelection);
 const client = createBriosaClient();
 try {
@@ -117,7 +117,7 @@ from briosa import BriosaClient, BriosaServerSelection, BriosaStartOptions
 
 
 async def main():
-    selection = BriosaServerSelection(version="0.13.0")
+    selection = BriosaServerSelection(version="0.13.1")
     client = BriosaClient()
     try:
         await client.start(BriosaStartOptions(
@@ -149,10 +149,21 @@ In .NET 0.5.2 and JavaScript/TypeScript 0.5.3, include the portable scope
 when specifying an executable path. Check the discovery report for exclusions
 and for [installation protection errors](./diagnostics).
 
+In Python, an `executable_path` pin always has the `portable` scope, even for
+a file inside a package store, so include `"portable"` in `allowed_scopes`.
+The client checks the executable first. A pin whose executable is missing
+fails with `server-installation-invalid`. A valid pin that `allowed_scopes`
+excludes fails with `server-installation-incompatible`. Python 0.5.3 adds the
+scope requirement to that message and suggests `installation_id` for a store
+installation. A path pin bypasses the protection check. An `installation_id`
+pin keeps its store scope and, for an elevated client, that check. Python
+0.5.3 also lists each unprotected machine installation in the discovery
+report and skips the Briosa Installer's own product in a package store.
+
 The selection remains fixed for the session. Recovery uses the same distribution.
 A newly installed release becomes eligible only on a fresh explicit startup. On
 a fresh start with automatic selection, published 0.5.x clients choose Server
-0.13.0 when it is the newest eligible installed server for their exact SA
+0.13.1 when it is the newest eligible installed server for their exact SA
 target. An application that pins
 `0.12.0` keeps that server until you update its pin.
 
@@ -184,11 +195,12 @@ Existing packages retain their original runtime requirements:
 | 0.2.0 | Servers 0.7.0 and 0.8.0, plus the reviewed Server 0.6.1 exception |
 | 0.3.0 | Servers 0.7.0 and 0.8.0 (plus the reviewed Server 0.6.1 exception); [MP argument name migration](/docs/mp-argument-name-migration) |
 | 0.4.0 | Servers 0.9.0 through 0.9.2 (`0.9.x`); [runtime redesign migration](/docs/runtime-redesign-migration) |
-| 0.5.0 | Servers 0.10.0 through 0.13.0; [Server 0.10 and Client 0.5 migration](/docs/server-0-10-and-client-0-5-migration) |
-| 0.5.1 | Servers 0.10.0 through 0.13.0; adds the Server 0.10.1 discovery and policy-denial details |
-| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.0. Check [which inputs the server requires](/docs/releases#optional-inputs) before omitting a list. |
-| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0. Same API as 0.5.1. |
-| 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0. The startup timeout now includes discovery on Windows. |
+| 0.5.0 | Servers 0.10.0 through 0.13.1. See [Server 0.10 and Client 0.5 migration](/docs/server-0-10-and-client-0-5-migration) |
+| 0.5.1 | Servers 0.10.0 through 0.13.1. Adds the Server 0.10.1 discovery and policy-denial details |
+| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1. Check [which inputs the server requires](/docs/releases#optional-inputs) before omitting a list. |
+| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1. Same API as 0.5.1. |
+| 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1. The startup timeout now includes discovery on Windows. |
+| 0.5.3 (Python) | Servers 0.10.0 through 0.13.1. Same operations and inputs as 0.5.2, with more specific [startup and discovery diagnostics](/docs/releases#python-startup-and-discovery-diagnostics). |
 
 Installing a new server does not broaden an old client's compatibility. Keep
 the old distribution installed until applications using it have migrated.

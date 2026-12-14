@@ -37,6 +37,12 @@ launchSpatialAnalyzer(
 
 `jobFilePath` and `quickStartInstrumentName` are mutually exclusive.
 
+In JavaScript 0.5.3, `jobFilePath` must be a fully qualified Windows path.
+The client accepts drive paths with a complete root, UNC paths and extended-length
+Windows paths. A single leading separator leaves the drive unspecified and causes
+a `TypeError` before the client sends a launch request. The server checks that the
+file exists.
+
 ## Returns
 
 On success, `applicationState` is `running`, ownership is `serverLaunched`, and

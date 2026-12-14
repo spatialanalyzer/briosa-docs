@@ -18,6 +18,10 @@ This reference covers **SA 2024.1.0508.5**, Server **0.12.0**. Choose the other 
 
 `/briosa.ConstructionOperations/ConstructEllipsoid` · Operation ID: `construction_operations.construct_ellipsoid`
 
+When `ellipse_color` is omitted, **Server 0.13.1** sends magenta, with red
+255, green 0 and blue 255. Servers 0.12.0 and 0.13.0 sent red, with red 255,
+green 0 and blue 0. An explicit color is sent as given on every version.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -29,7 +33,7 @@ This reference covers **SA 2024.1.0508.5**, Server **0.12.0**. Choose the other 
 | Request | 5 | `magnification` | `optional double` | Magnification | 1.000000 |
 | Request | 6 | `uncertainty_ellipsoid` | `optional bool` | Uncertainty Ellipsoid? | false |
 | Request | 7 | `transform_in_working_coordinates` | `optional Transform` | Transform in Working Coordinates | Required |
-| Request | 8 | `ellipse_color` | `optional Color` | Ellipse Color | Message defaults |
+| Request | 8 | `ellipse_color` | `optional Color` | Ellipse Color | Magenta (255, 0, 255) in 0.13.1, red (255, 0, 0) in 0.12.0 and 0.13.0 |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -50,5 +54,7 @@ message ConstructEllipsoidResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
 
 [Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2024.1.0508.5)

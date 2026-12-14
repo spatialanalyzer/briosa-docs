@@ -18,6 +18,11 @@ This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other 
 
 `/briosa.GdtOperations/GetFeatureCheckDatumReferences` · Operation ID: `gdt_operations.get_feature_check_datum_references`
 
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -43,11 +48,27 @@ message GetFeatureCheckDatumReferencesResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Get Datum Measurements {/* #get-datum-measurements */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#get-datum-measurements)
 
 `/briosa.GdtOperations/GetDatumMeasurements` · Operation ID: `gdt_operations.get_datum_measurements`
+
+Omit `datum.item_type` to select `ITEM_TYPE_ANY`. An explicit
+`ITEM_TYPE_UNSPECIFIED` (0) fails with `InvalidArgument` and
+`SUPPORTED_CHOICE` on `datum.item_type`. Servers 0.12.0 and 0.13.0 apply
+these same rules.
+
+**Server 0.13.1** also checks that the supplied `ItemType` name, without
+the enum prefix, appears in `ObjectType`. For a plane, send
+`ITEM_TYPE_PLANE` (26). The numeric value of `OBJECT_TYPE_PLANE` is 17,
+which this field interprets as `ITEM_TYPE_ELLIPSE`.
+
+`ITEM_TYPE_EVENT` now fails before dispatch with `InvalidArgument` and
+`SUPPORTED_CHOICE` on `datum.item_type`. Servers 0.12.0 and 0.13.0
+accepted this choice.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -70,11 +91,27 @@ message GetDatumMeasurementsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Set Datum Measurements {/* #set-datum-measurements */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#set-datum-measurements)
 
 `/briosa.GdtOperations/SetDatumMeasurements` · Operation ID: `gdt_operations.set_datum_measurements`
+
+Omit `datum.item_type` to select `ITEM_TYPE_ANY`. An explicit
+`ITEM_TYPE_UNSPECIFIED` (0) fails with `InvalidArgument` and
+`SUPPORTED_CHOICE` on `datum.item_type`. Servers 0.12.0 and 0.13.0 apply
+these same rules.
+
+**Server 0.13.1** also checks that the supplied `ItemType` name, without
+the enum prefix, appears in `ObjectType`. For a plane, send
+`ITEM_TYPE_PLANE` (26). The numeric value of `OBJECT_TYPE_PLANE` is 17,
+which this field interprets as `ITEM_TYPE_ELLIPSE`.
+
+`ITEM_TYPE_EVENT` now fails before dispatch with `InvalidArgument` and
+`SUPPORTED_CHOICE` on `datum.item_type`. Servers 0.12.0 and 0.13.0
+accepted this choice.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `destructive` · **Duration Class:** `quick`
 
@@ -100,6 +137,8 @@ message SetDatumMeasurementsResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Get Feature Check Measurements {/* #get-feature-check-measurements */}
 
@@ -165,6 +204,11 @@ message SetFeatureCheckMeasurementsResult {
 
 `/briosa.GdtOperations/GetFeatureCheckCylinderEvalOptions` · Operation ID: `gdt_operations.get_feature_check_cylinder_eval_options`
 
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -186,11 +230,18 @@ message GetFeatureCheckCylinderEvalOptionsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Set Feature Check Cylinder Eval Options {/* #set-feature-check-cylinder-eval-options */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#set-feature-check-cylinder-eval-options)
 
 `/briosa.GdtOperations/SetFeatureCheckCylinderEvalOptions` · Operation ID: `gdt_operations.set_feature_check_cylinder_eval_options`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -215,11 +266,18 @@ message SetFeatureCheckCylinderEvalOptionsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Feature Inspection Auto Filter {/* #feature-inspection-auto-filter */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#feature-inspection-auto-filter)
 
 `/briosa.GdtOperations/FeatureInspectionAutoFilter` · Operation ID: `gdt_operations.feature_inspection_auto_filter`
+
+**Server 0.13.1** sends the `item_type` of each entry in `feature_check_name_list`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -262,6 +320,8 @@ message FeatureInspectionAutoFilterResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Set Global Force Simultaneous Evaluation {/* #set-global-force-simultaneous-evaluation */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#set-global-force-simultaneous-evaluation)
@@ -292,6 +352,11 @@ message SetGlobalForceSimultaneousEvaluationResult {
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#evaluate-feature-check)
 
 `/briosa.GdtOperations/EvaluateFeatureCheck` · Operation ID: `gdt_operations.evaluate_feature_check`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -354,11 +419,18 @@ message EvaluateFeatureCheckResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Evaluate Feature Checks {/* #evaluate-feature-checks */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#evaluate-feature-checks)
 
 `/briosa.GdtOperations/EvaluateFeatureChecks` · Operation ID: `gdt_operations.evaluate_feature_checks`
+
+**Server 0.13.1** sends the `item_type` of each entry in `feature_check_list`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -389,11 +461,18 @@ message EvaluateFeatureChecksResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Generate Feature Check Summary {/* #generate-feature-check-summary */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#generate-feature-check-summary)
 
 `/briosa.GdtOperations/GenerateFeatureCheckSummary` · Operation ID: `gdt_operations.generate_feature_check_summary`
+
+**Server 0.13.1** sends the `item_type` of each entry in `feature_check_list`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -415,6 +494,8 @@ message GenerateFeatureCheckSummaryResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Start/Stop Feature Check Trapping {/* #startstop-feature-check-trapping */}
 
@@ -451,6 +532,12 @@ message StartStopFeatureCheckTrappingResult {
 
 `/briosa.GdtOperations/EnableDisableDatumAlignmentForFeatureCheck` · Operation ID: `gdt_operations.enable_disable_datum_alignment_for_feature_check`
 
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+If omitted, `alignment.item_type` defaults to `ITEM_TYPE_ALIGNMENT`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used these defaults for an explicit `Any`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -478,11 +565,18 @@ message EnableDisableDatumAlignmentForFeatureCheckResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Datum Alignment {/* #datum-alignment */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#datum-alignment)
 
 `/briosa.GdtOperations/DatumAlignment` · Operation ID: `gdt_operations.datum_alignment`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -508,6 +602,8 @@ message DatumAlignmentResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Get GD&amp;T Options {/* #get-gdt-options */}
 
@@ -672,6 +768,13 @@ message RefreshDatumsFeatureChecksFromAnnotationsResult {
 
 `/briosa.GdtOperations/SetFeatureCheckReportingFrame` · Operation ID: `gdt_operations.set_feature_check_reporting_frame`
 
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY` and `OBJECT_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+If omitted, `reporting_frame.object_type` defaults to `OBJECT_TYPE_FRAME`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+`OBJECT_TYPE_UNSPECIFIED` gives the same default as omission.
+Servers 0.12.0 and 0.13.0 also used these defaults for an explicit `Any`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -693,11 +796,18 @@ message SetFeatureCheckReportingFrameResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Get Feature Check Reporting Frame {/* #get-feature-check-reporting-frame */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#get-feature-check-reporting-frame)
 
 `/briosa.GdtOperations/GetFeatureCheckReportingFrame` · Operation ID: `gdt_operations.get_feature_check_reporting_frame`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -720,11 +830,18 @@ message GetFeatureCheckReportingFrameResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Set Feature Check Reporting Options {/* #set-feature-check-reporting-options */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#set-feature-check-reporting-options)
 
 `/briosa.GdtOperations/SetFeatureCheckReportingOptions` · Operation ID: `gdt_operations.set_feature_check_reporting_options`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -759,11 +876,18 @@ message SetFeatureCheckReportingOptionsResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Get Feature Check Reporting Options {/* #get-feature-check-reporting-options */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-analysis#get-feature-check-reporting-options)
 
 `/briosa.GdtOperations/GetFeatureCheckReportingOptions` · Operation ID: `gdt_operations.get_feature_check_reporting_options`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `feature_check.item_type` defaults to `ITEM_TYPE_FEATURE_CHECK`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -785,6 +909,8 @@ message GetFeatureCheckReportingOptionsResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Shared Types {/* #shared-types */}
 

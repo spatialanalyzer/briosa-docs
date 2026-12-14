@@ -10,19 +10,17 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 
 These entries document Relationship Operations for SA 2026.1.0529.7.
 The MP Editor group paths and canonical command identities are preserved.
-Current entries are included in Briosa Server 0.13.0; runtime policy and readiness
+Current entries are included in Briosa Server 0.13.1. Runtime policy and readiness
 still apply. Documentation-only identities retain their SDK limitations.
 
-On both SA targets, Briosa Server 0.13.0 sends the literal word `Empty` to SA
-when a gRPC request omits the map name in the Points to Objects Map commands
-or the criteria in Get or Set Geom Relationship Criteria. On SA 2026.1.0529.7
-the same rule applies to the measurement mode for Set Geom Relationship Auto
-Measure Nominal Feature and the Surface Face list for Make Cloud to Swatch
-Relationship. To send an empty string, set the gRPC field to `""`.
-
-The .NET 0.5.1, Python 0.5.1 and JavaScript 0.5.2 clients supply `""` for
-criteria on both targets and for measurement mode on SA 2026.1.0529.7 if you
-leave those arguments out. The server passes that empty string through to SA.
+On both targets, Server 0.13.1 sends an empty string when a gRPC request
+omits the map name in the Points to Objects Map commands or the criteria in
+Get or Set Geom Relationship Criteria. On SA 2026.1.0529.7 this also applies
+to the measurement mode for Set Geom Relationship Auto Measure Nominal
+Feature and the Surface Face list for Make Cloud to Swatch Relationship.
+Server 0.13.0 sent the word `Empty` for those omissions. Supply `"Empty"`
+explicitly to keep that spelling on Server 0.13.1. An explicit empty string
+passes through on either version.
 
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
 
@@ -3775,12 +3773,11 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 Selected because it exposes SpatialAnalyzer-owned state or behavior through a reviewed SDK-observed command.
 
-On SA 2026.1.0529.7, Briosa Server 0.13.0 sends `"Auto Vectors:"` when a
-gRPC request omits the non-geometry prefix. The .NET 0.5.1, Python 0.5.1
-and JavaScript 0.5.2 clients supply `"Auto Vectors: "` with one space after
-the colon when you omit that argument. Set the field explicitly to
-`"Auto Vectors: "` to get the same spacing in a direct gRPC request.
-
+On SA 2026.1.0529.7, Server 0.13.1 sends `Auto Vectors:` followed by one
+space when a gRPC request omits the non-geometry prefix. The .NET 0.5.2,
+Python 0.5.2 and 0.5.3, and JavaScript 0.5.3 clients already supply that space.
+Server 0.13.0 used no trailing space on omission. Pass `"Auto Vectors:"`
+explicitly to keep that spelling.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-relationship-auto-vectors-group-default-prefix)
 
@@ -5021,10 +5018,10 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Creates a Relationship Watch Window Template. The SA 2026 MP editor shows
-blue text on white with red highlighting. Set the colors explicitly when
-using Briosa Server 0.13.0. If the request omits both text and background
-colors, that release sends red for both and the text can disappear against
-an opaque background.
+blue text on white with red highlighting. Server 0.13.1 uses those defaults
+when you omit the colors. On Server 0.13.0 set the colors explicitly.
+That release sends red for omitted text and background colors, so the text
+can disappear against an opaque background.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/relationship-watch-window-template)
 
@@ -6589,10 +6586,12 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 | Input | `Objects` | Collection Object Name Ref List | Empty |
 | Input | `Ignore Empty Arguments?` | Boolean | true |
 
-Sets the objects associated with a Relationship. Briosa Server 0.13.0
-requires all four lists to be present and nonempty. On both SA releases,
-the tested geometry relationship rejected that combination. See the
-gRPC reference for the list requirements of your server version.
+On either target, Server 0.13.1 accepts one or more association lists.
+Each supplied list must contain at least one entry. The server skips
+the setter for each omitted list. The checks did not establish whether
+SpatialAnalyzer keeps or clears those associations. Server 0.13.0 requires
+all four lists. On both SA releases, the geometry relationship tested
+rejected that combination.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/set-relationship-associated-data)
 
@@ -6637,8 +6636,11 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
-Returns the Relationship type plus its individual Points, Point Groups, Point
-Clouds, and other associated objects.
+Returns the relationship type, individual points, point groups, point clouds
+and objects. On a new plane fit on each target, the worker received the
+type and points, but the three other list getters refused the read. For
+that outcome the public call reports `DataLoss` and returns no partial
+result. The refusal does not establish that those lists are empty.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data)
 
@@ -6987,8 +6989,10 @@ per-face limit and uses `InspAutoFilteredCloud` with Face IDs as suffixes.
 
 Extracts geometry from a Point Cloud. Supply **Geometry Type** and a
 nonempty **Seed Points** list. The MP editor shows Circle and an empty
-list, but the gRPC request requires both inputs. Briosa Server 0.13.0
-also requires a nonempty **Bounding Points** list on this SA release.
+list, but the gRPC request requires both inputs. On SA 2026.1.0529.7,
+Server 0.13.1 lets you omit **Bounding Points**. Supply at least one
+point if you include that list. Server 0.13.0 requires it. This operation
+is unavailable on SA 2024.1.0508.5.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/extract-geometry-from-point-clouds)
 
