@@ -14,7 +14,7 @@ not mean that every documented API is only a proposal.
 | Product | Released Version | Availability |
 | --- | --- | --- |
 | Briosa Server, Control Center, and CLI/MCP | [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) | Windows packages and gRPC protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and 2026.1.0529.7. Use an exact-target 0.5.x client or the gRPC protocol artifact. Both Windows packages include `Briosa.Cli.exe` and the MCP server. See [Server 0.13.1](#server-0131) for upgrade steps and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status) for validation by target. [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0. |
-| Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub. When last verified, the public catalog offered 0.4.1. |
+| Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub and [Briosa Downloads](https://briosa.dev/downloads). |
 | .NET client | [0.5.2](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.2) | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.5.2), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.5.2) |
 | Python client | [0.5.3](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.3) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.3/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.3/) |
 | JavaScript/TypeScript client | [0.5.3](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.5.3) | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.5.3), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.5.3) |
@@ -77,12 +77,14 @@ in behavior by server version, including which lists you can omit in
 Keep `Briosa.Server.exe` and `Briosa.Worker.exe` from the same package. A
 0.13.1 server needs the 0.13.1 worker, so update any
 `Briosa:Worker:ExecutablePath` override along with pinned server versions,
-executable paths and AI host paths to `Briosa.Cli.exe`. Download the Windows
-x64 server ZIP from the
+executable paths and AI host paths to `Briosa.Cli.exe`.
+
+The signed public catalog includes Installer 0.4.2 and Server 0.13.1 for
+SA `2024.1.0508.5` and `2026.1.0529.7`. [Choose the matching server](/install#install-a-briosa-server)
+in Briosa Installer. For a manual installation, download the Windows x64 ZIP
+for your exact SA release from the
 [Server 0.13.1 release assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
-and verify its SHA-256 checksum. When last verified, the signed public
-catalog offered Installer 0.4.1 and Server 0.13.0 for both targets. Check
-your catalog for 0.13.1 before relying on it.
+and verify its SHA-256 checksum.
 
 Review any edits to `appsettings.json` and reapply the settings you need in
 the new package. Enter fallback values again in **Connection setup**.
@@ -306,8 +308,8 @@ SA 2024.1.0508.5 and SA 2026.1.0529.7. Dates below are in UTC.
   shipped on December 14, 2026. It preserves saved package sources during
   incomplete edits, handles interrupted transfers and isolates damaged
   receipts during recovery. [Download the setup or portable ZIP](/install)
-  and its checksum from GitHub. When last verified, the signed public catalog
-  offered Installer 0.4.1 and included Server 0.13.0 for both targets.
+  and its checksum from GitHub. Existing installations using the public
+  source can also get 0.4.2 through **Settings → Installer updates**.
 
 In .NET 0.5.2, Python 0.5.2 and 0.5.3, and JavaScript/TypeScript 0.5.3, an
 exception from an MP completion observer reaches the caller unchanged. The command has already completed. Check

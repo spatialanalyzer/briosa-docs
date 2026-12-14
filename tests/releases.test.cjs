@@ -160,6 +160,35 @@ test('released clients show the inputs their packages accept on each target', ()
   }
 });
 
+test('installation guidance identifies the public packages and keeps a fallback for mirrors', () => {
+  const installPage = html('install');
+  const releases = html('docs/releases');
+  const checkLink = (page, label, href) => {
+    const link = page('article a').filter((_, node) => page(node).text().trim() === label);
+    assert.equal(link.length, 1, label);
+    assert.equal(link.attr('href'), href, label);
+  };
+  for (const [page, catalogLabel, assetsLabel] of [
+    [installPage, 'Public downloads catalog', 'Server 0.13.1 release assets'],
+    [html('docs/deployment/windows'), 'signed public catalog', 'Server 0.13.1 assets'],
+    [releases, 'Briosa Downloads', 'Server 0.13.1 release assets'],
+  ]) {
+    const text = page('article').text().replace(/\s+/g, ' ');
+    assert.match(text, /signed public catalog (?:includes|offers) Installer 0\.4\.2 and Server 0\.13\.1 for (?:both SA targets|SA 2024\.1\.0508\.5 and 2026\.1\.0529\.7)\./, catalogLabel);
+    assert.doesNotMatch(text, /public catalog (?:listed|offered|included) (?:Installer 0\.4\.1|0\.4\.1|Server 0\.13\.0)/, catalogLabel);
+    checkLink(page, catalogLabel, 'https://briosa.dev/downloads');
+    checkLink(page, assetsLabel, 'https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1');
+  }
+  checkLink(releases, 'Choose the matching server', '/install#install-a-briosa-server');
+  checkLink(installPage, 'run the GitHub setup package', '#install-and-open-the-app');
+  assert.equal(installPage('#install-a-briosa-server').length, 1);
+  assert.equal(installPage('#install-and-open-the-app').length, 1);
+  const install = installPage('article').text().replace(/\s+/g, ' ');
+  assert.ok(install.includes('on both targets (2026.1.0529.7 and 2024.1.0508.5)'));
+  assert.match(install, /If your catalog or mirror lacks Server 0\.13\.1, download .*?verify its SHA-256 checksum/);
+  assert.match(install, /If your source lacks Installer 0\.4\.2, close the app and run the GitHub setup package/);
+});
+
 test('the install guide and enum warning match the client and installer releases', () => {
   const install = html('install');
   const installer = 'https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64';

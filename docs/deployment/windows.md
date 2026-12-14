@@ -22,7 +22,12 @@ exact SpatialAnalyzer target:
 briosa-0.13.1-sa-<exact-sa-target>-win-x64.zip
 ```
 
-Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.13.1 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) or install it with [Briosa Installer 0.4.2](/install) when your catalog offers it. When last verified, the signed public catalog included Server 0.13.0 for both targets. Server 0.13.1 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.1 works with all published 0.5.x clients. Client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt. Use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
+The [signed public catalog](https://briosa.dev/downloads) includes
+Installer 0.4.2 and Server 0.13.1 for SA `2024.1.0508.5` and `2026.1.0529.7`.
+Choose the exact target in [Briosa Installer](/install) or download the
+matching ZIP from the [Server 0.13.1 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1).
+
+Server 0.13.1 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.1 works with all published 0.5.x clients. Client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt. Use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
 The archive does not contain SpatialAnalyzer, its installer, software
 development kit (SDK) executable, original type library, license material, or

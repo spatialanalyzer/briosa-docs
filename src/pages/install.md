@@ -39,11 +39,11 @@ signed Server 0.12.0. Neither target has a licensed check of signed Server
 Server 0.13.1 also corrects several operation results and inputs and reports
 startup failures with exit codes. See [Server 0.13.1](/docs/releases#server-0131).
 
-**Get Installer 0.4.2 from GitHub.** When last verified, the signed public
-catalog listed Installer 0.4.1 and Server 0.13.0 for both SA targets, so
-checking for updates there may not offer Installer 0.4.2 or Server 0.13.1.
-Either installer version can install a server package that your catalog
-offers. If your catalog or mirror lacks Server 0.13.1, download
+The signed public catalog includes Installer 0.4.2 and Server 0.13.1 for
+both SA targets. Select the server for your exact SA release in
+**Installations**.
+
+If your catalog or mirror lacks Server 0.13.1, download
 the Windows x64 server ZIP directly from the
 [Server 0.13.1 release assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1),
 verify its SHA-256 checksum, and follow
@@ -100,9 +100,9 @@ For unattended setup and machine-store deployment, see the
 
 ## Choose a Package Source
 
-The app opens on **Installations**. Choose **Use Briosa public source** to load
-the published catalog with its bundled approved publisher key. Installer updates
-use the same source by default.
+The app opens on **Installations**. If you have no source selected,
+choose **Use Briosa public source** to load the published catalog with
+the bundled publisher key. Installer updates use the same source by default.
 
 For an enterprise mirror or offline catalog, choose **Configure package source**,
 or open **Settings → Package sources**, before choosing the public source:
@@ -246,8 +246,9 @@ before making the change.
 
 The management app has its own version, independent of installed server
 versions. **Settings → Installer updates** shows versions in your chosen
-catalog. When last verified, the public catalog offered 0.4.1. To upgrade to 0.4.2, close the app
-and [run the GitHub setup package](#install-and-open-the-app).
+catalog. The public source offers the 0.4.2 update. If your source lacks
+Installer 0.4.2, close the app and
+[run the GitHub setup package](#install-and-open-the-app).
 
 For updates available in your catalog, follow these steps.
 
