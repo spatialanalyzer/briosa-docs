@@ -8,9 +8,27 @@ const root = path.resolve(__dirname, '..');
 function checkRelationshipInputs(pages, family, target) {
   const method = (id) => pages.find((p) =>
     p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
-  const checkMethod = (page, id) => {
+  const checkMethod = (page, id, candidate = true) => {
+    const [repo, release] = {
+      grpc: ['briosa', '0.12.0'],
+      dotnet: ['briosa-dotnet', '0.5.1'],
+      javascript: ['briosa-js', '0.5.2'],
+      python: ['briosa-py', '0.5.1'],
+    }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
     assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));
+    const sources = [...page.html.matchAll(/href="https:\/\/github\.com\/spatialanalyzer\/([^"]+?)\/tree\/([^/]+)\/targets\/([^"]+)">((?:Released|Candidate) Source)<\/a>/g)];
+    assert.equal(sources.length, 1, `${family}/${target}/${id} has one source`);
+    const [, repository, revision, exactTarget, label] = sources[0];
+    assert.equal(repository, repo);
+    assert.equal(exactTarget, target);
+    if (candidate) {
+      assert.equal(label, 'Candidate Source');
+      assert.match(revision, /^[0-9a-f]{40}$/);
+    } else {
+      assert.equal(label, 'Released Source');
+      assert.equal(revision, `v${release}`);
+    }
     assert.equal(page.related.length, 3);
     for (const link of page.related) {
       assert.equal(link.href, `/api/${link.family}/sa-${target}/relationship-operations/${id}`);
@@ -30,14 +48,30 @@ function checkRelationshipInputs(pages, family, target) {
       // The proto already marked these fields optional when the server required them.
       assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.13\.0, optional in planned 0\.13\.1/);
     }
+    return start;
   };
 
+  for (const id of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
+    const text = checkMethod(method(id), id, false);
+    assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|0\.5\.2 candidate/);
+  }
   const setId = 'set-relationship-associated-data';
   const set = checkMethod(method(setId), setId);
-  checkList(set, 'individual_points', 'individualPoints', 'PointName');
-  checkList(set, 'point_groups', 'pointGroups', 'CollectionObjectName');
-  checkList(set, 'point_clouds', 'pointClouds', 'CollectionObjectName');
-  checkList(set, 'objects', 'objects', 'CollectionObjectName');
+  const positions = [
+    checkList(set, 'individual_points', 'individualPoints', 'PointName'),
+    checkList(set, 'point_groups', 'pointGroups', 'CollectionObjectName'),
+    checkList(set, 'point_clouds', 'pointClouds', 'CollectionObjectName'),
+    checkList(set, 'objects', 'objects', 'CollectionObjectName'),
+  ];
+  assert.ok(positions.every((offset, i) => i === 0 || offset > positions[i - 1]),
+    `${family}/${target} lists follow the published argument order`);
+  const singleGroup = {
+    grpc: 'set point_groups.values and omit the other three list fields',
+    dotnet: 'await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);',
+    python: 'await client.set_relationship_associated_data(relationship, point_groups=[group])',
+    javascript: 'await setRelationshipAssociatedData(client, { relationshipName, pointGroups: [group] })',
+  }[family];
+  assert.ok(set.includes(singleGroup), `${family}/${target} shows the one-list call`);
   assert.match(set, /at least one/i);
   assert.match(set, /empty list/i);
   assert.match(set, /ignore_?empty_?arguments.*true.*false/i);

@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: .NET 0.5.2 candidate operations, signatures and defaults for SA 2024.1.0508.5.
+description: .NET relationship operations for SA 2024.1.0508.5 with upcoming changes marked by method.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/relationship-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/relationship-operations)
 
-This working reference covers **SA 2024.1.0508.5** and the **.NET 0.5.2** candidate. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference uses **.NET 0.5.1** for **SA 2024.1.0508.5** unless a method names a planned version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -1607,6 +1607,8 @@ The flag does not change validation.
 Omission is planned for Server 0.13.1. Server 0.13.0 and .NET 0.5.1
 require all four lists.
 
+[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/aa206056fd192cde52ed9459007539af653c9a01/targets/2024.1.0508.5)
+
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data) · [gRPC Contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#get-relationship-associated-data)
@@ -1863,4 +1865,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/aa206056fd192cde52ed9459007539af653c9a01/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.1/targets/2024.1.0508.5)

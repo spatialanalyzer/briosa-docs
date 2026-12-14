@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Python 0.5.2 candidate operations, signatures and defaults for SA 2026.1.0529.7.
+description: Python relationship operations for SA 2026.1.0529.7 with upcoming changes marked by method.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/relationship-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/relationship-operations)
 
-This working reference covers **SA 2026.1.0529.7** and the **Python 0.5.2** candidate. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference uses **Python 0.5.1** for **SA 2026.1.0529.7** unless a method names a planned version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -1873,6 +1873,8 @@ The flag does not change validation.
 Omission is planned for Server 0.13.1. Server 0.13.0 and Python 0.5.1
 require all four lists.
 
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/c6d4a7ee46b5e95b97b2c9256531fb76f6df1bb3/targets/2026.1.0529.7)
+
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data) · [gRPC Contract](/api/grpc/relationship-operations#get-relationship-associated-data)
@@ -2045,6 +2047,8 @@ setter. A supplied boundary must contain at least one point. Supply
 keyword-only `geometry_type`. Omission is planned for Server 0.13.1.
 Server 0.13.0 and Python 0.5.1 require bounding points.
 
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/c6d4a7ee46b5e95b97b2c9256531fb76f6df1bb3/targets/2026.1.0529.7)
+
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#create-points-to-objects-map) · [gRPC Contract](/api/grpc/relationship-operations#create-points-to-objects-map)
@@ -2183,4 +2187,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/c6d4a7ee46b5e95b97b2c9256531fb76f6df1bb3/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.1/targets/2026.1.0529.7)

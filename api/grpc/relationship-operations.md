@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: gRPC 0.13.1 candidate operations, signatures and defaults for SA 2026.1.0529.7.
+description: Server relationship operations for SA 2026.1.0529.7 with upcoming changes marked by method.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/relationship-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/relationship-operations)
 
-This working reference covers **SA 2026.1.0529.7** and the **Server 0.13.1** candidate. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference uses **Server 0.12.0** for **SA 2026.1.0529.7** unless a method names a planned version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -3092,6 +3092,8 @@ message SetRelationshipAssociatedDataResult {
 }
 ```
 
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2026.1.0529.7)
+
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data)
@@ -3124,6 +3126,8 @@ message GetRelationshipAssociatedDataResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -3371,6 +3375,8 @@ message ExtractGeometryFromPointCloudsResult {
 }
 ```
 
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2026.1.0529.7)
+
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#create-points-to-objects-map)
@@ -3577,4 +3583,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
