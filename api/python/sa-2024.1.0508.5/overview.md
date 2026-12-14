@@ -13,8 +13,15 @@ This section follows the public API of the Briosa Python client library. Use it
 to look up asynchronous client lifecycle, operation methods, result types,
 exceptions, timeouts, and cancellation behavior.
 
-This is the **0.5.1** client reference for **SA 2024.1.0508.5**.
+This is the **0.5.2** client reference for **SA 2024.1.0508.5**.
 Use this SA 2024 reference; the [SA 2026 reference](/api/python) covers the other released exact target. Arguments, choices, and command availability can differ.
+
+Use Python 3.10 or later and a separate environment for each target.
+Both packages import as `briosa`.
+
+```shell
+python -m pip install briosa-2024-1-0508-5==0.5.2
+```
 
 :::note[Local Connections]
 
@@ -41,8 +48,9 @@ result types, and links to the corresponding gRPC contract and MP catalog.
 The catalog's Current status describes server availability. Client package
 versions and runtime validation are separate claims.
 
-Clients 0.5.0 and 0.5.1 work with Servers 0.10.0 and 0.10.1 for the same exact
-SA target; client 0.4.0 works with Server 0.9.x. Before launch, the client
+Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
+0.11.0, 0.12.0, and 0.13.0 for the same exact SA target. Client 0.4.0
+works with Server 0.9.x. Before launch, the client
 checks that the installation matches the exact SA target and declares support
 for this client, and rejects Server 0.9.x and earlier. Every MP method takes the keyword-only `on_mp_completion`
 observer, which reports a [partial success](./lifecycle.md#mp-completion)
@@ -51,6 +59,26 @@ without changing the return value. The
 covers capability discovery and the [operation errors](./lifecycle.md#operation-errors).
 
 See [Release Status](/docs/releases) for product availability and validation limits.
+
+## Changes in Client 0.5.2
+
+Review the [eight corrected enum choices](./value-types.md#enum-corrections-in-python-052)
+before repeating an operation that used one of them. `get_gdt_options()`
+returns the seven settings the server supplies. You can omit the report
+template on Server 0.13.0.
+
+Omitted suffixes, picture scale and the two LR APDIS activation selectors
+now leave their fields unset. To keep the former defaults, pass `""` for
+`optional_group_name_suffix`, `point_suffix` and `calibration_name`,
+`100` for `scale_image_percent` and `-1` for `calibration_id`. The calibration
+changes apply only to `lr_apdis_activate_mcm_calibration`.
+
+Server 0.13.0 requires all four association lists. Omitting
+any of these lists requires the changes planned for Server 0.13.1.
+
+If a completion observer raises an exception, the caller receives the original exception.
+The command has completed. Check the outcome before deciding whether to
+repeat the operation. See the [release notes](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.2).
 
 ## Changes in Client 0.5.1
 
@@ -81,7 +109,7 @@ each target lists the known edge-case differences from 0.5.0:
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/python). Both references belong to product release 0.5.1.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/python). Both references belong to product release 0.5.2.
 
 ## Selection and Value Types
 

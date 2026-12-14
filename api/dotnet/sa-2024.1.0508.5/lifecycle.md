@@ -81,7 +81,7 @@ value the property returns. Two minutes covers the server's default worst case
 of about 100 seconds for a start that launches SpatialAnalyzer, plus a
 20-second margin.
 
-With Server 0.10.1, which publishes its lifecycle bounds, an unset budget is
+With Server 0.10.1 or later, an unset budget is
 sized once, at the first validated discovery of the server: it becomes the
 longer of two minutes and the server's startup allowance for the selected
 phases plus 20 seconds, counted from the start of the call. It only grows, it
@@ -326,8 +326,12 @@ public enum LifecycleRecoveryGuidance
 ```
 
 The client decodes the typed lifecycle error detail returned by the relevant
-service. An SDK identity mismatch maps to `BriosaCompatibilityException`;
-other SDK lifecycle failures map to `BriosaSpatialAnalyzerSdkException`.
+service. An SDK identity mismatch maps to `BriosaCompatibilityException`.
+For `ApplicationNotFound` or `ApplicationAmbiguous`, the client raises
+`BriosaSpatialAnalyzerException` with state `NotRunning` or `Ambiguous`,
+respectively. Ownership is `None`. An earlier application's owner and
+generation do not carry over. Other SDK lifecycle failures map to
+`BriosaSpatialAnalyzerSdkException`.
 A cancelled lifecycle call surfaces as `OperationCanceledException`, never as a
 state conflict, even when the server's `CallerCancelled` detail arrives. The
 client sets no deadline on lifecycle calls, so `CallerDeadlineExceeded` is not
@@ -405,8 +409,10 @@ observer runs and before it maps the outputs. A success is a
 `BriosaProtocolException` when it has no MP execution details
 (`mp-execution-missing`), another state (`mp-execution-state`), or an MP code
 that is missing or doesn't match its state (`mp-execution-result-code`). The
-observer still reports a completion whose output mapping then fails. Adding or
-removing an observer never changes a call's outcome.
+observer still reports a completion whose output mapping then fails. If `onMpCompletion`
+throws, the caller receives that exception unchanged, even for an
+`RpcException`. The command has completed. The client skips output mapping
+and never retries the command. Inspect the result before taking further action.
 
 ### Operation Failures
 
@@ -526,7 +532,7 @@ public sealed class BriosaTransportException : BriosaException
 - A call the server's admission policy denies fails with `PolicyDenied` and
   `NotStarted`; see
   [Server Snapshot and Admission](./installation-selection.md#server-snapshot-and-admission).
-  With Server 0.10.1, `PolicyDenial` says which policy step denied it: the
+  With Server 0.10.1 or later, `PolicyDenial` says which policy step denied it: the
   `PolicyDenialRule`, the denied risk flag, the admission profile, or the
   request field the server attributed the denial to. It is `null` with Server
   0.10.0 and for every other kind. It never changes the kind, disposition, or

@@ -13,7 +13,7 @@ high-contrast settings taking priority.
 Control Center is included in [Briosa 0.5.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.5.1)
 and later Windows server packages. Briosa Installer **0.2.0** and later provide
 the **Open Control Center** action. Get both through [Install Briosa](/install).
-Earlier server packages omit the companion. Server **0.13.0** includes Control Center for both **2024.1.0508.5** and **2026.1.0529.7** and works with published clients **0.5.0** and **0.5.1** (and JavaScript/TypeScript **0.5.2**); Client **0.4.0** keeps using Server **0.9.x**. Select the installed distribution matching your application. Control Center shares the server release version: use the Control Center from the same package as the server. Control Center 0.10.0 cannot read status from Server 0.10.1 or later (including Server 0.13.0) and shows **Status unavailable**.
+Earlier server packages omit the companion. Server **0.13.0** includes Control Center for both **2024.1.0508.5** and **2026.1.0529.7** and works with all published **0.5.x** clients. Client **0.4.0** keeps using Server **0.9.x**. Select the installed distribution matching your application. Use Control Center from the same package as the server. They share a release version. Control Center 0.10.0 cannot read status from Server 0.10.1 or later (including Server 0.13.0) and shows **Status unavailable**.
 :::
 
 ## Open Control Center

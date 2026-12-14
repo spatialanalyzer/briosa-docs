@@ -40,8 +40,8 @@ Passing `None` uses `BriosaStartOptions()`.
 The 120-second startup budget covers the server's default worst case of about
 100 seconds for a start that launches SpatialAnalyzer, with a 20-second margin.
 An explicit `startup_timeout`, including `120.0`, is always used as given.
-When you construct `BriosaStartOptions` without it, Server 0.10.1's published
-lifecycle bounds size the budget: once the client has verified the server, the
+When you construct `BriosaStartOptions` without it, Server 0.10.1 and later
+publish lifecycle bounds. Once the client has verified such a server, the
 budget becomes the server's startup allowance for the selected phases plus 20
 seconds, counted from the start of `start()`, and never less than two minutes.
 With Server 0.10.0, which publishes no allowance, it stays at two minutes, so
@@ -171,12 +171,18 @@ when connection was deliberately disabled.
 Manually starting `Briosa.Server.exe` starts no SDK or SA application; raw gRPC
 callers invoke those lifecycle RPCs explicitly.
 
-If an SDK, application, or connection phase fails after the server becomes
+If you call `start()` directly and a phase fails after the server becomes
 available, the client preserves the control plane for state inspection and
 recovery. `stop()` remains available to clean up resources owned by that client
 session.
 
+When [context entry](./asynchronous-context-management.md) starts the session,
+a failed entry cleans it up automatically.
+
 ## Errors
+
+See [Startup Failures](./installation-selection.md#startup-failures) for diagnostics
+when the selected installation changes or the server exits during discovery.
 
 | Error | Meaning |
 | --- | --- |

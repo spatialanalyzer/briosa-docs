@@ -94,6 +94,11 @@ observer has already run. The output retrievals in those details are the
 per-output states the server reports, which don't always identify the getter
 that failed.
 
+In .NET and Python 0.5.2 and JavaScript/TypeScript 0.5.3, an exception thrown
+by your observer reaches you unchanged. The MP command has already completed.
+Check its outcome and address the observer error. Do not repeat the command
+to recover the outputs.
+
 ## When the SDK Raises an Exception
 
 An exception from the SA SDK during an MP sequence does not stop the Briosa

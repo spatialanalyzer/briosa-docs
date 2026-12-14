@@ -18,13 +18,13 @@ Before continuing, install and license the supported SpatialAnalyzer release,
 close competing SA and SDK instances, and complete the
 [startup prerequisites](./prerequisites).
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.13.0]
+:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install the package matching your exact SA release: .NET or Python 0.5.1, or
-JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.13.0 for that target, Client 0.4.0 works with Server 0.9.x, and
-direct gRPC from the published protocol artifact is also supported. Use Server
+Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3 for your exact SA
+release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0
+for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
+gRPC from the published protocol artifact. Use Server
 0.13.0 for new installations; on both targets, you can also inspect a running
 server from the command line or a local Model Context Protocol (MCP) host with
 [`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp) (validated against fakes only

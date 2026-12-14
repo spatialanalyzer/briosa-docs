@@ -14,7 +14,7 @@ connectToSpatialAnalyzer(
 ```
 
 Checks activated-SDK identity, calls `ConnectEx("localhost", ...)`, proves
-execution readiness and verifies connected-SA identity (on Server 0.12.0,
+execution readiness and verifies connected-SA identity (on Servers 0.12.0 and 0.13.0,
 through the readiness probe), and opens MP admission. The handle
 supplies the current SDK generation guard automatically.
 

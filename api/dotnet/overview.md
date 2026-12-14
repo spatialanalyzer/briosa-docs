@@ -13,8 +13,15 @@ This section follows the public API of the Briosa .NET client library. Use it
 to look up client lifecycle, operation methods, result types, exceptions,
 timeouts, and cancellation behavior from C# and other .NET languages.
 
-This is the **0.5.1** client reference for **SA 2026.1.0529.7**.
+This is the **0.5.2** client reference for **SA 2026.1.0529.7**.
 Use the [SA 2024 reference](/api/dotnet/sa-2024.1.0508.5) for the other released exact target. Arguments, choices, and command availability can differ.
+
+Use .NET 10 and reference one exact-target package per project. Both
+packages use the `Briosa` namespace.
+
+```shell
+dotnet add package Briosa.2026.1.0529.7 --version 0.5.2
+```
 
 :::note[Local Connections]
 
@@ -36,8 +43,9 @@ underlying service contract, use the [gRPC API Reference](/api/grpc).
 
 ## Server 0.10 and Client 0.5 Compatibility {/* #contract-major-3 */}
 
-Clients 0.5.0 and 0.5.1 work with Servers 0.10.0 and 0.10.1 for the same exact
-SA target, and client 0.4.0 works with Server 0.9.x. Before launch, client 0.5.x
+Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
+0.11.0, 0.12.0, and 0.13.0 for the same exact SA target. Client 0.4.0
+works with Server 0.9.x. Before launch, client 0.5.x
 checks that the installation matches the exact SA target and declares support
 for this client, and rejects Server 0.9.x and earlier. Keep client 0.4.0 for
 applications that must run against Server 0.9.x; the two clients and servers
@@ -48,6 +56,18 @@ optional. See the
 and the
 [client 0.5.0 migration notes](https://github.com/spatialanalyzer/briosa-dotnet/blob/1202f690bb97508e2523909d045bdb8aecc188cb/docs/contract-major-3-migration.md)
 for every change.
+
+## Changes in Client 0.5.2
+
+You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Server 0.13.0.
+Existing compiled calls still bind to the same methods.
+
+Server 0.13.0 requires all four association lists and the bounding
+points for geometry extraction. Omitting any of these lists requires the changes planned for Server 0.13.1.
+
+If a completion observer throws, the caller receives the original exception.
+The command has completed. Check the outcome before deciding whether to
+repeat the operation. See the [release notes](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.2).
 
 ## Changes in Client 0.5.1
 
