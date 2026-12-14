@@ -160,6 +160,20 @@ test('released clients show the inputs their packages accept on each target', ()
   }
 });
 
+test('installation guidance identifies the public packages and keeps a fallback for mirrors', () => {
+  for (const route of ['install', 'docs/deployment/windows', 'docs/releases']) {
+    const article = html(route)('article');
+    const text = article.text().replace(/\s+/g, ' ');
+    assert.match(text, /signed public catalog (?:includes|offers) Installer 0\.4\.2 and Server 0\.13\.1 for (?:both SA targets|SA 2024\.1\.0508\.5 and 2026\.1\.0529\.7)\./, route);
+    assert.doesNotMatch(text, /public catalog (?:listed|offered|included) (?:Installer 0\.4\.1|0\.4\.1|Server 0\.13\.0)/, route);
+    assert.ok(article.find('a[href="https://briosa.dev/downloads"]').length, route);
+    assert.ok(article.find('a[href="https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1"]').length, route);
+  }
+  const install = html('install')('article').text().replace(/\s+/g, ' ');
+  assert.match(install, /If your catalog or mirror lacks Server 0\.13\.1, download .*?verify its SHA-256 checksum/);
+  assert.match(install, /If your source lacks Installer 0\.4\.2, close the app and run the GitHub setup package/);
+});
+
 test('the install guide and enum warning match the client and installer releases', () => {
   const install = html('install');
   const installer = 'https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64';
