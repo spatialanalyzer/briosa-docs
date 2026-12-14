@@ -1807,12 +1807,15 @@ async def get_relationship_associated_data(
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
 **Python 0.5.2 with Server 0.13.0.** This read is strict.
-When a list getter refuses its output after the step
-completes and no getter throws, the call raises `BriosaOperationError`
-with kind `OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal
-does not show that the list is empty. If a getter throws, the failure kind
-is `OperationFailureKind.SDK_CALL_FAULTED` even if another getter refuses
-its output.
+If the only failure after the step completes is a list getter refusal, the
+call raises `BriosaOperationError` with kind
+`OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal does not show that
+the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`OperationFailureKind.SDK_CALL_FAULTED` even if another getter refuses its
+output. If the worker stops before replying, completion can be unknown. Do not
+repeat the read.
 
 ```python
 data = await client.get_relationship_associated_data(relationship)

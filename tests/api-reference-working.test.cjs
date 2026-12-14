@@ -127,15 +127,17 @@ function checkPartialRead(pages, family, target, get, html) {
 
   assert.match(get, /every point must have a nonblank target name/i, where);
   const fault = {
-    grpc: 'SDK_CALL_FAULTED',
+    grpc: 'OPERATION_FAILURE_KIND_SDK_CALL_FAULTED',
     dotnet: 'SdkCallFaulted',
     python: 'OperationFailureKind.SDK_CALL_FAULTED',
     javascript: 'sdkCallFaulted',
   }[family];
-  assert.ok(get.includes(fault), `${where}: distinguishes a fault from refusal`);
+  const reported = client ? 'the failure kind is' : 'the CLI and MCP report failure.kind as';
+  assert.ok(get.includes(`If the worker reports a per-call SDK getter fault, ${reported} ${fault} even if another getter refuses its output.`),
+    `${where}: distinguish a handled fault from a refusal`);
+  assert.ok(get.includes('If the worker stops before replying, completion can be unknown. Do not repeat the read.'), where);
   if (client) {
     assert.ok(get.includes(`Released ${client} clients`), `${where}: states what released clients support`);
-    assert.match(get, /even if another getter refuses/i, where);
     if (family === 'javascript') {
       assert.match(get, /preserves a leading U\+FEFF.*strict function can drop it/, where);
     }
@@ -163,7 +165,19 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.ok(get.includes('2 allow_partial_results optional bool'), `${where}: the request table lists the proposed field`);
     const call = '.\\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json';
     assert.equal(get.split(call).length - 1, 1, where);
-    assert.ok(get.includes('$reply = ' + call + ' | ConvertFrom-Json'), where);
+    const powershell = [...html.matchAll(/<pre><code class="language-powershell">([\s\S]*?)<\/code><\/pre>/g)]
+      .map((match) => match[1].trim().replace(/\s+/g, ' '));
+    const capture = [
+      '$savedEncoding = [Console]::OutputEncoding',
+      'try {',
+      '[Console]::OutputEncoding = [Text.UTF8Encoding]::new()',
+      '$reply = ' + call + ' | ConvertFrom-Json -DateKind String -ErrorAction Stop',
+      '} finally {',
+      '[Console]::OutputEncoding = $savedEncoding',
+      '}',
+    ].join(' ');
+    assert.deepEqual(powershell.filter((code) => code.includes(call)), [capture],
+      `${where}: preserve non-ASCII and date-like names in the CLI reply`);
     assert.ok(get.includes('$reply = $toolResult.structuredContent'), where);
     assert.ok(get.includes('{ "operation_id": "relationship_operations.get_relationship_associated_data", "request": ' + expected.strictCall + ' }'), where);
     assert.match(get, /if \(\$reply\.outcome -ne 'succeeded'\) \{ throw /, where);
@@ -171,9 +185,7 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.match(get, /\$reply\.data\.result_delivery -eq 'file'\) \{ \$result = Get-Content -LiteralPath \$reply\.data\.result_file\.path .*?\| ConvertFrom-Json/, where);
     assert.ok(get.includes('Reading the points. For both tools, use PowerShell 7.5 or later.'), `${where}: PowerShell version for CLI and MCP`);
     // Keep the file result intact through to the same point loop as inline delivery.
-    const readPoints = [...html.matchAll(/<pre><code class="language-powershell">([\s\S]*?)<\/code><\/pre>/g)]
-      .map((match) => match[1].trim().replace(/\s+/g, ' '))
-      .filter((code) => code.includes('$reply.data.result_delivery'));
+    const readPoints = powershell.filter((code) => code.includes('$reply.data.result_delivery'));
     const delivery = [
       "if ($reply.outcome -ne 'succeeded') {",
       "throw 'Check the read outcome and execution details. Do not repeat the call.'",
@@ -195,9 +207,19 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.ok(get.includes('execution.output_retrievals'), where);
     assert.ok(get.includes('execution.mp_execution.output_retrievals'), `${where}: says where the CLI and MCP keep the rows`);
     assert.match(get, /succeeded with the warning output-getters-refused, and MCP sets mcp\.do_not_retry to true/, where);
-    for (const field of ['point_groups', 'point_clouds', 'objects']) {
-      assert.ok(get.includes(`{ "field_name": "${field}", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" }`), where);
-    }
+    const results = [...html.matchAll(/<pre><code class="language-json">([\s\S]*?)<\/code><\/pre>/g)]
+      .map((match) => JSON.parse(match[1]))
+      .filter((example) => example.associated_data);
+    assert.equal(results.length, 1, where);
+    const retrieved = {state: 'OUTPUT_RETRIEVAL_STATE_RETRIEVED'};
+    const refused = {state: 'OUTPUT_RETRIEVAL_STATE_FAILED', diagnostic_code: 'sdk-output-getter-refused'};
+    assert.deepEqual(results[0].execution.output_retrievals, [
+      {field_name: 'relationship_type', ...retrieved},
+      {field_name: 'individual_points', ...retrieved},
+      {field_name: 'point_groups', ...refused},
+      {field_name: 'point_clouds', ...refused},
+      {field_name: 'objects', ...refused},
+    ], `${where}: all five getter results in MP order`);
     assert.match(get, /outputs_incomplete/, where);
     assert.ok(get.includes('"point_groups": [], "point_clouds": [], "objects": []'), `${where}: the three lists are empty on the wire`);
   }

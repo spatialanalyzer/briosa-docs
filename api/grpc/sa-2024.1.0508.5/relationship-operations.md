@@ -3041,9 +3041,17 @@ sending the operation. Use the first request with those tools.
 
 **Using the CLI.** For a strict read, save the first request as
 `request.json`. In PowerShell 7.5 or later, capture the reply once.
+The CLI writes UTF-8. Use that encoding while reading the reply to preserve
+point names and file paths, then restore the previous console setting.
 
 ```powershell
-$reply = .\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json | ConvertFrom-Json -DateKind String -ErrorAction Stop
+$savedEncoding = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
+    $reply = .\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json | ConvertFrom-Json -DateKind String -ErrorAction Stop
+} finally {
+    [Console]::OutputEncoding = $savedEncoding
+}
 ```
 
 **Using MCP instead.** For the same strict read, pass these arguments to
@@ -3155,8 +3163,12 @@ reports `outputs_incomplete` with no result.
 A refusal still causes `DataLoss` on a strict read or outside this case.
 For example, a single refusal, an unnamed point alongside refused lists,
 or a refusal after MP code 4 leaves the outputs incomplete. The step
-completed. Do not replay it. If a getter throws, the failure kind is
-`SDK_CALL_FAULTED` even if another getter refuses its output.
+completed. Do not replay it.
+
+If the worker reports a per-call SDK getter fault, the CLI and MCP report
+`failure.kind` as `OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` even if another
+getter refuses its output. If the worker stops before replying, completion can
+be unknown. Do not repeat the read.
 
 An older server can ignore the field on a binary request from a newer
 client and still report the strict failure.

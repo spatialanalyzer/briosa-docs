@@ -1701,11 +1701,13 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
 **.NET 0.5.2 with Server 0.13.0.** This read is strict.
-When a list getter refuses its output after the step
-completes and no getter throws, the call throws `BriosaOperationException`
-with kind `OutputRetrievalFailure`. A refusal
-does not show that the list is empty. If a getter throws, the failure kind
-is `SdkCallFaulted` even if another getter refuses its output.
+If the only failure after the step completes is a list getter refusal, the
+call throws `BriosaOperationException` with kind `OutputRetrievalFailure`. A
+refusal does not show that the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`SdkCallFaulted` even if another getter refuses its output. If the worker
+stops before replying, completion can be unknown. Do not repeat the read.
 
 ```csharp
 RelationshipAssociatedData data =
