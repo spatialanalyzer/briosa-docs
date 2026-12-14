@@ -227,8 +227,8 @@ its field name, its effect (`INTERACTIVE_UI` or `BACKGROUND_WORK`), the
 condition that activates it, and what omitting it does, with the admission of a
 request that turns on that option alone. Discovery never reports `CALLER_PROFILE`
 or `CALLER_FLAG` because `ListCapabilities` ignores the caller restriction
-header. The first-party clients 0.5.1 and
-0.5.2 expose the Server 0.10.1 values; the 0.5.0 clients ignore them. See
+header. Starting with 0.5.1, the first-party clients expose the Server
+0.10.1 values. The 0.5.0 clients ignore them. See
 [Server Discovery](/api/grpc/sa-2026.1.0529.7/discovery#policy-denial-details).
 
 ## Caller Restriction

@@ -9,7 +9,7 @@ Server 0.10.0 and the exact-target .NET, Python, and JavaScript 0.5.0 clients
 introduce breaking changes for both SpatialAnalyzer (SA) targets.
 Several changes break callers on purpose: the default operation admission is
 narrower, some request defaults changed, nine operations are gone, and inputs
-the server always required are now required in the client signatures. Most
+the server always required became required in the 0.5.0 signatures. Most
 breaks surface as compile or type errors rather than at run time.
 
 :::note[Use Server 0.13.0 and the Current Clients]
@@ -24,16 +24,17 @@ initialization).
 Use it for new installations and move existing 0.10.0 installations to it: the
 Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, and Server 0.10.1 and later include them under
-`licenses/`. Install .NET or Python client 0.5.1, or JavaScript/TypeScript
-client 0.5.2. Everything in this guide applies to them; see
-[Release Status](/docs/releases#server-0130) for what Server 0.13.0 and the
-current clients add.
+`licenses/`. Install .NET or Python client 0.5.2 or JavaScript/TypeScript
+client 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
+before repeating earlier work. Server 0.13.0 still requires all four relationship
+lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs)
+and the [Server 0.13.0 release notes](/docs/releases#server-0130).
 
 :::
 
 The current API references document Server 0.12.0 (same protobuf and public API
 schemas in Server 0.13.0), .NET and Python client
-0.5.1, and JavaScript/TypeScript client 0.5.2.
+0.5.2, and JavaScript/TypeScript client 0.5.3.
 Each method's history page keeps
 the Server 0.10.2 (same schemas in Server 0.11.0), Server 0.10.1, Server 0.10.0,
 and client 0.5.0 versions, and the Server
@@ -45,7 +46,7 @@ and [JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/ma
 
 ## Upgrade the Client and Server Together
 
-Clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, work with
+All published 0.5.x clients work with
 Servers 0.10.0 through 0.13.0, and Client 0.4.0 works with Server 0.9.x. Before
 launch, client 0.5.x
 checks that the installation matches the exact SA target and declares support
@@ -178,11 +179,18 @@ explicitly empty nominal object name is sent blank, and an empty
   pressure, and humidity are required only when it is `false`; when it is
   `true`, SpatialAnalyzer ignores them.
 
-**Required in the clients.** Every input the server requires on either target is
-now required in the client signatures, with no fill-in such as an identity
-transform, a default settings value, or an empty list. Omitting one is a
-compile error, a type error, or a client argument error before any call. This
-covers, among others:
+**Check the server version before omitting lists.** In .NET and Python 0.5.2,
+the signatures allow you to leave out individual lists for Set Relationship
+Associated Data and the bounding points for Extract Geometry From Point Clouds
+on SA 2026. Server 0.13.0 rejects those omissions. Keep supplying all four
+association lists and the bounding points. You can already omit the template
+for Make New SA Report. JavaScript/TypeScript 0.5.3 still requires the
+template and the lists.
+
+**Required in the clients.** Client 0.5.0 made the server's required inputs
+explicit on both targets. The clients no longer fill in an identity transform,
+default settings or an empty list for the inputs below. Omitting one causes a
+compile error, a type error or a client argument error before dispatch.
 
 - the relationship tolerance and constraint. The clients offer a named
   all-disabled value (`NoLimits`, `NO_LIMITS`, `noLimits`) that you pass
@@ -290,7 +298,7 @@ The client migration notes describe these fixes for each language.
 ## Installer and Examples
 
 Server 0.10.0 through 0.13.0 packages use the same schema-3 distribution format,
-so Briosa Installer 0.3.0 or later (use 0.4.1) installs them beside 0.9.2. The
+so Briosa Installer 0.3.0 or later (use [0.4.2](/install)) installs them beside 0.9.2. The
 [Briosa tutorials](https://github.com/spatialanalyzer/briosa-examples) name the
 client and server versions they use in their README. Use the versions named by
 the tutorial: Client 0.4.0 was tested with Server 0.9.x, and Client 0.5.0 was

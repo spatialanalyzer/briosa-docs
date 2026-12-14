@@ -22,7 +22,7 @@ exact SpatialAnalyzer target:
 briosa-0.13.0-sa-<exact-sa-target>-win-x64.zip
 ```
 
-Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.13.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0) (or install through Briosa Installer 0.4.1 once published in your signed release catalog). Server 0.13.0 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.0 works with published clients 0.5.0 and 0.5.1 (and JavaScript/TypeScript 0.5.2); client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt; use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
+Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.13.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0) or install it from the signed public catalog with [Briosa Installer 0.4.2](/install). Server 0.13.0 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.0 works with all published 0.5.x clients. Client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt. Use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
 The archive does not contain SpatialAnalyzer, its installer, software
 development kit (SDK) executable, original type library, license material, or
@@ -212,7 +212,7 @@ and exits with an error.
 
 From Server 0.10.1, the server publishes the allowances that follow from these
 settings in `GetServerInfo` as `lifecycle_bounds`, in milliseconds, including
-the host shutdown bound. The first-party clients 0.5.1 and 0.5.2 size an unset
+the host shutdown bound. Starting with 0.5.1, the first-party clients size an unset
 startup timeout from them, and Control Center waits for the published shutdown
 bound plus 5 seconds after **Stop server** (110 seconds at the defaults). See
 [Server Discovery](/api/grpc/sa-2026.1.0529.7/discovery#lifecycle-bounds-and-interaction-mode).
@@ -227,8 +227,9 @@ error and does not start. From Server 0.10.1, one result can be up to 1 MiB
 When a result is too large, the MP command has already run and the call fails
 with `DATA_LOSS`, disposition `COMPLETED`, and replay guidance
 `DO_NOT_REPLAY`. Running it again repeats the command, so split the work into
-smaller results. The published 0.5.0 and 0.5.1 clients receive results up to this
-limit without extra configuration; a client you build from the published
+smaller results. The published 0.5.x clients accept results up to this
+limit without extra configuration. See the [HTTP/2 limits after large responses](/docs/releases#known-issue-a-javascript-call-can-occasionally-receive-no-reply).
+A client you build from the published
 protocol needs a receive limit of at least 4 MiB.
 
 ## SpatialAnalyzer Interaction Mode

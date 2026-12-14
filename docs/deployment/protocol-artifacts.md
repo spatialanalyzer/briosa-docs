@@ -48,6 +48,6 @@ are reported as retrieved, and outputs dropped for size carry
 
 ## Build Pins and Runtime Compatibility
 
-The protocol ZIP's version and source pin identify the schema used to build your client. The published 0.5.0 and 0.5.1 clients and JavaScript/TypeScript client 0.5.2 passed conformance scenarios against Server 0.13.0, with a fake worker, for each exact SA target (Client 0.4.0 keeps using Server 0.9.x); a matching schema alone does not establish runtime compatibility. A raw client must implement and validate its own admission handling, including the [admission profile](./operation-admission.md) that discovery reports. Never retry uncertain MP work automatically.
+The protocol ZIP's version and source pin identify the schema used to build your client. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0 for the matching SA target. Client 0.4.0 keeps using Server 0.9.x. The Server 0.13.0 release checks used a fake worker for each target and covered clients 0.5.0 and 0.5.1 in all three languages plus JavaScript/TypeScript 0.5.2. See [Release Status](/docs/releases#package-verification) for the later packages. A matching schema alone does not establish runtime compatibility. A raw client must implement and validate its own admission handling, including the [admission profile](./operation-admission.md) that discovery reports. Never retry uncertain MP work automatically.
 
 SpatialAnalyzer must be separately installed, running when MP work executes, and licensed. Briosa is independent and does not imply Hexagon endorsement or support.

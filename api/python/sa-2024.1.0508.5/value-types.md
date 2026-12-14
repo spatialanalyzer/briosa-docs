@@ -17,9 +17,10 @@ enum raises `TypeError` before dispatch, even when the member names match.
 The client also checks domain classes and rejects `None` for required values.
 
 Python 0.5.2 sends each of these eight choices as selected. If you used one
-in 0.5.1, inspect the result before deciding whether to repeat the operation.
+in 0.5.0 or 0.5.1, inspect the result before deciding whether to repeat the
+operation.
 
-| Enum | Selected Member | Member Sent by 0.5.1 |
+| Enum | Selected Member | Member Sent by 0.5.0 and 0.5.1 |
 | --- | --- | --- |
 | `AsciiFileFormat` | `TRANSFORMATION_MATRIX_TIMESTAMP` | `FRAME_NAME_TRANSFORMATION_MATRIX_TIMESTAMP` |
 | `ExportTargetNameFormat` | `GROUP_TARGET` or `TARGET` | `COLLECTION_GROUP_TARGET` |

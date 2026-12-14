@@ -19,12 +19,10 @@
 
 export const versions = {
   server: '0.13.0',
-  // .NET and Python publish 0.5.1. JavaScript/TypeScript publishes 0.5.2, which
-  // has the same API as its 0.5.1 and is the recommended JavaScript client.
-  dotnet: '0.5.1',
-  python: '0.5.1',
-  javascript: '0.5.2',
-  installer: '0.4.1',
+  dotnet: '0.5.2',
+  python: '0.5.2',
+  javascript: '0.5.3',
+  installer: '0.4.2',
 } as const;
 
 /** The current client releases, for headings. Update it if .NET and Python diverge. */

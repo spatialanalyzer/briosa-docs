@@ -139,13 +139,13 @@ the form each application expects. Briosa owns the SDK sequence, checks the MP
 result, retrieves the output, and translates failures into the selected
 client's documented error model.
 
-:::note[Clients 0.5.1 and 0.5.2 with Server 0.13.0]
+:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.0]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install the package matching your exact SA release: .NET or Python 0.5.1, or
-JavaScript/TypeScript 0.5.2. Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers
-0.10.0 through 0.13.0 for that target, Client 0.4.0 works with Server 0.9.x, and
-direct gRPC from the published protocol artifact is also supported. Use Server
+Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3 for your exact SA
+release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.0
+for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
+gRPC from the published protocol artifact. Use Server
 0.13.0 for new installations: it reads the connected SpatialAnalyzer version
 automatically on both targets and ships `Briosa.Cli.exe`—a Command-Line
 Interface (CLI) and local Model Context Protocol (MCP) server—for read-only

@@ -117,6 +117,23 @@ versions and runtime validation are separate claims.
 
 See [Release Status](/docs/releases) for product availability and validation limits.
 
+### Operation Groups
+
+A `BriosaClient` already exposes these groups as `constructionOperations`,
+`gdtOperations`, `instrumentOperations`, `robotCalibrationApplianceNodeOperations`
+and `robotOperations`. If you need to build a group from an existing client,
+the package also exports these functions. Each group uses the supplied client.
+
+```ts
+export declare function createConstructionOperations(briosa: BriosaClient): ConstructionOperations;
+export declare function createGdtOperations(briosa: BriosaClient): GdtOperations;
+export declare function createInstrumentOperations(briosa: BriosaClient): InstrumentOperations;
+export declare function createRobotCalibrationApplianceNodeOperations(
+  briosa: BriosaClient,
+): RobotCalibrationApplianceNodeOperations;
+export declare function createRobotOperations(briosa: BriosaClient): RobotOperations;
+```
+
 ## Exact Target
 
 This section covers **SA 2026.1.0529.7**. Select [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5) for its released signatures and types.

@@ -17,9 +17,9 @@ function checkRelationshipInputs(pages, family, target) {
   const checkMethod = (page, id, source = inputSource) => {
     const [repo, release] = {
       grpc: ['briosa', '0.12.0'],
-      dotnet: ['briosa-dotnet', '0.5.1'],
-      javascript: ['briosa-js', '0.5.2'],
-      python: ['briosa-py', '0.5.1'],
+      dotnet: ['briosa-dotnet', '0.5.2'],
+      javascript: ['briosa-js', '0.5.3'],
+      python: ['briosa-py', '0.5.2'],
     }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
     assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));
@@ -81,7 +81,7 @@ function checkRelationshipInputs(pages, family, target) {
     grpc: 'set point_groups.values and omit the other three list fields',
     dotnet: 'await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);',
     python: 'await client.set_relationship_associated_data(relationship, point_groups=[group])',
-    javascript: 'await setRelationshipAssociatedData(client, { relationshipName, pointGroups: [group] })',
+    javascript: 'await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })',
   }[family];
   assert.ok(set.includes(singleGroup), `${family}/${target} shows the one-list call`);
   assert.match(set, /at least one/i);

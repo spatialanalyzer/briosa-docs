@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released JavaScript and TypeScript 0.5.3 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: JavaScript and TypeScript 0.5.3 operations and proposed changes to relationship inputs for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/relationship-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.5.3**, except where a method names a planned version. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -2037,10 +2037,10 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```ts
 export interface SetRelationshipAssociatedDataInput {
   readonly relationshipName: CollectionItemName;
-  readonly individualPoints: Iterable<PointName>;
-  readonly pointGroups: Iterable<CollectionObjectName>;
-  readonly pointClouds: Iterable<CollectionObjectName>;
-  readonly objects: Iterable<CollectionObjectName>;
+  readonly individualPoints?: Iterable<PointName> | undefined;
+  readonly pointGroups?: Iterable<CollectionObjectName> | undefined;
+  readonly pointClouds?: Iterable<CollectionObjectName> | undefined;
+  readonly objects?: Iterable<CollectionObjectName> | undefined;
   readonly ignoreEmptyArguments?: boolean;
 }
 
@@ -2051,9 +2051,23 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-Supply all four lists. Each must contain at least one item. Server 0.13.0
-rejects an empty list even when `ignoreEmptyArguments` is `true`, the default.
-Pass `false` to send that value explicitly.
+**Planned for JavaScript 0.6.0.** To supply just the point
+groups, call
+`await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })`.
+Supply at least one list. Omit unused lists or pass `undefined`. Passing
+`null` raises a local `TypeError`. An empty iterable sends a present, empty
+list and fails server validation. The client sends `ignoreEmptyArguments`
+as `true` by default and preserves an explicit `false`. The flag does not
+change validation.
+
+Omission is planned for Server 0.13.1. Server 0.13.0 and JavaScript 0.5.x
+require all four lists. TypeScript code that reads an input object must check
+for absent lists before iterating over them.
+
+The linked development build still carries package version `0.5.3`. The
+published 0.5.3 package requires all four lists.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/27ff6a08f83ef969588c1e8191a21bad00a0ee83/targets/2024.1.0508.5)
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
