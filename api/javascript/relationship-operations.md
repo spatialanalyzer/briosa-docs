@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: JavaScript relationship operations for SA 2026.1.0529.7 with upcoming changes marked by method.
+description: Released JavaScript and TypeScript 0.5.3 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/relationship-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/relationship-operations)
 
-This reference uses **JavaScript 0.5.2** for **SA 2026.1.0529.7** unless a method names a planned version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -2134,10 +2134,10 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```ts
 export interface SetRelationshipAssociatedDataInput {
   readonly relationshipName: CollectionItemName;
-  readonly individualPoints?: Iterable<PointName> | undefined;
-  readonly pointGroups?: Iterable<CollectionObjectName> | undefined;
-  readonly pointClouds?: Iterable<CollectionObjectName> | undefined;
-  readonly objects?: Iterable<CollectionObjectName> | undefined;
+  readonly individualPoints: Iterable<PointName>;
+  readonly pointGroups: Iterable<CollectionObjectName>;
+  readonly pointClouds: Iterable<CollectionObjectName>;
+  readonly objects: Iterable<CollectionObjectName>;
   readonly ignoreEmptyArguments?: boolean;
 }
 
@@ -2148,23 +2148,9 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-**Planned for JavaScript 0.6.0.** To supply just the point
-groups, call
-`await setRelationshipAssociatedData(client, { relationshipName, pointGroups: [group] })`.
-Supply at least one list. Omit unused lists or pass `undefined`. Passing
-`null` raises a local `TypeError`. An empty iterable sends a present, empty
-list and fails server validation. The client sends `ignoreEmptyArguments`
-as `true` by default and preserves an explicit `false`. The flag does not
-change validation.
-
-Omission is planned for Server 0.13.1. Server 0.13.0 and JavaScript 0.5.x
-require all four lists. TypeScript code that reads an input object must check
-for absent lists before iterating over them.
-
-The linked development build still carries package version `0.5.3`. The
-published 0.5.3 package requires all four lists.
-
-[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/27ff6a08f83ef969588c1e8191a21bad00a0ee83/targets/2026.1.0529.7)
+Supply all four lists. Each must contain at least one item. Server 0.13.0
+rejects an empty list even when `ignoreEmptyArguments` is `true`, the default.
+Pass `false` to send that value explicitly.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -2342,7 +2328,7 @@ export interface ExtractGeometryFromPointCloudsInput {
   readonly relationshipName: CollectionItemName;
   readonly geometryType: GeometryType;
   readonly cloudName: CollectionObjectName;
-  readonly boundingPoints?: Iterable<PointName> | undefined;
+  readonly boundingPoints: Iterable<PointName>;
   readonly seedPoints: Iterable<PointName>;
   readonly tolerance?: number;
   readonly reverseNormal?: boolean;
@@ -2356,17 +2342,8 @@ export declare function extractGeometryFromPointClouds(
 ): Promise<void>;
 ```
 
-**Planned for JavaScript 0.6.0.** Omit `boundingPoints`
-or pass `undefined` to skip the boundary setter. Passing `null` raises a
-local `TypeError`. A supplied boundary must contain at least one point.
-Supply `relationshipName`, `cloudName`, `geometryType` and a nonempty
-`seedPoints` iterable. Omission is planned for Server 0.13.1.
-Server 0.13.0 and JavaScript 0.5.x require bounding points.
-
-The linked development build still carries package version `0.5.3`. The
-published 0.5.3 package requires bounding points.
-
-[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/27ff6a08f83ef969588c1e8191a21bad00a0ee83/targets/2026.1.0529.7)
+JavaScript 0.5.3 and Server 0.13.0 require both `boundingPoints` and
+`seedPoints`. Supply at least one point in each iterable.
 
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
@@ -2524,4 +2501,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.5.2/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.5.3/targets/2026.1.0529.7)

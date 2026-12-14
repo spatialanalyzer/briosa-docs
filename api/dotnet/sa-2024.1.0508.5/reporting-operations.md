@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released dotnet 0.5.1 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released .NET 0.5.2 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/reporting-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.1**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -597,7 +597,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```csharp
 public Task MakeNewSaReportAsync(
         CollectionObjectName newSaReportName,
-        CollectionObjectName saReportTemplate,
+        CollectionObjectName? saReportTemplate = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -608,7 +608,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `saReportTemplate` | Optional in the MP editor; the existing API presence and omission behavior is unchanged. |
+| `saReportTemplate` | Omit this argument or pass `null` to leave the template unset. Server 0.13.0 accepts `await client.MakeNewSaReportAsync(report);`. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -1152,4 +1152,4 @@ public Task SetVectorGroupReportOptionsAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.2/targets/2024.1.0508.5)

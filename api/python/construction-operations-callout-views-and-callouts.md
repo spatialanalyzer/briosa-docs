@@ -1,6 +1,6 @@
 ---
 title: Construction Operations / Callout Views and Callouts
-description: Released python 0.5.1 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released Python 0.5.2 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/construction-operations-callout-views-and-callouts) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/construction-operations-callout-views-and-callouts)
 
-This reference covers **SA 2026.1.0529.7**, client **0.5.1**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -205,13 +205,15 @@ async def create_picture_callout(
         *,
         view_x_position: float = 0.4,
         view_y_position: float = 0.6,
-        scale_image_percent: int = 100,
+        scale_image_percent: int | None = None,
         object_for_callout_anchor_point: CollectionItemName | None = None,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
 ```
 
-The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+Omit `scale_image_percent` or pass `None` to skip the scale setter.
+Pass `100` explicitly to keep the Python 0.5.1 default. The resulting
+scale when omitted still needs licensed verification.
 
 ## Create Text Callout {/* #create-text-callout */}
 
@@ -378,4 +380,4 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2026.1.0529.7)

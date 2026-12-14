@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations / Nikon Metrology Laser Radars LR
-description: Released python 0.5.1 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.5.2 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/instrument-operations-nikon-metrology-laser-radars-lr) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/instrument-operations-nikon-metrology-laser-radars-lr)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.1**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -247,13 +247,16 @@ async def lr_apdis_activate_mcm_calibration(
         self,
         instrument: CollectionInstrumentId,
         *,
-        calibration_name: str = "",
-        calibration_id: int = -1,
+        calibration_name: str | None = None,
+        calibration_id: int | None = None,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> str: ...
 ```
 
-The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+Omit either selector or pass `None` to skip its setter. To reproduce the
+Python 0.5.1 defaults for this operation, pass `calibration_name=""` and
+`calibration_id=-1`. The effect of omitting these selectors still needs
+licensed hardware verification.
 
 ## LR APDIS Get Active MCM Calibration {/* #lr-apdis-get-active-mcm-calibration */}
 
@@ -324,4 +327,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2024.1.0508.5)

@@ -35,6 +35,10 @@ for explicit control, diagnosis, and recovery.
 
 ## Client Construction
 
+Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/models.ts) from `'briosa'` to compare states,
+for example `completion.state === MpCompletionState.partialSuccess`.
+The same names remain available as TypeScript types.
+
 ```ts
 export interface BriosaClientOptions {
   readonly commandTimeoutMs?: number | null;
@@ -75,7 +79,12 @@ seconds for a start that launches SpatialAnalyzer, with a 20-second margin;
 [`start`](./start.md#startup-options) shows when to raise it. A value you set,
 including an explicit `120000`, is always the budget.
 
-With Server 0.10.1, which publishes its lifecycle bounds, an omitted
+The startup budget includes Windows installation discovery. If startup ends
+before the client takes ownership of the session, it closes its transport
+and server, including a server that finishes launching after timeout.
+Aborting the `start()` caller's wait leaves the shared startup running.
+
+With Server 0.10.1 or later, an omitted
 `startupTimeoutMs` is sized once, when the client first reads and validates the
 server's identity: the deadline moves to the start of `start()` plus the larger
 of two minutes and the server's startup allowance for the selected phases plus
@@ -92,8 +101,10 @@ two minutes, as in client 0.5.0.
 SpatialAnalyzer launch, SDK connection, identity verification, and readiness
 probing retain their own server-configured safety bounds. Lifecycle methods add
 no deadline of their own. Omitting `commandTimeoutMs`, or setting it to `null`, means the
-client adds no MP-command deadline; `commandTimeoutMs` applies only to MP
-commands.
+client adds no MP-command deadline. Set `commandTimeoutMs` to a positive
+finite value of at most 350,000,000,000,000 milliseconds. An invalid value
+throws `RangeError` at construction. The client stores the timeout at
+construction, so later changes to the options object have no effect.
 
 The three startup switches are independent except that connecting requires the
 same startup call to start an SDK generation. Launch options must remain at
@@ -111,18 +122,27 @@ export interface SpatialAnalyzerLifecycleState {
   readonly diagnosticCode: string | null;
 }
 
+export const SpatialAnalyzerApplicationState = Object.freeze({
+  unspecified: 'unspecified',
+  notRunning: 'notRunning',
+  starting: 'starting',
+  running: 'running',
+  closing: 'closing',
+  exited: 'exited',
+  ambiguous: 'ambiguous',
+  faulted: 'faulted',
+} as const);
 export type SpatialAnalyzerApplicationState =
-  | 'unspecified'
-  | 'notRunning'
-  | 'starting'
-  | 'running'
-  | 'closing'
-  | 'exited'
-  | 'ambiguous'
-  | 'faulted';
+  (typeof SpatialAnalyzerApplicationState)[keyof typeof SpatialAnalyzerApplicationState];
 
+export const SpatialAnalyzerOwnership = Object.freeze({
+  unspecified: 'unspecified',
+  none: 'none',
+  external: 'external',
+  serverLaunched: 'serverLaunched',
+} as const);
 export type SpatialAnalyzerOwnership =
-  'unspecified' | 'none' | 'external' | 'serverLaunched';
+  (typeof SpatialAnalyzerOwnership)[keyof typeof SpatialAnalyzerOwnership];
 ```
 
 ## SpatialAnalyzer SDK State
@@ -149,54 +169,75 @@ export interface SpatialAnalyzerSdkIncident {
   readonly diagnosticCode: string | null;
 }
 
+export const SpatialAnalyzerSdkState = Object.freeze({
+  unspecified: 'unspecified',
+  stopped: 'stopped',
+  starting: 'starting',
+  running: 'running',
+  connecting: 'connecting',
+  verifying: 'verifying',
+  ready: 'ready',
+  stopping: 'stopping',
+  recovering: 'recovering',
+  faulted: 'faulted',
+} as const);
 export type SpatialAnalyzerSdkState =
-  | 'unspecified'
-  | 'stopped'
-  | 'starting'
-  | 'running'
-  | 'connecting'
-  | 'verifying'
-  | 'ready'
-  | 'stopping'
-  | 'recovering'
-  | 'faulted';
+  (typeof SpatialAnalyzerSdkState)[keyof typeof SpatialAnalyzerSdkState];
 
+export const SpatialAnalyzerSdkRecoveryState = Object.freeze({
+  unspecified: 'unspecified',
+  notRequired: 'notRequired',
+  recoveryAvailable: 'recoveryAvailable',
+  operatorActionRequired: 'operatorActionRequired',
+  blocked: 'blocked',
+} as const);
 export type SpatialAnalyzerSdkRecoveryState =
-  | 'unspecified'
-  | 'notRequired'
-  | 'recoveryAvailable'
-  | 'operatorActionRequired'
-  | 'blocked';
+  (typeof SpatialAnalyzerSdkRecoveryState)[keyof typeof SpatialAnalyzerSdkRecoveryState];
 
+export const SpatialAnalyzerSdkTerminationKind = Object.freeze({
+  unspecified: 'unspecified',
+  startFailed: 'startFailed',
+  sdkProcessExited: 'sdkProcessExited',
+  sdkConnectionLost: 'sdkConnectionLost',
+  workerProcessExited: 'workerProcessExited',
+  controlChannelLost: 'controlChannelLost',
+  watchdogTerminated: 'watchdogTerminated',
+} as const);
 export type SpatialAnalyzerSdkTerminationKind =
-  | 'unspecified'
-  | 'startFailed'
-  | 'sdkProcessExited'
-  | 'sdkConnectionLost'
-  | 'workerProcessExited'
-  | 'controlChannelLost'
-  | 'watchdogTerminated';
+  (typeof SpatialAnalyzerSdkTerminationKind)[keyof typeof SpatialAnalyzerSdkTerminationKind];
 
 export type SpatialAnalyzerSdkRecoveryMode = 'replaceWithoutReplay';
 
+export const SpatialAnalyzerConnectionState = Object.freeze({
+  unspecified: 'unspecified',
+  disconnected: 'disconnected',
+  connecting: 'connecting',
+  connected: 'connected',
+  faulted: 'faulted',
+  stopping: 'stopping',
+} as const);
 export type SpatialAnalyzerConnectionState =
-  | 'unspecified'
-  | 'disconnected'
-  | 'connecting'
-  | 'connected'
-  | 'faulted'
-  | 'stopping';
+  (typeof SpatialAnalyzerConnectionState)[keyof typeof SpatialAnalyzerConnectionState];
 
+export const SpatialAnalyzerExecutionReadinessState = Object.freeze({
+  unspecified: 'unspecified',
+  unverified: 'unverified',
+  verifying: 'verifying',
+  executionReady: 'executionReady',
+  competingClientSuspected: 'competingClientSuspected',
+  operatorRecoveryRequired: 'operatorRecoveryRequired',
+} as const);
 export type SpatialAnalyzerExecutionReadinessState =
-  | 'unspecified'
-  | 'unverified'
-  | 'verifying'
-  | 'executionReady'
-  | 'competingClientSuspected'
-  | 'operatorRecoveryRequired';
+  (typeof SpatialAnalyzerExecutionReadinessState)[keyof typeof SpatialAnalyzerExecutionReadinessState];
 
+export const ExecutionDisposition = Object.freeze({
+  unspecified: 'unspecified',
+  notStarted: 'notStarted',
+  startedOutcomeUnknown: 'startedOutcomeUnknown',
+  completed: 'completed',
+} as const);
 export type ExecutionDisposition =
-  'unspecified' | 'notStarted' | 'startedOutcomeUnknown' | 'completed';
+  (typeof ExecutionDisposition)[keyof typeof ExecutionDisposition];
 ```
 
 These types preserve the public gRPC terms. In particular,
@@ -228,58 +269,70 @@ export class BriosaSpatialAnalyzerSdkError extends BriosaError {
 ```
 
 The client decodes the typed lifecycle error detail returned by the relevant
-service. An SDK identity mismatch maps to `BriosaCompatibilityError`; other SDK
-lifecycle failures map to `BriosaSpatialAnalyzerSdkError`. MP-operation failures
+service. An SDK identity mismatch maps to `BriosaCompatibilityError`.
+For `applicationNotFound` or `applicationAmbiguous`, the client rejects with
+`BriosaSpatialAnalyzerError`. Its application state is `notRunning` or
+`ambiguous`, respectively, with ownership `none` and generation `null`.
+Other SDK lifecycle failures map to `BriosaSpatialAnalyzerSdkError`. MP-operation failures
 use the operation error hierarchy in [Operation Errors](#operation-errors); an
 SDK incident is also visible through `getSpatialAnalyzerSdkState()`.
 
 ```ts
+export const SpatialAnalyzerLifecycleFailureKind = Object.freeze({
+  unspecified: 'unspecified',
+  validation: 'validation',
+  stateConflict: 'stateConflict',
+  applicationNotFound: 'applicationNotFound',
+  applicationAmbiguous: 'applicationAmbiguous',
+  launchFailed: 'launchFailed',
+  notOwned: 'notOwned',
+  sdkNotStopped: 'sdkNotStopped',
+  timeout: 'timeout',
+  internal: 'internal',
+  callerCancelled: 'callerCancelled',
+  callerDeadlineExceeded: 'callerDeadlineExceeded',
+} as const);
 export type SpatialAnalyzerLifecycleFailureKind =
-  | 'unspecified'
-  | 'validation'
-  | 'stateConflict'
-  | 'applicationNotFound'
-  | 'applicationAmbiguous'
-  | 'launchFailed'
-  | 'notOwned'
-  | 'sdkNotStopped'
-  | 'timeout'
-  | 'internal'
-  | 'callerCancelled'
-  | 'callerDeadlineExceeded';
+  (typeof SpatialAnalyzerLifecycleFailureKind)[keyof typeof SpatialAnalyzerLifecycleFailureKind];
 
+export const SpatialAnalyzerSdkLifecycleFailureKind = Object.freeze({
+  unspecified: 'unspecified',
+  validation: 'validation',
+  stateConflict: 'stateConflict',
+  applicationNotFound: 'applicationNotFound',
+  applicationAmbiguous: 'applicationAmbiguous',
+  sdkAlreadyActive: 'sdkAlreadyActive',
+  sdkNotRunning: 'sdkNotRunning',
+  sdkStartFailed: 'sdkStartFailed',
+  sdkStopFailed: 'sdkStopFailed',
+  recoveryNotRequired: 'recoveryNotRequired',
+  sdkRecoveryFailed: 'sdkRecoveryFailed',
+  identityMismatch: 'identityMismatch',
+  operatorActionRequired: 'operatorActionRequired',
+  timeout: 'timeout',
+  internal: 'internal',
+  sdkAlreadyConnected: 'sdkAlreadyConnected',
+  sdkConnectionFailed: 'sdkConnectionFailed',
+  reconnectNotRequired: 'reconnectNotRequired',
+  sdkRecoveryRequired: 'sdkRecoveryRequired',
+  callerCancelled: 'callerCancelled',
+  callerDeadlineExceeded: 'callerDeadlineExceeded',
+} as const);
 export type SpatialAnalyzerSdkLifecycleFailureKind =
-  | 'unspecified'
-  | 'validation'
-  | 'stateConflict'
-  | 'applicationNotFound'
-  | 'applicationAmbiguous'
-  | 'sdkAlreadyActive'
-  | 'sdkNotRunning'
-  | 'sdkStartFailed'
-  | 'sdkStopFailed'
-  | 'recoveryNotRequired'
-  | 'sdkRecoveryFailed'
-  | 'identityMismatch'
-  | 'operatorActionRequired'
-  | 'timeout'
-  | 'internal'
-  | 'sdkAlreadyConnected'
-  | 'sdkConnectionFailed'
-  | 'reconnectNotRequired'
-  | 'sdkRecoveryRequired'
-  | 'callerCancelled'
-  | 'callerDeadlineExceeded';
+  (typeof SpatialAnalyzerSdkLifecycleFailureKind)[keyof typeof SpatialAnalyzerSdkLifecycleFailureKind];
 
+export const LifecycleRecoveryGuidance = Object.freeze({
+  unspecified: 'unspecified',
+  none: 'none',
+  refreshState: 'refreshState',
+  retryAfterStateChange: 'retryAfterStateChange',
+  correctEnvironment: 'correctEnvironment',
+  stopSdkFirst: 'stopSdkFirst',
+  recoverSdkWithoutReplay: 'recoverSdkWithoutReplay',
+  operatorActionRequired: 'operatorActionRequired',
+} as const);
 export type LifecycleRecoveryGuidance =
-  | 'unspecified'
-  | 'none'
-  | 'refreshState'
-  | 'retryAfterStateChange'
-  | 'correctEnvironment'
-  | 'stopSdkFirst'
-  | 'recoverSdkWithoutReplay'
-  | 'operatorActionRequired';
+  (typeof LifecycleRecoveryGuidance)[keyof typeof LifecycleRecoveryGuidance];
 ```
 
 `callerCancelled` and `callerDeadlineExceeded` (added in Server 0.10.0 and client 0.5.0) describe the
@@ -390,8 +443,15 @@ export type BriosaHostShutdownBound =
   | { readonly kind: 'finite'; readonly milliseconds: number }
   | { readonly kind: 'unbounded' };
 
+export const ConfiguredSpatialAnalyzerInteractionMode = Object.freeze({
+  unknown: 'unknown',
+  unchanged: 'unchanged',
+  silent: 'silent',
+  automatic: 'automatic',
+  manual: 'manual',
+} as const);
 export type ConfiguredSpatialAnalyzerInteractionMode =
-  'unknown' | 'unchanged' | 'silent' | 'automatic' | 'manual';
+  (typeof ConfiguredSpatialAnalyzerInteractionMode)[keyof typeof ConfiguredSpatialAnalyzerInteractionMode];
 
 export interface BriosaCapabilityListOptions extends BriosaLifecycleCallOptions {
   readonly includeDenied?: boolean;
@@ -426,20 +486,36 @@ export interface BriosaOperationRequestOption {
   readonly policyDenial: PolicyDenialDetails | null;
 }
 
+export const OperationRequestOptionEffect = Object.freeze({
+  unspecified: 'unspecified',
+  interactiveUi: 'interactiveUi',
+  backgroundWork: 'backgroundWork',
+  unknown: 'unknown',
+} as const);
 export type OperationRequestOptionEffect =
-  'unspecified' | 'interactiveUi' | 'backgroundWork' | 'unknown';
+  (typeof OperationRequestOptionEffect)[keyof typeof OperationRequestOptionEffect];
 
+export const OperationRequestOptionCondition = Object.freeze({
+  unspecified: 'unspecified',
+  whenTrue: 'whenTrue',
+  whenFalse: 'whenFalse',
+  whenPresent: 'whenPresent',
+  whenNonEmpty: 'whenNonEmpty',
+  whenOneOf: 'whenOneOf',
+  unknown: 'unknown',
+} as const);
 export type OperationRequestOptionCondition =
-  | 'unspecified'
-  | 'whenTrue'
-  | 'whenFalse'
-  | 'whenPresent'
-  | 'whenNonEmpty'
-  | 'whenOneOf'
-  | 'unknown';
+  (typeof OperationRequestOptionCondition)[keyof typeof OperationRequestOptionCondition];
 
+export const OperationRequestOptionOmission = Object.freeze({
+  unspecified: 'unspecified',
+  doesNotActivate: 'doesNotActivate',
+  activates: 'activates',
+  required: 'required',
+  unknown: 'unknown',
+} as const);
 export type OperationRequestOptionOmission =
-  'unspecified' | 'doesNotActivate' | 'activates' | 'required' | 'unknown';
+  (typeof OperationRequestOptionOmission)[keyof typeof OperationRequestOptionOmission];
 
 export interface PolicyDenialDetails {
   readonly rule: PolicyDenialRule;
@@ -448,49 +524,68 @@ export interface PolicyDenialDetails {
   readonly requestOptionField: string | null;
 }
 
+export const PolicyDenialRule = Object.freeze({
+  unspecified: 'unspecified',
+  profile: 'profile',
+  flag: 'flag',
+  override: 'override',
+  exclusive: 'exclusive',
+  unreviewed: 'unreviewed',
+  unknown: 'unknown',
+} as const);
 export type PolicyDenialRule =
-  | 'unspecified'
-  | 'profile'
-  | 'flag'
-  | 'override'
-  | 'exclusive'
-  | 'unreviewed'
-  | 'unknown';
+  (typeof PolicyDenialRule)[keyof typeof PolicyDenialRule];
 
+export const OperationRiskFlag = Object.freeze({
+  unspecified: 'unspecified',
+  filesystemMetadata: 'filesystemMetadata',
+  filesystemRead: 'filesystemRead',
+  filesystemWrite: 'filesystemWrite',
+  filesystemDelete: 'filesystemDelete',
+  destructive: 'destructive',
+  codeExecution: 'codeExecution',
+  physicalMotion: 'physicalMotion',
+  deviceSession: 'deviceSession',
+  deviceConfig: 'deviceConfig',
+  interactiveUi: 'interactiveUi',
+  externalIo: 'externalIo',
+  unknown: 'unknown',
+} as const);
 export type OperationRiskFlag =
-  | 'unspecified'
-  | 'filesystemMetadata'
-  | 'filesystemRead'
-  | 'filesystemWrite'
-  | 'filesystemDelete'
-  | 'destructive'
-  | 'codeExecution'
-  | 'physicalMotion'
-  | 'deviceSession'
-  | 'deviceConfig'
-  | 'interactiveUi'
-  | 'externalIo'
-  | 'unknown';
+  (typeof OperationRiskFlag)[keyof typeof OperationRiskFlag];
 
+export const OperationDurationClass = Object.freeze({
+  unspecified: 'unspecified',
+  quick: 'quick',
+  longRunning: 'longRunning',
+  interactive: 'interactive',
+  unknown: 'unknown',
+} as const);
 export type OperationDurationClass =
-  'unspecified' | 'quick' | 'longRunning' | 'interactive' | 'unknown';
+  (typeof OperationDurationClass)[keyof typeof OperationDurationClass];
 
+export const OperationValidationStatus = Object.freeze({
+  unspecified: 'unspecified',
+  noRecordedGap: 'noRecordedGap',
+  fixturePending: 'fixturePending',
+  atRiskUnvalidated: 'atRiskUnvalidated',
+  unknown: 'unknown',
+} as const);
 export type OperationValidationStatus =
-  | 'unspecified'
-  | 'noRecordedGap'
-  | 'fixturePending'
-  | 'atRiskUnvalidated'
-  | 'unknown';
+  (typeof OperationValidationStatus)[keyof typeof OperationValidationStatus];
 
+export const OperationAdmission = Object.freeze({
+  unspecified: 'unspecified',
+  admitted: 'admitted',
+  deniedProfile: 'deniedProfile',
+  deniedFlag: 'deniedFlag',
+  deniedOverride: 'deniedOverride',
+  deniedExclusive: 'deniedExclusive',
+  deniedUnreviewed: 'deniedUnreviewed',
+  unknown: 'unknown',
+} as const);
 export type OperationAdmission =
-  | 'unspecified'
-  | 'admitted'
-  | 'deniedProfile'
-  | 'deniedFlag'
-  | 'deniedOverride'
-  | 'deniedExclusive'
-  | 'deniedUnreviewed'
-  | 'unknown';
+  (typeof OperationAdmission)[keyof typeof OperationAdmission];
 ```
 
 - `getServerSnapshot()` returns the owned server's identity, readiness, and
@@ -586,7 +681,12 @@ export interface BriosaCallOptions {
   readonly onMpCompletion?: (completion: MpCompletion) => void;
 }
 
-export type MpCompletionState = 'succeeded' | 'partialSuccess';
+export const MpCompletionState = Object.freeze({
+  succeeded: 'succeeded',
+  partialSuccess: 'partialSuccess',
+} as const);
+export type MpCompletionState =
+  (typeof MpCompletionState)[keyof typeof MpCompletionState];
 
 export interface MpCompletion {
   readonly state: MpCompletionState;
@@ -619,8 +719,9 @@ must carry MP execution details with `succeeded` and MP code 2, or
 `mp-completion-invalid` for any other state, a missing MP code, or a state that
 disagrees with its code. The callback runs once, after that check and before the
 client maps the outputs, so it still reports a completion whose output mapping
-then fails. A failed call reports no completion. An exception that the callback
-throws rejects the call, although the operation completed.
+then fails. A failed call reports no completion. If `onMpCompletion`
+throws, the promise rejects with the same thrown value. The command has
+already completed. The client skips output mapping and never retries it.
 
 The server retrieves the outputs before it replies. If it can't retrieve one
 after code 4, the call rejects with `BriosaOperationError` instead, and the
@@ -661,49 +762,76 @@ export class BriosaProtocolError extends BriosaError {
   readonly diagnosticCode: string;
 }
 
+export const OperationFailureKind = Object.freeze({
+  unspecified: 'unspecified',
+  validation: 'validation',
+  unsupported: 'unsupported',
+  spatialAnalyzerUnavailable: 'spatialAnalyzerUnavailable',
+  workerUnavailable: 'workerUnavailable',
+  callerCancelled: 'callerCancelled',
+  callerDeadlineExceeded: 'callerDeadlineExceeded',
+  workerWatchdogTimeout: 'workerWatchdogTimeout',
+  workerFailure: 'workerFailure',
+  executeStepRejected: 'executeStepRejected',
+  mpFailure: 'mpFailure',
+  outputRetrievalFailure: 'outputRetrievalFailure',
+  internal: 'internal',
+  policyDenied: 'policyDenied',
+  mpResultRetrievalFailure: 'mpResultRetrievalFailure',
+  sdkArgumentRejected: 'sdkArgumentRejected',
+  overloaded: 'overloaded',
+  sdkCallFaulted: 'sdkCallFaulted',
+} as const);
 export type OperationFailureKind =
-  | 'unspecified'
-  | 'validation'
-  | 'unsupported'
-  | 'spatialAnalyzerUnavailable'
-  | 'workerUnavailable'
-  | 'callerCancelled'
-  | 'callerDeadlineExceeded'
-  | 'workerWatchdogTimeout'
-  | 'workerFailure'
-  | 'executeStepRejected'
-  | 'mpFailure'
-  | 'outputRetrievalFailure'
-  | 'internal'
-  | 'policyDenied'
-  | 'mpResultRetrievalFailure'
-  | 'sdkArgumentRejected'
-  | 'overloaded'
-  | 'sdkCallFaulted';
+  (typeof OperationFailureKind)[keyof typeof OperationFailureKind];
 
+export const RecoveryGuidance = Object.freeze({
+  unspecified: 'unspecified',
+  none: 'none',
+  waitForReadiness: 'waitForReadiness',
+  workerReplacement: 'workerReplacement',
+  operatorInterventionRequired: 'operatorInterventionRequired',
+} as const);
 export type RecoveryGuidance =
-  | 'unspecified'
-  | 'none'
-  | 'waitForReadiness'
-  | 'workerReplacement'
-  | 'operatorInterventionRequired';
+  (typeof RecoveryGuidance)[keyof typeof RecoveryGuidance];
 
+export const ReplayGuidance = Object.freeze({
+  unspecified: 'unspecified',
+  doNotReplay: 'doNotReplay',
+  mayReplay: 'mayReplay',
+  reconcileBeforeReplay: 'reconcileBeforeReplay',
+} as const);
 export type ReplayGuidance =
-  'unspecified' | 'doNotReplay' | 'mayReplay' | 'reconcileBeforeReplay';
+  (typeof ReplayGuidance)[keyof typeof ReplayGuidance];
 
-export type ReplaySafety = 'unspecified' | 'safe' | 'unsafe' | 'unknown';
+export const ReplaySafety = Object.freeze({
+  unspecified: 'unspecified',
+  safe: 'safe',
+  unsafe: 'unsafe',
+  unknown: 'unknown',
+} as const);
+export type ReplaySafety = (typeof ReplaySafety)[keyof typeof ReplaySafety];
 
+export const MpExecutionState = Object.freeze({
+  unspecified: 'unspecified',
+  succeeded: 'succeeded',
+  executeStepRejected: 'executeStepRejected',
+  failed: 'failed',
+  resultUnavailable: 'resultUnavailable',
+  argumentRejected: 'argumentRejected',
+  partialSuccess: 'partialSuccess',
+} as const);
 export type MpExecutionState =
-  | 'unspecified'
-  | 'succeeded'
-  | 'executeStepRejected'
-  | 'failed'
-  | 'resultUnavailable'
-  | 'argumentRejected'
-  | 'partialSuccess';
+  (typeof MpExecutionState)[keyof typeof MpExecutionState];
 
+export const OutputRetrievalState = Object.freeze({
+  unspecified: 'unspecified',
+  retrieved: 'retrieved',
+  notAttempted: 'notAttempted',
+  failed: 'failed',
+} as const);
 export type OutputRetrievalState =
-  'unspecified' | 'retrieved' | 'notAttempted' | 'failed';
+  (typeof OutputRetrievalState)[keyof typeof OutputRetrievalState];
 
 export interface OutputRetrievalDetails {
   readonly fieldName: string;
@@ -761,18 +889,19 @@ way.
 - **Policy denials.** A call that the server's admission policy denies fails with
   kind `policyDenied` and disposition `notStarted`; see
   [Server Snapshot and Capabilities](#server-snapshot-and-capabilities). With
-  Server 0.10.1, `policyDenial` says which policy step denied it. It is `null`
+  Server 0.10.1 or later, `policyDenial` says which policy step denied it. It is `null`
   for every other kind and with Server 0.10.0, and it never changes the error's
   kind, disposition, or guidance.
-- **Rejected arguments.** The client never sends an empty value, 0, or false for
-  an input you left unset, and it does not pre-validate empty strings. The server
-  rejects an invalid request before dispatch with kind `validation`, diagnostic
-  `request-validation-failed`, and disposition `notStarted`, so the request is
-  safe to correct and resend. An omitted required input is a TypeScript compile
-  error and a `TypeError` before any call.
+- **Rejected arguments.** Omitted optional inputs follow the method defaults.
+  A missing required value or invalid scalar type raises `TypeError` locally.
+  An out-of-range 32-bit integer raises `RangeError`. A malformed scalar in
+  a response raises `BriosaProtocolError` with `invalid-scalar-value`.
+  A server validation failure with `request-validation-failed` and disposition
+  `notStarted` is safe to correct and resend.
 - **Aborted calls.** Aborting the `signal` of an MP call rejects with
-  `BriosaCallAbortedError`. It stops only the caller's wait and does not prove
-  that SpatialAnalyzer stopped the command.
+  `BriosaCallAbortedError`. Aborting while the call waits for admission
+  prevents dispatch. After dispatch, an abort stops the caller's wait
+  without proving that SpatialAnalyzer stopped the command.
 - **No automatic replay.** The client never retries an MP operation; follow the
   failure's replay guidance.
 

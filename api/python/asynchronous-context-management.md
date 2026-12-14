@@ -26,9 +26,13 @@ async def __aexit__(
 
 ## Behavior
 
-- `__aenter__()` calls `start()` and returns the same client.
-- `__aenter__()` completes the default startup procedure, including a fresh SA
-  application and a connected, ready SDK.
+- `__aenter__()` calls `start()` and returns the same client. On a new client,
+  default startup launches a fresh SA application and connects the SDK.
+- If entry starts a session and then fails or is cancelled, it waits for
+  bounded cleanup before propagating the failure. Python skips `__aexit__()`
+  when entry fails. A cleanup failure leaves the original cause intact.
+- If entry joins a separate `start()`, the caller that started the session
+  can still inspect a failed startup and call `stop()`.
 - `__aexit__()` calls `aclose()`, including when an exception leaves the block.
 - `aclose()` follows the same cleanup rules as `stop()`.
 - Final cleanup never calls `close_owned_spatial_analyzer()` automatically.

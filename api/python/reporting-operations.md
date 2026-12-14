@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released python 0.5.1 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released Python 0.5.2 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/reporting-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.5.1**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -660,7 +660,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 async def make_new_sa_report(
         self,
         new_sa_report_name: CollectionObjectName,
-        sa_report_template: CollectionObjectName,
+        sa_report_template: CollectionObjectName | None = None,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -672,7 +672,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `sa_report_template` | Optional in the MP editor; the existing API presence and omission behavior is unchanged. |
+| `sa_report_template` | Omit this argument or pass `None` to leave the template unset. Server 0.13.0 accepts `await client.make_new_sa_report(report)`. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -1274,4 +1274,4 @@ async def set_vector_group_report_options(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2026.1.0529.7)
