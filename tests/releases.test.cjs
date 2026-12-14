@@ -217,7 +217,9 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     assert.ok(types.find('a[href="' + url + '"]').length > 0);
     const cone = records.find(code => code.includes('record GetConePropertiesResult'));
     assert.ok(cone);
-    assert.equal(cone.includes('public required double CutLengthFromApex { get; init; }'), target === '2026.1.0529.7');
+    const hasCutLength = target === '2026.1.0529.7';
+    assert.equal(cone.includes('public required double CutLengthFromApex { get; init; }'), hasCutLength);
+    assert.equal(records.join('\n').match(/\bCutLengthFromApex\b/g)?.length ?? 0, hasCutLength ? 1 : 0);
   });
 
   test('gRPC accepts an omitted report template for SA ' + target, () => {
