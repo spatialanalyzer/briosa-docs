@@ -3038,8 +3038,9 @@ diagnostic code `sdk-output-retrieval-failed`. The execution disposition is
 `Failed`. No partial `associated_data` is returned. A refusal does not establish
 that the list was empty. Servers 0.12.0, 0.13.0 and 0.13.1 all fail this way.
 
-If a getter throws on Server 0.13.1, even when other getters return false,
-the call reports `DataLoss` and `Completed` with failure kind
+On Server 0.13.1, if the worker reports a per-call SDK getter fault, that
+fault takes precedence even when other getters return false. The call
+reports `DataLoss` and `Completed` with failure kind
 `OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` and diagnostic code
 `sdk-output-getter-faulted`. In `output_retrievals`, only the faulted output
 carries that code. A refused list in the same call keeps
@@ -3049,7 +3050,9 @@ In a licensed check on SA 2024.1.0508.5, a read of a newly created plane-fit
 geometry relationship retrieved the relationship type and the individual
 points, and the other three list getters refused. In every case above the MP
 step completed. Do not repeat the call to recover a missing list, and never
-retry it automatically.
+retry it automatically. If the worker exits before replying, completion
+can be unknown. Check the returned replay guidance and application state
+before deciding whether to make a new call.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 

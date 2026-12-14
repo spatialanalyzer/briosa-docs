@@ -52,7 +52,7 @@ See [installation selection and migration](/docs/deployment/installation-selecti
 ## Server 0.13.1
 
 Server [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
-is a patch release for both exact SpatialAnalyzer targets (`2024.1.0508.5`
+shipped on December 14, 2026 (UTC) for both exact SpatialAnalyzer targets (`2024.1.0508.5`
 and `2026.1.0529.7`). It corrects several operation results and inputs,
 reports startup failures with exit codes and updates recovery reporting in
 the CLI, the MCP server and Control Center. Choose the Windows x64 server
@@ -234,8 +234,10 @@ These changes apply to both targets unless stated.
   For this pattern, `GetRelationshipAssociatedData` returns `DataLoss` with
   `sdk-output-retrieval-failed`, the `Completed` disposition and a retrieval
   state for each output. There is no partial result. A refusal does not
-  establish that the list was empty. If a getter also throws, the server
-  reports the SDK fault. Do not repeat a completed call to recover missing lists.
+  establish that the list was empty. A per-call SDK getter fault reported by
+  the worker takes precedence over a refusal. If the worker exits before
+  replying, completion can be unknown. Do not repeat a completed call to
+  recover missing lists.
 - **Omitted relationship lists have no confirmed effect on existing
   associations.** Briosa skips the setter for each omitted list. The licensed
   checks did not establish whether SpatialAnalyzer preserves or clears the
@@ -264,6 +266,12 @@ sequence that clears both visible highlights for each highlight operation.
 Portable tests ran the revised public RPCs against a simulated SDK. The
 revised Euler and highlight RPCs still need a licensed check on each target.
 No licensed check has run on the published Server 0.13.1 packages.
+
+The [release workflow](https://github.com/spatialanalyzer/briosa/actions/runs/49251458364)
+checked 13 published client packages per target. Ten 0.5.x packages each
+passed 16 scenarios against the simulator. Three 0.4.0 packages rejected
+the server before launch. The 0.5.3 Python wheels were checked separately
+under [Package Verification](#package-verification).
 
 ## Client and Installer Updates
 

@@ -263,6 +263,8 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     assert.match(body(set), /skipped setter.*kept or cleared/);
     const get = relationship('get-relationship-associated-data');
     assert.match(body(get), /DataLoss.*sdk-output-retrieval-failed.*Completed.*No partial/);
+    assert.match(body(get), /if the worker reports a per-call SDK getter fault, that fault takes precedence even when other getters return false\./);
+    assert.match(body(get), /If the worker exits before replying, completion can be unknown\. Check the returned replay guidance and application state/);
     assert.match(body(get), /OPERATION_FAILURE_KIND_SDK_CALL_FAULTED and diagnostic code sdk-output-getter-faulted\./);
     assert.match(body(get), /only the faulted output carries that code\. A refused list in the same call keeps sdk-output-retrieval-failed\./);
     assert.doesNotMatch(body(get), /allow_partial_results|output-getters-refused|0\.14\.0/);
@@ -497,6 +499,8 @@ test('the Python upgrade notes separate wheel verification from the Server 0.13.
 test('the upgrade guide distinguishes changed paths and earlier diagnostics', () => {
   const article = route => html('docs/' + route)('article').text().replace(/\s+/g, ' ');
   const release = article('releases');
+  assert.match(release, /A per-call SDK getter fault reported by the worker takes precedence over a refusal\. If the worker exits before replying, completion can be unknown\./);
+  assert.match(release, /checked 13 published client packages per target\. Ten 0\.5\.x packages each passed 16 scenarios against the simulator\. Three 0\.4\.0 packages rejected the server before launch\./);
   assert.match(release, /omit datum\.item_type to select ITEM_TYPE_ANY\./);
   assert.match(release, /explicit ITEM_TYPE_UNSPECIFIED \(0\) still fails with InvalidArgument and SUPPORTED_CHOICE/);
   assert.match(release, /ITEM_TYPE_PLANE \(26\)\. The numeric value of OBJECT_TYPE_PLANE is 17\b[^.]*\bITEM_TYPE_ELLIPSE\b/);
