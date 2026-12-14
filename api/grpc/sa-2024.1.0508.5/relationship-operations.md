@@ -2974,11 +2974,17 @@ That failure does not establish that the list was empty.
 Check the execution details. Do not repeat a completed operation to recover
 the missing output.
 
+**Proposed for Server 0.14.0.** The read stays strict unless a request sets
+`allow_partial_results` to `true`. The option applies to only that request.
+The examples after the signature show both requests. The proposed handling
+has not been run against a licensed SpatialAnalyzer installation.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
+| Request | 2 | `allow_partial_results` | `optional bool` | Not an MP argument | false, proposed for Server 0.14.0 |
 | Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -2995,7 +3001,113 @@ message GetRelationshipAssociatedDataResult {
 }
 ```
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/8ea31041b790d96a9991d658d9e4e538bef10e8e/targets/2024.1.0508.5)
+The signature above is the released contract. Server 0.14.0 would add one
+optional request field. It is a Briosa result handling option. It changes no
+MP argument and no admission rule.
+
+```proto
+message GetRelationshipAssociatedDataRequest {
+  optional CollectionItemName relationship_name = 1;
+  optional bool allow_partial_results = 2;
+}
+```
+
+The two requests below are alternatives. Send one of them for a read. Never
+repeat a read to recover a list. The JSON uses the protobuf field names, as
+the CLI and MCP do.
+
+**Strict read.** Omit the field or send `false`. Every output must be
+retrieved, so each list in the result is the list SpatialAnalyzer returned.
+
+```json
+{
+  "relationship_name": { "collection_name": "A", "item_name": "R1" }
+}
+```
+
+**Opted-in read.** Send `true` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```json
+{
+  "relationship_name": { "collection_name": "A", "item_name": "R1" },
+  "allow_partial_results": true
+}
+```
+
+With the CLI, save either request as `request.json` and run `call`.
+
+```powershell
+.\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json
+```
+
+With MCP, pass the request as `request` in the `briosa_query` arguments.
+
+```json
+{
+  "operation_id": "relationship_operations.get_relationship_associated_data",
+  "request": {
+    "relationship_name": { "collection_name": "A", "item_name": "R1" },
+    "allow_partial_results": true
+  }
+}
+```
+
+The server accepts an incomplete result for an opted-in request in one case
+only. The MP step returns MP code 2. The relationship type is not blank.
+`individual_points` has at least one point and every point has a target
+name. The points come in the order returned with duplicates kept. The getters
+of `point_groups`, `point_clouds` and `objects` all refuse. The result
+then has this shape. The names and the type text are placeholders.
+
+```json
+{
+  "associated_data": {
+    "relationship_type": "relationship type text",
+    "individual_points": [
+      { "collection_name": "A", "group_name": "Nominals", "target_name": "P1" },
+      { "collection_name": "A", "group_name": "Nominals", "target_name": "P2" }
+    ],
+    "point_groups": [],
+    "point_clouds": [],
+    "objects": []
+  },
+  "execution": {
+    "state": "MP_EXECUTION_STATE_SUCCEEDED",
+    "mp_result_code": 2,
+    "output_retrievals": [
+      { "field_name": "relationship_type", "state": "OUTPUT_RETRIEVAL_STATE_RETRIEVED" },
+      { "field_name": "individual_points", "state": "OUTPUT_RETRIEVAL_STATE_RETRIEVED" },
+      { "field_name": "point_groups", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" },
+      { "field_name": "point_clouds", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" },
+      { "field_name": "objects", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" }
+    ]
+  }
+}
+```
+
+`associated_data` cannot tell a list that was not delivered from an empty
+list. Both are empty on the wire. Read `execution.output_retrievals`, which
+has one row per output in MP order. A `RETRIEVED` row for a list without
+entries means the list is empty, also after MP code 4. A `FAILED` row with
+`sdk-output-getter-refused` means the list was not delivered. Treat that
+list as unknown.
+
+The CLI and MCP keep the rows at `execution.mp_execution.output_retrievals`,
+also when the result goes to a file. An accepted incomplete read reports
+`succeeded` with the warning `output-getters-refused`, and MCP sets
+`mcp.do_not_retry` to `true`. A strict request for the same relationship
+reports `outputs_incomplete` with no result.
+
+Any other result with a refused getter still fails with `DataLoss`, a
+completed execution and guidance not to replay. That covers every strict
+request, one or two refused getters, a blank type, a missing or unnamed
+point, and MP code 4. A getter that throws stays an `SDK_CALL_FAULTED`
+failure.
+An older server can ignore the field and return the same failure to an
+opted-in request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/795f3dee39e8114e10e50e61f4aaf2b71e794f04/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

@@ -1807,6 +1807,74 @@ async def get_relationship_associated_data(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
+This read is strict. It returns all four lists or raises. If a list getter
+refuses its output, the call raises `BriosaOperationError` with
+`OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE` after the MP step completed.
+That failure does not show that the list is empty.
+
+```python
+data = await client.get_relationship_associated_data(relationship)
+for point in data.individual_points:
+    print(point.collection_name, point.group_name, point.target_name)
+print(len(data.point_groups), "point groups")
+```
+
+**Proposed for Server 0.14.0 and an unreleased Python client build.** The
+method would accept a keyword-only `allow_partial_results` argument that
+applies to only that call. Omitting it, `None` and `False` keep the strict
+read and its return type. Passing `True` selects the overload below.
+Released Python clients do not accept the keyword. The proposed read has not
+been run against a licensed SpatialAnalyzer installation.
+
+```python
+async def get_relationship_associated_data(
+        self,
+        relationship_name: CollectionItemName,
+        *,
+        allow_partial_results: Literal[True],
+        on_mp_completion: MpCompletionObserver | None = None,
+    ) -> RelationshipAssociatedDataRead: ...
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Pass `True` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```python
+data = await client.get_relationship_associated_data(
+    relationship, allow_partial_results=True
+)
+for point in data.individual_points:
+    print(point.target_name)
+if data.point_groups is None:
+    for row in data.output_retrievals:
+        print(row.field_name, row.state, row.diagnostic_code)
+else:
+    print(len(data.point_groups), "point groups")
+```
+
+`RelationshipAssociatedDataRead` holds the same five values and
+`output_retrievals`. Its `point_groups`, `point_clouds` and `objects`
+are `None` when the list was not delivered. An empty tuple means
+SpatialAnalyzer returned no entries, also after MP code 4.
+`output_retrievals` has one row per output in MP order:
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state
+`OutputRetrievalState.RETRIEVED`. An undelivered list has state
+`OutputRetrievalState.FAILED` with the diagnostic code
+`sdk-output-getter-refused`.
+
+The client accepts an incomplete result in one case only. The MP step returns
+MP code 2, the relationship type is not blank and `individual_points` has at
+least one point with a target name. The points come in the order returned
+with duplicates kept. All three other getters refuse. Any other result with
+an undelivered output raises as the strict read does, including a single
+refused getter, a getter that faults and MP code 4 with a refused getter. An
+older server can ignore the option and return the same failure. The client
+never retries and makes no second read.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/10c32286467da343c0685024d7e14017bec5888f/targets/2024.1.0508.5)
+
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#set-points-to-points-relationship-associated-data) · [gRPC Contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#set-points-to-points-relationship-associated-data)

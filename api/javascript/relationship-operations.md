@@ -2183,6 +2183,87 @@ export declare function getRelationshipAssociatedData(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
+This read is strict. It resolves with all four lists or rejects. If a list
+getter refuses its output, the call rejects with `BriosaOperationError` of
+kind `outputRetrievalFailure` after the MP step completed. That failure does
+not show that the list is empty.
+
+```ts
+const data = await getRelationshipAssociatedData(briosa, { relationshipName });
+for (const point of data.individualPoints) {
+  console.log(point.collectionName, point.groupName, point.targetName);
+}
+console.log(data.pointGroups.length, 'point groups');
+```
+
+**Proposed for Server 0.14.0 and an unreleased JavaScript client build.** A
+second package-level function,
+`getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`, would
+resolve with the same data and one row per output. Its input requires
+`allowPartialResults: true`, which applies to only that call. The strict
+function would also accept `allowPartialResults` as `false` or
+`undefined`. Released JavaScript clients have the strict function alone.
+The proposed read has not been run against a licensed SpatialAnalyzer
+installation.
+
+```ts
+export interface GetRelationshipAssociatedDataWithOutputsInput {
+  readonly relationshipName: CollectionItemName;
+  readonly allowPartialResults: true;
+}
+
+export interface RelationshipAssociatedDataWithOutputs {
+  readonly relationshipType: string;
+  readonly individualPoints: readonly PointName[];
+  readonly pointGroups: readonly CollectionObjectName[] | undefined;
+  readonly pointClouds: readonly CollectionObjectName[] | undefined;
+  readonly objects: readonly CollectionObjectName[] | undefined;
+  readonly outputRetrievals: readonly OutputRetrievalDetails[];
+}
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Opt in only when the relationship type and the individual
+points are useful without the other three lists.
+
+```ts
+import { getRelationshipAssociatedDataWithOutputs } from 'briosa';
+
+const data = await getRelationshipAssociatedDataWithOutputs(briosa, {
+  relationshipName,
+  allowPartialResults: true,
+});
+for (const point of data.individualPoints) {
+  console.log(point.targetName);
+}
+if (data.pointGroups === undefined) {
+  for (const row of data.outputRetrievals) {
+    console.log(row.fieldName, row.state, row.diagnosticCode);
+  }
+} else {
+  console.log(data.pointGroups.length, 'point groups');
+}
+```
+
+`pointGroups`, `pointClouds` and `objects` are `undefined` when the
+list was not delivered. An empty array means SpatialAnalyzer returned no
+entries, also after MP code 4. `outputRetrievals` has one row per output in
+MP order: `relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state
+`'retrieved'`. An undelivered list has state `'failed'` with the
+diagnostic code `sdk-output-getter-refused`.
+
+The client accepts an incomplete result in one case only. The MP step returns
+MP code 2, the relationship type is not blank and `individualPoints` has at
+least one point with a target name. The points come in the order returned
+with duplicates kept. All three other getters refuse. Any other result with
+an undelivered output rejects as the strict read does, including a single
+refused getter, a getter that faults and MP code 4 with a refused getter. An
+older server can ignore the option and return the same failure. The client
+never retries and makes no second read.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/933fef60b57953c67886453f7d63e83b434dbe3b/targets/2026.1.0529.7)
+
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#set-points-to-points-relationship-associated-data) · [gRPC Contract](/api/grpc/relationship-operations#set-points-to-points-relationship-associated-data)
