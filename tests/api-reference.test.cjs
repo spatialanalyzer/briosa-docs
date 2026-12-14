@@ -268,7 +268,7 @@ test('search prefers the release of the reference being read, including release-
   assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current']]);
   assert.equal(searchFilters('/docs/intro', current), undefined);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
-  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.5.1', python: '0.5.1', javascript: '0.5.2'})) {
+  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.2', javascript: '0.5.3'})) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) assert.equal(built[family][target], release, `${family} ${target}`);
   }
 });

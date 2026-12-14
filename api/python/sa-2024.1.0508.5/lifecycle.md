@@ -81,7 +81,7 @@ covers the server's default worst case of about 100 seconds for a start that
 launches SpatialAnalyzer, with a 20-second margin. An explicit value, including
 `120.0`, is always used as given.
 
-With Server 0.10.1, which publishes its lifecycle bounds, a budget you omit
+With Server 0.10.1 or later, a budget you omit
 follows the server's own settings: once the client has verified the server, the
 budget becomes the server's startup allowance for the selected phases plus 20
 seconds, counted from the start of `start()`, and never less than two minutes.
@@ -232,6 +232,13 @@ The client retains application and SDK generations and supplies generation
 guards automatically. Callers never pass process IDs or generation values.
 
 ## Lifecycle Errors
+
+Typed errors retain their details when copied or pickled. Read-only logging
+options also retain their settings when passed between Python processes.
+
+Cancelling a task affects that caller's wait. Other callers waiting on the
+same startup or cleanup keep their own results. If a failure has already
+been recorded, cleanup preserves the original error and its cause.
 
 ```python
 class BriosaSpatialAnalyzerError(BriosaError):
@@ -621,7 +628,9 @@ execution details must pair `SUCCEEDED` with MP code 2 or `PARTIAL_SUCCESS`
 with code 4. Anything else, including a missing code, is `BriosaProtocolError`
 (`mp-completion-invalid`). The observer runs before the outputs are mapped, so
 it hears of a success even when the outputs then fail to map. A failed call
-reports no completion, and return types never change.
+reports no completion. If `on_mp_completion` raises an exception, that
+exception reaches the caller unchanged. The command has already completed.
+The client skips output mapping and never repeats the command.
 
 After code 4, the call fails when an output can't be retrieved, and
 `BriosaOperationError.failure.mp_execution` keeps `PARTIAL_SUCCESS` with
@@ -787,7 +796,7 @@ Task cancellation stays `asyncio.CancelledError`.
   `Unchanged`. SpatialAnalyzer keeps the mode across restarts and has no getter
   for it, and the client never sets it.
 - **Policy denials.** A `POLICY_DENIED` failure fails with `NOT_STARTED`. With
-  Server 0.10.1, `OperationFailure.policy_denial` says which policy step denied
+  Server 0.10.1 or later, `OperationFailure.policy_denial` says which policy step denied
   the call; see [Server Snapshot and Capabilities](#server-snapshot-and-capabilities).
   It is `None` for every other kind and with Server 0.10.0, and it never
   changes the failure's kind, disposition, or guidance.

@@ -1,6 +1,6 @@
 ---
 title: MP Value Types
-description: Released client 0.5.2 MP value types and choices for SA 2026.1.0529.7.
+description: Released client 0.5.3 MP value types and choices for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,11 +8,22 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/value-types) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/value-types)
 
-These declarations describe the handwritten client **0.5.2** for **SA 2026.1.0529.7**. Generated transport types remain private. Operation pages define required inputs and omission behavior. In an input value, a member without `?` is required: client 0.5.2 fills in no settings value, transform, or list that the server requires. A `ReportOutputOptions` value takes exactly one destination, and `ToleranceVectorOptions.noLimits` is the named value for a relationship without limits. Numeric protobuf values and public language values are separate representations; do not substitute values from another target.
+These declarations describe the handwritten client **0.5.3** for **SA 2026.1.0529.7**. Generated transport types remain private. Operation pages define required inputs and omission behavior. Supply each input member without `?`, including required settings, transforms and lists. A `ReportOutputOptions` value takes exactly one destination, and `ToleranceVectorOptions.noLimits` is the named value for a relationship without limits. Numeric protobuf values and public language values have different representations. Use the choices for your exact target.
+
+The package exports frozen objects for enum choices. For example,
+`import { FrameAxis } from 'briosa'` makes `FrameAxis.x` available at runtime.
+A type-only import supplies the TypeScript type alone.
+
+Omit an optional MP input or use `undefined`. Passing `null` raises `TypeError`.
+When an entire input object is optional, omitting it applies the operation's
+defaults just like passing `{}`. The client checks scalar types and finite
+numbers before dispatch. Signed and unsigned 32-bit integers outside their
+respective ranges raise `RangeError`. Use `bigint` for 64-bit integers.
+Supply all six numeric entries in each covariance row, with no gaps.
 
 ## `AngularUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const AngularUnits = Object.freeze({
@@ -30,7 +41,7 @@ export type AngularUnits = (typeof AngularUnits)[keyof typeof AngularUnits];
 
 ## `AsciiFileFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const AsciiFileFormat = Object.freeze({
@@ -84,9 +95,26 @@ export const AsciiFileFormat = Object.freeze({
 export type AsciiFileFormat = (typeof AsciiFileFormat)[keyof typeof AsciiFileFormat];
 ```
 
+## `AxisIdentifier`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const AxisIdentifier = Object.freeze({
+  positiveX: 'positive-x',
+  negativeX: 'negative-x',
+  positiveY: 'positive-y',
+  negativeY: 'negative-y',
+  positiveZ: 'positive-z',
+  negativeZ: 'negative-z',
+} as const);
+export type AxisIdentifier =
+  (typeof AxisIdentifier)[keyof typeof AxisIdentifier];
+```
+
 ## `BSplineFitOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface BSplineFitOptions {
@@ -107,9 +135,23 @@ export interface BSplineFitOptions {
 }
 ```
 
+## `BSplinePointSortMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const BSplinePointSortMode = Object.freeze({
+  useSelectionOrder: 'use_selection_order',
+  closestNeighborsFromFirstSelection: 'closest_neighbors_from_first_selection',
+  closestNeighborsInCurveDirection: 'closest_neighbors_in_curve_direction',
+} as const);
+export type BSplinePointSortMode =
+  (typeof BSplinePointSortMode)[keyof typeof BSplinePointSortMode];
+```
+
 ## `BaseColorType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const BaseColorType = Object.freeze({
@@ -122,7 +164,7 @@ export type BaseColorType = (typeof BaseColorType)[keyof typeof BaseColorType];
 
 ## `BaseMidColorType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const BaseMidColorType = Object.freeze({
@@ -136,7 +178,7 @@ export type BaseMidColorType = (typeof BaseMidColorType)[keyof typeof BaseMidCol
 
 ## `CalibrationApplianceNodeStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CalibrationApplianceNodeStatus {
@@ -147,7 +189,7 @@ export interface CalibrationApplianceNodeStatus {
 
 ## `CalloutPosition`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CalloutPosition {
@@ -162,7 +204,7 @@ export interface CalloutPosition {
 
 ## `CalloutViewProperties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CalloutViewProperties {
@@ -180,7 +222,7 @@ export interface CalloutViewProperties {
 
 ## `ChartName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ChartName {
@@ -190,7 +232,7 @@ export interface ChartName {
 
 ## `ChartType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ChartType = Object.freeze({
@@ -201,9 +243,37 @@ export const ChartType = Object.freeze({
 export type ChartType = (typeof ChartType)[keyof typeof ChartType];
 ```
 
+## `CloudBoxType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const CloudBoxType = Object.freeze({
+  worldAxisAlignedBox: 'worldAxisAlignedBox',
+  workAxisAlignedBox: 'workAxisAlignedBox',
+  minimumOrientedBoxUnconditional: 'minimumOrientedBoxUnconditional',
+  minimumOrientedBoxVerifyVolume: 'minimumOrientedBoxVerifyVolume',
+} as const);
+export type CloudBoxType = (typeof CloudBoxType)[keyof typeof CloudBoxType];
+```
+
+## `CloudThinningMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const CloudThinningMode = Object.freeze({
+  none: 'None',
+  random: 'Random',
+  nthPoint: 'Nth Point',
+} as const);
+export type CloudThinningMode =
+  (typeof CloudThinningMode)[keyof typeof CloudThinningMode];
+```
+
 ## `CloudThinningOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CloudThinningOptions {
@@ -216,7 +286,7 @@ export interface CloudThinningOptions {
 
 ## `CloudToCadAlignmentResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CloudToCadAlignmentResult {
@@ -229,7 +299,7 @@ export interface CloudToCadAlignmentResult {
 
 ## `CloudViewerInstrumentInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CloudViewerInstrumentInput {
@@ -239,7 +309,7 @@ export interface CloudViewerInstrumentInput {
 
 ## `CollectionGroupName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionGroupName {
@@ -250,7 +320,7 @@ export interface CollectionGroupName {
 
 ## `CollectionInstrumentId`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionInstrumentId {
@@ -261,7 +331,7 @@ export interface CollectionInstrumentId {
 
 ## `CollectionItemName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionItemName {
@@ -273,7 +343,7 @@ export interface CollectionItemName {
 
 ## `CollectionMachineId`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CollectionMachineId {
@@ -284,7 +354,7 @@ export interface CollectionMachineId {
 
 ## `CollectionName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionName {
@@ -294,7 +364,7 @@ export interface CollectionName {
 
 ## `CollectionObjectName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionObjectName {
@@ -306,7 +376,7 @@ export interface CollectionObjectName {
 
 ## `CollectionVectorGroupName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface CollectionVectorGroupName {
@@ -315,9 +385,36 @@ export interface CollectionVectorGroupName {
 }
 ```
 
+## `CollimationBaselineMethod`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const CollimationBaselineMethod = Object.freeze({
+  determinedByValue: 'Determined By Value',
+  determinedFromScale: 'Determined From Scale',
+  determinedFromKnownPoint: 'Determined From Known Point',
+} as const);
+export type CollimationBaselineMethod =
+  (typeof CollimationBaselineMethod)[keyof typeof CollimationBaselineMethod];
+```
+
+## `CollimationTiltMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const CollimationTiltMode = Object.freeze({
+  fullCollimation: 'Full Collimation',
+  noTiltCollimation: 'No-Tilt Collimation',
+} as const);
+export type CollimationTiltMode =
+  (typeof CollimationTiltMode)[keyof typeof CollimationTiltMode];
+```
+
 ## `Color`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface Color {
@@ -329,7 +426,7 @@ export interface Color {
 
 ## `ColorRangeMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ColorRangeMethod = Object.freeze({
@@ -345,7 +442,7 @@ export type ColorRangeMethod = (typeof ColorRangeMethod)[keyof typeof ColorRange
 
 ## `ColorizationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ColorizationOptions {
@@ -397,7 +494,7 @@ export const ColorizationOptions = Object.freeze({
 
 ## `CompTechnique`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const CompTechnique = Object.freeze({
@@ -408,9 +505,31 @@ export const CompTechnique = Object.freeze({
 export type CompTechnique = (typeof CompTechnique)[keyof typeof CompTechnique];
 ```
 
+## `ConstructObjectType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const ConstructObjectType = Object.freeze({
+  any: 'any',
+  circles: 'circles',
+  cones: 'cones',
+  cylinders: 'cylinders',
+  lines: 'lines',
+  planes: 'planes',
+  slots: 'slots',
+  spheres: 'spheres',
+  centerPoints: 'center_points',
+  surfacePoints: 'surface_points',
+  vertexPoints: 'vertex_points',
+} as const);
+export type ConstructObjectType =
+  (typeof ConstructObjectType)[keyof typeof ConstructObjectType];
+```
+
 ## `CoordinateSystemType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const CoordinateSystemType = Object.freeze({
@@ -423,7 +542,7 @@ export type CoordinateSystemType = (typeof CoordinateSystemType)[keyof typeof Co
 
 ## `CurrentTrappingStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface CurrentTrappingStatus {
@@ -435,7 +554,7 @@ export interface CurrentTrappingStatus {
 
 ## `DatasetType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const DatasetType = Object.freeze({
@@ -449,7 +568,7 @@ export type DatasetType = (typeof DatasetType)[keyof typeof DatasetType];
 
 ## `DatumInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface DatumInput {
@@ -459,7 +578,7 @@ export interface DatumInput {
 
 ## `DegreeOfFreedom`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const DegreeOfFreedom = Object.freeze({
@@ -472,7 +591,7 @@ export type DegreeOfFreedom = (typeof DegreeOfFreedom)[keyof typeof DegreeOfFree
 
 ## `DistanceUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const DistanceUnits = Object.freeze({
@@ -486,9 +605,114 @@ export const DistanceUnits = Object.freeze({
 export type DistanceUnits = (typeof DistanceUnits)[keyof typeof DistanceUnits];
 ```
 
+## `DynamicCircleMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const DynamicCircleMode = Object.freeze({
+  cylinderAndPlaneIntersectionHoldPlaneNormal:
+    'Cylinder and Plane Intersection - Hold Plane Normal',
+  cylinderAndPlaneIntersectionHoldCylinderAxis:
+    'Cylinder and Plane Intersection - Hold Cylinder Axis',
+  coneAndPlaneIntersectionHoldPlaneNormal:
+    'Cone and Plane Intersection - Hold Plane Normal',
+  coneAndPlaneIntersectionHoldConeAxis:
+    'Cone and Plane Intersection - Hold Cone Axis',
+  sphereAndPlaneIntersection: 'Sphere and Plane Intersection',
+  twoConesIntersection: 'Two Cones Intersection',
+  coneAndCylinderIntersection: 'Cone and Cylinder Intersection',
+} as const);
+export type DynamicCircleMode =
+  (typeof DynamicCircleMode)[keyof typeof DynamicCircleMode];
+```
+
+## `DynamicEllipseMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const DynamicEllipseMode = Object.freeze({
+  cylinderAndPlaneIntersection: 'Cylinder and Plane Intersection',
+  coneAndPlaneIntersection: 'Cone and Plane Intersection',
+} as const);
+export type DynamicEllipseMode =
+  (typeof DynamicEllipseMode)[keyof typeof DynamicEllipseMode];
+```
+
+## `DynamicLineMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const DynamicLineMode = Object.freeze({
+  coneAxis: 'Cone Axis',
+  cylinderAxis: 'Cylinder Axis',
+  intersectionOfTwoPlanes: 'Intersection of Two Planes',
+  bisectTwoLines: 'Bisect Two Lines',
+  slotCenterlineAlongLength: 'Slot Centerline Along Length',
+} as const);
+export type DynamicLineMode =
+  (typeof DynamicLineMode)[keyof typeof DynamicLineMode];
+```
+
+## `DynamicPlaneMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const DynamicPlaneMode = Object.freeze({
+  bisectTwoPlanes: 'Bisect Two Planes',
+  twoConesIntersectionHoldNormalToBestFitPlane:
+    'Two Cones Intersection - Hold Normal to Best-Fit Plane',
+  twoConesIntersectionHoldNormalToFirstConeAxis:
+    'Two Cones Intersection - Hold Normal to First Cone Axis',
+  twoConesIntersectionHoldNormalToSecondConeAxis:
+    'Two Cones Intersection - Hold Normal to Second Cone Axis',
+  coneAndCylinderIntersectionHoldNormalToBestFitPlane:
+    'Cone and Cylinder Intersection - Hold Normal to Best-Fit Plane',
+  coneAndCylinderIntersectionHoldNormalToConeAxis:
+    'Cone and Cylinder Intersection - Hold Normal to Cone Axis',
+  coneAndCylinderIntersectionHoldNormalToCylinderAxis:
+    'Cone and Cylinder Intersection - Hold Normal to Cylinder Axis',
+  offsetPlaneFromPlane: 'Offset Plane From Plane',
+} as const);
+export type DynamicPlaneMode =
+  (typeof DynamicPlaneMode)[keyof typeof DynamicPlaneMode];
+```
+
+## `DynamicPointMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const DynamicPointMode = Object.freeze({
+  intersectionOfLineAndPlane: 'Intersection of Line and Plane',
+  intersectionOfCylinderAndPlane: 'Intersection of Cylinder and Plane',
+  intersectionOfConeAndPlane: 'Intersection of Cone and Plane',
+  intersectionOfThreePlanes: 'Intersection of Three Planes',
+  midPointOfPerpendicularToTwoLines: 'Mid-Point of Perpendicular to Two Lines',
+} as const);
+export type DynamicPointMode =
+  (typeof DynamicPointMode)[keyof typeof DynamicPointMode];
+```
+
+## `EdgePointMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const EdgePointMode = Object.freeze({
+  includeEdges: 'Include Edges',
+  excludeEdges: 'Exclude Edges',
+  edgesOnly: 'Edges Only',
+} as const);
+export type EdgePointMode = (typeof EdgePointMode)[keyof typeof EdgePointMode];
+```
+
 ## `EmbeddedReportFile`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface EmbeddedReportFile {
@@ -499,7 +723,7 @@ export interface EmbeddedReportFile {
 
 ## `EulerZxzTransformComponents`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface EulerZxzTransformComponents {
@@ -514,7 +738,7 @@ export interface EulerZxzTransformComponents {
 
 ## `EulerZyxTransformComponents`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface EulerZyxTransformComponents {
@@ -529,7 +753,7 @@ export interface EulerZyxTransformComponents {
 
 ## `EulerZyzTransformComponents`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface EulerZyzTransformComponents {
@@ -544,7 +768,7 @@ export interface EulerZyzTransformComponents {
 
 ## `ExportDataDelimeterType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ExportDataDelimeterType = Object.freeze({
@@ -557,7 +781,7 @@ export type ExportDataDelimeterType = (typeof ExportDataDelimeterType)[keyof typ
 
 ## `ExportTargetNameFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ExportTargetNameFormat = Object.freeze({
@@ -571,7 +795,7 @@ export type ExportTargetNameFormat = (typeof ExportTargetNameFormat)[keyof typeo
 
 ## `ExportVectorNameFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ExportVectorNameFormat = Object.freeze({
@@ -585,7 +809,7 @@ export type ExportVectorNameFormat = (typeof ExportVectorNameFormat)[keyof typeo
 
 ## `FeatureCheckCylinderEvalOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FeatureCheckCylinderEvalOptions {
@@ -596,7 +820,7 @@ export interface FeatureCheckCylinderEvalOptions {
 
 ## `FeatureCheckDatumReference`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FeatureCheckDatumReference {
@@ -611,7 +835,7 @@ export interface FeatureCheckDatumReference {
 
 ## `FeatureCheckDatumReferencesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FeatureCheckDatumReferencesResult {
@@ -623,7 +847,7 @@ export interface FeatureCheckDatumReferencesResult {
 
 ## `FeatureCheckInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FeatureCheckInput {
@@ -633,7 +857,7 @@ export interface FeatureCheckInput {
 
 ## `FeatureCheckReportingOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FeatureCheckReportingOptions {
@@ -649,7 +873,7 @@ export interface FeatureCheckReportingOptions {
 
 ## `FileReference`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface FileReference {
@@ -660,7 +884,7 @@ export interface FileReference {
 
 ## `FilterProximitySettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FilterProximitySettings {
@@ -680,7 +904,7 @@ export interface FilterProximitySettings {
 
 ## `FitConstraintScalarOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface FitConstraintScalarOptions {
@@ -698,7 +922,7 @@ export const FitConstraintScalarOptions = Object.freeze({
 
 ## `FitDofOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FitDofOptions {
@@ -714,7 +938,7 @@ export interface FitDofOptions {
 
 ## `FitErrorResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FitErrorResult {
@@ -725,7 +949,7 @@ export interface FitErrorResult {
 
 ## `FitMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const FitMethod = Object.freeze({
@@ -737,7 +961,7 @@ export type FitMethod = (typeof FitMethod)[keyof typeof FitMethod];
 
 ## `FixedXyzTransformComponents`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FixedXyzTransformComponents {
@@ -752,7 +976,7 @@ export interface FixedXyzTransformComponents {
 
 ## `FixedXyzTransformVectors`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface FixedXyzTransformVectors {
@@ -763,7 +987,7 @@ export interface FixedXyzTransformVectors {
 
 ## `Font`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface Font {
@@ -781,9 +1005,39 @@ export const Font = Object.freeze({
 });
 ```
 
+## `FrameAxis`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const FrameAxis = Object.freeze({
+  x: 'x',
+  y: 'y',
+  z: 'z',
+} as const);
+export type FrameAxis = (typeof FrameAxis)[keyof typeof FrameAxis];
+```
+
+## `FrameConstructionMethod`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const FrameConstructionMethod = Object.freeze({
+  originXXy: 'origin-x-xy',
+  originXXz: 'origin-x-xz',
+  originYYx: 'origin-y-yx',
+  originYYz: 'origin-y-yz',
+  originZZx: 'origin-z-zx',
+  originXZy: 'origin-x-zy',
+} as const);
+export type FrameConstructionMethod =
+  (typeof FrameConstructionMethod)[keyof typeof FrameConstructionMethod];
+```
+
 ## `FrameName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface FrameName {
@@ -791,9 +1045,94 @@ export interface FrameName {
 }
 ```
 
+## `GdtDistanceBetweenMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GdtDistanceBetweenMode = Object.freeze({
+  centroid: 'centroid',
+  minMax: 'minMax',
+} as const);
+export type GdtDistanceBetweenMode =
+  (typeof GdtDistanceBetweenMode)[keyof typeof GdtDistanceBetweenMode];
+```
+
+## `GdtEvaluationMethod`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GdtEvaluationMethod = Object.freeze({
+  none: 'none',
+  asme1994: 'asme1994',
+  asme2009: 'asme2009',
+  asme2018: 'asme2018',
+  iso1983: 'iso1983',
+  iso2004: 'iso2004',
+  iso2017: 'iso2017',
+} as const);
+export type GdtEvaluationMethod =
+  (typeof GdtEvaluationMethod)[keyof typeof GdtEvaluationMethod];
+```
+
+## `GdtExtendedEvaluationMethod`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GdtExtendedEvaluationMethod = Object.freeze({
+  leastSquares: 'leastSquares',
+  highPoint: 'highPoint',
+  minimumSeparation: 'minimumSeparation',
+  leastSquaresHighPoint: 'leastSquaresHighPoint',
+  leastSquares3d: 'leastSquares3d',
+  leastSquaresHighPoint1StdDev: 'leastSquaresHighPoint1StdDev',
+  leastSquaresHighPoint2StdDev: 'leastSquaresHighPoint2StdDev',
+  leastSquaresHighPointHalfway: 'leastSquaresHighPointHalfway',
+  minimumSeparationHighPoint: 'minimumSeparationHighPoint',
+  equalizedHighPoint: 'equalizedHighPoint',
+  equalizedLsqHighPoint: 'equalizedLsqHighPoint',
+} as const);
+export type GdtExtendedEvaluationMethod =
+  (typeof GdtExtendedEvaluationMethod)[keyof typeof GdtExtendedEvaluationMethod];
+```
+
+## `GdtFeatureType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GdtFeatureType = Object.freeze({
+  diameter: 'diameter',
+  radius: 'radius',
+  distanceBetween: 'distanceBetween',
+  width: 'width',
+  length: 'length',
+  angleBetween: 'angleBetween',
+  angularity: 'angularity',
+  perpendicularity: 'perpendicularity',
+  parallelism: 'parallelism',
+  circularity: 'circularity',
+  concentricity: 'concentricity',
+  cylindricity: 'cylindricity',
+  straightness: 'straightness',
+  surfaceProfile: 'surfaceProfile',
+  lineProfile: 'lineProfile',
+  compositeSurfaceProfile: 'compositeSurfaceProfile',
+  flatness: 'flatness',
+  truePosition: 'truePosition',
+  compositeTruePosition: 'compositeTruePosition',
+  circularRunout: 'circularRunout',
+  totalRunout: 'totalRunout',
+} as const);
+export type GdtFeatureType =
+  (typeof GdtFeatureType)[keyof typeof GdtFeatureType];
+```
+
 ## `GdtMeasurements`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface GdtMeasurements {
@@ -804,7 +1143,7 @@ export interface GdtMeasurements {
 
 ## `GdtOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface GdtOptions {
@@ -820,9 +1159,29 @@ export interface GdtOptions {
 }
 ```
 
+## `GdtToleranceZoneType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GdtToleranceZoneType = Object.freeze({
+  none: 'none',
+  cylindrical: 'cylindrical',
+  planar: 'planar',
+  spherical: 'spherical',
+  radialArc: 'radialArc',
+  radialPlanar: 'radialPlanar',
+  boundary: 'boundary',
+  planarMedian: 'planarMedian',
+  surface: 'surface',
+} as const);
+export type GdtToleranceZoneType =
+  (typeof GdtToleranceZoneType)[keyof typeof GdtToleranceZoneType];
+```
+
 ## `GeneralRelationshipStatistics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface GeneralRelationshipStatistics {
@@ -836,7 +1195,7 @@ export interface GeneralRelationshipStatistics {
 
 ## `GeometryRelationshipOutlierFilterMetrics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface GeometryRelationshipOutlierFilterMetrics {
@@ -853,9 +1212,23 @@ export interface GeometryRelationshipOutlierFilterMetrics {
 }
 ```
 
+## `GeometryRelationshipPointEditMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const GeometryRelationshipPointEditMode = Object.freeze({
+  pointList: 'Point List',
+  pointGraph: 'Point Graph',
+  subSamplerSettings: 'Sub-Sampler Settings',
+} as const);
+export type GeometryRelationshipPointEditMode =
+  (typeof GeometryRelationshipPointEditMode)[keyof typeof GeometryRelationshipPointEditMode];
+```
+
 ## `GeometryType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const GeometryType = Object.freeze({
@@ -875,7 +1248,7 @@ export type GeometryType = (typeof GeometryType)[keyof typeof GeometryType];
 
 ## `GroupAverageResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface GroupAverageResult {
@@ -885,9 +1258,23 @@ export interface GroupAverageResult {
 }
 ```
 
+## `InspectionFilter`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const InspectionFilter = Object.freeze({
+  all: 'ALL',
+  checks: 'CHECKS',
+  datums: 'DATUMS',
+} as const);
+export type InspectionFilter =
+  (typeof InspectionFilter)[keyof typeof InspectionFilter];
+```
+
 ## `InstrumentBestFitResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentBestFitResult {
@@ -903,7 +1290,7 @@ export interface InstrumentBestFitResult {
 
 ## `InstrumentModelResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentModelResult {
@@ -912,9 +1299,23 @@ export interface InstrumentModelResult {
 }
 ```
 
+## `InstrumentPositionReportingFrame`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const InstrumentPositionReportingFrame = Object.freeze({
+  instrumentBase: 'Instrument Base',
+  world: 'World',
+  working: 'Working',
+} as const);
+export type InstrumentPositionReportingFrame =
+  (typeof InstrumentPositionReportingFrame)[keyof typeof InstrumentPositionReportingFrame];
+```
+
 ## `InstrumentPositionUpdate`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentPositionUpdate {
@@ -928,7 +1329,7 @@ export interface InstrumentPositionUpdate {
 
 ## `InstrumentTargetStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentTargetStatus {
@@ -941,7 +1342,7 @@ export interface InstrumentTargetStatus {
 
 ## `InstrumentTargetsAndModeProfiles`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentTargetsAndModeProfiles {
@@ -952,7 +1353,7 @@ export interface InstrumentTargetsAndModeProfiles {
 
 ## `InstrumentTypeName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentTypeName {
@@ -962,7 +1363,7 @@ export interface InstrumentTypeName {
 
 ## `InstrumentWeatherSetting`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentWeatherSetting {
@@ -975,7 +1376,7 @@ export interface InstrumentWeatherSetting {
 
 ## `InstrumentXyzUncertainties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface InstrumentXyzUncertainties {
@@ -987,7 +1388,7 @@ export interface InstrumentXyzUncertainties {
 
 ## `ItemType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ItemType = Object.freeze({
@@ -1039,7 +1440,7 @@ export type ItemType = (typeof ItemType)[keyof typeof ItemType];
 
 ## `LastInstrumentIndexResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface LastInstrumentIndexResult {
@@ -1050,7 +1451,7 @@ export interface LastInstrumentIndexResult {
 
 ## `LrFlipTestResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface LrFlipTestResult {
@@ -1070,7 +1471,7 @@ export interface LrFlipTestResult {
 
 ## `LrInstrumentInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface LrInstrumentInput {
@@ -1080,7 +1481,7 @@ export interface LrInstrumentInput {
 
 ## `LrLoSeparationTestResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface LrLoSeparationTestResult {
@@ -1101,7 +1502,7 @@ export interface LrLoSeparationTestResult {
 
 ## `LrSnrInfo`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface LrSnrInfo {
@@ -1115,7 +1516,7 @@ export interface LrSnrInfo {
 
 ## `MakeGdtDatumAnnotationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface MakeGdtDatumAnnotationOptions {
@@ -1132,7 +1533,7 @@ export interface MakeGdtDatumAnnotationOptions {
 
 ## `MakeGdtFeatureCheckAnnotationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface MakeGdtFeatureCheckAnnotationOptions {
@@ -1171,7 +1572,7 @@ export interface MakeGdtFeatureCheckAnnotationOptions {
 
 ## `MeasuredSideForPlanarOffset`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const MeasuredSideForPlanarOffset = Object.freeze({
@@ -1184,7 +1585,7 @@ export type MeasuredSideForPlanarOffset = (typeof MeasuredSideForPlanarOffset)[k
 
 ## `MeasuredSideForRadialOffset`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const MeasuredSideForRadialOffset = Object.freeze({
@@ -1197,7 +1598,7 @@ export type MeasuredSideForRadialOffset = (typeof MeasuredSideForRadialOffset)[k
 
 ## `MpDialogInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const MpDialogInteractionMode = Object.freeze({
@@ -1209,7 +1610,7 @@ export type MpDialogInteractionMode = (typeof MpDialogInteractionMode)[keyof typ
 
 ## `MpInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const MpInteractionMode = Object.freeze({
@@ -1222,7 +1623,7 @@ export type MpInteractionMode = (typeof MpInteractionMode)[keyof typeof MpIntera
 
 ## `NormalDirection`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const NormalDirection = Object.freeze({
@@ -1235,7 +1636,7 @@ export type NormalDirection = (typeof NormalDirection)[keyof typeof NormalDirect
 
 ## `ObjectOriginResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface ObjectOriginResult {
@@ -1248,7 +1649,7 @@ export interface ObjectOriginResult {
 
 ## `ObjectType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ObjectType = Object.freeze({
@@ -1284,7 +1685,7 @@ export type ObjectType = (typeof ObjectType)[keyof typeof ObjectType];
 
 ## `ObservationInfo`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface ObservationInfo {
@@ -1302,7 +1703,7 @@ export interface ObservationInfo {
 
 ## `ObservationSphericalValues`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface ObservationSphericalValues {
@@ -1312,9 +1713,23 @@ export interface ObservationSphericalValues {
 }
 ```
 
+## `OffsetDirectionType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const OffsetDirectionType = Object.freeze({
+  both: 'both',
+  positiveOnly: 'positiveOnly',
+  negativeOnly: 'negativeOnly',
+} as const);
+export type OffsetDirectionType =
+  (typeof OffsetDirectionType)[keyof typeof OffsetDirectionType];
+```
+
 ## `PerimeterLists`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface PerimeterLists {
@@ -1325,7 +1740,7 @@ export interface PerimeterLists {
 
 ## `PointComparisonResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface PointComparisonResult {
@@ -1340,7 +1755,7 @@ export interface PointComparisonResult {
 
 ## `PointDeltaReportOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface PointDeltaReportOptions {
@@ -1378,7 +1793,7 @@ export const PointDeltaReportOptions = Object.freeze({
 
 ## `PointFilterInputType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const PointFilterInputType = Object.freeze({
@@ -1391,7 +1806,7 @@ export type PointFilterInputType = (typeof PointFilterInputType)[keyof typeof Po
 
 ## `PointName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface PointName {
@@ -1401,9 +1816,22 @@ export interface PointName {
 }
 ```
 
+## `PointOutputType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const PointOutputType = Object.freeze({
+  points: 'points',
+  cloudPoints: 'cloudPoints',
+} as const);
+export type PointOutputType =
+  (typeof PointOutputType)[keyof typeof PointOutputType];
+```
+
 ## `PointToPointRelationshipStatistics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface PointToPointRelationshipStatistics {
@@ -1417,7 +1845,7 @@ export interface PointToPointRelationshipStatistics {
 
 ## `PointsToObjectsRelationshipStatistics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface PointsToObjectsRelationshipStatistics {
@@ -1436,7 +1864,7 @@ export interface PointsToObjectsRelationshipStatistics {
 
 ## `PointsToPointsRelationshipAssociatedData`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface PointsToPointsRelationshipAssociatedData {
@@ -1447,7 +1875,7 @@ export interface PointsToPointsRelationshipAssociatedData {
 
 ## `ProjectedPointGradient`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface ProjectedPointGradient {
@@ -1460,7 +1888,7 @@ export interface ProjectedPointGradient {
 
 ## `ProjectionOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ProjectionOptions {
@@ -1484,9 +1912,38 @@ export const ProjectionOptions = Object.freeze({
 });
 ```
 
+## `RGBColorChannel`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const RGBColorChannel = Object.freeze({
+  red: 'red',
+  green: 'green',
+  blue: 'blue',
+  intensity: 'intensity',
+} as const);
+export type RGBColorChannel =
+  (typeof RGBColorChannel)[keyof typeof RGBColorChannel];
+```
+
+## `RGBFilterOperation`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const RGBFilterOperation = Object.freeze({
+  incrementallyApplyFilter: 'incrementallyApplyFilter',
+  resetAndApplyFilter: 'resetAndApplyFilter',
+  resetAllCloudPointsVisible: 'resetAllCloudPointsVisible',
+} as const);
+export type RGBFilterOperation =
+  (typeof RGBFilterOperation)[keyof typeof RGBFilterOperation];
+```
+
 ## `RelWeightingMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const RelWeightingMode = Object.freeze({
@@ -1502,7 +1959,7 @@ export type RelWeightingMode = (typeof RelWeightingMode)[keyof typeof RelWeighti
 
 ## `RelationshipAssociatedData`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RelationshipAssociatedData {
@@ -1516,7 +1973,7 @@ export interface RelationshipAssociatedData {
 
 ## `RelationshipFitResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RelationshipFitResult {
@@ -1529,7 +1986,7 @@ export interface RelationshipFitResult {
 
 ## `RelationshipStatusFlags`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RelationshipStatusFlags {
@@ -1543,7 +2000,7 @@ export interface RelationshipStatusFlags {
 
 ## `RelationshipWatchWindowTemplateOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RelationshipWatchWindowTemplateOptions {
@@ -1565,7 +2022,7 @@ export interface RelationshipWatchWindowTemplateOptions {
 
 ## `RelationshipWatchWindowUdpSettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RelationshipWatchWindowUdpSettings {
@@ -1578,7 +2035,7 @@ export interface RelationshipWatchWindowUdpSettings {
 
 ## `RenderModeType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const RenderModeType = Object.freeze({
@@ -1592,7 +2049,7 @@ export type RenderModeType = (typeof RenderModeType)[keyof typeof RenderModeType
 
 ## `ReportOutputOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export type ReportOutputOptions =
@@ -1617,7 +2074,7 @@ export const ReportOutputOptions = Object.freeze({
 
 ## `ReportOutputType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ReportOutputType = Object.freeze({
@@ -1632,7 +2089,7 @@ export type ReportOutputType = (typeof ReportOutputType)[keyof typeof ReportOutp
 
 ## `ReportPageSettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ReportPageSettings = Object.freeze({
@@ -1644,7 +2101,7 @@ export type ReportPageSettings = (typeof ReportPageSettings)[keyof typeof Report
 
 ## `ReportViewOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ReportViewOptions {
@@ -1656,7 +2113,7 @@ export interface ReportViewOptions {
 
 ## `ReportViewType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const ReportViewType = Object.freeze({
@@ -1667,9 +2124,31 @@ export const ReportViewType = Object.freeze({
 export type ReportViewType = (typeof ReportViewType)[keyof typeof ReportViewType];
 ```
 
+## `RobotActiveJointComponent`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const RobotActiveJointComponent = Object.freeze({
+  none: 'NONE',
+  x: 'X',
+  y: 'Y',
+  z: 'Z',
+  rx: 'Rx',
+  ry: 'Ry',
+  rz: 'Rz',
+  alpha: 'Alpha',
+  a: 'A',
+  d: 'D',
+  theta: 'THETA',
+} as const);
+export type RobotActiveJointComponent =
+  (typeof RobotActiveJointComponent)[keyof typeof RobotActiveJointComponent];
+```
+
 ## `RobotCalibrationMetrics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RobotCalibrationMetrics {
@@ -1685,7 +2164,7 @@ export interface RobotCalibrationMetrics {
 
 ## `RobotModelLinkConfiguration`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RobotModelLinkConfiguration {
@@ -1719,7 +2198,7 @@ export interface RobotModelLinkConfiguration {
 
 ## `RobotModelLinkParameters`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface RobotModelLinkParameters {
@@ -1728,9 +2207,22 @@ export interface RobotModelLinkParameters {
 }
 ```
 
+## `RobotModelLinkType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const RobotModelLinkType = Object.freeze({
+  dh: 'DH',
+  sixDof: '6DOF',
+} as const);
+export type RobotModelLinkType =
+  (typeof RobotModelLinkType)[keyof typeof RobotModelLinkType];
+```
+
 ## `SaInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const SaInteractionMode = Object.freeze({
@@ -1743,7 +2235,7 @@ export type SaInteractionMode = (typeof SaInteractionMode)[keyof typeof SaIntera
 
 ## `ScalarToleranceLimit`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ScalarToleranceLimit {
@@ -1754,7 +2246,7 @@ export interface ScalarToleranceLimit {
 
 ## `SetInstrumentBaseUncertaintyCovarianceMatrixInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface SetInstrumentBaseUncertaintyCovarianceMatrixInput {
@@ -1765,7 +2257,7 @@ export interface SetInstrumentBaseUncertaintyCovarianceMatrixInput {
 
 ## `SetMeasurementsInput`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface SetMeasurementsInput {
@@ -1775,9 +2267,23 @@ export interface SetMeasurementsInput {
 }
 ```
 
+## `ShowUsmnDialog`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const ShowUsmnDialog = Object.freeze({
+  no: 'No',
+  yes: 'Yes',
+  onToleranceViolation: 'On Tolerance Violation',
+} as const);
+export type ShowUsmnDialog =
+  (typeof ShowUsmnDialog)[keyof typeof ShowUsmnDialog];
+```
+
 ## `SigmoidalGapFitConstraints`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface SigmoidalGapFitConstraints {
@@ -1794,7 +2300,7 @@ export interface SigmoidalGapFitConstraints {
 
 ## `SlotType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const SlotType = Object.freeze({
@@ -1804,9 +2310,23 @@ export const SlotType = Object.freeze({
 export type SlotType = (typeof SlotType)[keyof typeof SlotType];
 ```
 
+## `SolverMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const SolverMode = Object.freeze({
+  gaussNewton: 'Gauss-Newton',
+  levenbergMarquardt: 'Levenberg-Marquardt',
+  gaussNewtonWithGradientSearch: 'Gauss-Newton /w Gradient Search',
+  directSearch: 'Direct Search',
+} as const);
+export type SolverMode = (typeof SolverMode)[keyof typeof SolverMode];
+```
+
 ## `SphereFitComputationMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const SphereFitComputationMode = Object.freeze({
@@ -1819,7 +2339,7 @@ export type SphereFitComputationMode = (typeof SphereFitComputationMode)[keyof t
 
 ## `SurfaceAnalysisMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const SurfaceAnalysisMode = Object.freeze({
@@ -1838,9 +2358,22 @@ export const SurfaceAnalysisMode = Object.freeze({
 export type SurfaceAnalysisMode = (typeof SurfaceAnalysisMode)[keyof typeof SurfaceAnalysisMode];
 ```
 
+## `SurfaceDissectionMode`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const SurfaceDissectionMode = Object.freeze({
+  entireSolid: 'entireSolid',
+  selectFaces: 'selectFaces',
+} as const);
+export type SurfaceDissectionMode =
+  (typeof SurfaceDissectionMode)[keyof typeof SurfaceDissectionMode];
+```
+
 ## `SurfaceFaceList`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface SurfaceFaceList {
@@ -1848,9 +2381,63 @@ export interface SurfaceFaceList {
 }
 ```
 
+## `SurveyTargetType`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const SurveyTargetType = Object.freeze({
+  triangle: 'Triangle',
+  circle: 'Circle',
+} as const);
+export type SurveyTargetType =
+  (typeof SurveyTargetType)[keyof typeof SurveyTargetType];
+```
+
+## `SystemString`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const SystemString = Object.freeze({
+  saVersion: 'SA Version',
+  xitFilename: 'XIT Filename',
+  mpFilename: 'MP Filename',
+  mpFilenameFullPath: 'MP Filename (Full Path)',
+  dateAndTime: 'Date & Time',
+  date: 'Date',
+  dateShort: 'Date (Short)',
+  time: 'Time',
+  keySerialNumber: 'Key Serial Number',
+  companyName: 'Company Name',
+  userName: 'User Name',
+  licenseUserName: 'License User Name',
+  windowsUserName: 'Windows User Name',
+  computerName: 'Computer Name',
+} as const);
+export type SystemString = (typeof SystemString)[keyof typeof SystemString];
+```
+
+## `TargetComputationMethod`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const TargetComputationMethod = Object.freeze({
+  useMostRecentShotFromEachFace: 'Use most recent shot from each face',
+  useOnlyMostRecentShot: 'Use only most recent shot',
+  doNotChangePriorMeasurementsAtAll: 'Do not change prior measurements at all',
+  forceANewPointForEachMeasurement: 'Force a new point for each measurement',
+  removeAllPriorShots: 'Remove all prior shots',
+  deactivateAllPriorShots: 'Deactivate all prior shots',
+} as const);
+export type TargetComputationMethod =
+  (typeof TargetComputationMethod)[keyof typeof TargetComputationMethod];
+```
+
 ## `TcpFixtureUncertainties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface TcpFixtureUncertainties {
@@ -1868,7 +2455,7 @@ export interface TcpFixtureUncertainties {
 
 ## `TemperatureUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const TemperatureUnits = Object.freeze({
@@ -1880,7 +2467,7 @@ export type TemperatureUnits = (typeof TemperatureUnits)[keyof typeof Temperatur
 
 ## `ToleranceLimit`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ToleranceLimit {
@@ -1891,7 +2478,7 @@ export interface ToleranceLimit {
 
 ## `ToleranceScalarOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ToleranceScalarOptions {
@@ -1909,7 +2496,7 @@ export const ToleranceScalarOptions = Object.freeze({
 
 ## `ToleranceVectorOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ToleranceVectorOptions {
@@ -1939,7 +2526,7 @@ export const ToleranceVectorOptions = Object.freeze({
 
 ## `TrackerEdmTheodoliteUncertainties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface TrackerEdmTheodoliteUncertainties {
@@ -1954,7 +2541,7 @@ export interface TrackerEdmTheodoliteUncertainties {
 
 ## `Transform`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface Transform {
@@ -1964,7 +2551,7 @@ export interface Transform {
 
 ## `TransformAxes`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface TransformAxes {
@@ -1977,7 +2564,7 @@ export interface TransformAxes {
 
 ## `TranslucencyType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const TranslucencyType = Object.freeze({
@@ -1990,7 +2577,7 @@ export type TranslucencyType = (typeof TranslucencyType)[keyof typeof Translucen
 
 ## `UncertaintyCovarianceMatrix`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface UncertaintyCovarianceMatrix {
@@ -2005,7 +2592,7 @@ export interface UncertaintyCovarianceMatrix {
 
 ## `Vector`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface Vector {
@@ -2017,7 +2604,7 @@ export interface Vector {
 
 ## `VectorName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface VectorName {
@@ -2029,7 +2616,7 @@ export interface VectorName {
 
 ## `ViewName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface ViewName {
@@ -2037,9 +2624,22 @@ export interface ViewName {
 }
 ```
 
+## `WcfAxis`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+
+```ts
+export const WcfAxis = Object.freeze({
+  xAxis: 'X Axis',
+  yAxis: 'Y Axis',
+  zAxis: 'Z Axis',
+} as const);
+export type WcfAxis = (typeof WcfAxis)[keyof typeof WcfAxis];
+```
+
 ## `WindowState`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export const WindowState = Object.freeze({
@@ -2054,7 +2654,7 @@ export type WindowState = (typeof WindowState)[keyof typeof WindowState];
 
 ## `WorldFixedXyzTransformComponents`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface WorldFixedXyzTransformComponents extends FixedXyzTransformComponents {
@@ -2064,7 +2664,7 @@ export interface WorldFixedXyzTransformComponents extends FixedXyzTransformCompo
 
 ## `WorldFixedXyzTransformVectors`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface WorldFixedXyzTransformVectors {
@@ -2076,7 +2676,7 @@ export interface WorldFixedXyzTransformVectors {
 
 ## `WorldTransform`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/operationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/operationValues.ts)
 
 ```ts
 export interface WorldTransform {
@@ -2087,7 +2687,7 @@ export interface WorldTransform {
 
 ## `WrtlChannelStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.2/targets/2026.1.0529.7/src/waveBOperationValues.ts)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/waveBOperationValues.ts)
 
 ```ts
 export interface WrtlChannelStatus {

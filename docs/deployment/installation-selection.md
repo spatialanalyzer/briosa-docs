@@ -10,10 +10,10 @@ client from the Briosa server distribution it can run. One workstation can keep
 SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7 products, including several Briosa versions
 for either target. Each application makes its own selection.
 
-:::note[Clients 0.5.1 and 0.5.2]
+:::note[Clients 0.5.2 and 0.5.3]
 
 This guide describes Server 0.13.0 and the current clients, .NET and Python
-0.5.1 and JavaScript/TypeScript 0.5.2, available for both exact SA targets. See
+0.5.2 and JavaScript/TypeScript 0.5.3, available for both exact SA targets. See
 [Release Status](/docs/releases) for package links and validation. Client 0.4.0
 keeps selecting Server 0.9.x (such as 0.9.2) and rejects Server 0.10.x, 0.11.0,
 0.12.0, and 0.13.0, so keep 0.9.2 installed beside 0.13.0 until its applications
@@ -29,15 +29,14 @@ server does not change those clients.
 | --- | --- |
 | Client package SA target | Exactly matches the selected server product |
 | Activated software development kit (SDK) and connected SA | Each exactly matches the server target before execution |
-| Declared client compatibility | Server installation matches the exact SA target and declares support for this client (Clients 0.5.0, 0.5.1, and 0.5.2 work with Servers 0.10.0 through 0.13.0; Client 0.4.0 works with Server 0.9.x) |
+| Declared client compatibility | Server installation matches the exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.0 and Client 0.4.0 works with Server 0.9.x) |
 | Server package version | Meets the application's optional version constraints |
 | Generation artifact | Remains pinned for reproducible client builds |
 | Running server provenance | Matches the selected installation's manifest |
 
 Server-client compatibility covers lifecycle, errors, execution outcomes,
 presence, capabilities, admission, and ownership. A matching protobuf package
-or version number alone is insufficient. Clients **0.5.0** and **0.5.1**, and
-JavaScript/TypeScript client **0.5.2**, work with Servers **0.10.0** through
+or version number alone is insufficient. All published **0.5.x** clients work with Servers **0.10.0** through
 **0.13.0**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through
 0.9.2). Before launch, client 0.5.x
 checks that the installation matches the exact SA target and declares support
@@ -146,10 +145,13 @@ inclusive minimum/exclusive maximum versions, exclusions, permitted scopes, and
 prerelease opt-in. An ID and executable path are mutually exclusive. Invalid
 explicit choices fail; the client does not silently choose another installation.
 
+In .NET 0.5.2 and JavaScript/TypeScript 0.5.3, include the portable scope
+when specifying an executable path. Check the discovery report for exclusions
+and for [installation protection errors](./diagnostics).
+
 The selection remains fixed for the session. Recovery uses the same distribution.
 A newly installed release becomes eligible only on a fresh explicit startup. On
-a fresh start with automatic selection, .NET, JavaScript/TypeScript, and Python
-clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, choose Server
+a fresh start with automatic selection, published 0.5.x clients choose Server
 0.13.0 when it is the newest eligible installed server for their exact SA
 target. An application that pins
 `0.12.0` keeps that server until you update its pin.
@@ -184,7 +186,9 @@ Existing packages retain their original runtime requirements:
 | 0.4.0 | Servers 0.9.0 through 0.9.2 (`0.9.x`); [runtime redesign migration](/docs/runtime-redesign-migration) |
 | 0.5.0 | Servers 0.10.0 through 0.13.0; [Server 0.10 and Client 0.5 migration](/docs/server-0-10-and-client-0-5-migration) |
 | 0.5.1 | Servers 0.10.0 through 0.13.0; adds the Server 0.10.1 discovery and policy-denial details |
-| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0; same API as 0.5.1 |
+| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.0. Check [which inputs the server requires](/docs/releases#optional-inputs) before omitting a list. |
+| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0. Same API as 0.5.1. |
+| 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0. The startup timeout now includes discovery on Windows. |
 
 Installing a new server does not broaden an old client's compatibility. Keep
 the old distribution installed until applications using it have migrated.

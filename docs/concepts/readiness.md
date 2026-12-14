@@ -20,10 +20,12 @@ Experiments with SA `2026.1.0529.7` showed that several SDK clients can report
 successful connections while a second client blocks indefinitely during
 `ExecuteStep`.
 
-Starting with **Server 0.12.0** (both SA `2026.1.0529.7` and SA `2024.1.0508.5`;
-compatible with published clients `0.5.0` and `0.5.1` and JavaScript/TypeScript
-`0.5.2`, while client `0.4.0` keeps using Server `0.9.x`), Briosa admits MP work
-only after all of these are true, in order:
+Servers 0.12.0 and 0.13.0 work with all published `0.5.x` clients on both
+SA `2026.1.0529.7` and SA `2024.1.0508.5`. Client `0.4.0` keeps using
+Server `0.9.x`.
+
+Starting with **Server 0.12.0**, Briosa checks the following conditions
+in order before admitting MP work.
 
 1. the worker process is control-ready;
 2. the activated SDK identity exactly matches the target;

@@ -35,7 +35,7 @@ precedence over any saved fallback; Servers 0.10.x and 0.11.0 reported
 (`lifecycle_bounds`), computed from its effective configuration, and the
 SpatialAnalyzer interaction mode the server is configured to set after each
 Connect. That mode is configuration only: SpatialAnalyzer has no getter for its
-live mode. Clients 0.5.1 and 0.5.2 size an unset startup timeout from the
+live mode. Starting with 0.5.1, clients size an unset startup timeout from the
 published allowances.
 
 Use `SpatialAnalyzerSdkLifecycle/GetSpatialAnalyzerSdkState` for the complete
@@ -85,14 +85,14 @@ between these states.
 
 ## Version Compatibility {/* #behavioral-compatibility */}
 
-`GetServerInfoResponse.compatibility` reports the compatibility metadata that clients check for the exact target. For either supported SpatialAnalyzer release (`2026.1.0529.7` or `2024.1.0508.5`), Clients **0.5.0** and **0.5.1**, and JavaScript/TypeScript client **0.5.2**, work with Servers **0.10.0** through **0.13.0**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through 0.9.2).
+`GetServerInfoResponse.compatibility` reports the compatibility metadata that clients check for the exact target. For either supported SpatialAnalyzer release (`2026.1.0529.7` or `2024.1.0508.5`), all published **0.5.x** clients work with Servers **0.10.0** through **0.13.0**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through 0.9.2).
 
 | Server Line | Published Server Releases | Compatible First-Party Clients | Published Client Releases | Notes |
 | --- | --- | --- | --- | --- |
-| `0.13.x` | `0.13.0` | `0.5.x` | `0.5.0`, `0.5.1`; JavaScript/TypeScript also `0.5.2` | Current release line; adds `Briosa.Cli.exe` on SA 2024 (fake-only validation), consistent lifecycle cancellation, long-path awareness on the five Briosa executables, and start-up descriptor initialization |
-| `0.12.x` | `0.12.0` | `0.5.x` | `0.5.0`, `0.5.1`; JavaScript/TypeScript also `0.5.2` | Earlier compatible release; automatic connected-SA verification on both targets and CLI lifecycle commands on SA 2026 |
-| `0.11.x` | `0.11.0` | `0.5.x` | `0.5.0`, `0.5.1`; JavaScript/TypeScript also `0.5.2` | Earlier compatible release; adds `Briosa.Cli.exe` on SA 2026 |
-| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.x` | `0.5.0`, `0.5.1`; JavaScript/TypeScript also `0.5.2` | Earlier compatible releases |
+| `0.13.x` | `0.13.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Current release line. Adds `Briosa.Cli.exe` on SA 2024 (fake-only validation), consistent lifecycle cancellation, long-path awareness on the five Briosa executables, and start-up descriptor initialization |
+| `0.12.x` | `0.12.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible release. Includes automatic connected-SA verification on both targets and CLI lifecycle commands on SA 2026 |
+| `0.11.x` | `0.11.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible release. Adds `Briosa.Cli.exe` on SA 2026 |
+| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible releases |
 | `0.9.x` | `0.9.0`, `0.9.1`, `0.9.2` | `0.4.x` | `0.4.0` | Keep Server `0.9.2` side by side for `0.4.x` clients |
 | `0.7.0`, `0.8.0` | `0.7.0`, `0.8.0` | `0.2.0`, `0.3.0` | `0.2.0`, `0.3.0` | Earlier tested releases |
 | `0.6.1` | `0.6.1` | `0.1.1`, `0.2.0`, `0.3.0` | `0.1.1`, `0.2.0`, `0.3.0` | Client `0.1.1` requires exact Server `0.6.1`; `0.2.0` and `0.3.0` accept it as an exception |

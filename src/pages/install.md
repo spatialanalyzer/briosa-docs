@@ -14,15 +14,15 @@ Run the installer on each Windows host where you need Briosa. Its inventory and
 **SDK Setup** (software development kit setup) describe that machine; it does
 not manage other hosts remotely.
 
-<div className="margin-bottom--md"><a className="button button--primary button--lg" href="https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.1/briosa-installer-0.4.1-win-x64-setup.exe" download>Download Briosa Installer</a></div>
+<div className="margin-bottom--md"><a className="button button--primary button--lg" href="https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64-setup.exe" download>Download Briosa Installer</a></div>
 
-**Version 0.4.1 · Windows x64 · Complete offline setup**
+**Version 0.4.2 · Windows x64 · Complete offline setup**
 
-[SHA-256 checksum](https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.1/briosa-installer-0.4.1-win-x64-setup.exe.sha256)
-· [Release notes](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.1)
-· [All downloads](https://briosa.dev/downloads)
+[SHA-256 checksum](https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64-setup.exe.sha256)
+· [Release notes](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2)
+· [Public downloads catalog](https://briosa.dev/downloads)
 
-Installer 0.4.1 and Server 0.13.0 are self-contained distributions. Update
+Installer 0.4.2 and Server 0.13.0 are self-contained distributions. Update
 both the Installer and installed server packages to receive their bundled
 runtime fixes; installing a newer system-wide .NET runtime does not update
 these packages. Use Server 0.13.0 for new installations and move existing
@@ -38,9 +38,11 @@ licensed station against signed Server 0.12.0, with no licensed check on signed
 Server 0.13.0; see [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp)
 and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status)).
 
-Briosa Installer 0.4.1 installs Server 0.13.0 from the signed release catalog
-once it is published there. If 0.13.0 does not yet appear in your catalog,
-download the Windows x64 server ZIP directly from the
+**Get Installer 0.4.2 from GitHub.** The signed public catalog still lists
+Installer 0.4.1, so checking for updates there will not offer 0.4.2. The catalog
+already includes Server 0.13.0 for both SA targets. You can install it with
+either installer version. If you use a mirror that lacks 0.13.0, download
+the Windows x64 server ZIP directly from the
 [Server 0.13.0 release assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0),
 verify its SHA-256 checksum, and follow
 [Windows Deployment](/docs/deployment/windows).
@@ -66,7 +68,10 @@ SDK ownership requirements.
 
 1. Select **Download Briosa Installer** above, or obtain the same setup package
    from your organization's approved software portal.
-2. Open the downloaded `briosa-installer-0.4.1-win-x64-setup.exe` file.
+2. In the download folder, run
+   `Get-FileHash -Algorithm SHA256 .\briosa-installer-0.4.2-win-x64-setup.exe`.
+   Compare the full hash with the GitHub checksum above. Open the setup file
+   only if the hashes match.
 3. Follow the setup wizard. It installs for your Windows account; the default
    location is `%LOCALAPPDATA%\Programs\Briosa Installer`.
 4. Select **Launch Briosa Installer** when setup finishes. For later starts,
@@ -74,8 +79,6 @@ SDK ownership requirements.
 
 Setup, its uninstaller, and the application carry timestamped Windows signatures
 with publisher **David Lucas**. You can inspect them through file properties.
-The adjacent checksum provides an additional integrity check:
-`Get-FileHash -Algorithm SHA256 <downloaded-setup-file>`.
 
 The setup package includes the runtime and works offline. Access to a public,
 internal, or complete offline catalog is needed when acquiring server packages.
@@ -83,10 +86,13 @@ Setup does not install SpatialAnalyzer or alter SDK registration.
 
 ### Portable and Managed Deployment
 
-The [downloads index](https://briosa.dev/downloads) also provides a complete ZIP
-for portable deployment and mirroring. Extract the entire ZIP into a permanent
-folder and open `Briosa.Launcher.exe`; keep all included files together. The
-optional `Install-DesktopShortcut.ps1` creates a Start menu shortcut for that copy.
+For portable deployment or mirroring, download the
+[Installer 0.4.2 ZIP](https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64.zip),
+[ZIP checksum](https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64.zip.sha256) and
+[provenance file](https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64.provenance.json)
+from GitHub. Verify the ZIP against its own checksum, extract the entire ZIP
+into a permanent folder and open `Briosa.Launcher.exe`. Keep all included files
+together. The optional `Install-DesktopShortcut.ps1` creates a Start menu shortcut for that copy.
 For unattended setup and machine-store deployment, see the
 [administration guide](https://github.com/spatialanalyzer/briosa-installer/blob/main/docs/administration.md).
 
@@ -121,6 +127,16 @@ the same [publisher key](https://briosa.dev/downloads/keys/catalog-public.pem);
 verify its fingerprint against the
 [maintainer signing record](https://github.com/spatialanalyzer/briosa/blob/main/docs/maintainers/release-signing.md).
 An inaccessible mirror never causes a fallback to public hosting.
+
+Installer 0.4.2 looks for the signature by appending `.signature.json` to the
+catalog location. If a mirror reports `UnsupportedEncoding`, check that the
+mirror and proxy serve the catalog, signature and files without a
+`Content-Encoding` header.
+
+Clearing **Server catalog** leaves the saved source in place. To clear both
+personal sources and their publisher approvals, confirm **Remove saved sources**.
+This keeps your stored credentials and installed packages. If the settings file
+cannot be read, repair it and select **Reload from disk** before editing.
 
 For offline use, your administrator must provide the catalog, its matching
 signature, and all referenced packages and metadata. A cached catalog alone is
@@ -218,16 +234,20 @@ The app uses the reviewed installed Hexagon registration procedure and checks
 the result.
 
 This changes shared registration for future SDK sessions. It does not switch
-an existing session or relax the server's exact-target checks. An SDK marked
-**Recommended** reflects local installation information, not a wider Briosa
-compatibility guarantee; an older SDK may be required by your workflow. See
+an existing session or relax the server's exact-target checks. Installer 0.4.2 can mark the SDK for the newest installed
+SA release as **Recommended** when it can verify the local files. Your
+application still needs the SDK for its exact SA target. See
 [SDK registration and recovery](https://github.com/spatialanalyzer/briosa-installer/blob/main/docs/sdk-registration.md)
 before making the change.
 
 ## Update Briosa Installer
 
 The management app has its own version, independent of installed server
-versions. Its updates are under **Settings → Installer updates**.
+versions. **Settings → Installer updates** shows versions in your chosen
+catalog. The public catalog offers 0.4.1. To upgrade to 0.4.2, close the app
+and [run the GitHub setup package](#install-and-open-the-app).
+
+For updates available in your catalog, follow these steps.
 
 1. Choose **Check for updates**.
 2. When a newer version is available from your approved source, choose
@@ -248,8 +268,7 @@ through `Briosa.Launcher.exe` so the selected version takes effect.
 
 ## Upgrade or Uninstall the App
 
-You can use **Settings → Installer updates** or run a newer setup package from
-this page. Close Briosa Installer before running setup. Setup preserves your
+Close Briosa Installer before running a newer setup package. Setup preserves your
 settings and server packages, and retains a selected installer newer than the
 setup version. The app displays its actual running version; Windows Installed
 apps displays the setup version.
@@ -286,4 +305,14 @@ Hexagon.
 
 ## Server Package Compatibility
 
-Servers 0.9.0 through 0.13.0 use schema-3 distributions, which require **Briosa Installer 0.3.0** or later (use **Briosa Installer 0.4.1**). Clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, work with Servers 0.10.0 through 0.13.0, and Client 0.4.0 works with Server 0.9.x (0.9.0 through 0.9.2); each client rejects the other server line. On a fresh start with automatic selection, .NET, JavaScript/TypeScript, and Python clients 0.5.0 and 0.5.1, and JavaScript/TypeScript client 0.5.2, choose Server 0.13.0 when it is the newest eligible installed server for their exact SA target. Direct gRPC (remote procedure call) from the published protocol artifact is also supported. Install each exact SA target independently, and keep Server 0.9.2 beside 0.13.0 while applications still use client 0.4.0. Use the Control Center from the same package as the server. On both targets, Servers 0.12.0 and 0.13.0 read the connected SpatialAnalyzer version after establishing that the activated SDK matches the target; if the reading matches, you can leave the connected SpatialAnalyzer fields in **Connection setup** empty (if the server cannot read the activated SDK version and that fallback is left empty, Connect returns `runtime-identity-not-ready` even on a matching installation; if it cannot recognize the connected version text, it requires an independently verified matching version and an evidence reference). On Servers 0.10.x and 0.11.x, an operator must still confirm the connected SpatialAnalyzer version in **Connection setup** (**SA version** and **SA evidence reference**, saved while the server is stopped) for Control Center-launched servers, or in server configuration for servers started by a client library or by hand (see the [health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)). The installer does not supply SpatialAnalyzer or its license. See [Installation Selection](/docs/deployment/installation-selection) for client 0.5.x discovery and migration.
+Servers 0.9.0 through 0.13.0 use schema-3 distributions, which require **Briosa Installer 0.3.0** or later (use **Briosa Installer 0.4.2**).
+
+[Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for your exact SA target. Published 0.5.x clients work with Servers 0.10.0
+through 0.13.0. Client 0.4.0 works with Server 0.9.x (0.9.0 through 0.9.2).
+Each client rejects the other server line. On a fresh start with automatic
+selection, 0.5.x clients choose Server 0.13.0 when it is the newest eligible installed server for their exact SA target. Direct gRPC (remote procedure call) from the published protocol artifact is also supported. Install each exact SA target independently, and keep Server 0.9.2 beside 0.13.0 while applications still use client 0.4.0. Use the Control Center from the same package as the server.
+
+On both targets, Servers 0.12.0 and 0.13.0 read the connected SpatialAnalyzer version after establishing that the activated SDK matches the target. If the reading matches, you can leave the connected SpatialAnalyzer fields in **Connection setup** empty. If the server cannot read the activated SDK version and that fallback is left empty, Connect returns `runtime-identity-not-ready` even on a matching installation. If it cannot recognize the connected version text, it requires an independently verified matching version and an evidence reference.
+
+On Servers 0.10.x and 0.11.x, an operator must still confirm the connected SpatialAnalyzer version in **Connection setup** (**SA version** and **SA evidence reference**, saved while the server is stopped) for Control Center-launched servers, or in server configuration for servers started by a client library or by hand (see the [health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)). The installer does not supply SpatialAnalyzer or its license. See [Installation Selection](/docs/deployment/installation-selection) for client 0.5.x discovery and migration.

@@ -38,8 +38,8 @@ Omitting `options` uses the default startup procedure.
 The 120-second startup budget covers the server's default worst case of about
 100 seconds for a start that launches SpatialAnalyzer, with a 20-second margin.
 A `startupTimeoutMs` you set, including an explicit `120000`, is always the
-budget. When you omit it, Server 0.10.1's published lifecycle bounds size the
-budget: when the client first reads and validates the server's identity, the
+budget. When you omit it, Server 0.10.1 and later publish lifecycle bounds.
+When the client first reads and validates the server's identity, the
 deadline moves to the start of `start()` plus the larger of two minutes and the
 server's startup allowance for the selected phases plus 20 seconds. See
 [Client Construction](./lifecycle.md#client-construction). With Server 0.10.0,
@@ -106,8 +106,22 @@ await briosa.start({
 ```
 
 Additional properties are `categoryLevels`, `fileEnabled`, `fileDirectory`,
-`maxAgeDays`, and `maxTotalSizeMiB`. Levels use the `BriosaLogLevel` string union:
-`Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, or `None`.
+`maxAgeDays`, and `maxTotalSizeMiB`. Import `BriosaLogLevel` from `'briosa'` to use
+`BriosaLogLevel.debug` or another [runtime value](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/loggingOptions.ts).
+
+```ts
+export const BriosaLogLevel = Object.freeze({
+  trace: 'Trace',
+  debug: 'Debug',
+  information: 'Information',
+  warning: 'Warning',
+  error: 'Error',
+  critical: 'Critical',
+  none: 'None',
+} as const);
+export type BriosaLogLevel =
+  (typeof BriosaLogLevel)[keyof typeof BriosaLogLevel];
+```
 
 These controls require builds containing
 [the observability implementation](https://github.com/spatialanalyzer/briosa/issues/165).
@@ -115,6 +129,9 @@ Omitted fields preserve server configuration. Values are validated before
 launch; the server validates the effective combined configuration. Custom
 directories must be absolute Windows paths. Logging controls apply when this
 client launches its server and cannot reconfigure a running process.
+
+Keep `maxTotalSizeMiB` at least as large as `maxFileSizeMiB`. If you set just
+one limit, the server checks it against the other effective limit at startup.
 
 See [Server Logging and Telemetry](/docs/deployment/logging) for defaults,
 retention behavior, and the metadata boundary at every verbosity level.
@@ -143,6 +160,9 @@ recovery. `stop()` remains available to clean up resources owned by that client
 session.
 
 ## Rejections
+
+See [Startup Failures](./installation-selection.md#startup-failures) for diagnostics
+when the selected installation changes or the server exits during discovery.
 
 | Error | Meaning |
 | --- | --- |

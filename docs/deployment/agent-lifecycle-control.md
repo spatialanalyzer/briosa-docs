@@ -306,8 +306,8 @@ For its own exact target, `Briosa.Cli.exe` (`0.12.0` and `0.13.0` on SA
 
 These lifecycle commands use the existing server lifecycle RPCs with no server
 or protocol change. For language clients, published .NET and Python clients
-`0.5.0` and `0.5.1`, and JavaScript/TypeScript clients `0.5.0`, `0.5.1`, and
-`0.5.2`, work with Servers `0.10.0` through `0.13.0` for the matching exact
+`0.5.0` through `0.5.2` and JavaScript/TypeScript clients `0.5.0` through
+`0.5.3` work with Servers `0.10.0` through `0.13.0` for the matching exact
 target; Client `0.4.0` works with Server `0.9.x`.
 
 ### SpatialAnalyzer `2026.1.0529.7`

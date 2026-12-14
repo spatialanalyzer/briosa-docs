@@ -31,10 +31,10 @@ const partialRead = {
   },
   dotnet: {
     strictSignature: 'public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync( CollectionItemName relationshipName, Action<MpCompletion>? onMpCompletion = null, CancellationToken cancellationToken = default);',
-    strictCall: 'await client.GetRelationshipAssociatedDataAsync(relationship, cancellationToken: cancellationToken);',
+    strictCall: 'RelationshipAssociatedData data = await client.GetRelationshipAssociatedDataAsync(relationship, cancellationToken: cancellationToken);',
     strictFailure: /BriosaOperationException.*OutputRetrievalFailure/,
     optInSignature: 'public Task<RelationshipAssociatedDataWithRetrievals> GetRelationshipAssociatedDataWithRetrievalsAsync( CollectionItemName relationshipName, bool allowPartialResults, Action<MpCompletion>? onMpCompletion = null, CancellationToken cancellationToken = default);',
-    optInCall: 'await client.GetRelationshipAssociatedDataWithRetrievalsAsync( relationship, allowPartialResults: true, cancellationToken: cancellationToken);',
+    optInCall: 'RelationshipAssociatedDataWithRetrievals data = await client.GetRelationshipAssociatedDataWithRetrievalsAsync( relationship, allowPartialResults: true, cancellationToken: cancellationToken);',
     returnedList: 'foreach (PointName point in data.IndividualPoints)',
     unavailable: 'if (data.PointGroups is { } groups)',
     rows: 'foreach (OutputRetrieval row in data.OutputRetrievals) { Console.WriteLine($"{row.FieldName} {row.State} {row.DiagnosticCode}"); }',
@@ -61,6 +61,27 @@ const partialRead = {
   },
 };
 
+const partialReadMarkers = /allow_?partial_?results|WithRetrievals|WithOutputs|RelationshipAssociatedDataRead|0\.14\.0|getters?-refused/i;
+
+test('released relationship references keep the strict read on both targets', async () => {
+  const {readdir} = require('node:fs/promises');
+  for (const [family, source] of Object.entries(partialReadSource)) {
+    const targets = new Set();
+    const snapshots = path.join(root, `${family}_versioned_docs`);
+    for (const file of await readdir(snapshots, {recursive: true})) {
+      if (path.basename(file) !== 'relationship-operations.md') continue;
+      const markdown = await readFile(path.join(snapshots, file), 'utf8');
+      assert.doesNotMatch(markdown, partialReadMarkers, file);
+      assert.ok(!markdown.includes(source), file);
+      if (markdown.includes('## Get Relationship Associated Data ')) {
+        const folder = path.basename(path.dirname(file));
+        targets.add(folder.startsWith('sa-') ? folder.slice(3) : '2026.1.0529.7');
+      }
+    }
+    assert.deepEqual([...targets].sort(), ['2024.1.0508.5', '2026.1.0529.7'], family);
+  }
+});
+
 function checkPartialRead(pages, family, target, get, html) {
   const where = `${family}/${target} Get Relationship Associated Data`;
   const expected = partialRead[family];
@@ -77,7 +98,27 @@ function checkPartialRead(pages, family, target, get, html) {
   const client = {dotnet: '.NET', python: 'Python', javascript: 'JavaScript'}[family];
   if (client) {
     assert.ok(get.includes(`an unreleased ${client} client build`), `${where}: names an unreleased client build`);
-    const [, released] = get.match(/This reference uses (?:\.NET|Python|JavaScript) (\d+\.\d+\.\d+)/);
+    // Each read is a standalone example. A loop in one cannot cover the other.
+    const [strictPrint, optInPrint] = {
+      dotnet: [
+        '{ Console.WriteLine($"{point.CollectionName} {point.GroupName} {point.TargetName}"); }',
+        '{ Console.WriteLine(point.TargetName); }',
+      ],
+      python: [
+        'print(point.collection_name, point.group_name, point.target_name)',
+        'print(point.target_name)',
+      ],
+      javascript: [
+        'console.log(point.collectionName, point.groupName, point.targetName); }',
+        'console.log(point.targetName); }',
+      ],
+    }[family];
+    assert.ok(get.includes(`${expected.strictCall} ${expected.returnedList} ${strictPrint}`), `${where}: the strict read prints each point`);
+    assert.ok(get.includes(`${expected.optInCall} ${expected.returnedList} ${optInPrint}`), `${where}: the opt-in read prints each point`);
+    // The page states the released client that the strict read belongs to.
+    const released = family === 'javascript' ? '0.5.3' : '0.5.2';
+    assert.ok(get.includes(`This reference covers SA ${target}, client ${released}`), `${where}: states released client ${released}`);
+    assert.ok(get.includes(`${client} ${released} with Server 0.13.0. This read is strict.`), where);
     const versions = [...get.matchAll(/(?:\.NET|Python|JavaScript|[Cc]lient) (\d+\.\d+(?:\.\w+)?)/g)].map((m) => m[1]);
     assert.deepEqual([...new Set(versions)], [released], `${where}: estimates no client version`);
   }
@@ -128,18 +169,43 @@ function checkPartialRead(pages, family, target, get, html) {
     assert.match(get, /if \(\$reply\.outcome -ne 'succeeded'\) \{ throw /, where);
     assert.match(get, /\$reply\.data\.result_delivery -eq 'inline'\) \{ \$result = \$reply\.data\.result \}/, where);
     assert.match(get, /\$reply\.data\.result_delivery -eq 'file'\) \{ \$result = Get-Content -LiteralPath \$reply\.data\.result_file\.path .*?\| ConvertFrom-Json/, where);
+    assert.ok(get.includes('Reading the points. For both tools, use PowerShell 7.5 or later.'), `${where}: PowerShell version for CLI and MCP`);
+    // Keep the file result intact through to the same point loop as inline delivery.
+    const readPoints = [...html.matchAll(/<pre><code class="language-powershell">([\s\S]*?)<\/code><\/pre>/g)]
+      .map((match) => match[1].trim().replace(/\s+/g, ' '))
+      .filter((code) => code.includes('$reply.data.result_delivery'));
+    const delivery = [
+      "if ($reply.outcome -ne 'succeeded') {",
+      "throw 'Check the read outcome and execution details. Do not repeat the call.'",
+      '}',
+      "if ($reply.data.result_delivery -eq 'inline') {",
+      '$result = $reply.data.result',
+      "} elseif ($reply.data.result_delivery -eq 'file') {",
+      '$result = Get-Content -LiteralPath $reply.data.result_file.path -Raw -Encoding utf8 -ErrorAction Stop |',
+      'ConvertFrom-Json -DateKind String -ErrorAction Stop',
+      '} else {',
+      "throw 'Check the result delivery details.'",
+      '}',
+      expected.returnedList,
+    ].join(' ');
+    assert.deepEqual(readPoints, [delivery], `${where}: print points from the inline result or the complete result file`);
     assert.ok(get.includes('"individual_points": [ { "collection_name": "A", "group_name": "Nominals", "target_name": "P1" }, { "collection_name": "A", "group_name": "Nominals", "target_name": "P2" } ]'), where);
     assert.ok(get.includes('briosa_query'), `${where}: names the MCP tool`);
     assert.ok(get.includes('{ "operation_id": "relationship_operations.get_relationship_associated_data", "request": { "relationship_name": { "collection_name": "A", "item_name": "R1" }, "allow_partial_results": true } }'), `${where}: shows the MCP arguments`);
     assert.ok(get.includes('execution.output_retrievals'), where);
     assert.ok(get.includes('execution.mp_execution.output_retrievals'), `${where}: says where the CLI and MCP keep the rows`);
-    assert.match(get, /output-getters-refused/, where);
+    assert.match(get, /succeeded with the warning output-getters-refused, and MCP sets mcp\.do_not_retry to true/, where);
+    for (const field of ['point_groups', 'point_clouds', 'objects']) {
+      assert.ok(get.includes(`{ "field_name": "${field}", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" }`), where);
+    }
     assert.match(get, /outputs_incomplete/, where);
     assert.ok(get.includes('"point_groups": [], "point_clouds": [], "objects": []'), `${where}: the three lists are empty on the wire`);
   }
 
   // Prose outside code holds no semicolon, local path, or internal vocabulary.
-  const own = html.slice(0, html.indexOf('<h2 id="execution-notes"'));
+  const end = html.indexOf('<h2 id="execution-notes"');
+  assert.ok(end > 0, where);
+  const own = html.slice(0, end);
   const prose = own.replace(/<pre>[\s\S]*?<\/pre>/g, ' ').replace(/<code[^>]*>[\s\S]*?<\/code>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x[0-9A-Fa-f]+;|&\w+;/g, ' ');
   assert.ok(prose.length > 400, `${where}: has prose to check`);
   assert.doesNotMatch(prose, /;/, `${where}: no semicolon in prose`);
@@ -150,7 +216,7 @@ function checkPartialRead(pages, family, target, get, html) {
   const others = pages.filter((p) => p.path.startsWith(`${base}/`) && !p.path.endsWith('/get-relationship-associated-data'));
   assert.ok(others.length > 20, `${where}: the group's other methods are rendered`);
   for (const page of [...others, pages.find((p) => p.path === base)]) {
-    assert.doesNotMatch(page.html, /allow_?partial_?results|WithRetrievals|WithOutputs|RelationshipAssociatedDataRead|0\.14\.0|getter-refused/i, `${page.path} is outside the proposal`);
+    assert.doesNotMatch(page.html, partialReadMarkers, `${page.path} is outside the proposal`);
     assert.ok(!page.html.includes(partialReadSource[family]), `${page.path} keeps its own source`);
   }
 }
@@ -167,9 +233,9 @@ function checkRelationshipInputs(pages, family, target) {
   const checkMethod = (page, id, source = inputSource) => {
     const [repo, release] = {
       grpc: ['briosa', '0.12.0'],
-      dotnet: ['briosa-dotnet', '0.5.1'],
-      javascript: ['briosa-js', '0.5.2'],
-      python: ['briosa-py', '0.5.1'],
+      dotnet: ['briosa-dotnet', '0.5.2'],
+      javascript: ['briosa-js', '0.5.3'],
+      python: ['briosa-py', '0.5.2'],
     }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
     assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));
@@ -231,7 +297,7 @@ function checkRelationshipInputs(pages, family, target) {
     grpc: 'set point_groups.values and omit the other three list fields',
     dotnet: 'await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);',
     python: 'await client.set_relationship_associated_data(relationship, point_groups=[group])',
-    javascript: 'await setRelationshipAssociatedData(client, { relationshipName, pointGroups: [group] })',
+    javascript: 'await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })',
   }[family];
   assert.ok(set.includes(singleGroup), `${family}/${target} shows the one-list call`);
   assert.match(set, /at least one/i);

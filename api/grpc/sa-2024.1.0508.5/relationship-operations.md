@@ -3065,8 +3065,9 @@ If `$toolResult` holds the decoded MCP tool result, take the reply from
 $reply = $toolResult.structuredContent
 ```
 
-**Reading the points.** Use the reply from the one call you chose. This
-example prints target names for a successful MP code 2 read. For other
+**Reading the points.** For both tools, use PowerShell 7.5 or later.
+Use the reply from the one call you chose. This example prints target names
+for a successful MP code 2 read. For other
 outcomes, including MP code 4, inspect the execution details before using
 any data. With ordinary delivery, a large result can go to a file on the
 machine running the CLI or MCP server. Read that file only if you have

@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: .NET relationship operations for SA 2026.1.0529.7 with upcoming changes marked by method.
+description: Released .NET 0.5.2 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/relationship-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/relationship-operations)
 
-This reference uses **.NET 0.5.1** for **SA 2026.1.0529.7** unless a method names a different version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -1674,17 +1674,16 @@ public Task SetRelationshipAssociatedDataAsync(
         CancellationToken cancellationToken = default);
 ```
 
-**New in .NET 0.5.2.** To supply just the point groups, call
-`await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`
-Supply at least one list. Omit unused lists or pass `null`. An empty sequence
-sends a present, empty list and fails server validation. The client sends
-`ignoreEmptyArguments` as `true` by default and preserves an explicit `false`.
-The flag does not change validation.
+**New in .NET 0.5.2.** The client can omit individual lists. Server 0.13.0
+requires all four lists. Each supplied list must contain at least one item.
+For Server 0.13.0, use the original positional order, as in
+`await client.SetRelationshipAssociatedDataAsync(relationship, [point], [group], [cloud], [obj]);`.
 
-Omission is planned for Server 0.13.1. Server 0.13.0 and .NET 0.5.1
-require all four lists.
-
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.2/targets/2026.1.0529.7)
+Updating just the point groups requires the changes planned for Server 0.13.1.
+The client call is `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
+Supply at least one list. Leave out unused arguments or pass `null`.
+An empty list is sent and fails validation. `ignoreEmptyArguments` defaults to `true` and accepts `false`.
+Neither value changes list validation.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -1701,7 +1700,8 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-This read is strict. When a list getter refuses its output after the step
+**.NET 0.5.2 with Server 0.13.0.** This read is strict.
+When a list getter refuses its output after the step
 completes and no getter throws, the call throws `BriosaOperationException`
 with kind `OutputRetrievalFailure`. A refusal
 does not show that the list is empty. If a getter throws, the failure kind
@@ -1763,7 +1763,8 @@ else
 `PointGroups`, `PointClouds` and `Objects` are `null` when the list was
 not delivered. An empty collection means SpatialAnalyzer returned no entries,
 also after MP code 4. `OutputRetrievals` has one record per output in MP
-order: `relationship_type`, `individual_points`, `point_groups`,
+order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
 `point_clouds` and `objects`. A retrieved output has state `Retrieved`.
 An undelivered list has state `Failed` with the diagnostic code
 `sdk-output-getter-refused`.
@@ -1916,13 +1917,13 @@ public Task ExtractGeometryFromPointCloudsAsync(
         CancellationToken cancellationToken = default);
 ```
 
-**New in .NET 0.5.2.** Omit `boundingPoints` or pass `null` to skip the boundary
-setter. A supplied boundary must contain at least one point. Supply
-`relationshipName`, `cloudName`, a nonempty `seedPoints` sequence and
-`geometryType`. Omission is planned for Server 0.13.1.
-Server 0.13.0 and .NET 0.5.1 require bounding points.
+**New in .NET 0.5.2.** Server 0.13.0 requires a nonempty `boundingPoints` list.
+To omit the boundary, leave out the argument or pass `null`. This
+requires the changes planned for Server 0.13.1.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.2/targets/2026.1.0529.7)
+For example, `await client.ExtractGeometryFromPointCloudsAsync(relationship, cloud, [seed], geometryType);`
+sends no boundary. Always supply nonempty `seedPoints` and a `geometryType` value.
+A supplied boundary must contain at least one point.
 
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
@@ -2050,4 +2051,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.2/targets/2026.1.0529.7)
