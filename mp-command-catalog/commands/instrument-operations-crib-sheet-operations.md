@@ -80,7 +80,7 @@ the call after an unknown outcome.
 
 These commands are not exposed by the SA 2026 distribution of Briosa Server 0.13.1 or the current public
 client APIs. The descriptions above describe proposed behavior, not a callable
-implementation. Their SA 2026 Next status does not establish a release date. SA 2024 implementations were first released in Server 0.7.0 and clients 0.2.0 and remain available in Server 0.13.1, the .NET and Python clients 0.5.2 and the JavaScript/TypeScript client 0.5.3; use the target-specific references above.
+implementation. Their SA 2026 Next status does not establish a release date. SA 2024 implementations were first released in Server 0.7.0 and clients 0.2.0 and remain available in Server 0.13.1, the .NET client 0.5.2 and the Python and JavaScript/TypeScript clients 0.5.3. Use the target-specific references above.
 
 
 - [gRPC](/api/grpc/sa-2026.1.0529.7/instrument-operations-crib-sheet-operations)

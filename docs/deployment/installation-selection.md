@@ -12,8 +12,8 @@ for either target. Each application makes its own selection.
 
 :::note[Clients 0.5.2 and 0.5.3]
 
-This guide describes Server 0.13.1 and the current clients, .NET and Python
-0.5.2 and JavaScript/TypeScript 0.5.3, available for both exact SA targets. See
+This guide describes Server 0.13.1 and the current clients, .NET 0.5.2 and
+Python and JavaScript/TypeScript 0.5.3, available for both exact SA targets. See
 [Release Status](/docs/releases) for package links and validation. Client 0.4.0
 keeps selecting Server 0.9.x (such as 0.9.2) and rejects Server 0.10.x, 0.11.0,
 0.12.0, and 0.13.x, so keep 0.9.2 installed beside 0.13.1 until its applications
@@ -149,6 +149,17 @@ In .NET 0.5.2 and JavaScript/TypeScript 0.5.3, include the portable scope
 when specifying an executable path. Check the discovery report for exclusions
 and for [installation protection errors](./diagnostics).
 
+In Python, an `executable_path` pin always has the `portable` scope, even for
+a file inside a package store, so include `"portable"` in `allowed_scopes`.
+The client checks the executable first. A pin whose executable is missing
+fails with `server-installation-invalid`. A valid pin that `allowed_scopes`
+excludes fails with `server-installation-incompatible`. Python 0.5.3 adds the
+scope requirement to that message and suggests `installation_id` for a store
+installation. A path pin bypasses the protection check. An `installation_id`
+pin keeps its store scope and, for an elevated client, that check. Python
+0.5.3 also lists each unprotected machine installation in the discovery
+report and skips the Briosa Installer's own product in a package store.
+
 The selection remains fixed for the session. Recovery uses the same distribution.
 A newly installed release becomes eligible only on a fresh explicit startup. On
 a fresh start with automatic selection, published 0.5.x clients choose Server
@@ -189,6 +200,7 @@ Existing packages retain their original runtime requirements:
 | 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1. Check [which inputs the server requires](/docs/releases#optional-inputs) before omitting a list. |
 | 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1. Same API as 0.5.1. |
 | 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1. The startup timeout now includes discovery on Windows. |
+| 0.5.3 (Python) | Servers 0.10.0 through 0.13.1. Same operations and inputs as 0.5.2, with more specific [startup and discovery diagnostics](/docs/releases#python-startup-and-discovery-diagnostics). |
 
 Installing a new server does not broaden an old client's compatibility. Keep
 the old distribution installed until applications using it have migrated.

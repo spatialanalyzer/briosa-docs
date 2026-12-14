@@ -11,7 +11,7 @@ function checkRelationshipInputs(pages, family, target) {
   const inputSource = {
     grpc: 'v0.13.1',
     dotnet: 'v0.5.2',
-    python: 'v0.5.2',
+    python: 'v0.5.3',
     javascript: '27ff6a08f83ef969588c1e8191a21bad00a0ee83',
   }[family];
   const checkMethod = (page, id, source = inputSource) => {
@@ -19,7 +19,7 @@ function checkRelationshipInputs(pages, family, target) {
       grpc: ['briosa', '0.12.0'],
       dotnet: ['briosa-dotnet', '0.5.2'],
       javascript: ['briosa-js', '0.5.3'],
-      python: ['briosa-py', '0.5.2'],
+      python: ['briosa-py', '0.5.3'],
     }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
     assert.ok(page.html.includes(`/mp-command-catalog/commands/relationship-operations#${id}`));

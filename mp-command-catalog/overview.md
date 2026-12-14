@@ -99,5 +99,5 @@ and alternatives.
 
 Released server support and client-package publication are separate. The .NET,
 Python, and JavaScript/TypeScript clients are published as package versions
-**0.5.2** (.NET and Python) and **0.5.3** (JavaScript/TypeScript) for each
+**0.5.2** (.NET) and **0.5.3** (Python and JavaScript/TypeScript) for each
 exact target. See [Release Status](/docs/releases).

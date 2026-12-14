@@ -24,10 +24,10 @@ initialization).
 Use it for new installations and move existing 0.10.0 installations to it: the
 Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, and Server 0.10.1 and later include them under
-`licenses/`. Install .NET or Python client 0.5.2 or JavaScript/TypeScript
-client 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
-before repeating earlier work. With Server 0.13.1, .NET and Python 0.5.2 can
-omit unused relationship lists and the SA 2026 bounding points. Server 0.13.0
+`licenses/`. Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
+before repeating earlier work. With Server 0.13.1, .NET 0.5.2 and Python
+0.5.2 and later can omit unused relationship lists and the SA 2026 bounding
+points. Server 0.13.0
 and earlier compatible servers still require all four relationship
 lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs),
 the [Server 0.13.1 release notes](/docs/releases#server-0131)
@@ -36,8 +36,8 @@ and the [Server 0.13.0 release notes](/docs/releases#server-0130).
 :::
 
 The current API references document Server 0.12.0 (same protobuf and public API
-schemas in Servers 0.13.0 and 0.13.1), .NET and Python client
-0.5.2, and JavaScript/TypeScript client 0.5.3.
+schemas in Servers 0.13.0 and 0.13.1), .NET client 0.5.2, and Python and
+JavaScript/TypeScript client 0.5.3.
 Each method's history page keeps
 the Server 0.10.2 (same schemas in Server 0.11.0), Server 0.10.1, Server 0.10.0,
 and client 0.5.0 versions, and the Server
@@ -182,7 +182,8 @@ explicitly empty nominal object name is sent blank, and an empty
   pressure, and humidity are required only when it is `false`; when it is
   `true`, SpatialAnalyzer ignores them.
 
-**Check the server version before omitting lists.** In .NET and Python 0.5.2,
+**Check the server version before omitting lists.** In .NET 0.5.2 and in
+Python 0.5.2 and later,
 the signatures allow you to leave out individual lists for Set Relationship
 Associated Data and the bounding points for Extract Geometry From Point Clouds
 on SA 2026. Server 0.13.1 accepts those omissions when you supply at least

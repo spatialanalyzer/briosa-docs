@@ -9,7 +9,7 @@ This catalog documents **1,283 captured MP commands** across **79 command groups
 and subgroups** in SpatialAnalyzer 2024.1.0508.5. Each command links to a canonical
 entry with its exact-target group, disposition, signature, and reviewed differences.
 
-**Server 0.13.1, the .NET and Python clients 0.5.2 and the JavaScript/TypeScript client 0.5.3 are released for this target.**
+**Server 0.13.1, the .NET client 0.5.2 and the Python and JavaScript/TypeScript clients 0.5.3 are released for this target.**
 
 [Browse the exact-target gRPC reference](/api/grpc/sa-2024.1.0508.5), [.NET reference](/api/dotnet/sa-2024.1.0508.5), [Python reference](/api/python/sa-2024.1.0508.5), or [JavaScript/TypeScript reference](/api/javascript/sa-2024.1.0508.5).
 

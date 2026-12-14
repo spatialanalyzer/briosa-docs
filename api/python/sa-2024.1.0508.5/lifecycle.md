@@ -75,6 +75,12 @@ server on an owned loopback endpoint. Direct control of a manually started
 server uses the public gRPC API rather than a separate first-party client
 construction mode.
 
+After launch, the client watches the server process until it accepts the
+replies to `GetServerInfo` and `ListCapabilities`. If it detects an exit during
+those checks, it raises `BriosaStartupError` with a diagnostic based on the
+exit code. See
+[Early Server Exits](./installation-selection.md#early-server-exits).
+
 Timeout values are seconds. `BriosaStartOptions.startup_timeout` bounds the
 complete startup procedure requested by that call. Its 120-second default
 covers the server's default worst case of about 100 seconds for a start that
@@ -256,7 +262,10 @@ class BriosaSpatialAnalyzerSdkError(BriosaError):
 ```
 
 The client decodes the typed lifecycle error detail returned by the relevant
-service. An SDK identity mismatch maps to `BriosaCompatibilityError`; other SDK
+service. An SDK identity mismatch maps to `BriosaCompatibilityError`. An SDK
+failure of kind `APPLICATION_NOT_FOUND` or `APPLICATION_AMBIGUOUS` maps to
+`BriosaSpatialAnalyzerError`, as
+[described below](#application-state-on-sdk-application-errors). Other SDK
 lifecycle failures map to `BriosaSpatialAnalyzerSdkError`. MP-operation
 failures use the [operation error hierarchy](#operation-errors); the SDK
 incident is also visible through `get_spatial_analyzer_sdk_state()`.
@@ -306,6 +315,49 @@ the caller's own interruption, never a state conflict, and the client never
 retries them. gRPC rarely delivers them: cancelling the awaiting task raises
 `asyncio.CancelledError`, and a lifecycle `timeout` raises
 `BriosaTransportError` with `transport-deadline-exceeded`.
+
+### Application State on SDK Application Errors
+
+An SDK lifecycle call that fails with kind `APPLICATION_NOT_FOUND` or
+`APPLICATION_AMBIGUOUS` raises `BriosaSpatialAnalyzerError` with the matching
+kind. The SDK failure identifies the kind of error without giving the current
+application state. Client 0.5.3 derives the error's `state` from the failure kind.
+
+| SDK Failure Kind | `state.application_state` |
+| --- | --- |
+| `APPLICATION_NOT_FOUND` | `NOT_RUNNING` |
+| `APPLICATION_AMBIGUOUS` | `AMBIGUOUS` |
+
+In both cases `ownership` is `NONE`, `application_generation` is `None`,
+`state_revision` is `0` and `state.diagnostic_code` is `None`. Read the
+diagnostic from the exception's own `diagnostic_code`.
+
+On Servers 0.13.0 and 0.13.1, a busy SDK lifecycle lock can cause
+Connect and Reconnect to fail with `sdk-lifecycle-transition-in-progress` before
+the server checks the SDK generation. Once the request acquires the lock,
+the server checks the SDK generation before reading application state. A
+stale generation fails with `sdk-generation-stale` even when the application
+is absent.
+
+Both conflicts raise `BriosaSpatialAnalyzerSdkError`. After
+`sdk-generation-stale`, call `get_spatial_analyzer_sdk_state()` to refresh
+the SDK generation before deciding how to proceed. Reading application
+state alone leaves the cached SDK generation unchanged.
+
+Once the generation and connectability checks pass, Connect and Reconnect
+report `APPLICATION_NOT_FOUND` for any application state other than `RUNNING`
+or `AMBIGUOUS`, including `STARTING`, `CLOSING` and `EXITED`. They never
+report the ambiguous kind.
+
+Treat the derived application state as a description of the failure. The
+error leaves the client's retained application state unchanged. That retained
+state supplies the generation guard for `close_owned_spatial_analyzer()`.
+Call `get_spatial_analyzer_state()` to refresh the application state before
+you launch, connect or close.
+
+Client 0.5.2 attached its last known application state when it had one. That
+state could show a running application and a generation that had already
+gone away.
 
 ### After an Abandoned Lifecycle Call
 

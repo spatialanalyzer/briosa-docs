@@ -310,8 +310,8 @@ For its own exact target, `Briosa.Cli.exe` (`0.12.0` through `0.13.1` on SA
 `0.10.0` and later, and makes lifecycle changes on Server `0.10.2` and later.
 
 These lifecycle commands use the existing server lifecycle RPCs with no server
-or protocol change. For language clients, published .NET and Python clients
-`0.5.0` through `0.5.2` and JavaScript/TypeScript clients `0.5.0` through
+or protocol change. For language clients, published .NET clients `0.5.0`
+through `0.5.2` and Python and JavaScript/TypeScript clients `0.5.0` through
 `0.5.3` work with Servers `0.10.0` through `0.13.1` for the matching exact
 target; Client `0.4.0` works with Server `0.9.x`.
 

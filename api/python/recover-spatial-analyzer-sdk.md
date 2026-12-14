@@ -18,7 +18,7 @@ async def recover_spatial_analyzer_sdk(
 `mode` must be `REPLACE_WITHOUT_REPLAY`. On success, the replacement SDK is
 `RUNNING` and `DISCONNECTED`; the previous failure remains in `last_incident`.
 
-In Python 0.5.2, `timeout` covers the SDK state read and the recovery request.
+Since Python 0.5.2, `timeout` covers the SDK state read and the recovery request.
 The client skips the read if it has cached the SDK state. It uses the remaining
 time for the request. If the read uses up the timeout, the client raises
 `BriosaTransportError` with `transport-deadline-exceeded` without sending the

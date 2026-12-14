@@ -39,6 +39,11 @@ session's startup did not connect.
 The server finishes an accepted reconnection under its own bounds, even after
 the caller stops waiting; see
 [After an Abandoned Lifecycle Call](./lifecycle.md#after-an-abandoned-lifecycle-call).
-Failures use the normal lifecycle, SpatialAnalyzer, SDK, compatibility,
+If the SDK reports `APPLICATION_NOT_FOUND`, Python 0.5.3 raises
+`BriosaSpatialAnalyzerError` with a [state derived from the failure](./lifecycle.md#application-state-on-sdk-application-errors).
+Call `get_spatial_analyzer_state()` to check the current application before
+acting on the error.
+
+Other failures use the normal lifecycle, SpatialAnalyzer, SDK, compatibility,
 timeout, and cancellation error boundaries. A caller `timeout` raises
 `BriosaTransportError` with `transport-deadline-exceeded`.

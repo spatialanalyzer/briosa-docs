@@ -309,7 +309,7 @@ Hexagon.
 
 Servers 0.9.0 through 0.13.1 use schema-3 distributions, which require **Briosa Installer 0.3.0** or later (use **Briosa Installer 0.4.2**).
 
-[Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3](/docs/getting-started/run-the-server#install-the-exact-target-client)
+[Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3](/docs/getting-started/run-the-server#install-the-exact-target-client)
 for your exact SA target. Published 0.5.x clients work with Servers 0.10.0
 through 0.13.1. Client 0.4.0 works with Server 0.9.x (0.9.0 through 0.9.2).
 Each client rejects the other server line. On a fresh start with automatic

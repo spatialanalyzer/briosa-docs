@@ -3775,7 +3775,7 @@ Selected because it exposes SpatialAnalyzer-owned state or behavior through a re
 
 On SA 2026.1.0529.7, Server 0.13.1 sends `Auto Vectors:` followed by one
 space when a gRPC request omits the non-geometry prefix. The .NET 0.5.2,
-Python 0.5.2 and JavaScript 0.5.3 clients already supply that space.
+Python 0.5.2 and 0.5.3, and JavaScript 0.5.3 clients already supply that space.
 Server 0.13.0 used no trailing space on omission. Pass `"Auto Vectors:"`
 explicitly to keep that spelling.
 

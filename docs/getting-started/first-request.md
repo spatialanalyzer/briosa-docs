@@ -21,7 +21,7 @@ close competing SA and SDK instances, and complete the
 :::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET or Python 0.5.2 or JavaScript/TypeScript 0.5.3 for your exact SA
+Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
 release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server

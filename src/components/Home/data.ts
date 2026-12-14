@@ -20,12 +20,12 @@
 export const versions = {
   server: '0.13.1',
   dotnet: '0.5.2',
-  python: '0.5.2',
+  python: '0.5.3',
   javascript: '0.5.3',
   installer: '0.4.2',
 } as const;
 
-/** The current client releases, for headings. Update it if .NET and Python diverge. */
+/** The current client releases, for headings. Python and JavaScript share the later release. */
 export const clientReleases = `${versions.dotnet} and ${versions.javascript}`;
 
 export const targets = {

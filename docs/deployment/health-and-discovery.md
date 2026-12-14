@@ -89,10 +89,10 @@ between these states.
 
 | Server Line | Published Server Releases | Compatible First-Party Clients | Published Client Releases | Notes |
 | --- | --- | --- | --- | --- |
-| `0.13.x` | `0.13.0`, `0.13.1` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Current release line. Adds `Briosa.Cli.exe` on SA 2024 (fake-only validation), consistent lifecycle cancellation, long-path awareness on the five Briosa executables, and start-up descriptor initialization. Server `0.13.1` corrects several operation results and inputs and adds startup exit codes |
-| `0.12.x` | `0.12.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible release. Includes automatic connected-SA verification on both targets and CLI lifecycle commands on SA 2026 |
-| `0.11.x` | `0.11.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible release. Adds `Briosa.Cli.exe` on SA 2026 |
-| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for JavaScript/TypeScript | Earlier compatible releases |
+| `0.13.x` | `0.13.0`, `0.13.1` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript | Current release line. Adds `Briosa.Cli.exe` on SA 2024 (fake-only validation), consistent lifecycle cancellation, long-path awareness on the five Briosa executables, and start-up descriptor initialization. Server `0.13.1` corrects several operation results and inputs and adds startup exit codes |
+| `0.12.x` | `0.12.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript | Earlier compatible release. Includes automatic connected-SA verification on both targets and CLI lifecycle commands on SA 2026 |
+| `0.11.x` | `0.11.0` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript | Earlier compatible release. Adds `Briosa.Cli.exe` on SA 2026 |
+| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.x` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript | Earlier compatible releases |
 | `0.9.x` | `0.9.0`, `0.9.1`, `0.9.2` | `0.4.x` | `0.4.0` | Keep Server `0.9.2` side by side for `0.4.x` clients |
 | `0.7.0`, `0.8.0` | `0.7.0`, `0.8.0` | `0.2.0`, `0.3.0` | `0.2.0`, `0.3.0` | Earlier tested releases |
 | `0.6.1` | `0.6.1` | `0.1.1`, `0.2.0`, `0.3.0` | `0.1.1`, `0.2.0`, `0.3.0` | Client `0.1.1` requires exact Server `0.6.1`; `0.2.0` and `0.3.0` accept it as an exception |

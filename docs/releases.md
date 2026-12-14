@@ -16,7 +16,7 @@ not mean that every documented API is only a proposal.
 | Briosa Server, Control Center, and CLI/MCP | [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) | Windows packages and gRPC protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and 2026.1.0529.7. Use an exact-target 0.5.x client or the gRPC protocol artifact. Both Windows packages include `Briosa.Cli.exe` and the MCP server. See [Server 0.13.1](#server-0131) for upgrade steps and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status) for validation by target. [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0. |
 | Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub. When last verified, the public catalog offered 0.4.1. |
 | .NET client | [0.5.2](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.2) | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.5.2), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.5.2) |
-| Python client | [0.5.2](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.2) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.2/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.2/) |
+| Python client | [0.5.3](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.3) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.3/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.3/) |
 | JavaScript/TypeScript client | [0.5.3](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.5.3) | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.5.3), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.5.3) |
 
 Use [Install Briosa](/install) to obtain the released Windows products and
@@ -26,9 +26,9 @@ SpatialAnalyzer environment remains required for Measurement Plan (MP)
 execution. Connections remain local and use loopback.
 
 Each package name contains the exact SA target; its package version is
-independent of SA and the server version. The .NET and Python clients **0.5.0**
-through **0.5.2** and JavaScript/TypeScript clients **0.5.0** through **0.5.3**
-work with Servers **0.10.0**,
+independent of SA and the server version. The .NET clients **0.5.0** through
+**0.5.2** and the Python and JavaScript/TypeScript clients **0.5.0** through
+**0.5.3** work with Servers **0.10.0**,
 **0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, **0.13.0**, and **0.13.1**, and Client
 **0.4.0** works with Server **0.9.x**. Servers 0.13.1, 0.13.0, 0.12.0, 0.11.0 and 0.10.2 shipped
 independently of the clients and Briosa Installer.
@@ -38,8 +38,8 @@ earlier. A server minor release can add features while keeping the same
 compatible client versions, as Servers 0.13.0, 0.12.0, and 0.11.0 do, or it can
 require a client upgrade; each release's notes state which client versions work
 with it.
-Clients 0.5.1 and 0.5.2 in all three languages and JavaScript/TypeScript
-0.5.3 use protocol checkpoint `0.10.1-dev.1`,
+Clients 0.5.1 and 0.5.2 in all three languages and Python and
+JavaScript/TypeScript 0.5.3 use protocol checkpoint `0.10.1-dev.1`,
 whose protobuf files are identical to the Server 0.10.1 release; client 0.5.0's
 generation artifact is pinned to the frozen Server 0.10.0 protocol. Client
 0.4.0 rejects Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x, so keep Server 0.9.2
@@ -60,8 +60,9 @@ package that matches your installed SpatialAnalyzer release. A matching
 SpatialAnalyzer installation and license remain required for SDK operations.
 
 Server 0.13.1 works with all published 0.5.x clients for the matching exact
-target. For a new installation, use .NET or Python 0.5.2 or
-JavaScript/TypeScript 0.5.3. Applications on client 0.4.0 keep using
+target. For a new installation, use .NET 0.5.2, Python 0.5.3, or
+JavaScript/TypeScript 0.5.3. The Server 0.13.1 release checks covered Python
+clients through 0.5.2. Applications on client 0.4.0 keep using
 [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2).
 
 The RPCs, messages, fields and enum values are unchanged, so the current
@@ -142,8 +143,8 @@ These changes apply to both targets unless stated.
   `maximum_triangle_size` is 0.05 and `smallest_hole_diameter` is 0.25
   ([briosa#552](https://github.com/spatialanalyzer/briosa/issues/552)). An
   explicit zero keeps the old input. Servers 0.12.0 and 0.13.0 sent zero
-  for each omitted size. The .NET and Python 0.5.2 and JavaScript 0.5.3
-  clients already supply 0.05 and 0.25. Supply `json_file` as an external
+  for each omitted size. The .NET 0.5.2, Python 0.5.2 and 0.5.3 and
+  JavaScript 0.5.3 clients already supply 0.05 and 0.25. Supply `json_file` as an external
   path. An embedded JSON file now fails before dispatch.
 - **Explicit type choices.** Item lists and geometric tolerancing references
   send the item or object type you choose
@@ -285,6 +286,14 @@ SA 2024.1.0508.5 and SA 2026.1.0529.7. Dates below are in UTC.
   returns all seven settings from `client.gdt_operations.get_gdt_options()`. Missing
   `distance_between_mode` and `evaluation_method` values are `None`. A failed
   `async with` entry cleans up the session it started.
+- [Python 0.5.3](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.3)
+  reached PyPI on December 14, 2026. It keeps the operations, inputs and
+  enum corrections of 0.5.2. If the client detects an exit during the
+  initial server checks, the diagnostic now follows the exit code. Elevated
+  discovery reports unprotected machine installations. Store scans skip
+  the Briosa Installer's own product.
+  SDK application errors carry a state derived from the failure. See
+  [Python Startup and Discovery Diagnostics](#python-startup-and-discovery-diagnostics).
 - [Briosa Installer 0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2)
   shipped on December 14, 2026. It preserves saved package sources during
   incomplete edits, handles interrupted transfers and isolates damaged
@@ -292,27 +301,27 @@ SA 2024.1.0508.5 and SA 2026.1.0529.7. Dates below are in UTC.
   and its checksum from GitHub. When last verified, the signed public catalog
   offered Installer 0.4.1 and included Server 0.13.0 for both targets.
 
-In all three client updates, an exception from an MP completion observer
-reaches the caller unchanged. The command has already completed. Check
+In .NET 0.5.2, Python 0.5.2 and 0.5.3, and JavaScript/TypeScript 0.5.3, an
+exception from an MP completion observer reaches the caller unchanged. The command has already completed. Check
 [execution outcomes](/docs/concepts/execution-outcomes) before taking
 further action. Do not repeat a command to recover its outputs.
 
 ### Optional Inputs
 
 Server **0.13.1** lets you omit some lists that Server 0.13.0 and earlier
-compatible servers require. The .NET and Python 0.5.2 signatures already
-allow these omissions. JavaScript/TypeScript 0.5.3 still requires every
-list.
+compatible servers require. The .NET 0.5.2 and Python 0.5.2 and 0.5.3
+signatures already allow these omissions. JavaScript/TypeScript 0.5.3 still
+requires every list.
 
-| MP Command | .NET and Python 0.5.2 with Server 0.13.1 | JavaScript/TypeScript 0.5.3 |
+| MP Command | .NET 0.5.2 and Python 0.5.2 or 0.5.3 with Server 0.13.1 | JavaScript/TypeScript 0.5.3 |
 | --- | --- | --- |
 | Make New SA Report | Supply the report name. You may omit the template in `MakeNewSaReportAsync` or `make_new_sa_report`. | Supply `saReportTemplate` to `makeNewSaReport`. |
 | Set Relationship Associated Data | Supply the relationship name and at least one nonempty list of individual points, point groups, point clouds or objects on both targets. Omit the lists you do not use. | Supply all four lists to `setRelationshipAssociatedData`. |
 | Extract Geometry From Point Clouds (SA 2026 only) | Supply the relationship and cloud names, geometry type and a nonempty list of seed points. Omit the bounding points to extract without a boundary. | Supply `boundingPoints` to `extractGeometryFromPointClouds` along with the other required arguments. |
 
 To omit one of these optional lists, leave out its argument, pass `null` in
-.NET 0.5.2 or pass `None` in Python 0.5.2. An empty collection sends an
-explicit empty list. The server rejects it even when **Ignore Empty
+.NET 0.5.2 or pass `None` in Python 0.5.2 or 0.5.3. An empty collection sends
+an explicit empty list. The server rejects it even when **Ignore Empty
 Arguments?** is enabled for a relationship update. A relationship update
 with no lists fails before dispatch. Direct gRPC callers leave the list
 unset, as the
@@ -324,8 +333,8 @@ remains unconfirmed about existing associations.
 With Server 0.13.0 or an earlier compatible server, keep supplying all four
 relationship lists and the SA 2026 bounding points from every client.
 
-Python 0.5.2 also leaves the following inputs unset if you omit them or pass
-`None`. To keep the 0.5.1 behavior, pass the old values explicitly.
+Python 0.5.2 and 0.5.3 also leave the following inputs unset if you omit them
+or pass `None`. To keep the 0.5.1 behavior, pass the old values explicitly.
 
 | Python Method | Argument | Former Value |
 | --- | --- | --- |
@@ -340,7 +349,8 @@ need verification with SpatialAnalyzer.
 ### Python Enum Corrections
 
 Python 0.5.0 and 0.5.1 could silently send a different choice on either SA target.
-Upgrade to 0.5.2 and check the results of earlier calls using these choices
+Python 0.5.2 corrected these choices and 0.5.3 keeps the corrections.
+Upgrade to 0.5.3 and check the results of earlier calls using these choices
 before deciding whether to repeat an operation.
 
 | Python Enum | Affected Choices | Value Sent by 0.5.0 and 0.5.1 |
@@ -352,9 +362,97 @@ before deciding whether to repeat an operation.
 | `SystemString` | `TIME` | `DATE_AND_TIME` |
 
 For example, a call with `ObjectType.SURFACE` in 0.5.1 requested
-`POLY_SURFACE`. Passing that same argument in 0.5.2 requests `SURFACE`.
+`POLY_SURFACE`. Passing that same argument in 0.5.2 or 0.5.3 requests
+`SURFACE`.
 Use the enum class declared for the argument. A member of a different enum
 now raises `TypeError` before dispatch even when the names match.
+
+### Python Startup and Discovery Diagnostics
+
+Python 0.5.3 changes how the client reports startup, discovery and SDK
+application failures on both SA targets. The operations and their inputs
+match 0.5.2.
+
+**Early exit of a launched server.** After launching a server, the client
+calls `GetServerInfo` and `ListCapabilities`. If the client detects an exit
+before accepting both replies, it sets `BriosaStartupError.diagnostic_code`
+from the exit code.
+
+| Exit Code | Diagnostic Code |
+| --- | --- |
+| `2` | `server-configuration-invalid` |
+| `3` | `server-endpoint-bind-failed` |
+| Any other, or unavailable | `server-process-exited` |
+
+Python 0.5.0 through 0.5.2 report `server-process-exited` for every early
+exit they detect. Code that handles that value should handle the two new
+codes as well. The diagnostic names the cause only. It carries no setting,
+path, port or server error output.
+
+Server 0.13.1 exits with 2 for invalid configuration and with 3 when it
+cannot bind its endpoint. Servers 0.10.0 through 0.13.0 use 2 only for
+invalid logging or telemetry settings and never use 3, so a busy port
+can produce `server-process-exited` with those servers. One cause of exit code
+2 on Server 0.13.0 is a single size limit in `BriosaLoggingOptions` that
+conflicts with the other limit in the server's own configuration.
+
+**A port held by another program.** Python 0.5.2 checked for an exit only
+between discovery attempts. When another program held the chosen port and
+never answered, the client could report `startup-timeout` after its own
+server had exited. Python 0.5.3 watches the process while waiting and
+checks again before accepting the replies. If it detects an exit, it reports
+that exit even if a listener answered. If the process keeps running and
+nothing answers, the client still reports `startup-timeout` when the startup
+budget expires.
+
+**After the first replies.** Exit-code reporting ends once the client
+accepts both replies. A transport failure in a later step, such as starting
+the SDK, can raise `BriosaTransportError`.
+
+**Executable path pins.** An `executable_path` pin always has the `portable`
+scope, even for a file inside a package store. The client checks the
+executable before it applies `allowed_scopes`. A pin whose executable is
+missing fails with `server-installation-invalid` and no scope guidance. A
+valid pin that `allowed_scopes` excludes fails with
+`server-installation-incompatible`. The 0.5.3 message explains the scope
+requirement, suggests `installation_id` for a store installation and
+contains no path. Add `"portable"` to `allowed_scopes` to keep a path pin.
+Excluding a scope during automatic discovery produces no diagnostic by
+itself.
+
+**Installation protection.** Elevated automatic discovery applies the
+protection check to machine installations. A path pin bypasses it. An
+`installation_id` pin keeps its store scope and, in elevated discovery, the
+check. In 0.5.3, each otherwise valid installation that fails the check gets
+`server-installation-unprotected` in the discovery report. If the check
+alone excludes every candidate, discovery and startup report that code.
+Python 0.5.2 dropped those installations without a diagnostic and reported
+`server-distribution-not-found` at startup in that case. If discovery finds no
+candidates and detects a missing required file or invalid server metadata,
+the selection code is `server-installation-invalid`. A damaged
+executable can pass discovery. If Windows refuses to launch it, `start()`
+reports `server-process-start-failed`. An empty search with no errors still
+reports `server-distribution-not-found`.
+
+**The Installer's own product.** A package store can also hold the Briosa
+Installer's own product. Python 0.5.3 recognizes it by its receipt and skips
+it. Python 0.5.2 reported it as `server-installation-invalid`. A store that
+holds the Installer and no server now reports
+`server-distribution-not-found`. A server product whose executable is
+missing is still invalid.
+
+**Application state on SDK application errors.** When an SDK lifecycle call
+fails with `APPLICATION_NOT_FOUND` or `APPLICATION_AMBIGUOUS`,
+`BriosaSpatialAnalyzerError.state` now comes from the failure kind. Its
+`application_state` is `NOT_RUNNING` or `AMBIGUOUS` respectively, with
+`NONE` ownership and no application generation. The client sets
+`state.state_revision` to `0` and `state.diagnostic_code` to `None`, so read
+the diagnostic from the exception's own `diagnostic_code`. Python 0.5.2
+attached its last known application state when it had one. That state could
+still show a running application and a generation that had gone away. Call
+`get_spatial_analyzer_state()` for a fresh reading before acting. Of these
+two kinds, Servers 0.13.0 and 0.13.1 report only `APPLICATION_NOT_FOUND`
+from Connect and Reconnect.
 
 ### JavaScript Module Loading
 
@@ -380,10 +478,27 @@ The client package checks covered both targets without SpatialAnalyzer.
   and checked the assembly, target, version, source revision and selected
   method parameters.
 - [PyPI](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.2) wheel and
-  source distribution hashes matched the publishing artifacts. Both wheels
+  source distribution hashes for Python 0.5.2 matched the publishing
+  artifacts. Both wheels
   installed in separate Python 3.12 environments and passed `pip check`.
   Enum checks covered 427 values on SA 2024 and 432 on SA 2026, including
   the eight corrections on each.
+- The Python 0.5.3 wheel and source distribution hashes on PyPI matched the
+  publishing artifacts for
+  [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.3/) and
+  [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.3/). Both
+  wheels installed from PyPI in separate Python 3.12 environments and
+  passed `pip check`. Enum
+  checks covered the same 427 and 432 values, including the eight
+  corrections on each. Before publication, each wheel passed 15 scenarios
+  against the published Server 0.10.0 client conformance package with a
+  simulated SDK and rejected Server 0.9.2 before launch. With a pre-release
+  Server 0.13.1 build on each target, the client reported
+  `server-endpoint-bind-failed`
+  while another program held the port without answering. The Server 0.13.1
+  release checks did not include Python 0.5.3. In separate checks, each
+  published wheel passed all 16 scenarios against both the Server 0.13.0
+  and Server 0.13.1 simulators for its target.
 - [npm](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.5.3) tarballs
   matched the publishing artifacts byte for byte. Clean installs with
   `--engine-strict` on Node.js 22.12.0 and 24.0.0 loaded both packages
@@ -1619,9 +1734,10 @@ The [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-
 explains the Server 0.10.0 and client 0.5.0 upgrade, and the
 [runtime redesign migration guide](/docs/runtime-redesign-migration) covers
 Server 0.9.x and client 0.4.0. The current [gRPC reference](/api/grpc) documents
-**Server 0.12.0**; the [.NET](/api/dotnet) and [Python](/api/python) references
-document **client 0.5.2**, and the [JavaScript/TypeScript](/api/javascript)
-reference documents **client 0.5.3**. JavaScript/TypeScript client 0.5.1
+**Server 0.12.0**. The [.NET](/api/dotnet) reference documents
+**client 0.5.2**, and the [Python](/api/python) and
+[JavaScript/TypeScript](/api/javascript) references document
+**client 0.5.3**. JavaScript/TypeScript client 0.5.1
 shares the 0.5.2 API and has no separate reference.
 Each includes a separate SA 2024 section alongside SA 2026, and each method's
 history page keeps every earlier version. Servers 0.13.0 and 0.13.1 keep the same protobuf
@@ -1641,6 +1757,7 @@ Historical references include [Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2)
 [Server 0.10.1](/api/grpc/sa-2026.1.0529.7/0.10.1),
 [Server 0.10.0](/api/grpc/sa-2026.1.0529.7/0.10.0),
 [JavaScript/TypeScript 0.5.2](/api/javascript/sa-2026.1.0529.7/0.5.2),
+[Python 0.5.2](/api/python/sa-2026.1.0529.7/0.5.2),
 [.NET 0.5.1](/api/dotnet/sa-2026.1.0529.7/0.5.1),
 [Python 0.5.1](/api/python/sa-2026.1.0529.7/0.5.1),
 [client 0.5.0](/api/dotnet/sa-2026.1.0529.7/0.5.0),
@@ -1659,8 +1776,9 @@ Historical references include [Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2)
 | 0.5.0 | Servers 0.10.0 through 0.13.1 | Retained API. See the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) |
 | 0.5.1 | Servers 0.10.0 through 0.13.1 | Adds policy-denial details, request options, lifecycle bounds, and the configured interaction mode |
 | 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Same API as 0.5.1, with a 16 MiB HTTP/2 receive window |
-| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1 | Current .NET and Python API. Check [Optional Inputs](#optional-inputs) and [Python Enum Corrections](#python-enum-corrections). |
+| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1 | Current .NET API. Python 0.5.3 keeps the same operations and inputs. Check [Optional Inputs](#optional-inputs) and [Python Enum Corrections](#python-enum-corrections). |
 | 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Current JavaScript/TypeScript API. See [JavaScript Module Loading](#javascript-module-loading). |
+| 0.5.3 (Python) | Servers 0.10.0 through 0.13.1 | Current Python API. See [Python Startup and Discovery Diagnostics](#python-startup-and-discovery-diagnostics). |
 
 The [public compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json) records the tested package identities and their fake-SDK scenarios, distinguishing published artifacts from development candidates. This is compatibility evidence, not licensed validation of every MP operation. Preserve legacy installations until their consuming applications migrate. `BRIOSA_SERVER_PATH` requires explicit opt-in; prefer per-application selectors.
 The product guides, installation instructions, release status, and MP catalog
