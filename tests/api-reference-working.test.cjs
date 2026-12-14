@@ -9,8 +9,8 @@ const root = path.resolve(__dirname, '..');
 // to the commit its method page was written from.
 const partialReadSource = {
   grpc: '795f3dee39e8114e10e50e61f4aaf2b71e794f04',
-  dotnet: 'ef41b52160246ab9930968a81cac6cf3a3c3cbb2',
-  python: '10c32286467da343c0685024d7e14017bec5888f',
+  dotnet: 'e652cdcf71518edcce6582555def942bf2b8ac16',
+  python: '1dae88384dabedb36739e842404e3887a790ed23',
   javascript: '933fef60b57953c67886453f7d63e83b434dbe3b',
 };
 
@@ -83,6 +83,28 @@ function checkPartialRead(pages, family, target, get, html) {
   }
   assert.match(get, /has not been run against a licensed SpatialAnalyzer installation/, where);
   assert.doesNotMatch(get, /licensed (?:validation|run) (?:passed|confirmed|succeeded)|validated against a licensed/i, where);
+
+  assert.match(get, /every point must have a nonblank target name/i, where);
+  const fault = {
+    grpc: 'SDK_CALL_FAULTED',
+    dotnet: 'SdkCallFaulted',
+    python: 'OperationFailureKind.SDK_CALL_FAULTED',
+    javascript: 'sdkCallFaulted',
+  }[family];
+  assert.ok(get.includes(fault), `${where}: distinguishes a fault from refusal`);
+  if (client) {
+    assert.ok(get.includes(`Released ${client} clients`), `${where}: states what released clients support`);
+    assert.match(get, /even if another getter refuses/i, where);
+    if (family === 'javascript') {
+      assert.match(get, /preserves a leading U\+FEFF.*strict function can drop it/, where);
+    }
+  } else {
+    assert.match(get, /The signature above is the released contract/, where);
+    assert.match(get, /allow_partial_results optional bool Not an MP argument false, proposed for Server 0\.14\.0/, where);
+    assert.match(get, /associated_data optional RelationshipAssociatedData Relationship Type, Individual Points, Point Groups, Point Clouds and Objects/, where);
+    assert.match(get, /0\.13\.0 CLI and MCP.*rejected_locally.*input-unknown-field/, where);
+    assert.match(get, /even when the value is false/, where);
+  }
 
   // The rule, in the caller's terms.
   assert.match(get, /alternatives/i, `${where}: the two reads are alternatives`);
@@ -175,7 +197,7 @@ function checkRelationshipInputs(pages, family, target) {
 
   for (const id of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
     const text = checkMethod(method(id), id, false);
-    assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|0\.5\.2 candidate/);
+    assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|Planned for (?:\.NET|Python) 0\.5\.2/);
   }
   const setId = 'set-relationship-associated-data';
   const set = checkMethod(method(setId), setId);

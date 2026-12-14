@@ -1701,10 +1701,11 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-This read is strict. It returns all four lists or throws. If a list getter
-refuses its output, the call throws `BriosaOperationException` with kind
-`OutputRetrievalFailure` after the MP step completed. That failure does not
-show that the list is empty.
+This read is strict. When a list getter refuses its output after the step
+completes and no getter throws, the call throws `BriosaOperationException`
+with kind `OutputRetrievalFailure`. A refusal
+does not show that the list is empty. If a getter throws, the failure kind
+is `SdkCallFaulted` even if another getter refuses its output.
 
 ```csharp
 RelationshipAssociatedData data =
@@ -1719,7 +1720,7 @@ Console.WriteLine($"{data.PointGroups.Count} point groups");
 ```
 
 **Proposed for Server 0.14.0 and an unreleased .NET client build.** A second
-method would return the same data with one record per output. Its
+method would return the delivered values with one record per output. Its
 `allowPartialResults` argument is required and applies to only that call.
 Released .NET clients have the strict method alone. The proposed read has not
 been run against a licensed SpatialAnalyzer installation.
@@ -1767,17 +1768,18 @@ order: `relationship_type`, `individual_points`, `point_groups`,
 An undelivered list has state `Failed` with the diagnostic code
 `sdk-output-getter-refused`.
 
-The client accepts an incomplete result in one case only. The MP step returns
-MP code 2, the relationship type is not blank and `IndividualPoints` has at
-least one point with a target name. The points come in the order returned
-with duplicates kept. All three other getters refuse. Any other result with
-an undelivered output throws as the strict read does, including a single
-refused getter, a getter that faults and MP code 4 with a refused getter.
-Passing `false` requires every output and still returns the records. An
-older server can ignore the option and return the same failure. The client
-never retries and makes no second read.
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `IndividualPoints` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+Passing `false` requires all outputs and still returns the retrieval records.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/ef41b52160246ab9930968a81cac6cf3a3c3cbb2/targets/2026.1.0529.7)
+An older server can ignore the option and return the strict failure.
+The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/e652cdcf71518edcce6582555def942bf2b8ac16/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

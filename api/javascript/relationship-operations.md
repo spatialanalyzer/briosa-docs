@@ -2183,10 +2183,11 @@ export declare function getRelationshipAssociatedData(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-This read is strict. It resolves with all four lists or rejects. If a list
-getter refuses its output, the call rejects with `BriosaOperationError` of
-kind `outputRetrievalFailure` after the MP step completed. That failure does
-not show that the list is empty.
+This read is strict. When a list getter refuses its output after the step
+completes and no getter throws, the call rejects with `BriosaOperationError`
+with kind `outputRetrievalFailure`. A refusal
+does not show that the list is empty. If a getter throws, the failure kind
+is `sdkCallFaulted` even if another getter refuses its output.
 
 ```ts
 const data = await getRelationshipAssociatedData(briosa, { relationshipName });
@@ -2199,12 +2200,15 @@ console.log(data.pointGroups.length, 'point groups');
 **Proposed for Server 0.14.0 and an unreleased JavaScript client build.** A
 second package-level function,
 `getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`, would
-resolve with the same data and one row per output. Its input requires
+return the delivered values and one row per output. Its input requires
 `allowPartialResults: true`, which applies to only that call. The strict
 function would also accept `allowPartialResults` as `false` or
 `undefined`. Released JavaScript clients have the strict function alone.
 The proposed read has not been run against a licensed SpatialAnalyzer
 installation.
+
+For exact name comparisons, the proposed function preserves a leading
+U+FEFF in a name. The strict function can drop it.
 
 ```ts
 export interface GetRelationshipAssociatedDataWithOutputsInput {
@@ -2253,14 +2257,15 @@ MP order: `relationship_type`, `individual_points`, `point_groups`,
 `'retrieved'`. An undelivered list has state `'failed'` with the
 diagnostic code `sdk-output-getter-refused`.
 
-The client accepts an incomplete result in one case only. The MP step returns
-MP code 2, the relationship type is not blank and `individualPoints` has at
-least one point with a target name. The points come in the order returned
-with duplicates kept. All three other getters refuse. Any other result with
-an undelivered output rejects as the strict read does, including a single
-refused getter, a getter that faults and MP code 4 with a refused getter. An
-older server can ignore the option and return the same failure. The client
-never retries and makes no second read.
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `individualPoints` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+
+An older server can ignore the option and return the strict failure.
+The client sends no second request.
 
 [Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/933fef60b57953c67886453f7d63e83b434dbe3b/targets/2026.1.0529.7)
 

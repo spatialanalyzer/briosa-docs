@@ -3117,7 +3117,7 @@ has not been run against a licensed SpatialAnalyzer installation.
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
 | Request | 2 | `allow_partial_results` | `optional bool` | Not an MP argument | false, proposed for Server 0.14.0 |
-| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Objects | — |
+| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Relationship Type, Individual Points, Point Groups, Point Clouds and Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -3148,8 +3148,8 @@ The two requests below are alternatives. Send one of them for a read. Never
 repeat a read to recover a list. The JSON uses the protobuf field names, as
 the CLI and MCP do.
 
-**Strict read.** Omit the field or send `false`. Every output must be
-retrieved, so each list in the result is the list SpatialAnalyzer returned.
+**Strict read.** Omit the field. Tools that support the new option also
+accept `false` for a strict read. Every getter must deliver its output.
 
 ```json
 {
@@ -3167,13 +3167,18 @@ individual points are useful without the other three lists.
 }
 ```
 
-With the CLI, save either request as `request.json` and run `call`.
+The 0.13.0 CLI and MCP reject `allow_partial_results` even when the value
+is `false`. They report `rejected_locally` with `input-unknown-field` before
+sending the operation. Use the first request with those tools.
+
+With the proposed CLI, save either request as `request.json` and run `call`.
 
 ```powershell
 .\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json
 ```
 
-With MCP, pass the request as `request` in the `briosa_query` arguments.
+With the proposed MCP server, pass the request in the `request` field of
+`briosa_query`.
 
 ```json
 {
@@ -3187,10 +3192,11 @@ With MCP, pass the request as `request` in the `briosa_query` arguments.
 
 The server accepts an incomplete result for an opted-in request in one case
 only. The MP step returns MP code 2. The relationship type is not blank.
-`individual_points` has at least one point and every point has a target
-name. The points come in the order returned with duplicates kept. The getters
-of `point_groups`, `point_clouds` and `objects` all refuse. The result
-then has this shape. The names and the type text are placeholders.
+`individual_points` must contain at least one point. Every point must have
+a nonblank target name. The points come in the order returned with
+duplicates kept. The getters for `point_groups`, `point_clouds` and
+`objects` must all refuse. The following result uses placeholder names
+and type text.
 
 ```json
 {
@@ -3231,13 +3237,14 @@ also when the result goes to a file. An accepted incomplete read reports
 `mcp.do_not_retry` to `true`. A strict request for the same relationship
 reports `outputs_incomplete` with no result.
 
-Any other result with a refused getter still fails with `DataLoss`, a
-completed execution and guidance not to replay. That covers every strict
-request, one or two refused getters, a blank type, a missing or unnamed
-point, and MP code 4. A getter that throws stays an `SDK_CALL_FAULTED`
-failure.
-An older server can ignore the field and return the same failure to an
-opted-in request.
+A refusal still causes `DataLoss` on a strict read or outside this case.
+For example, a single refusal, an unnamed point alongside refused lists,
+or a refusal after MP code 4 leaves the outputs incomplete. The step
+completed. Do not replay it. If a getter throws, the failure kind is
+`SDK_CALL_FAULTED` even if another getter refuses its output.
+
+An older server can ignore the field on a binary request from a newer
+client and still report the strict failure.
 
 [Candidate Source](https://github.com/spatialanalyzer/briosa/tree/795f3dee39e8114e10e50e61f4aaf2b71e794f04/targets/2026.1.0529.7)
 
