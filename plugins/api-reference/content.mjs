@@ -247,13 +247,13 @@ export async function loadReference(siteDir) {
             const intro = doc.body.slice(0, doc.body.indexOf('\n## ')).replace(/^# .*\n/m, '');
             const shared = allSections.filter((s) => !methods.includes(s)).map((s) => `## ${s.title} {/* #${s.anchor} */}\n\n${s.body}`).join('\n\n');
             ctx.pages[id] = {id, title: doc.title, kind: 'group', methods: methods.map((s) => ({id: s.id, title: s.title, anchor: s.anchor})), body: `${intro}\n\n${shared}`, source, codes: parser.parse(doc.body).children.filter((n) => n.type === 'code').map((n) => n.value)};
-            // The group links to its released baseline. A working method can
-            // cite a candidate without changing its neighbours or their history.
-            const groupSource = doc.body.match(/\[Released Source\]\([^\n]+\)/)?.[0] ?? '';
+            // The group source follows the methods. Each method may cite a
+            // newer release or a candidate without changing its neighbours.
+            const groupSource = [...doc.body.matchAll(/\[Released Source\]\([^\n]+\)/g)].at(-1)?.[0] ?? '';
             for (const method of methods) {
               const methodId = method.id;
               if (ctx.pages[methodId]) throw new Error(`Duplicate command identity in ${source}: ${methodId}`);
-              const releasedSource = method.body.match(/\[Candidate Source\]\([^\n]+\)/)?.[0] ?? groupSource;
+              const releasedSource = method.body.match(/\[(?:Released|Candidate) Source\]\([^\n]+\)/)?.[0] ?? groupSource;
               const body = method.body.replace(/\n?\[(?:Released|Candidate) Source\]\([^\n]+\)/g, '');
               const codes = parser.parse(body).children.filter((n) => n.type === 'code').map((n) => n.value);
               ctx.pages[methodId] = {id: methodId, title: method.title, group: id, anchor: method.anchor, kind: 'method', body, intro, shared: Boolean(shared), source, available: !/No released signature\s+is available/.test(body), releasedSource, contractHash: hash(body.replace(/\/api\/[^)\s]+/g, '/api')), codes};

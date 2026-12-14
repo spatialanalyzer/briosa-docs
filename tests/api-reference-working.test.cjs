@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const partialReadSource = {
   grpc: '795f3dee39e8114e10e50e61f4aaf2b71e794f04',
   dotnet: 'e652cdcf71518edcce6582555def942bf2b8ac16',
-  python: '1dae88384dabedb36739e842404e3887a790ed23',
+  python: 'db53a17c3239ef34a08adcc1cefa960e2ff17cfb',
   javascript: '933fef60b57953c67886453f7d63e83b434dbe3b',
 };
 
@@ -150,7 +150,13 @@ function checkPartialRead(pages, family, target, get, html) {
 function checkRelationshipInputs(pages, family, target) {
   const method = (id) => pages.find((p) =>
     p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
-  const checkMethod = (page, id, candidate = true, pin) => {
+  const inputSource = {
+    grpc: '8ea31041b790d96a9991d658d9e4e538bef10e8e',
+    dotnet: 'v0.5.2',
+    python: 'v0.5.2',
+    javascript: '27ff6a08f83ef969588c1e8191a21bad00a0ee83',
+  }[family];
+  const checkMethod = (page, id, source = inputSource) => {
     const [repo, release] = {
       grpc: ['briosa', '0.12.0'],
       dotnet: ['briosa-dotnet', '0.5.1'],
@@ -164,15 +170,9 @@ function checkRelationshipInputs(pages, family, target) {
     const [, repository, revision, exactTarget, label] = sources[0];
     assert.equal(repository, repo);
     assert.equal(exactTarget, target);
-    if (candidate) {
-      assert.equal(label, 'Candidate Source');
-      assert.match(revision, /^[0-9a-f]{40}$/);
-      if (pin) assert.equal(revision, pin, `${family}/${target}/${id} is pinned to its own commit`);
-      else assert.ok(!Object.values(partialReadSource).includes(revision), `${family}/${target}/${id} keeps its own commit`);
-    } else {
-      assert.equal(label, 'Released Source');
-      assert.equal(revision, `v${release}`);
-    }
+    const expected = source ?? `v${release}`;
+    assert.equal(label, expected.startsWith('v') ? 'Released Source' : 'Candidate Source');
+    assert.equal(revision, expected, `${family}/${target}/${id} links to its own source`);
     assert.equal(page.related.length, 3);
     for (const link of page.related) {
       assert.equal(link.href, `/api/${link.family}/sa-${target}/relationship-operations/${id}`);
@@ -196,11 +196,21 @@ function checkRelationshipInputs(pages, family, target) {
   };
 
   for (const id of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
-    const text = checkMethod(method(id), id, false);
-    assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|Planned for (?:\.NET|Python) 0\.5\.2/);
+    const text = checkMethod(method(id), id, null);
+    assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|(?:New in|Planned for) (?:\.NET|Python) 0\.5\.2/);
   }
+  const checkVersion = (text) => {
+    if (family === 'dotnet' || family === 'python') {
+      assert.ok(text.includes(`New in ${family === 'dotnet' ? '.NET' : 'Python'} 0.5.2.`));
+      assert.doesNotMatch(text, /Planned for (?:\.NET|Python) 0\.5\.2/);
+    } else if (family === 'javascript') {
+      assert.match(text, /Planned for JavaScript 0\.6\.0/);
+      assert.match(text, /package version.*0\.5\.3.*requires/i);
+    }
+  };
   const setId = 'set-relationship-associated-data';
   const set = checkMethod(method(setId), setId);
+  checkVersion(set);
   const positions = [
     checkList(set, 'individual_points', 'individualPoints', 'PointName'),
     checkList(set, 'point_groups', 'pointGroups', 'CollectionObjectName'),
@@ -222,7 +232,7 @@ function checkRelationshipInputs(pages, family, target) {
   assert.match(set, /Server 0\.13\.1/);
   assert.match(set, /Server 0\.13\.0/);
   const getId = 'get-relationship-associated-data';
-  checkPartialRead(pages, family, target, checkMethod(method(getId), getId, true, partialReadSource[family]), method(getId).html);
+  checkPartialRead(pages, family, target, checkMethod(method(getId), getId, partialReadSource[family]), method(getId).html);
 
   const extractId = 'extract-geometry-from-point-clouds';
   const extraction = method(extractId);
@@ -232,6 +242,7 @@ function checkRelationshipInputs(pages, family, target) {
     return;
   }
   const text = checkMethod(extraction, extractId);
+  checkVersion(text);
   checkList(text, 'bounding_points', 'boundingPoints', 'PointName');
   assert.match(text, /Server 0\.13\.1/);
   const [seeds, geometry] = {

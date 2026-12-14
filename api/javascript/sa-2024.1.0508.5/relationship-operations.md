@@ -2064,6 +2064,9 @@ Omission is planned for Server 0.13.1. Server 0.13.0 and JavaScript 0.5.x
 require all four lists. TypeScript code that reads an input object must check
 for absent lists before iterating over them.
 
+The linked development build still carries package version `0.5.3`. The
+published 0.5.3 package requires all four lists.
+
 [Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/27ff6a08f83ef969588c1e8191a21bad00a0ee83/targets/2024.1.0508.5)
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}

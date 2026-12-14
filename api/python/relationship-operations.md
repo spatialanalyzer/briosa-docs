@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/relationship-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/relationship-operations)
 
-This reference uses **Python 0.5.1** for **SA 2026.1.0529.7** unless a method names a planned version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference uses **Python 0.5.1** for **SA 2026.1.0529.7** unless a method names a different version. Use the target selector to check which operations and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -1863,7 +1863,7 @@ async def set_relationship_associated_data(
     ) -> None: ...
 ```
 
-**Planned for Python 0.5.2.** To supply just the point groups, call
+**New in Python 0.5.2.** To supply just the point groups, call
 `await client.set_relationship_associated_data(relationship, point_groups=[group])`.
 Supply at least one list. Omit unused lists or pass `None`. An empty iterable
 sends a present, empty list and fails server validation. The client sends
@@ -1873,7 +1873,7 @@ The flag does not change validation.
 Omission is planned for Server 0.13.1. Server 0.13.0 and Python 0.5.1
 require all four lists.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/c6d4a7ee46b5e95b97b2c9256531fb76f6df1bb3/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2026.1.0529.7)
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -1961,7 +1961,7 @@ refusal after MP code 4 still fails.
 An older server can ignore the option and return the strict failure.
 The client sends no second request.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/1dae88384dabedb36739e842404e3887a790ed23/targets/2026.1.0529.7)
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/db53a17c3239ef34a08adcc1cefa960e2ff17cfb/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -2112,13 +2112,13 @@ async def extract_geometry_from_point_clouds(
     ) -> None: ...
 ```
 
-**Planned for Python 0.5.2.** Omit `bounding_points` or pass `None` to skip the boundary
+**New in Python 0.5.2.** Omit `bounding_points` or pass `None` to skip the boundary
 setter. A supplied boundary must contain at least one point. Supply
 `relationship_name`, `cloud_name`, a nonempty `seed_points` iterable and the
 keyword-only `geometry_type`. Omission is planned for Server 0.13.1.
 Server 0.13.0 and Python 0.5.1 require bounding points.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/c6d4a7ee46b5e95b97b2c9256531fb76f6df1bb3/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.2/targets/2026.1.0529.7)
 
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
