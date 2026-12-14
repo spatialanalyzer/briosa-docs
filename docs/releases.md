@@ -13,8 +13,8 @@ not mean that every documented API is only a proposal.
 
 | Product | Released Version | Availability |
 | --- | --- | --- |
-| Briosa Server, Control Center, and CLI/MCP | [0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0) | Independent Windows distributions and protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7; ships `Briosa.Cli.exe` (Command-Line Interface and Model Context Protocol server) and lifecycle commands in both targets (first shipped for SA 2024.1.0508.5 in 0.13.0 and validated against fakes only; core SA 2026.1.0529.7 paths checked on one licensed station against signed Server 0.12.0; no licensed check on signed Server 0.13.0), consistent caller cancellation on lifecycle commands, long-path awareness on the five Briosa executables, and start-up protocol descriptor initialization. Works with all published 0.5.x clients and direct gRPC (remote procedure call) from the protocol artifact. [0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0 applications |
-| Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub. The public catalog offers 0.4.1. |
+| Briosa Server, Control Center, and CLI/MCP | [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) | Windows packages and gRPC protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and 2026.1.0529.7. Use an exact-target 0.5.x client or the gRPC protocol artifact. Both Windows packages include `Briosa.Cli.exe` and the MCP server. See [Server 0.13.1](#server-0131) for upgrade steps and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status) for validation by target. [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0. |
+| Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub. When last verified, the public catalog offered 0.4.1. |
 | .NET client | [0.5.2](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.2) | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.5.2), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.5.2) |
 | Python client | [0.5.2](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.2) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.2/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.2/) |
 | JavaScript/TypeScript client | [0.5.3](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.5.3) | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.5.3), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.5.3) |
@@ -29,8 +29,8 @@ Each package name contains the exact SA target; its package version is
 independent of SA and the server version. The .NET and Python clients **0.5.0**
 through **0.5.2** and JavaScript/TypeScript clients **0.5.0** through **0.5.3**
 work with Servers **0.10.0**,
-**0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, and **0.13.0**, and Client
-**0.4.0** works with Server **0.9.x**. Servers 0.13.0, 0.12.0, 0.11.0 and 0.10.2 shipped
+**0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, **0.13.0**, and **0.13.1**, and Client
+**0.4.0** works with Server **0.9.x**. Servers 0.13.1, 0.13.0, 0.12.0, 0.11.0 and 0.10.2 shipped
 independently of the clients and Briosa Installer.
 Before launch, client 0.5.x checks that the installation matches the exact SA
 target and declares support for this client, and rejects Server 0.9.x and
@@ -42,12 +42,227 @@ Clients 0.5.1 and 0.5.2 in all three languages and JavaScript/TypeScript
 0.5.3 use protocol checkpoint `0.10.1-dev.1`,
 whose protobuf files are identical to the Server 0.10.1 release; client 0.5.0's
 generation artifact is pinned to the frozen Server 0.10.0 protocol. Client
-0.4.0 rejects Server 0.10.x, 0.11.0, 0.12.0, and 0.13.0, so keep Server 0.9.2
-installed beside 0.13.0 until its applications migrate. Direct gRPC from the published
+0.4.0 rejects Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x, so keep Server 0.9.2
+installed beside 0.13.1 until its applications migrate. Direct gRPC from the published
 protocol artifact is also supported. C# uses `using Briosa;`, Python uses
 `import briosa`, and JavaScript uses the npm alias `briosa`. Use separate
 environments or applications for different targets.
 See [installation selection and migration](/docs/deployment/installation-selection).
+
+## Server 0.13.1
+
+Server [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
+is a patch release for both exact SpatialAnalyzer targets (`2024.1.0508.5`
+and `2026.1.0529.7`). It corrects several operation results and inputs,
+reports startup failures with exit codes and updates recovery reporting in
+the CLI, the MCP server and Control Center. Choose the Windows x64 server
+package that matches your installed SpatialAnalyzer release. A matching
+SpatialAnalyzer installation and license remain required for SDK operations.
+
+Server 0.13.1 works with all published 0.5.x clients for the matching exact
+target. For a new installation, use .NET or Python 0.5.2 or
+JavaScript/TypeScript 0.5.3. Applications on client 0.4.0 keep using
+[Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2).
+
+The RPCs, messages, fields and enum values are unchanged, so the current
+[Server 0.12.0 gRPC API reference](/api/grpc) also covers Server 0.13.1.
+Bindings generated for Servers 0.10.2 through 0.13.0 keep working. Only
+comments changed in the `.proto` files, which gives
+`descriptor/briosa.protoset` a new checksum on each target. Update any build
+that pins the 0.13.0 descriptor checksum. The shared reference marks changes
+in behavior by server version, including which lists you can omit in
+[relationship updates](#optional-inputs).
+
+Keep `Briosa.Server.exe` and `Briosa.Worker.exe` from the same package. A
+0.13.1 server needs the 0.13.1 worker, so update any
+`Briosa:Worker:ExecutablePath` override along with pinned server versions,
+executable paths and AI host paths to `Briosa.Cli.exe`. Download the Windows
+x64 server ZIP from the
+[Server 0.13.1 release assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
+and verify its SHA-256 checksum. When last verified, the signed public
+catalog offered Installer 0.4.1 and Server 0.13.0 for both targets. Check
+your catalog for 0.13.1 before relying on it.
+
+Review any edits to `appsettings.json` and reapply the settings you need in
+the new package. Enter fallback values again in **Connection setup**.
+Control Center stores them separately for each package directory.
+
+### Corrected Results and Inputs
+
+These changes apply to both targets unless stated.
+
+- **Single-object selection.** `MakeCollectionObjectNameRuntimeSelect` now
+  returns the selected object's own type with either a specific type filter
+  or `ANY` ([briosa#543](https://github.com/spatialanalyzer/briosa/issues/543)).
+  A missing or unrecognized type still fails the read. A failed read does not
+  run the step again, and a new call asks the operator to select again. See
+  the selection guide for
+  [SA 2024](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/runtime-selected-object-name.md)
+  or
+  [SA 2026](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/runtime-selected-object-name.md).
+- **ZXZ and ZYZ Euler angles.** `DecomposeTransformIntoDoublesEulerZxz` and
+  `DecomposeTransformIntoDoublesEulerZyz` now check that the three angles
+  rebuild the input rotation
+  ([briosa#554](https://github.com/spatialanalyzer/briosa/issues/554)). In
+  licensed checks on each target, the SDK returned the first Z angle in place
+  of the second. When that happens, Briosa derives the second Z angle from the
+  input matrix and checks all nine rotation entries. Supply the matrix at
+  full precision. Rounding it to four decimal places can leave the calculated
+  rotation outside the `1e-5` tolerance. If the rotation cannot be verified,
+  the call fails with `DataLoss` and `result-mapping-failed` and returns no
+  angles and no translation. The step has completed, so do not repeat it.
+  Server 0.13.0 and earlier returned the SDK's angles unchanged. Recheck any
+  second Z angle obtained from those servers. The other Euler operations are
+  unchanged.
+- **Highlight Objects and Highlight Relationships.** `HighlightObjects` and
+  `HighlightRelationships` can now clear every highlight of their kind
+  ([briosa#555](https://github.com/spatialanalyzer/briosa/issues/555)). In
+  licensed checks on each target, the earlier clear-all request was refused
+  before execution and the highlights stayed visible.
+
+  | Names | Flag | Effect |
+  | --- | --- | --- |
+  | One or more | `true` | Highlights the named items |
+  | One or more | `false` or omitted | Removes only the named highlights |
+  | None | `false` or omitted | Sends the flag alone to clear all highlights of that kind |
+  | None | `true` | Sends an empty list to the SDK, which can refuse it |
+
+  The flag is `high_light_objects` or `high_light_relationships`
+  (`highLightObjects` and `highLightRelationships` in .NET and JavaScript).
+  All three first-party clients leave it false unless you set it, so pass
+  `true` to highlight named items. An empty list with `true` has no verified
+  effect. `HighlightPoint` is unchanged.
+- **Relationship and extraction lists.** `SetRelationshipAssociatedData`
+  accepts a request that omits up to three of its four lists
+  ([briosa#556](https://github.com/spatialanalyzer/briosa/issues/556)). On SA
+  2026 only, `ExtractGeometryFromPointClouds` accepts omitted bounding points
+  ([briosa#557](https://github.com/spatialanalyzer/briosa/issues/557)). See
+  [Optional Inputs](#optional-inputs) for what each client can send.
+- **General mesh sizes.** When `GenerateGeneralMesh` omits them,
+  `maximum_triangle_size` is 0.05 and `smallest_hole_diameter` is 0.25
+  ([briosa#552](https://github.com/spatialanalyzer/briosa/issues/552)). An
+  explicit zero keeps the old input. Servers 0.12.0 and 0.13.0 sent zero
+  for each omitted size. The .NET and Python 0.5.2 and JavaScript 0.5.3
+  clients already supply 0.05 and 0.25. Supply `json_file` as an external
+  path. An embedded JSON file now fails before dispatch.
+- **Explicit type choices.** Item lists and geometric tolerancing references
+  send the item or object type you choose
+  ([briosa#550](https://github.com/spatialanalyzer/briosa/issues/550)).
+  Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry in the
+  affected item lists. Check the type on each entry before upgrading.
+- **Relationship text defaults.** Omitted relationship text inputs no longer
+  send the word `Empty`
+  ([briosa#553](https://github.com/spatialanalyzer/briosa/issues/553)). On SA
+  2026 only, omitting `non_geom_rel_vg_default_prefix` in
+  `SetRelationshipAutoVectorsGroupDefaultPrefix` sends `Auto Vectors:`
+  followed by one space. To keep the previous spelling, supply
+  `Auto Vectors:` explicitly without a trailing space.
+- **Display defaults.** Omitted relationship watch window colors are blue
+  text on a white background with red highlighting. An omitted ellipsoid
+  color is magenta
+  ([briosa#560](https://github.com/spatialanalyzer/briosa/issues/560)).
+  Servers 0.12.0 and 0.13.0 used red for every omitted color in these
+  two operations.
+- **Reference checks.** The server rejects ambiguous joined names and blank
+  delete names before dispatch
+  ([briosa#558](https://github.com/spatialanalyzer/briosa/issues/558)). In
+  reference lists and embedded report destinations, a name component must
+  not contain `::` or begin or end with a colon. A single interior colon is
+  allowed. For `GetDatumMeasurements` and `SetDatumMeasurements`, omit
+  `datum.item_type` to select `ITEM_TYPE_ANY`. An explicit
+  `ITEM_TYPE_UNSPECIFIED` (0) still fails with `InvalidArgument` and
+  `SUPPORTED_CHOICE`. Server 0.13.1 also checks that the supplied `ItemType`
+  name, without the enum prefix, appears in `ObjectType`. For a plane, send
+  `ITEM_TYPE_PLANE` (26). The numeric value of `OBJECT_TYPE_PLANE` is 17
+  and selects `ITEM_TYPE_ELLIPSE` here. `ITEM_TYPE_EVENT` now fails with
+  `InvalidArgument` before dispatch.
+- **Output diagnostics.** Selected operations now report full field paths
+  ([briosa#559](https://github.com/spatialanalyzer/briosa/issues/559)).
+  For example, `FilterGeometryRelationshipOutlierCloudPoints` now reports
+  `metrics.first_pass_minimum_error` for that output.
+  `GetRelationshipAssociatedData` still reports `point_groups` for its
+  point group list.
+
+### Startup and Recovery
+
+- **Startup exit codes.** `Briosa.Server.exe` exits with code 2 for invalid
+  configuration and code 3 when it cannot bind its endpoint
+  ([briosa#564](https://github.com/spatialanalyzer/briosa/issues/564)). It
+  writes one line to standard error without the configured value. Use a
+  decimal integer from 1 to 1024 for `Briosa__Worker__MaxRetainedWorkMiB` and
+  a single level name for each logging filter. See
+  [Startup Refusals](/docs/deployment/windows#startup-refusals).
+- **Control Center.** Lifecycle actions stay tied to the server and SDK
+  generation you reviewed
+  ([briosa#567](https://github.com/spatialanalyzer/briosa/issues/567)).
+  Control Center refreshes status after an interrupted request. A timeout
+  leaves completion uncertain. A fallback version in **Connection setup**
+  needs four numeric components
+  ([briosa#568](https://github.com/spatialanalyzer/briosa/issues/568)).
+- **Abandoned requests.** A request abandoned before the worker takes it
+  releases its queue slot and reserved bytes
+  ([briosa#562](https://github.com/spatialanalyzer/briosa/issues/562)).
+  Cancelling an operation that is already running still does not prove that
+  execution stopped. Never automatically repeat a call whose outcome is
+  unknown.
+- **Recovery diagnostics.** CLI and MCP failures keep the server's watchdog
+  and readiness codes
+  ([briosa#565](https://github.com/spatialanalyzer/briosa/issues/565)). A
+  request refused with `sdk-recovery-required` did not start
+  ([briosa#563](https://github.com/spatialanalyzer/briosa/issues/563)). Check
+  the interrupted call's disposition separately, because its outcome can
+  still be unknown. Then inspect the SDK state. If recovery is available, the
+  lifecycle owner must request recovery for that generation. Waiting alone
+  cannot restore it. Follow operator intervention guidance whenever it
+  applies. Server 0.13.0 could report `worker-not-ready` or
+  `worker-execution-queue-closed` for the refused request. Server 0.13.1
+  uses the new code when recovery is available for that request's SDK
+  generation.
+- **CLI and MCP input errors.** CLI input errors keep positions in the
+  original file
+  ([briosa#566](https://github.com/spatialanalyzer/briosa/issues/566)). MCP
+  reports the field path without positions. Both operation searches accept 1
+  to 200 Unicode code points.
+
+### Known Limits in Server 0.13.1
+
+- **Get Relationship Associated Data can report incomplete outputs**
+  ([briosa#556](https://github.com/spatialanalyzer/briosa/issues/556)).
+  On a fresh plane fit on each target, the worker retrieved the relationship
+  type and individual points, but the other three list getters refused.
+  For this pattern, `GetRelationshipAssociatedData` returns `DataLoss` with
+  `sdk-output-retrieval-failed`, the `Completed` disposition and a retrieval
+  state for each output. There is no partial result. A refusal does not
+  establish that the list was empty. If a getter also throws, the server
+  reports the SDK fault. Do not repeat a completed call to recover missing lists.
+- **Omitted relationship lists have no confirmed effect on existing
+  associations.** Briosa skips the setter for each omitted list. The licensed
+  checks did not establish whether SpatialAnalyzer preserves or clears the
+  corresponding associations. SpatialAnalyzer can still reject a combination
+  that the relationship does not support.
+- **Left-handed frame copies are unconfirmed**
+  ([briosa#551](https://github.com/spatialanalyzer/briosa/issues/551)).
+  `ConstructFrameCopyAndMakeLeftHanded` now sends unsigned axis names. All
+  three choices returned MP code 2 on each target. The transform checks did
+  not confirm the requested axis reversal. Radial projection still needs
+  verification.
+- **Frame-set import and export keep their layout choices**
+  ([briosa#558](https://github.com/spatialanalyzer/briosa/issues/558)). On SA
+  2026, one import stopped with unknown completion and was never repeated.
+  On SA 2024, the import was left out of the checks. Neither target
+  established that other layouts can be rejected safely.
+
+### Validation of Server 0.13.1
+
+The licensed checks for this release used a pre-release build
+([briosa#573](https://github.com/spatialanalyzer/briosa/issues/573)). On each
+target, both selection filters returned the correct plane and its type. That
+check covered one plane and did not cover the list selector. The checks also
+confirmed the second Z angle calculation and, at the worker level, the
+sequence that clears both visible highlights for each highlight operation.
+Portable tests ran the revised public RPCs against a simulated SDK. The
+revised Euler and highlight RPCs still need a licensed check on each target.
+No licensed check has run on the published Server 0.13.1 packages.
 
 ## Client and Installer Updates
 
@@ -74,8 +289,8 @@ SA 2024.1.0508.5 and SA 2026.1.0529.7. Dates below are in UTC.
   shipped on December 14, 2026. It preserves saved package sources during
   incomplete edits, handles interrupted transfers and isolates damaged
   receipts during recovery. [Download the setup or portable ZIP](/install)
-  and its checksum from GitHub. The signed public catalog still offers
-  Installer 0.4.1 and includes Server 0.13.0 for both targets.
+  and its checksum from GitHub. When last verified, the signed public catalog
+  offered Installer 0.4.1 and included Server 0.13.0 for both targets.
 
 In all three client updates, an exception from an MP completion observer
 reaches the caller unchanged. The command has already completed. Check
@@ -84,23 +299,30 @@ further action. Do not repeat a command to recover its outputs.
 
 ### Optional Inputs
 
-Server **0.13.0** is the latest published server. The .NET and Python 0.5.2
-signatures let you omit some lists that this server still requires. Keep
-supplying these lists on earlier compatible servers too.
+Server **0.13.1** lets you omit some lists that Server 0.13.0 and earlier
+compatible servers require. The .NET and Python 0.5.2 signatures already
+allow these omissions. JavaScript/TypeScript 0.5.3 still requires every
+list.
 
-| MP Command | .NET and Python 0.5.2 with Server 0.13.0 | JavaScript/TypeScript 0.5.3 |
+| MP Command | .NET and Python 0.5.2 with Server 0.13.1 | JavaScript/TypeScript 0.5.3 |
 | --- | --- | --- |
 | Make New SA Report | Supply the report name. You may omit the template in `MakeNewSaReportAsync` or `make_new_sa_report`. | Supply `saReportTemplate` to `makeNewSaReport`. |
-| Set Relationship Associated Data | Supply all four nonempty lists of individual points, point groups, point clouds and objects on both targets. | Supply all four lists to `setRelationshipAssociatedData`. |
-| Extract Geometry From Point Clouds (SA 2026 only) | Supply the relationship and cloud names, geometry type and nonempty lists of bounding and seed points. | Supply `boundingPoints` to `extractGeometryFromPointClouds` along with the other required arguments. |
+| Set Relationship Associated Data | Supply the relationship name and at least one nonempty list of individual points, point groups, point clouds or objects on both targets. Omit the lists you do not use. | Supply all four lists to `setRelationshipAssociatedData`. |
+| Extract Geometry From Point Clouds (SA 2026 only) | Supply the relationship and cloud names, geometry type and a nonempty list of seed points. Omit the bounding points to extract without a boundary. | Supply `boundingPoints` to `extractGeometryFromPointClouds` along with the other required arguments. |
 
-Omitting unused relationship lists or the SA 2026 bounding points requires
-the changes **planned for Server 0.13.1**. Under that plan, a relationship
-update still needs at least one list and geometry extraction still needs
-seed points. To omit one of these optional lists, leave out its argument,
-pass `null` in .NET 0.5.2 or pass `None` in Python 0.5.2. An empty collection sends
-an explicit empty list. The server rejects it even when **Ignore Empty
-Arguments?** is enabled for a relationship update.
+To omit one of these optional lists, leave out its argument, pass `null` in
+.NET 0.5.2 or pass `None` in Python 0.5.2. An empty collection sends an
+explicit empty list. The server rejects it even when **Ignore Empty
+Arguments?** is enabled for a relationship update. A relationship update
+with no lists fails before dispatch. Direct gRPC callers leave the list
+unset, as the
+[input migration guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/docs/development/argument-defaults-migration.md#relationship-lists)
+describes. Briosa skips the SDK setter for each omitted list. See
+[Known Limits in Server 0.13.1](#known-limits-in-server-0131) for what
+remains unconfirmed about existing associations.
+
+With Server 0.13.0 or an earlier compatible server, keep supplying all four
+relationship lists and the SA 2026 bounding points from every client.
 
 Python 0.5.2 also leaves the following inputs unset if you omit them or pass
 `None`. To keep the 0.5.1 behavior, pass the old values explicitly.
@@ -144,7 +366,8 @@ In CommonJS, use `await import('briosa')` inside an async function. Synchronous
 Version 0.5.3 keeps the 16 MiB HTTP/2 receive window introduced in 0.5.2.
 This reduces the risk that a call gets no reply after a large response.
 [Issue #450](https://github.com/spatialanalyzer/briosa/issues/450) remains
-open on Server 0.13.0. Concurrent responses share the connection window.
+open. Server 0.13.1 still includes ASP.NET Core 10.0.15 on both targets.
+Concurrent responses share the connection window.
 If a reply is missing, [check the outcome](/docs/concepts/execution-outcomes)
 before taking further action. Never replay the command automatically.
 
@@ -1041,7 +1264,7 @@ references describe each addition: [.NET](/api/dotnet),
 This happened with Server 0.10.0 and with a Server 0.10.1 development build.
 The observations are consistent with a
 [known HTTP/2 defect in ASP.NET Core 10.0.15](https://github.com/dotnet/aspnetcore/issues/70124),
-which Servers 0.10.0 through 0.13.0 ship: if a response waits for the client's stream
+which Servers 0.10.0 through 0.13.1 ship. If a response waits for the client's stream
 window to reopen, a race can leave a later response on the same connection
 unwritten. The capture could not establish the cause of the observed stall.
 
@@ -1107,14 +1330,14 @@ readiness reporting were tested without licensed SpatialAnalyzer.
 
 ## Server 0.10.0 and Clients 0.5.0
 
-:::warning[Notice: Use Server 0.13.0]
+:::warning[Notice: Use Server 0.13.1]
 
 The Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, including files from Microsoft's .NET
 runtime. Server 0.10.1 and later (currently
-[Server 0.13.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0))
+[Server 0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1))
 include them under `licenses/` and work with the same client versions. Use
-0.13.0 for new installations and move existing 0.10.0 installations to it. The
+0.13.1 for new installations and move existing 0.10.0 installations to it. The
 0.10.0 assets are unchanged.
 
 :::
@@ -1401,10 +1624,10 @@ document **client 0.5.2**, and the [JavaScript/TypeScript](/api/javascript)
 reference documents **client 0.5.3**. JavaScript/TypeScript client 0.5.1
 shares the 0.5.2 API and has no separate reference.
 Each includes a separate SA 2024 section alongside SA 2026, and each method's
-history page keeps every earlier version. Server 0.13.0 keeps the same protobuf
+history page keeps every earlier version. Servers 0.13.0 and 0.13.1 keep the same protobuf
 and public API schemas as Server 0.12.0, so the
-[Server 0.12.0 reference](/api/grpc) also describes Server 0.13.0 (its changes
-are listed in [Server 0.13.0](#server-0130)). Server 0.11.0 kept the same protobuf
+[Server 0.12.0 reference](/api/grpc) also describes them (their changes
+are listed in [Server 0.13.0](#server-0130) and [Server 0.13.1](#server-0131)). Server 0.11.0 kept the same protobuf
 and public API schemas as Server 0.10.2, so the
 [Server 0.10.2 reference](/api/grpc/sa-2026.1.0529.7/0.10.2) also describes
 Server 0.11.0 (its additions are listed in [Server 0.11.0](#server-0110)).
@@ -1433,11 +1656,11 @@ Historical references include [Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2)
 | 0.2.0 | Servers 0.7.0 and 0.8.0, plus the exact reviewed Server 0.6.1 exception | Retained API, including discovery and selection |
 | 0.3.0 | Servers 0.7.0 and 0.8.0, plus the exact reviewed Server 0.6.1 exception | Clean MP argument names; [migration guide](/docs/mp-argument-name-migration) |
 | 0.4.0 | Servers 0.9.0 through 0.9.2 (`0.9.x`) | Retained API; [runtime redesign migration guide](/docs/runtime-redesign-migration) |
-| 0.5.0 | Servers 0.10.0 through 0.13.0 | Retained API; [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) |
-| 0.5.1 | Servers 0.10.0 through 0.13.0 | Adds policy-denial details, request options, lifecycle bounds, and the configured interaction mode |
-| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0 | Same API as 0.5.1, with a 16 MiB HTTP/2 receive window |
-| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.0 | Current .NET and Python API. Check [Optional Inputs](#optional-inputs) and [Python Enum Corrections](#python-enum-corrections). |
-| 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.0 | Current JavaScript/TypeScript API. See [JavaScript Module Loading](#javascript-module-loading). |
+| 0.5.0 | Servers 0.10.0 through 0.13.1 | Retained API. See the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) |
+| 0.5.1 | Servers 0.10.0 through 0.13.1 | Adds policy-denial details, request options, lifecycle bounds, and the configured interaction mode |
+| 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Same API as 0.5.1, with a 16 MiB HTTP/2 receive window |
+| 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1 | Current .NET and Python API. Check [Optional Inputs](#optional-inputs) and [Python Enum Corrections](#python-enum-corrections). |
+| 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Current JavaScript/TypeScript API. See [JavaScript Module Loading](#javascript-module-loading). |
 
 The [public compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json) records the tested package identities and their fake-SDK scenarios, distinguishing published artifacts from development candidates. This is compatibility evidence, not licensed validation of every MP operation. Preserve legacy installations until their consuming applications migrate. `BRIOSA_SERVER_PATH` requires explicit opt-in; prefer per-application selectors.
 The product guides, installation instructions, release status, and MP catalog

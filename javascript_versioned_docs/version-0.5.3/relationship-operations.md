@@ -2148,8 +2148,10 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-Supply all four lists. Each must contain at least one item. Server 0.13.0
-rejects an empty list even when `ignoreEmptyArguments` is `true`, the default.
+JavaScript 0.5.3 requires all four lists, even though Server 0.13.1 accepts
+a request with just one. Server 0.13.0 requires all four. Each supplied
+list must contain at least one item. Both servers reject an empty list
+even when `ignoreEmptyArguments` is `true`, the default.
 Pass `false` to send that value explicitly.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
@@ -2342,8 +2344,10 @@ export declare function extractGeometryFromPointClouds(
 ): Promise<void>;
 ```
 
-JavaScript 0.5.3 and Server 0.13.0 require both `boundingPoints` and
-`seedPoints`. Supply at least one point in each iterable.
+JavaScript 0.5.3 requires both `boundingPoints` and `seedPoints`. Supply
+at least one point in each iterable. Server 0.13.0 requires both lists.
+Server 0.13.1 accepts requests without bounding points, but you must
+still supply them when calling this client.
 
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 

@@ -2060,7 +2060,7 @@ list and fails server validation. The client sends `ignoreEmptyArguments`
 as `true` by default and preserves an explicit `false`. The flag does not
 change validation.
 
-Omission is planned for Server 0.13.1. Server 0.13.0 and JavaScript 0.5.x
+Server 0.13.1 accepts omitted lists. Server 0.13.0 and JavaScript 0.5.x
 require all four lists. TypeScript code that reads an input object must check
 for absent lists before iterating over them.
 

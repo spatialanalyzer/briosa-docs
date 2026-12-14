@@ -11,7 +11,7 @@ toc_max_heading_level: 2
 :::note[Not Available for SA 2024.1.0508.5]
 
 The SA 2024.1.0508.5 package of client 0.5.2 has no method for these commands,
-and Server 0.13.0 for that target has no matching RPC. The
+and Server 0.13.1 for that target has no matching RPC. The
 [SA 2026.1.0529.7 reference](/api/python/instrument-operations-api-ladar)
 documents them for that target.
 

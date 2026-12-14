@@ -9,7 +9,7 @@ function checkRelationshipInputs(pages, family, target) {
   const method = (id) => pages.find((p) =>
     p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
   const inputSource = {
-    grpc: '8ea31041b790d96a9991d658d9e4e538bef10e8e',
+    grpc: 'v0.13.1',
     dotnet: 'v0.5.2',
     python: 'v0.5.2',
     javascript: '27ff6a08f83ef969588c1e8191a21bad00a0ee83',
@@ -48,13 +48,17 @@ function checkRelationshipInputs(pages, family, target) {
     assert.ok(start >= 0, `${family}/${target} documents ${snake} as optional`);
     if (family === 'grpc') {
       // The proto already marked these fields optional when the server required them.
-      assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.13\.0, optional in planned 0\.13\.1/);
+      assert.match(text.slice(start + declaration.length), /^ [A-Za-z ]+ Required in 0\.12\.0 and 0\.13\.0, optional in 0\.13\.1/);
     }
     return start;
   };
 
   for (const id of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
-    const text = checkMethod(method(id), id, null);
+    const text = checkMethod(method(id), id, family === 'grpc' ? inputSource : null);
+    if (family === 'grpc') {
+      assert.match(text, /points_to_objects_map_name optional string Points to Objects Map Name Empty string in 0\.13\.1, the word Empty in 0\.12\.0 and 0\.13\.0/);
+      continue;
+    }
     assert.doesNotMatch(text, /0\.13\.1|0\.6\.0|(?:New in|Planned for) (?:\.NET|Python) 0\.5\.2/);
   }
   const checkVersion = (text) => {
@@ -85,13 +89,15 @@ function checkRelationshipInputs(pages, family, target) {
   }[family];
   assert.ok(set.includes(singleGroup), `${family}/${target} shows the one-list call`);
   assert.match(set, /at least one/i);
-  assert.match(set, /empty list/i);
+  assert.match(set, /empty (?:list|wrapper)/i);
   assert.match(set, /ignore_?empty_?arguments.*true.*false/i);
   assert.match(set, /Server 0\.13\.1/);
-  assert.match(set, /Server 0\.13\.0/);
+  assert.match(set, /Servers? (?:0\.12\.0 and )?0\.13\.0/);
+  assert.doesNotMatch(set, /planned for Server 0\.13\.1/i);
   if (family === 'grpc') {
     const getId = 'get-relationship-associated-data';
     const get = checkMethod(method(getId), getId);
+    checkMethod(method('get-geom-relationship-criteria-name-list'), 'get-geom-relationship-criteria-name-list', null);
     assert.match(get, /DataLoss/);
     assert.match(get, /does not establish that the list was empty/);
   }

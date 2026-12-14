@@ -156,7 +156,7 @@ diagnostic `request-violation-after-mapping` and disposition **outcome
 unknown**, execution may have started: follow the returned replay guidance
 rather than treating it as an ordinary invalid request. Published 0.5.x
 first-party clients ignore `request_validation`; direct gRPC callers can read
-it using bindings generated from the 0.10.2, 0.11.0, 0.12.0, or 0.13.0 protocol artifact. See
+it using bindings generated from the 0.10.2, 0.11.0, 0.12.0, 0.13.0, or 0.13.1 protocol artifact. See
 [Request Validation Details](/api/grpc/sa-2026.1.0529.7/discovery#request-validation-details).
 
 ## The Three Outcomes That Matter
@@ -176,6 +176,15 @@ abandoned instead: it never reaches SpatialAnalyzer, and the server records it
 as not started with diagnostic `queued-request-abandoned`. A gRPC caller that
 cancelled does not receive that detail, so it still treats the outcome as
 unknown.
+
+In Server 0.13.1, an abandoned queued request also releases its queue slot and
+reserved bytes. When the server refuses a queued or later request with
+`sdk-recovery-required`, that request did not start. The call that was
+interrupted keeps its own disposition, which can still be unknown.
+Server 0.13.0 could report `worker-not-ready` or
+`worker-execution-queue-closed` for the refused request. Server 0.13.1 uses
+the new code when recovery is available for that request's SDK generation.
+See [Server 0.13.1](/docs/releases#server-0131).
 
 ## When a SpatialAnalyzer Dialog Blocks a Command
 

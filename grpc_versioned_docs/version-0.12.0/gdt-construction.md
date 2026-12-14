@@ -42,6 +42,11 @@ message MakeSurfaceFaceListRuntimeSelectResult {
 
 `/briosa.GdtOperations/MakeSurfaceFaceListFromSurface` · Operation ID: `gdt_operations.make_surface_face_list_from_surface`
 
+**Server 0.13.1** preserves an explicit `OBJECT_TYPE_ANY`.
+If omitted, `surface.object_type` defaults to `OBJECT_TYPE_SURFACE`.
+`OBJECT_TYPE_UNSPECIFIED` gives the same default as omission.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -63,11 +68,19 @@ message MakeSurfaceFaceListFromSurfaceResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Make GD&amp;T Feature Check Annotation {/* #make-gdt-feature-check-annotation */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-construction#make-gdt-feature-check-annotation)
 
 `/briosa.GdtOperations/MakeGdtFeatureCheckAnnotation` · Operation ID: `gdt_operations.make_gdt_feature_check_annotation`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `auxiliary_geometry_relationship.item_type` defaults to
+`ITEM_TYPE_RELATIONSHIP`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -146,11 +159,19 @@ message MakeGdtFeatureCheckAnnotationResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Make GD&amp;T Datum Annotation {/* #make-gdt-datum-annotation */}
 
 [MP Catalog](/mp-command-catalog/commands/gdt-construction#make-gdt-datum-annotation)
 
 `/briosa.GdtOperations/MakeGdtDatumAnnotation` · Operation ID: `gdt_operations.make_gdt_datum_annotation`
+
+**Server 0.13.1** preserves an explicit `ITEM_TYPE_ANY`.
+If omitted, `auxiliary_geometry_relationship.item_type` defaults to
+`ITEM_TYPE_RELATIONSHIP`.
+An explicit `ITEM_TYPE_UNSPECIFIED` fails with `SUPPORTED_CHOICE`.
+Servers 0.12.0 and 0.13.0 also used this default for an explicit `Any`.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -184,6 +205,8 @@ message MakeGdtDatumAnnotationResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Make Feature Checks {/* #make-feature-checks */}
 
@@ -328,6 +351,11 @@ message MakeAnnotationRefListWildcardSelectionResult {
 
 `/briosa.GdtOperations/DeleteFeatureChecks` · Operation ID: `gdt_operations.delete_feature_checks`
 
+**Server 0.13.1** sends the `item_type` of each entry in `feature_checks`.
+It still uses `ITEM_TYPE_ANY` when the field is absent or set to
+`ITEM_TYPE_UNSPECIFIED`. An unknown numeric type fails before dispatch.
+Servers 0.12.0 and 0.13.0 sent `ITEM_TYPE_ANY` for every entry.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `destructive` · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -346,6 +374,8 @@ message DeleteFeatureChecksResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Make a Datum Ref List from a Collection {/* #make-a-datum-ref-list-from-a-collection */}
 

@@ -1868,11 +1868,13 @@ requires all four lists. Each supplied list must contain at least one item.
 For Server 0.13.0, use the original positional order, as in
 `await client.set_relationship_associated_data(relationship, [point], [group], [cloud], [obj])`.
 
-Updating just the point groups requires the changes planned for Server 0.13.1.
+With Server 0.13.1, you can supply just the point groups.
 The client call is `await client.set_relationship_associated_data(relationship, point_groups=[group])`.
 Supply at least one list. Leave out unused arguments or pass `None`.
 An empty list is sent and fails validation. `ignore_empty_arguments` defaults to `True` and accepts `False`.
-Neither value changes list validation.
+Neither value changes list validation. The server skips each omitted setter.
+Whether SpatialAnalyzer keeps or clears the corresponding associations
+has not been verified.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -2042,7 +2044,7 @@ async def extract_geometry_from_point_clouds(
 
 **New in Python 0.5.2.** Server 0.13.0 requires a nonempty `bounding_points` list.
 To omit the boundary, leave out the argument or pass `None`. This
-requires the changes planned for Server 0.13.1.
+requires Server 0.13.1. A supplied boundary must contain at least one point.
 
 For example, `await client.extract_geometry_from_point_clouds(relationship, cloud, [seed], geometry_type=geometry_type)`
 sends no boundary. Always supply nonempty `seed_points` and the keyword-only `geometry_type` argument.

@@ -230,3 +230,204 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     assert.match(page('.api-op').text(), /skips the template setter/);
   });
 }
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('the shared gRPC reference distinguishes Server 0.13.1 behavior on SA ' + target, () => {
+    const method = (name) => {
+      const page = html('api/grpc/sa-' + target + '/' + name);
+      assert.equal(page('.api-op').length, 1, name);
+      assert.equal(page('a[href="https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/' + target + '"]').length, 1, name);
+      assert.equal(page('.api-same-contract').text(), 'Servers 0.13.0 and 0.13.1 serve this same contract; Release Status lists their changes.');
+      return page;
+    };
+    const body = page => page('.api-op').text().replace(/\s+/g, ' ');
+    const lastCell = (page, name) => {
+      const row = page('.api-op tr#request-' + name.replaceAll('_', '-'));
+      assert.equal(row.length, 1, name);
+      return row.find('td').last().text().trim();
+    };
+    const relationship = id => method('relationship-operations/' + id);
+    const listRule = 'Required in 0.12.0 and 0.13.0, optional in 0.13.1';
+    const set = relationship('set-relationship-associated-data');
+    for (const field of ['individual_points', 'point_groups', 'point_clouds', 'objects']) {
+      assert.equal(lastCell(set, field), listRule);
+    }
+    assert.match(body(set), /at least one of the four list wrappers/);
+    assert.match(body(set), /NOT_EMPTY.*point_groups\.values/);
+    assert.match(body(set), /omits all four wrappers.*no request_validation/);
+    assert.match(body(set), /skipped setter.*kept or cleared/);
+    const get = relationship('get-relationship-associated-data');
+    assert.match(body(get), /DataLoss.*sdk-output-retrieval-failed.*Completed.*No partial/);
+    assert.match(body(get), /OPERATION_FAILURE_KIND_SDK_CALL_FAULTED and diagnostic code sdk-output-getter-faulted\./);
+    assert.match(body(get), /only the faulted output carries that code\. A refused list in the same call keeps sdk-output-retrieval-failed\./);
+    assert.doesNotMatch(body(get), /allow_partial_results|output-getters-refused|0\.14\.0/);
+    assert.match(get('.api-op tr#response-associated-data').text(), /Relationship Type, Individual Points, Point Groups, Point Clouds, Objects/);
+    for (const name of ['create-points-to-objects-map', 'get-objects-from-points-to-objects-map-point-list']) {
+      assert.equal(lastCell(relationship(name), 'points_to_objects_map_name'),
+        'Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0');
+    }
+    if (target === '2026.1.0529.7') {
+      assert.equal(lastCell(relationship('extract-geometry-from-point-clouds'), 'bounding_points'), listRule);
+      assert.equal(lastCell(relationship('set-relationship-auto-vectors-group-default-prefix'), 'non_geom_rel_vg_default_prefix'),
+        'Auto Vectors: and one space in 0.13.1, no trailing space in 0.12.0 and 0.13.0');
+    } else {
+      for (const id of ['extract-geometry-from-point-clouds', 'set-relationship-auto-vectors-group-default-prefix']) {
+        const unavailable = html('api/grpc/sa-' + target + '/relationship-operations/' + id);
+        assert.equal(unavailable('.api-op').length, 0);
+      }
+    }
+    const mesh = method('cloud-and-mesh-operations/generate-general-mesh');
+    assert.match(lastCell(mesh, 'maximum_triangle_size'), /^0\.050000 in 0\.13\.1, 0 in 0\.12\.0 and 0\.13\.0$/);
+    assert.match(lastCell(mesh, 'smallest_hole_diameter'), /^0\.250000 in 0\.13\.1, 0 in 0\.12\.0 and 0\.13\.0$/);
+    assert.match(body(mesh), /SUPPORTED_CHOICE.*json_file\.embedded_file/);
+    for (const [name, list] of [['objects', 'object_names'], ['relationships', 'relationships']]) {
+      const page = method('view-control/highlight-' + name);
+      assert.equal(lastCell(page, 'high_light_' + name), 'false');
+      assert.match(lastCell(page, list), /empty list in 0\.12\.0 and 0\.13\.0/i);
+      assert.match(body(page), /skips the list setter and sends the flag alone/);
+      assert.match(body(page), /public call still needs licensed confirmation/);
+    }
+    for (const order of ['zxz', 'zyz']) {
+      const angles = method('construction-operations-other-mp-types/decompose-transform-into-doubles-euler-' + order);
+      assert.match(body(angles), /second_rz.*1e-5.*DataLoss.*result-mapping-failed/);
+      assert.match(body(angles), /still needs licensed confirmation/);
+    }
+  });
+
+  test('published clients document their own requirements with Server 0.13.1 on SA ' + target, () => {
+    const association = 'set-relationship-associated-data';
+    const methods = target === '2024.1.0508.5' ? [association] : [association, 'extract-geometry-from-point-clouds'];
+    for (const family of ['dotnet', 'python', 'javascript']) {
+      for (const method of methods) {
+        const page = html('api/' + family + '/sa-' + target + '/relationship-operations/' + method);
+        const text = page('.api-op').text().replace(/\s+/g, ' ');
+        assert.match(text, /Server 0\.13\.1/);
+        assert.match(text, /Server 0\.13\.0/);
+        assert.doesNotMatch(text, /planned for Server 0\.13\.1|0\.6\.0|0\.14\.0/i);
+        if (family === 'javascript') {
+          assert.match(text, method === association ? /JavaScript 0\.5\.3 requires all four lists/ : /JavaScript 0\.5\.3 requires both/);
+        } else if (method === association) {
+          assert.match(text, /at least one list/i);
+          assert.match(text, /empty list.*fails validation/i);
+        }
+      }
+    }
+  });
+}
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('SDK generation timeouts and Windows launch paths stay explicit on SA ' + target, () => {
+    for (const action of ['stop', 'recover']) {
+      const page = html('api/python/sa-' + target + '/' + action + '-spatial-analyzer-sdk');
+      const body = page('article').text().replace(/\s+/g, ' ');
+      const request = action === 'stop' ? 'stop' : 'recovery';
+      assert.match(body, /Python 0\.5\.2, timeout covers.*state read.*remaining time/);
+      assert.ok(body.includes(`transport-deadline-exceeded without sending the ${request} request`), target + ' ' + action);
+      assert.match(body, /already accepted.*inspect SDK state/);
+    }
+    const launch = html('api/javascript/sa-' + target + '/launch-spatial-analyzer')('article').text().replace(/\s+/g, ' ');
+    assert.match(launch, /JavaScript 0\.5\.3.*jobFilePath.*fully qualified.*UNC.*extended-length/);
+    assert.match(launch, /single leading separator.*TypeError/);
+    assert.match(launch, /server checks that the file exists/i);
+  });
+}
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('gRPC distinguishes Any, omitted and unspecified types on SA ' + target, () => {
+    const readMethod = route => {
+      const page = html('api/grpc/sa-' + target + '/' + route);
+      assert.equal(page('.api-op').length, 1, route);
+      return page('.api-op').text().replace(/\s+/g, ' ');
+    };
+    const feature = 'gdt-analysis/';
+    const cases = [
+      'get-feature-check-datum-references', 'get-feature-check-cylinder-eval-options',
+      'set-feature-check-cylinder-eval-options', 'evaluate-feature-check',
+      'enabledisable-datum-alignment-for-feature-check', 'datum-alignment',
+      'set-feature-check-reporting-frame', 'get-feature-check-reporting-frame',
+      'set-feature-check-reporting-options', 'get-feature-check-reporting-options',
+    ];
+    for (const id of cases) {
+      const text = readMethod(feature + id);
+      assert.match(text, /0\.13\.1 preserves.*ITEM_TYPE_ANY/);
+      assert.match(text, /feature_check\.item_type defaults to ITEM_TYPE_FEATURE_CHECK/);
+      assert.match(text, /ITEM_TYPE_UNSPECIFIED.*SUPPORTED_CHOICE/);
+      assert.match(text, /Servers 0\.12\.0 and 0\.13\.0.*explicit/);
+      if (id === 'enabledisable-datum-alignment-for-feature-check') {
+        assert.match(text, /alignment\.item_type defaults to ITEM_TYPE_ALIGNMENT/);
+      }
+    }
+    for (const id of ['make-gdt-datum-annotation', 'make-gdt-feature-check-annotation']) {
+      const text = readMethod('gdt-construction/' + id);
+      assert.match(text, /ITEM_TYPE_ANY.*auxiliary_geometry_relationship\.item_type defaults to ITEM_TYPE_RELATIONSHIP/);
+      assert.match(text, /ITEM_TYPE_UNSPECIFIED.*SUPPORTED_CHOICE/);
+    }
+    for (const [id, name, fallback] of [
+      [feature + 'set-feature-check-reporting-frame', 'reporting_frame', 'FRAME'],
+      ['gdt-construction/make-surface-face-list-from-surface', 'surface', 'SURFACE'],
+    ]) {
+      const text = readMethod(id);
+      assert.match(text, /0\.13\.1 preserves.*OBJECT_TYPE_ANY/);
+      assert.ok(text.includes(name + '.object_type defaults to OBJECT_TYPE_' + fallback), id);
+      assert.match(text, /OBJECT_TYPE_UNSPECIFIED.*same default as omission/);
+    }
+    for (const id of [
+      feature + 'feature-inspection-auto-filter', feature + 'evaluate-feature-checks',
+      feature + 'generate-feature-check-summary', 'gdt-construction/delete-feature-checks',
+      'instrument-operations/auto-measure-batch-of-features',
+      'relationship-operations/generate-geometry-relationship-summary',
+    ]) {
+      assert.match(readMethod(id), /uses ITEM_TYPE_ANY when the field is absent or set to ITEM_TYPE_UNSPECIFIED/);
+    }
+  });
+}
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('datum choices use the ItemType wire numbers on SA ' + target, () => {
+    for (const name of ['get', 'set']) {
+      const page = html('api/grpc/sa-' + target + '/gdt-analysis/' + name + '-datum-measurements');
+      const datum = page('.api-op').text().replace(/\s+/g, ' ');
+      assert.match(datum, /Omit datum\.item_type to select ITEM_TYPE_ANY\./);
+      assert.match(datum, /explicit ITEM_TYPE_UNSPECIFIED \(0\) fails with InvalidArgument and SUPPORTED_CHOICE on datum\.item_type/);
+      assert.match(datum, /0\.13\.1 also checks that the supplied ItemType name.*ObjectType/);
+      assert.match(datum, /ITEM_TYPE_PLANE \(26\)\. The numeric value of OBJECT_TYPE_PLANE is 17\b[^.]*\bITEM_TYPE_ELLIPSE\b/);
+      assert.match(datum, /ITEM_TYPE_EVENT.*InvalidArgument.*SUPPORTED_CHOICE.*datum\.item_type/);
+    }
+  });
+
+  test('Python 0.5.2 explains early process exits on SA ' + target, () => {
+    const selection = html('api/python/sa-' + target + '/installation-selection')('article').text().replace(/\s+/g, ' ');
+    assert.match(selection, /Python 0\.5\.2 reports server-process-exited.*exit codes 2 and 3/);
+    assert.match(selection, /standard error.*only/);
+  });
+}
+
+test('the upgrade guide distinguishes changed paths and earlier diagnostics', () => {
+  const article = route => html('docs/' + route)('article').text().replace(/\s+/g, ' ');
+  const release = article('releases');
+  assert.match(release, /omit datum\.item_type to select ITEM_TYPE_ANY\./);
+  assert.match(release, /explicit ITEM_TYPE_UNSPECIFIED \(0\) still fails with InvalidArgument and SUPPORTED_CHOICE/);
+  assert.match(release, /ITEM_TYPE_PLANE \(26\)\. The numeric value of OBJECT_TYPE_PLANE is 17\b[^.]*\bITEM_TYPE_ELLIPSE\b/);
+  assert.match(release, /FilterGeometryRelationshipOutlierCloudPoints.*metrics\.first_pass_minimum_error.*GetRelationshipAssociatedData still reports point_groups for its point group list\./);
+  assert.match(release, /appsettings\.json.*Connection setup.*package directory/);
+  const startup = article('deployment/diagnostics');
+  assert.match(startup, /Python 0\.5\.2 reports server-process-exited for both exit codes.*standard error/);
+  for (const route of ['releases', 'deployment/cli-and-mcp', 'concepts/execution-outcomes']) {
+    assert.match(article(route), /sdk-recovery-required.*0\.13\.0.*worker-not-ready.*worker-execution-queue-closed/, route);
+  }
+});
+
+test('validation and startup event links use each target’s Server 0.13.1 guides', () => {
+  const cli = html('docs/deployment/cli-and-mcp');
+  const logging = html('docs/deployment/logging');
+  for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    const root = 'https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/' + target + '/docs/operations/';
+    const guide = cli('article a').filter((_, a) => cli(a).text().includes('SA ' + target + ' CLI guide'));
+    assert.equal(guide.length, 1);
+    assert.equal(guide.attr('href'), root + 'briosa-cli.md');
+    assert.match(guide.text(), /\(v0\.13\.1\)/);
+    const reference = logging('article a').filter((_, a) => logging(a).text().includes('SA ' + target + ' observability reference'));
+    assert.equal(reference.length, 1);
+    assert.equal(reference.attr('href'), root + 'server-observability.md');
+  }
+});

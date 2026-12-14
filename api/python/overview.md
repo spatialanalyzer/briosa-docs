@@ -49,7 +49,7 @@ The catalog's Current status describes server availability. Client package
 versions and runtime validation are separate claims.
 
 Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, and 0.13.0 for the same exact SA target. Client 0.4.0
+0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Client 0.4.0
 works with Server 0.9.x. Before launch, the client
 checks that the installation matches the exact SA target and declares support
 for this client, and rejects Server 0.9.x and earlier. Every MP method takes the keyword-only `on_mp_completion`
@@ -65,7 +65,7 @@ See [Release Status](/docs/releases) for product availability and validation lim
 Review the [eight corrected enum choices](./value-types.md#enum-corrections-in-python-052)
 before repeating an operation that used one of them. `get_gdt_options()`
 returns the seven settings the server supplies. You can omit the report
-template on Server 0.13.0.
+template on Servers 0.13.0 and 0.13.1.
 
 Omitted suffixes, picture scale and the two LR APDIS activation selectors
 now leave their fields unset. To keep the former defaults, pass `""` for
@@ -73,8 +73,10 @@ now leave their fields unset. To keep the former defaults, pass `""` for
 `100` for `scale_image_percent` and `-1` for `calibration_id`. The calibration
 changes apply only to `lr_apdis_activate_mcm_calibration`.
 
-Server 0.13.0 requires all four association lists and the bounding
-points for geometry extraction. Omitting any of these lists requires the changes planned for Server 0.13.1.
+Server 0.13.1 lets you supply just one association list. Supply at least
+one entry in every list you send. Server 0.13.0 requires all four lists.
+For geometry extraction, Server 0.13.1 lets you omit the bounding points.
+Server 0.13.0 requires them. Both require seed points.
 
 If a completion observer raises an exception, the caller receives the original exception.
 The command has completed. Check the outcome before deciding whether to

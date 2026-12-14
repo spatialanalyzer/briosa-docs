@@ -19,10 +19,10 @@ Briosa release archives are self-contained .NET 10 Windows x64 products for one
 exact SpatialAnalyzer target:
 
 ```text
-briosa-0.13.0-sa-<exact-sa-target>-win-x64.zip
+briosa-0.13.1-sa-<exact-sa-target>-win-x64.zip
 ```
 
-Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.13.0 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.0) or install it from the signed public catalog with [Briosa Installer 0.4.2](/install). Server 0.13.0 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.0 works with all published 0.5.x clients. Client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt. Use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
+Choose exact target `2024.1.0508.5` or `2026.1.0529.7` from the [Server 0.13.1 assets](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) or install it with [Briosa Installer 0.4.2](/install) when your catalog offers it. When last verified, the signed public catalog included Server 0.13.0 for both targets. Server 0.13.1 includes `Briosa.Cli.exe` for both exact targets (the SA `2024.1.0508.5` package includes it starting with Server 0.13.0). Server 0.13.1 works with all published 0.5.x clients. Client 0.4.0 keeps using Server 0.9.x. Use the adjacent ZIP checksum and provenance. Schema-3 packages require Installer **0.3.0** or later. Manual extraction alone does not create a registered, committed package-store receipt. Use Installer to manage discovery, or an explicitly selected validated server path as described in [Installation Selection](./installation-selection). Raw gRPC users should also read [Protocol Artifacts](./protocol-artifacts).
 
 The archive does not contain SpatialAnalyzer, its installer, software
 development kit (SDK) executable, original type library, license material, or
@@ -38,7 +38,7 @@ and the Windows SDK License. From Server 0.11.0 for SpatialAnalyzer (SA) `2026.1
 assemblies used by the Model Context Protocol (MCP) server
 (`ModelContextProtocol.Core` `2.4.0` and
 `Microsoft.Extensions.AI.Abstractions` `10.11.0`). The Server 0.10.0 packages
-omit these notices, so use 0.13.0 or later for new installations and move existing
+omit these notices, so use 0.13.1 for new installations and move existing
 0.10.0 installations to it.
 
 ## Verify and Extract
@@ -107,6 +107,40 @@ medians were **2,046 ms** on SA `2026.1.0529.7` and **2,047 ms** on SA
 Control Center (`20 s`) need no change, but review custom launch scripts that
 enforce a short start-up timeout around 1 to 2 seconds.
 
+## Startup Refusals
+
+Server 0.13.1 validates its effective configuration and binds its endpoint
+before it reports that it is listening. If either step fails, the server
+writes one line to standard error, with no stack trace, and exits with one of
+these codes.
+
+| Exit Code | Cause | Next Step |
+| --- | --- | --- |
+| `2` | A setting is malformed or out of range, or a configuration file cannot be read. The line names the setting where it can and never repeats the configured value. | Correct the setting or the file, then start the server again. |
+| `3` | The server could not listen on its configured endpoint, usually because another program, such as another Briosa server, is using the port. | Stop that program, or set `Briosa:Endpoint:Port` to a free port, then start the server again. |
+
+These codes apply to starting the server. The `diagnostics` command keeps its
+own exit codes.
+
+Server 0.13.1 also checks two settings more strictly at startup.
+
+- `Briosa__Worker__MaxRetainedWorkMiB` must be a decimal integer from 1
+  through 1024. Hexadecimal values are refused.
+- Each logging level filter must hold one level name.
+
+Once the server has read its logging settings, a refusal is also recorded as a
+`StartupFailed` event (`1002`) in each enabled log destination. An unreadable
+configuration file, or an invalid Control Center, logging or telemetry
+setting, is reported on standard error only. Control Center shows the reason
+for a server it started, and for a monitored server that refused to start
+after reading its Control Center settings.
+
+Servers 0.10.0 through 0.13.0 use exit code 2 only for invalid observability
+settings and never report 3. See the target Windows x64 package guides for
+[SA `2026.1.0529.7` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/windows-package.md#startup-refusals)
+and
+[SA `2024.1.0508.5` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/windows-package.md#startup-refusals).
+
 ## Protocol Descriptor
 
 From Server 0.10.2, each Windows server package includes
@@ -151,7 +185,7 @@ MCP assemblies (`ModelContextProtocol.Core.dll` and
 `Microsoft.Extensions.AI.Abstractions.dll`) are not signed by Briosa.
 
 Validation status is tracked separately per target: no licensed check has run
-against the signed Server `0.13.0` packages on either target. On SA
+against the signed Server `0.13.0` or `0.13.1` packages on either target. On SA
 `2026.1.0529.7`, core lifecycle paths passed on one licensed SA `2026.1.0529.7`
 station against signed Server `0.12.0` and remaining commands and failure cases
 are covered by portable tests; on SA `2024.1.0508.5`, the CLI and MCP server
@@ -161,9 +195,9 @@ are validated against fakes only and have not yet run against a licensed SA
 [Briosa CLI and MCP Server](./cli-and-mcp.md),
 [Lifecycle Control for Agents](./agent-lifecycle-control.md#current-validation-status),
 and the target Windows x64 package guides for
-[SA `2026.1.0529.7` (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
+[SA `2026.1.0529.7` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/windows-package.md#briosa-cli-and-mcp-server)
 and
-[SA `2024.1.0508.5` (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/windows-package.md#briosa-cli-and-mcp-server).
+[SA `2024.1.0508.5` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/windows-package.md#briosa-cli-and-mcp-server).
 
 ## Worker Time Bounds
 
@@ -274,6 +308,6 @@ targets; they do not establish detection for every dialog or licensed
 execution of the readiness-timeout path.
 
 For the full package guide, use the authoritative Windows guides for
-[SA `2026.1.0529.7` (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/windows-package.md)
+[SA `2026.1.0529.7` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/windows-package.md)
 and
-[SA `2024.1.0508.5` (v0.13.0)](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2024.1.0508.5/docs/operations/windows-package.md).
+[SA `2024.1.0508.5` (v0.13.1)](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/windows-package.md).

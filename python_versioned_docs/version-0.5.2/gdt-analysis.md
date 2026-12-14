@@ -315,7 +315,7 @@ async def get_gdt_options(
 ```
 
 Use `options = await client.gdt_operations.get_gdt_options()` to read all seven
-settings supplied by Server 0.13.0 with Python 0.5.2.
+settings supplied by Servers 0.13.0 and 0.13.1 with Python 0.5.2.
 The server leaves out `distance_between_mode` and `evaluation_method`,
 so both attributes of `GdtOptions` are `None`. Specify both values when
 calling `client.gdt_operations.set_gdt_options`.

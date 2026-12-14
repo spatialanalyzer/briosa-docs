@@ -42,7 +42,7 @@ Client 0.5.x checks installation evidence before starting SA. Use its inert disc
 | --- | --- |
 | `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or provide an explicit validated path. |
 | `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. |
-| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.0 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. |
+| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. |
 | `server-installation-ambiguous` | Resolve conflicting installation identities or constrain the application to one valid installation. |
 | `server-installation-unprotected` | In .NET 0.5.2 and JavaScript/TypeScript 0.5.3, check the installation's permissions. Use a protected machine installation for an elevated client. |
 | `server-installation-changed` | The selected files changed before launch. Finish installation or repair, then start a new session and resolve again. |
@@ -52,9 +52,15 @@ Client 0.5.x checks installation evidence before starting SA. Use its inert disc
 
 If a server launched by .NET 0.5.2 or JavaScript/TypeScript 0.5.3 exits during
 startup, the client maps exit code 2 to `server-configuration-invalid` and
-exit code 3 to `server-endpoint-bind-failed`. Servers 0.10.0 through 0.13.0
+exit code 3 to `server-endpoint-bind-failed`. Server 0.13.1 exits with 2 for
+invalid configuration and with 3 when it cannot bind its endpoint. See
+[Startup Refusals](./windows.md#startup-refusals). Servers 0.10.0 through 0.13.0
 use 2 only for invalid observability settings and never report 3. Check for a
-busy port if you see `server-process-exited`. Broader configuration checks
-and exit code 3 are planned for Server 0.13.1.
+busy port if you see `server-process-exited` from one of those servers.
+
+Python 0.5.2 reports `server-process-exited` for both exit codes, including
+on Server 0.13.1. Check the server's standard error if you captured it.
+Some configuration failures appear there only. If logging started, also
+look for the `StartupFailed` event (1002).
 
 Do not bypass a failed explicit selection by silently starting a different version. See [Installation Selection](./installation-selection) for migration from legacy environment overrides.

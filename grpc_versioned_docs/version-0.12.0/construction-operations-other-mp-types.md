@@ -105,6 +105,23 @@ message MakeCollectionItemNameRefListWildcardSelectionResult {
 
 `/briosa.ConstructionOperations/MakeCollectionObjectNameRuntimeSelect` · Operation ID: `construction_operations.make_collection_object_name_runtime_select`
 
+**Server 0.13.1** reads the selected object together with its own type. The
+result carries that type under a concrete `object_type` filter and under
+`OBJECT_TYPE_ANY`. It does not substitute the filter for a missing type.
+A missing type, `Any` or a type unrecognized on this target causes `DataLoss`
+and returns no object. The MP step completed in that case. Do not replay the call
+automatically, because a new call asks the operator to select again.
+
+Servers 0.12.0 and 0.13.0 read this output with a different call. On SA
+2024.1.0508.5 that read returned no type and failed with `DataLoss` and
+`sdk-output-collection-object-type-omitted`. How it behaved on SA
+2026.1.0529.7 was not established.
+
+In a licensed check on SA 2026.1.0529.7 with a pre-release build, the
+corrected public call returned the selected plane with its actual type and
+MP code 2 under both filters. Other object types, names that contain commas
+and partial success were not checked.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full`, each only with the [interactive opt-in](/docs/deployment/operation-admission#interactive-operations) · **Risk Flags:** `interactive_ui` · **Duration Class:** `interactive`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -127,6 +144,8 @@ message MakeCollectionObjectNameRuntimeSelectResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Make a Collection Object Name - Ensure Unique {/* #make-a-collection-object-name---ensure-unique */}
 
@@ -933,6 +952,29 @@ message DecomposeTransformIntoDoublesEulerZyxResult {
 
 `/briosa.ConstructionOperations/DecomposeTransformIntoDoublesEulerZyz` · Operation ID: `construction_operations.decompose_transform_into_doubles_euler_zyz`
 
+This MP step has two outputs named Euler Rz. In licensed checks on SA
+2026.1.0529.7, the read of the second one repeated the first angle although
+the step returned MP code 2. Servers 0.12.0 and 0.13.0 passed both readings
+through unchanged. Recheck `second_rz` from those servers against your
+input rotation.
+
+**Server 0.13.1** checks the angles against the rotation in `input_transform`.
+If the three SDK angles reproduce all nine entries within `1e-9`, the server
+keeps `second_rz`. Otherwise it calculates `second_rz` from the rotation and the
+first two angles, and returns it only when all nine rotation entries match
+within `1e-5`. The translation, `first_rz` and `ry` still come from the SDK.
+Angles are in degrees.
+
+If no angle passes that check, the call fails with `DataLoss` and
+`result-mapping-failed` and returns no angles and no translation. The step
+completed. Do not repeat it. Supply the matrix at full precision, because
+rounding its entries to four decimals can put the result outside the
+tolerance.
+
+The licensed checks verified the calculation on two rotations in a separate
+comparison. They did not run the revised call. The Server 0.13.1 result has
+portable test coverage and still needs licensed confirmation on this target.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
@@ -964,11 +1006,36 @@ message DecomposeTransformIntoDoublesEulerZyzResult {
 }
 ```
 
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+
 ## Decompose Transform into Doubles (Euler ZXZ) {/* #decompose-transform-into-doubles-euler-zxz */}
 
 [MP Catalog](/mp-command-catalog/commands/construction-operations-other-mp-types#decompose-transform-into-doubles-euler-zxz)
 
 `/briosa.ConstructionOperations/DecomposeTransformIntoDoublesEulerZxz` · Operation ID: `construction_operations.decompose_transform_into_doubles_euler_zxz`
+
+This MP step has two outputs named Euler Rz. In licensed checks on SA
+2026.1.0529.7, the read of the second one repeated the first angle although
+the step returned MP code 2. Servers 0.12.0 and 0.13.0 passed both readings
+through unchanged. Recheck `second_rz` from those servers against your
+input rotation.
+
+**Server 0.13.1** checks the angles against the rotation in `input_transform`.
+If the three SDK angles reproduce all nine entries within `1e-9`, the server
+keeps `second_rz`. Otherwise it calculates `second_rz` from the rotation and the
+first two angles, and returns it only when all nine rotation entries match
+within `1e-5`. The translation, `first_rz` and `rx` still come from the SDK.
+Angles are in degrees.
+
+If no angle passes that check, the call fails with `DataLoss` and
+`result-mapping-failed` and returns no angles and no translation. The step
+completed. Do not repeat it. Supply the matrix at full precision, because
+rounding its entries to four decimals can put the result outside the
+tolerance.
+
+The licensed checks verified the calculation on two rotations in a separate
+comparison. They did not run the revised call. The Server 0.13.1 result has
+portable test coverage and still needs licensed confirmation on this target.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
@@ -1000,6 +1067,8 @@ message DecomposeTransformIntoDoublesEulerZxzResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
 
 ## Decompose World Transform Operator into Vectors (Fixed XYZ in World) {/* #decompose-world-transform-operator-into-vectors-fixed-xyz-in-world */}
 

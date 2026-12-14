@@ -8,7 +8,7 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 
 # View Control Commands
 
-These canonical entries document the reviewed 2026.1.0529.7 command surface once. Current entries are included in Briosa Server 0.13.0; runtime policy and readiness still apply.
+These canonical entries document the reviewed 2026.1.0529.7 command surface once. Current entries are included in Briosa Server 0.13.1. Runtime policy and readiness still apply.
 
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
 
@@ -1368,8 +1368,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### Briosa Disposition
 
-Selected because it exposes SpatialAnalyzer-owned state or behavior through a reviewed SDK-observed command.
-
+To highlight named objects, set `high_light_objects` to `true`.
+With a false or omitted flag, the server clears the named highlights.
+To clear all object highlights on Server 0.13.1, send no names and omit the flag
+or set it to `false`. The server skips the list setter. That sequence
+cleared both visible highlights in the worker check on each target.
+The revised public call still needs licensed confirmation.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/view-control/highlight-objects) · [.NET](/api/dotnet/sa-2026.1.0529.7/view-control/highlight-objects) · [Python](/api/python/sa-2026.1.0529.7/view-control/highlight-objects) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/view-control/highlight-objects)
 
@@ -1482,8 +1486,12 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 ### Briosa Disposition
 
-Selected because it exposes SpatialAnalyzer-owned state or behavior through a reviewed SDK-observed command.
-
+To highlight named relationships, set `high_light_relationships` to `true`.
+With a false or omitted flag, the server clears the named highlights.
+To clear all relationship highlights on Server 0.13.1, send no names and omit the flag
+or set it to `false`. The server skips the list setter. That sequence
+cleared both visible highlights in the worker check on each target.
+The revised public call still needs licensed confirmation.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/view-control/highlight-relationships) · [.NET](/api/dotnet/sa-2026.1.0529.7/view-control/highlight-relationships) · [Python](/api/python/sa-2026.1.0529.7/view-control/highlight-relationships) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/view-control/highlight-relationships)
 

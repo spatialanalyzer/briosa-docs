@@ -608,7 +608,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `saReportTemplate` | Omit this argument or pass `null` to leave the template unset. Server 0.13.0 accepts `await client.MakeNewSaReportAsync(report);`. |
+| `saReportTemplate` | Omit this argument or pass `null` to leave the template unset. Servers 0.13.0 and 0.13.1 accept `await client.MakeNewSaReportAsync(report);`. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
