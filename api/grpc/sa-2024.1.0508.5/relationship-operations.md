@@ -3054,12 +3054,18 @@ retry it automatically. If the worker exits before replying, completion
 can be unknown. Check the returned replay guidance and application state
 before deciding whether to make a new call.
 
+**Proposed for Server 0.14.0.** The read stays strict unless a request sets
+`allow_partial_results` to `true`. The option applies to only that request.
+The examples after the signature show both requests. The proposed handling
+has not been run against a licensed SpatialAnalyzer installation.
+
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
-| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Relationship Type, Individual Points, Point Groups, Point Clouds, Objects | — |
+| Request | 2 | `allow_partial_results` | `optional bool` | Not an MP argument | false, proposed for Server 0.14.0 |
+| Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Relationship Type, Individual Points, Point Groups, Point Clouds and Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -3075,7 +3081,191 @@ message GetRelationshipAssociatedDataResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+The signature above is the released contract. Server 0.14.0 would add one
+optional request field. It is a Briosa result handling option. It changes no
+MP argument and no admission rule.
+
+```proto
+message GetRelationshipAssociatedDataRequest {
+  optional CollectionItemName relationship_name = 1;
+  optional bool allow_partial_results = 2;
+}
+```
+
+The two requests below are alternatives. Send one of them for a read. Never
+repeat a read to recover a list. The JSON uses the protobuf field names, as
+the CLI and MCP do.
+
+**Strict read.** Omit the field. Tools that support the new option also
+accept `false` for a strict read. Every getter must deliver its output.
+
+```json
+{
+  "relationship_name": { "collection_name": "A", "item_name": "R1" }
+}
+```
+
+**Opted-in read.** Send `true` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```json
+{
+  "relationship_name": { "collection_name": "A", "item_name": "R1" },
+  "allow_partial_results": true
+}
+```
+
+The CLI and MCP in both 0.13.0 and 0.13.1 reject `allow_partial_results`
+even when the value is `false`. They report `rejected_locally` with
+`input-unknown-field` before sending the operation. Use the first request
+with those tools. The development CLI and MCP for Server 0.14.0 refuse
+Server 0.13.1 and earlier at discovery, before sending the operation.
+The 0.13.0 and 0.13.1 tools also refuse Server 0.14.0 at discovery.
+
+Servers 0.13.0 and 0.13.1 report `OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP`.
+On Server 0.14.0, discovery reports `OPERATION_VALIDATION_STATUS_FIXTURE_PENDING`
+for the whole operation until the opt-in case has licensed validation.
+On that version, describing the operation with the CLI or MCP returns
+the warning `validation-gap-recorded`. CLI searches with `--validated-only` and MCP searches
+with `validated_only` set to `true` omit both read modes. Admission is unchanged.
+
+**Using the CLI.** For a strict read, save the first request as
+`request.json`. In PowerShell 7.5 or later, capture the reply once.
+The CLI writes UTF-8. Use that encoding while reading the reply to preserve
+point names and file paths, then restore the previous console setting.
+
+```powershell
+$reply = $null
+$savedEncoding = [Console]::OutputEncoding
+try {
+    [Console]::OutputEncoding = [Text.UTF8Encoding]::new()
+    $reply = .\Briosa.Cli.exe call relationship_operations.get_relationship_associated_data --input request.json | ConvertFrom-Json -DateKind String -ErrorAction Stop
+} finally {
+    [Console]::OutputEncoding = $savedEncoding
+}
+```
+
+**Using MCP instead.** For the same strict read, pass these arguments to
+`briosa_query`.
+
+```json
+{
+  "operation_id": "relationship_operations.get_relationship_associated_data",
+  "request": {
+    "relationship_name": { "collection_name": "A", "item_name": "R1" }
+  }
+}
+```
+
+If `$toolResult` holds the decoded MCP tool result, take the reply from
+`structuredContent`.
+
+```powershell
+$reply = $toolResult.structuredContent
+```
+
+**Reading the points.** For both tools, use PowerShell 7.5 or later.
+Use the reply from the one call you chose. This example prints target names
+for a successful MP code 2 read. For other
+outcomes, including MP code 4, inspect the execution details before using
+any data. With ordinary delivery, a large result can go to a file on the
+machine running the CLI or MCP server. Read that file only if you have
+access to it there. This example leaves `keep_result_local` unset.
+
+```powershell
+if ($reply.outcome -ne 'succeeded') {
+    throw 'Check the read outcome and execution details. Do not repeat the call.'
+}
+if ($reply.data.result_delivery -eq 'inline') {
+    $result = $reply.data.result
+} elseif ($reply.data.result_delivery -eq 'file') {
+    $result = Get-Content -LiteralPath $reply.data.result_file.path -Raw -Encoding utf8 -ErrorAction Stop |
+        ConvertFrom-Json -DateKind String -ErrorAction Stop
+} else {
+    throw 'Check the result delivery details.'
+}
+foreach ($point in $result.associated_data.individual_points) {
+    $point.target_name
+}
+```
+
+**Opting in with the proposed tools.** To allow a partial result for
+one read, use the second request for the CLI or these arguments for MCP.
+Choose the request before sending the call.
+
+```json
+{
+  "operation_id": "relationship_operations.get_relationship_associated_data",
+  "request": {
+    "relationship_name": { "collection_name": "A", "item_name": "R1" },
+    "allow_partial_results": true
+  }
+}
+```
+
+The server accepts an incomplete result for an opted-in request in one case
+only. The MP step returns MP code 2. The relationship type is not blank.
+`individual_points` must contain at least one point. Every point must have
+a nonblank target name. The points come in the order returned with
+duplicates kept. The getters for `point_groups`, `point_clouds` and
+`objects` must all refuse. The following raw gRPC result uses placeholder
+names and type text. It is the value in `data.result` for inline delivery
+or the contents of the file for ordinary file delivery.
+
+```json
+{
+  "associated_data": {
+    "relationship_type": "relationship type text",
+    "individual_points": [
+      { "collection_name": "A", "group_name": "Nominals", "target_name": "P1" },
+      { "collection_name": "A", "group_name": "Nominals", "target_name": "P2" }
+    ],
+    "point_groups": [],
+    "point_clouds": [],
+    "objects": []
+  },
+  "execution": {
+    "state": "MP_EXECUTION_STATE_SUCCEEDED",
+    "mp_result_code": 2,
+    "output_retrievals": [
+      { "field_name": "relationship_type", "state": "OUTPUT_RETRIEVAL_STATE_RETRIEVED" },
+      { "field_name": "individual_points", "state": "OUTPUT_RETRIEVAL_STATE_RETRIEVED" },
+      { "field_name": "point_groups", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" },
+      { "field_name": "point_clouds", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" },
+      { "field_name": "objects", "state": "OUTPUT_RETRIEVAL_STATE_FAILED", "diagnostic_code": "sdk-output-getter-refused" }
+    ]
+  }
+}
+```
+
+`associated_data` cannot tell a list that was not delivered from an empty
+list. Both are empty on the wire. Read `execution.output_retrievals`, which
+has one row per output in MP order. A `RETRIEVED` row for a list without
+entries means the list is empty, also after MP code 4. A `FAILED` row with
+`sdk-output-getter-refused` means the list was not delivered. Treat that
+list as unknown.
+
+The CLI and MCP keep the rows at `execution.mp_execution.output_retrievals`,
+also when the result goes to a file. An accepted incomplete read reports
+`succeeded` with the warning `output-getters-refused`, and MCP sets
+`mcp.do_not_retry` to `true`. A strict request for the same relationship
+reports `outputs_incomplete` with no result.
+
+A refusal still causes `DataLoss` on a strict read or outside this case.
+For example, a single refusal, an unnamed point alongside refused lists,
+or a refusal after MP code 4 leaves the outputs incomplete. The step
+completed. Do not replay it.
+
+If the worker reports a per-call SDK getter fault, the CLI and MCP report
+`failure.kind` as `OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` even if another
+getter refuses its output. If the worker stops before replying, completion can
+be unknown. Check the returned replay guidance and the current application
+state. Never retry automatically.
+
+An older server can ignore the field on a binary request from a newer
+client and still report the strict failure.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/617f00065b63dff4585f31fdec0ac25a9deac059/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

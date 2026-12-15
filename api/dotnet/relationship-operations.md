@@ -1702,6 +1702,96 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
+**.NET 0.6.0 with Server 0.13.1.** This read is strict.
+If the only failure after the step completes is a list getter refusal, the
+call throws `BriosaOperationException` with kind `OutputRetrievalFailure`. A
+refusal does not show that the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`SdkCallFaulted` even if another getter refuses its output. If the worker
+stops before replying, completion can be unknown. Check the returned replay
+guidance and the current application state. Never retry automatically.
+
+```csharp
+RelationshipAssociatedData data =
+    await client.GetRelationshipAssociatedDataAsync(relationship, cancellationToken: cancellationToken);
+
+foreach (PointName point in data.IndividualPoints)
+{
+    Console.WriteLine($"{point.CollectionName} {point.GroupName} {point.TargetName}");
+}
+
+Console.WriteLine($"{data.PointGroups.Count} point groups");
+```
+
+**Proposed for Server 0.14.0 and an unreleased .NET client build.** A second
+method would return the delivered values with one record per output. Its
+`allowPartialResults` argument is required and applies to only that call.
+Released .NET clients have the strict method alone. The proposed read has not
+been run against a licensed SpatialAnalyzer installation.
+
+```csharp
+public Task<RelationshipAssociatedDataWithRetrievals> GetRelationshipAssociatedDataWithRetrievalsAsync(
+        CollectionItemName relationshipName,
+        bool allowPartialResults,
+        Action<MpCompletion>? onMpCompletion = null,
+        CancellationToken cancellationToken = default);
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Pass `true` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```csharp
+RelationshipAssociatedDataWithRetrievals data =
+    await client.GetRelationshipAssociatedDataWithRetrievalsAsync(
+        relationship, allowPartialResults: true, cancellationToken: cancellationToken);
+
+foreach (PointName point in data.IndividualPoints)
+{
+    Console.WriteLine(point.TargetName);
+}
+
+if (data.PointGroups is { } groups)
+{
+    Console.WriteLine($"{groups.Count} point groups");
+}
+else
+{
+    foreach (OutputRetrieval row in data.OutputRetrievals)
+    {
+        Console.WriteLine($"{row.FieldName} {row.State} {row.DiagnosticCode}");
+    }
+}
+```
+
+`PointGroups`, `PointClouds` and `Objects` are `null` when the list was
+not delivered. An empty collection means SpatialAnalyzer returned no entries,
+also after MP code 4. `OutputRetrievals` has one record per output in MP
+order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state `Retrieved`.
+An undelivered list has state `Failed` with the diagnostic code
+`sdk-output-getter-refused`.
+
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `IndividualPoints` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+Passing `false` requires all outputs and still returns the retrieval records.
+
+On Server 0.14.0, discovery reports `FixturePending` for the whole operation
+until the opt-in case has licensed validation. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
+
+This development client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/7ea430e0b76b36e6b4f59f48cd0512bab21914c6/targets/2026.1.0529.7)
+
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#set-points-to-points-relationship-associated-data) · [gRPC Contract](/api/grpc/relationship-operations#set-points-to-points-relationship-associated-data)

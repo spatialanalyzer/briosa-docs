@@ -1893,6 +1893,87 @@ async def get_relationship_associated_data(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
+**Python 0.5.3 with Server 0.13.1.** This read is strict.
+If the only failure after the step completes is a list getter refusal, the
+call raises `BriosaOperationError` with kind
+`OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal does not show that
+the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`OperationFailureKind.SDK_CALL_FAULTED` even if another getter refuses its
+output. If the worker stops before replying, completion can be unknown. Check
+the returned replay guidance and the current application state. Never retry
+automatically.
+
+```python
+data = await client.get_relationship_associated_data(relationship)
+for point in data.individual_points:
+    print(point.collection_name, point.group_name, point.target_name)
+print(len(data.point_groups), "point groups")
+```
+
+**Proposed for Server 0.14.0 and an unreleased Python client build.** The
+method would accept a keyword-only `allow_partial_results` argument that
+applies to only that call. Omitting it, `None` and `False` keep the strict
+read and its return type. Passing `True` selects the overload below.
+Released Python clients do not accept the keyword. The proposed read has not
+been run against a licensed SpatialAnalyzer installation.
+
+```python
+async def get_relationship_associated_data(
+        self,
+        relationship_name: CollectionItemName,
+        *,
+        allow_partial_results: Literal[True],
+        on_mp_completion: MpCompletionObserver | None = None,
+    ) -> RelationshipAssociatedDataRead: ...
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Pass `True` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```python
+data = await client.get_relationship_associated_data(
+    relationship, allow_partial_results=True
+)
+for point in data.individual_points:
+    print(point.target_name)
+if data.point_groups is None:
+    for row in data.output_retrievals:
+        print(row.field_name, row.state, row.diagnostic_code)
+else:
+    print(len(data.point_groups), "point groups")
+```
+
+`RelationshipAssociatedDataRead` holds the same five values and
+`output_retrievals`. Its `point_groups`, `point_clouds` and `objects`
+are `None` when the list was not delivered. An empty tuple means
+SpatialAnalyzer returned no entries, also after MP code 4.
+`output_retrievals` has one row per output in MP order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state
+`OutputRetrievalState.RETRIEVED`. An undelivered list has state
+`OutputRetrievalState.FAILED` with the diagnostic code
+`sdk-output-getter-refused`.
+
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `individual_points` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+
+On Server 0.14.0, discovery reports `fixture_pending` for the whole operation
+until the opt-in case has licensed validation. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
+
+This development client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/db84eb7c20b6b1df93b74ea2d6bca45a2ac823b6/targets/2026.1.0529.7)
+
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
 [MP Catalog](/mp-command-catalog/commands/relationship-operations#set-points-to-points-relationship-associated-data) · [gRPC Contract](/api/grpc/relationship-operations#set-points-to-points-relationship-associated-data)

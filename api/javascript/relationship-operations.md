@@ -2174,8 +2174,8 @@ It returned MP code `3` for objects alone, point groups with objects, and
 all four lists together. The eight single-omission and empty-list cases
 did not run on this target.
 
-Every Get in that plane-fit probe returned MP code `2` with
-`OutputRetrievalFailed`. The results leave open
+Every Get in that plane-fit probe returned MP code `2`. The worker
+recorded `OutputRetrievalFailed`. The results leave open
 whether SpatialAnalyzer keeps or clears entries in omitted lists.
 Check the relationship in SpatialAnalyzer when those entries matter.
 
@@ -2197,10 +2197,102 @@ export declare function getRelationshipAssociatedData(
 ): Promise<RelationshipAssociatedData>;
 ```
 
-Get still requires the relationship type and all four list outputs.
-If an SDK getter fails, the operation reports `OutputRetrievalFailed`
-even with MP code `2`. Briosa returns no partial `RelationshipAssociatedData`
-in that case.
+**JavaScript 0.6.0 with Server 0.13.1.** This read is strict. It requires
+the relationship type and all four lists.
+If the only failure after the step completes is a list getter refusal, the
+call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
+refusal does not show that the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`sdkCallFaulted` even if another getter refuses its output. If the worker
+stops before replying, completion can be unknown. Check the returned replay
+guidance and the current application state. Never retry automatically.
+
+```ts
+const data = await getRelationshipAssociatedData(briosa, { relationshipName });
+for (const point of data.individualPoints) {
+  console.log(point.collectionName, point.groupName, point.targetName);
+}
+console.log(data.pointGroups.length, 'point groups');
+```
+
+**Proposed for Server 0.14.0 and an unreleased JavaScript client build.** A
+second package-level function,
+`getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`, would
+return the delivered values and one row per output. Its input requires
+`allowPartialResults: true`, which applies to only that call. The strict
+function would also accept `allowPartialResults` as `false` or
+`undefined`. Released JavaScript clients have the strict function alone.
+The proposed read has not been run against a licensed SpatialAnalyzer
+installation.
+
+For exact name comparisons, the proposed function preserves a leading
+U+FEFF in a name. The strict function can drop it.
+
+```ts
+export interface GetRelationshipAssociatedDataWithOutputsInput {
+  readonly relationshipName: CollectionItemName;
+  readonly allowPartialResults: true;
+}
+
+export interface RelationshipAssociatedDataWithOutputs {
+  readonly relationshipType: string;
+  readonly individualPoints: readonly PointName[];
+  readonly pointGroups: readonly CollectionObjectName[] | undefined;
+  readonly pointClouds: readonly CollectionObjectName[] | undefined;
+  readonly objects: readonly CollectionObjectName[] | undefined;
+  readonly outputRetrievals: readonly OutputRetrievalDetails[];
+}
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Opt in only when the relationship type and the individual
+points are useful without the other three lists.
+
+```ts
+import { getRelationshipAssociatedDataWithOutputs } from 'briosa';
+
+const data = await getRelationshipAssociatedDataWithOutputs(briosa, {
+  relationshipName,
+  allowPartialResults: true,
+});
+for (const point of data.individualPoints) {
+  console.log(point.targetName);
+}
+if (data.pointGroups === undefined) {
+  for (const row of data.outputRetrievals) {
+    console.log(row.fieldName, row.state, row.diagnosticCode);
+  }
+} else {
+  console.log(data.pointGroups.length, 'point groups');
+}
+```
+
+`pointGroups`, `pointClouds` and `objects` are `undefined` when the
+list was not delivered. An empty array means SpatialAnalyzer returned no
+entries, also after MP code 4. `outputRetrievals` has one row per output in
+MP order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state
+`'retrieved'`. An undelivered list has state `'failed'` with the
+diagnostic code `sdk-output-getter-refused`.
+
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `individualPoints` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+
+On Server 0.14.0, discovery reports `fixturePending` for the whole operation
+until the opt-in case has licensed validation. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
+
+This development client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/e44f46e9a69b2666d9076a6b5702df3c4d9939e7/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
