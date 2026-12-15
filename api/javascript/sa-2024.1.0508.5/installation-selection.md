@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.5.3 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
+description: Client 0.6.0 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/javascript/installation-selection) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.5.3**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness. For the running server's capability snapshot, see [Server Snapshot and Capabilities](./lifecycle.md#server-snapshot-and-capabilities).
+These APIs are released in client **0.6.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness. For the running server's capability snapshot, see [Server Snapshot and Capabilities](./lifecycle.md#server-snapshot-and-capabilities).
 
 ## Discovery and Resolution
 
@@ -35,7 +35,7 @@ Pass an `AbortSignal` as the second argument to cancel resolution, for example
 `await resolveInstallation(undefined, controller.signal)`. If the signal
 is already aborted, the promise rejects with the abort reason before
 discovery reads any installation records. Leave the third argument unset.
-The [resolver](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2024.1.0508.5/src/serverDiscovery.ts#L283)
+The [resolver](https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/2024.1.0508.5/src/serverDiscovery.ts#L283)
 uses it for testing. The package does not export `DiscoveryPlatform`.
 
 Discovery returns structurally valid installations, diagnostics for rejected or inaccessible locations, the selected compatible installation if one exists, and a selection failure code otherwise. A discovered installation is not necessarily eligible. Resolve returns the selected installation or raises `BriosaStartupError` with the selection code. Invalid selector values raise `TypeError`.
@@ -46,7 +46,7 @@ Set `serverSelection` on `BriosaStartOptions`; its default is `{}`. Executable p
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Clients 0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2,
+Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and Server 0.6.1), are not eligible: discovery reports `server-installation-incompatible` for them, and `start()` raises `BriosaStartupError` with that code when no eligible installation remains. Server 0.10.x installs beside Server 0.9.x, and Client 0.4.0 works with Server 0.9.x, so both remain available for rollback. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
 
 On a fresh start, automatic selection chooses Server 0.13.1 when it is the
@@ -146,4 +146,4 @@ console.log(report.selected?.version ?? report.diagnosticCode);
 
 Diagnostic paths are explicitly requested local data. Avoid publishing them in logs or support reports. See [Installation Selection](/docs/deployment/installation-selection) and [Diagnostics](/docs/deployment/diagnostics) for deployment guidance.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2024.1.0508.5/src/installationModels.ts)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/2024.1.0508.5/src/installationModels.ts)

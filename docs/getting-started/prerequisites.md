@@ -14,7 +14,19 @@ For either released exact target you need:
 - A first-party Briosa client, or a gRPC client such as
   [grpcurl](https://github.com/fullstorydev/grpcurl) for the source workflow
 
-Development with the current clients (.NET 0.5.2, Python and JavaScript/TypeScript 0.5.3) requires .NET 10 for .NET, Python 3.10 or later for Python, or Node.js 20.19.0 or later for JavaScript/TypeScript. Use the package for your exact SA target. The self-contained server does not require a separately installed .NET runtime.
+Development with the current clients (.NET 0.6.0, Python 0.5.3 and JavaScript/TypeScript 0.6.0) requires the runtime for your language. Use the package for your exact SA target. The self-contained server does not require a separately installed .NET runtime.
+
+| Client | Runtime |
+| --- | --- |
+| .NET 0.6.0 | .NET 10 on Windows x64 |
+| Python 0.5.3 | Python 3.10 or later |
+| JavaScript/TypeScript 0.6.0 | Node.js 20.19 or later in 20.x, 22.13 or later in 22.x, 23.5 or later in 23.x, and 24.x through 26.x |
+
+JavaScript/TypeScript 0.6.0 leaves out Node.js 21.x, 22.0 through 22.12, 23.0
+through 23.4, and 27 or later. JavaScript/TypeScript 0.5.3 accepts Node.js
+20.19.0 or later and remains installable for those versions. See
+[Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for the installation commands and upgrade cautions.
 
 Building Briosa from source additionally requires the .NET SDK selected by the
 server repository's `global.json`. Building this website requires Node.js 24,

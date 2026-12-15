@@ -13,14 +13,15 @@ This section follows the public API of the Briosa .NET client library. Use it
 to look up client lifecycle, operation methods, result types, exceptions,
 timeouts, and cancellation behavior from C# and other .NET languages.
 
-This is the **0.5.2** client reference for **SA 2024.1.0508.5**.
-Use this SA 2024 reference; the [SA 2026 reference](/api/dotnet) covers the other released exact target. Arguments, choices, and command availability can differ.
+This is the **0.6.0** client reference for **SA 2024.1.0508.5**.
+The [SA 2026 reference](/api/dotnet) covers the other released exact target. Arguments, choices, and command availability can differ.
 
-Use .NET 10 and reference one exact-target package per project. Both
+Use .NET 10 on Windows x64 with a separately installed, running and licensed
+copy of SpatialAnalyzer. Reference one exact-target package per project. Both
 packages use the `Briosa` namespace.
 
 ```shell
-dotnet add package Briosa.2024.1.0508.5 --version 0.5.2
+dotnet add package Briosa.2024.1.0508.5 --version 0.6.0
 ```
 
 :::note[Local Connections]
@@ -41,16 +42,79 @@ underlying service contract, use the [gRPC API Reference](/api/grpc/sa-2024.1.05
 
 [View the .NET client repository](https://github.com/spatialanalyzer/briosa-dotnet)
 
+## Upgrading from Client 0.5.2 to 0.6.0
+
+**Rebuild every application and library that calls `CreatePictureCalloutAsync`
+or `LrApdisActivateMcmCalibrationAsync`.** The parameters `scaleImagePercent`
+and `calibrationId` changed from `int` to `int?`. Either call can throw
+`MissingMethodException` in an old binary, even if you passed an integer.
+Change the corresponding delegate parameters to `int?` or use a forwarding
+lambda. A custom delegate supplies its own optional defaults. Set those
+defaults to `null` for any of the five inputs you want to omit.
+
+### Optional Arguments
+
+After you recompile a direct call, omitting any of these arguments or passing
+`null` leaves its request field unset. Pass the old value explicitly to keep
+sending it.
+
+| Method | Argument | Value Sent on Omission in 0.5.2 |
+| --- | --- | --- |
+| `ConstructPointGroupsFromVectorGroupsAsync` | `optionalGroupNameSuffix` | `""` |
+| `ConstructPointsAtIntersectionOfPrincipalObjectAxesAndSurfacesAsync` | `pointSuffix` | `""` |
+| `CreatePictureCalloutAsync` | `scaleImagePercent` | `100` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationName` | `""` |
+| `LrApdisActivateMcmCalibrationAsync` | `calibrationId` | `-1` |
+
+The two suffix methods keep their binary signatures. Existing callers keep
+sending the compiled-in `""` for an omitted suffix until you rebuild them.
+The calibration selectors are independent. If you previously passed just
+a name, add `calibrationId: -1` to keep sending the same pair. For either
+integer parameter, `default` now omits the field. Both `0` and `default(int)`
+send zero.
+
+### Required Vector Coordinates
+
+Supply all three coordinates with `new Vector(0, 1, 2)` or
+`new Vector { X = 0, Y = 1, Z = 2 }`. A bare `new Vector()`, a bare
+target-typed `new()` and partial initializers no longer compile. `Vector`
+no longer satisfies `where T : new()`. Let generic factories accept a
+`Func<T>` that creates a complete vector.
+
+Include `X`, `Y` and `Z` in JSON, even when zero. With default .NET 10
+`System.Text.Json` settings, a missing coordinate throws `JsonException`
+during deserialization. This also affects applications built against 0.5.2
+that load 0.6.0 without rebuilding.
+
+### Server Requirements and Licensed Checks
+
+Client 0.6.0 requires Server 0.10.0 or later for the same exact SA target.
+Starting with Server 0.10.0, omitting any of the five inputs above leaves
+the corresponding MP argument unset.
+Omitting relationship lists in `SetRelationshipAssociatedDataAsync` requires
+Server 0.13.1. Supply at least one nonempty list.
+
+Client tests checked which fields the requests contained. Licensed checks
+called the server directly on SA 2024.1.0508.5. Both suffix operations
+returned MP code 2 (success) with the suffix omitted and with `""`. Group
+names matched after removing source prefixes, and point names matched
+across different groups. Full name equality and nonempty suffixes remain
+unverified. Licensed checks have yet to compare omitted scale with 100
+percent or test either calibration selector on Nikon hardware.
+
+See the [.NET 0.6.0 release notes](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.6.0)
+and the [package upgrade guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/README.md#breaking-changes-in-060).
+
 ## Server 0.10 and Client 0.5 Compatibility {/* #contract-major-3 */}
 
-Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
+Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Client 0.4.0
-works with Server 0.9.x. Before launch, client 0.5.x
+works with Server 0.9.x. Before launch, each 0.5.x or 0.6.0 client
 checks that the installation matches the exact SA target and declares support
 for this client, and rejects Server 0.9.x and earlier. Keep client 0.4.0 for
-applications that must run against Server 0.9.x; the two clients and servers
-install side by side. Every MP method now takes an optional `onMpCompletion`
-observer, nine operations are gone, and several inputs became required or
+applications that must run against Server 0.9.x. The two clients and servers
+install side by side. Client 0.5.0 added an optional `onMpCompletion`
+observer to MP methods and removed nine operations. Several inputs became required or
 optional. See the
 [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration)
 and the
@@ -60,7 +124,7 @@ for every change.
 ## Changes in Client 0.5.2
 
 You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Servers 0.13.0 and 0.13.1.
-Existing compiled calls still bind to the same methods.
+This change preserved the compiled signature of `MakeNewSaReportAsync`.
 
 Server 0.13.1 lets you supply just one association list. Supply at least
 one entry in every list you send. Server 0.13.0 requires all four lists.
@@ -72,7 +136,7 @@ repeat the operation. See the [release notes](https://github.com/spatialanalyzer
 ## Changes in Client 0.5.1
 
 Client 0.5.1 adds to 0.5.0 without changing its MP methods. With Server 0.10.1,
-it reads what that server adds; with Server 0.10.0, each addition reports that
+it reads what that server adds. With Server 0.10.0, each addition reports that
 the server sent nothing.
 
 - **Startup budget.** When `BriosaStartOptions.StartupTimeout` is left unset,
@@ -90,7 +154,7 @@ the server sent nothing.
 
 The [.NET 0.5.1 release notes](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.5.1)
 and the [README](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.1/README.md#051-for-server-010x)
-list the four other differences from 0.5.0: three failure-case fixes and the
+describe three failure-case fixes since 0.5.0 and the
 members that reflection-based serializers now see.
 
 ## MP Commands
@@ -104,7 +168,7 @@ See [Release Status](/docs/releases) for product availability and validation lim
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet). Both references belong to product release 0.5.2.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet). Both references belong to product release 0.6.0.
 
 ## Selection and Value Types
 

@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released JavaScript and TypeScript 0.5.3 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,9 +8,9 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/reporting-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
-[MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
+[MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed. See [MP Completion](./lifecycle.md#mp-completion).
 
 ## Add Charts to Report Bar {/* #add-charts-to-report-bar */}
 
@@ -755,7 +755,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```ts
 export interface MakeNewSaReportInput {
   readonly newSaReportName: CollectionObjectName;
-  readonly saReportTemplate: CollectionObjectName;
+  readonly saReportTemplate?: CollectionObjectName | undefined;
 }
 
 export declare function makeNewSaReport(
@@ -765,13 +765,14 @@ export declare function makeNewSaReport(
 ): Promise<void>;
 ```
 
-The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
-
-Parameter and result notes:
+To create a report without a template, call
+`await makeNewSaReport(briosa, { newSaReportName })`. Servers 0.10.0
+through 0.13.1 accept this request. Client 0.5.x requires a template.
 
 | Member | Meaning |
 | --- | --- |
-| `saReportTemplate` | JavaScript 0.5.3 requires a template even though Servers 0.13.0 and 0.13.1 accept requests without one. |
+| `newSaReportName` | Required. Identifies the new report. |
+| `saReportTemplate` | In Client 0.6.0, omit this property or pass `undefined` to skip the template setter. Supply a `CollectionObjectName` to select a template. Passing `null` rejects the call locally with a `TypeError` before dispatch. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -1461,4 +1462,4 @@ export declare function setVectorGroupReportOptions(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.5.3/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2024.1.0508.5)

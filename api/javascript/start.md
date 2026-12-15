@@ -107,7 +107,7 @@ await briosa.start({
 
 Additional properties are `categoryLevels`, `fileEnabled`, `fileDirectory`,
 `maxAgeDays`, and `maxTotalSizeMiB`. Import `BriosaLogLevel` from `'briosa'` to use
-`BriosaLogLevel.debug` or another [runtime value](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2026.1.0529.7/src/loggingOptions.ts).
+`BriosaLogLevel.debug` or another [runtime value](https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/2026.1.0529.7/src/loggingOptions.ts).
 
 ```ts
 export const BriosaLogLevel = Object.freeze({

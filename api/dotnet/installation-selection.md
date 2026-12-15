@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.5.2 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2026.1.0529.7.
+description: Client 0.6.0 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2026.1.0529.7.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/dotnet/installation-selection) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.5.2**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
+These APIs are released in client **0.6.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
 
 ## Discovery and Resolution
 
@@ -24,7 +24,7 @@ Set `ServerSelection` on `BriosaStartOptions`; its default is `new BriosaServerS
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Clients 0.5.0 through 0.5.2 work with Servers 0.10.0, 0.10.1, 0.10.2,
+Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and Server 0.6.1), are rejected before launch; discovery reports `server-installation-incompatible` for them. Keep client 0.4.0 for applications that must run against Server 0.9.x; the two clients and servers install side by side. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
 
 On a fresh start, automatic selection chooses Server 0.13.1 when it is the
@@ -416,4 +416,4 @@ device, trapping, watch, robot-interface, and appliance session workflows are
 exclusive, and every profile, flag, and override denies them for now: a call
 fails with `PolicyDenied` and `NotStarted`.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.2/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.2/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSnapshot.cs)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSnapshot.cs)

@@ -10,15 +10,15 @@ function checkRelationshipInputs(pages, family, target) {
     p.path === `/api/${family}/sa-${target}/relationship-operations/${id}`);
   const inputSource = {
     grpc: 'v0.13.1',
-    dotnet: 'v0.5.2',
+    dotnet: 'v0.6.0',
     python: 'v0.5.3',
-    javascript: '27ff6a08f83ef969588c1e8191a21bad00a0ee83',
+    javascript: 'v0.6.0',
   }[family];
   const checkMethod = (page, id, source = inputSource) => {
     const [repo, release] = {
       grpc: ['briosa', '0.12.0'],
-      dotnet: ['briosa-dotnet', '0.5.2'],
-      javascript: ['briosa-js', '0.5.3'],
+      dotnet: ['briosa-dotnet', '0.6.0'],
+      javascript: ['briosa-js', '0.6.0'],
       python: ['briosa-py', '0.5.3'],
     }[family];
     assert.ok(page?.available, `${family}/${target} renders ${id}`);
@@ -35,7 +35,11 @@ function checkRelationshipInputs(pages, family, target) {
     for (const link of page.related) {
       assert.equal(link.href, `/api/${link.family}/sa-${target}/relationship-operations/${id}`);
     }
-    return page.html.replace(/<[^>]+>/g, '').replaceAll('&#x3C;', '<').replace(/\s+/g, ' ');
+    const text = page.html.replace(/<[^>]+>/g, '').replaceAll('&#x3C;', '<').replace(/\s+/g, ' ');
+    if (family === 'grpc') return text;
+    const header = `This reference covers SA ${target}, client ${release}.`;
+    assert.ok(text.includes(header), `${family}/${target}/${id} identifies the released client`);
+    return text.replace(header, '');
   };
   const checkList = (text, snake, camel, type) => {
     const declaration = {
@@ -66,8 +70,10 @@ function checkRelationshipInputs(pages, family, target) {
       assert.ok(text.includes(`New in ${family === 'dotnet' ? '.NET' : 'Python'} 0.5.2.`));
       assert.doesNotMatch(text, /Planned for (?:\.NET|Python) 0\.5\.2/);
     } else if (family === 'javascript') {
-      assert.match(text, /Planned for JavaScript 0\.6\.0/);
-      assert.match(text, /package version.*0\.5\.3.*requires/i);
+      assert.match(text, /With Client 0\.6\.0 and Server 0\.13\.1/);
+      assert.match(text, /Client 0\.5\.x and Servers 0\.10\.0 through 0\.13\.0 require/);
+      assert.match(text, /undefined.*null.*TypeError.*empty list/i);
+      assert.doesNotMatch(text, /Planned for JavaScript|Candidate Source/);
     }
   };
   const setId = 'set-relationship-associated-data';
@@ -92,7 +98,7 @@ function checkRelationshipInputs(pages, family, target) {
   assert.match(set, /empty (?:list|wrapper)/i);
   assert.match(set, /ignore_?empty_?arguments.*true.*false/i);
   assert.match(set, /Server 0\.13\.1/);
-  assert.match(set, /Servers? (?:0\.12\.0 and )?0\.13\.0/);
+  assert.match(set, family === 'javascript' ? /Servers 0\.10\.0 through 0\.13\.0 require all four lists/ : /Servers? (?:0\.12\.0 and )?0\.13\.0/);
   assert.doesNotMatch(set, /planned for Server 0\.13\.1/i);
   if (family === 'grpc') {
     const getId = 'get-relationship-associated-data';
