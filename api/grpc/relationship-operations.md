@@ -3271,10 +3271,11 @@ even when the value is `false`. They report `rejected_locally` with
 with those tools. The development CLI and MCP for Server 0.14.0 refuse
 Server 0.13.1 and earlier at discovery, before sending the operation.
 
-Discovery reports `FIXTURE_PENDING` for the whole operation until the
-opt-in case has licensed validation. CLI searches with `--validated-only`
-and MCP searches with `validated_only` set to `true` omit both read modes.
-This status leaves admission unchanged.
+Servers 0.13.0 and 0.13.1 report `OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP`.
+On Server 0.14.0, discovery reports `OPERATION_VALIDATION_STATUS_FIXTURE_PENDING`
+for the whole operation until the opt-in case has licensed validation.
+On that version, CLI searches with `--validated-only` and MCP searches
+with `validated_only` set to `true` omit both read modes. Admission is unchanged.
 
 **Using the CLI.** For a strict read, save the first request as
 `request.json`. In PowerShell 7.5 or later, capture the reply once.
@@ -3412,7 +3413,7 @@ state. Never retry automatically.
 An older server can ignore the field on a binary request from a newer
 client and still report the strict failure.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/a0f35a721a57e7142c60dd025fe87bc76a3835b8/targets/2026.1.0529.7)
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/617f00065b63dff4585f31fdec0ac25a9deac059/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

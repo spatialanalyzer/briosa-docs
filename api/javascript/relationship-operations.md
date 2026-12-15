@@ -2197,12 +2197,8 @@ export declare function getRelationshipAssociatedData(
 ): Promise<RelationshipAssociatedData>;
 ```
 
-Get still requires the relationship type and all four list outputs.
-If an SDK getter fails, the operation reports `OutputRetrievalFailed`
-even with MP code `2`. Briosa returns no partial `RelationshipAssociatedData`
-in that case.
-
-**JavaScript 0.6.0 with Server 0.13.1.** This read is strict.
+**JavaScript 0.6.0 with Server 0.13.1.** This read is strict. It requires
+the relationship type and all four lists.
 If the only failure after the step completes is a list getter refusal, the
 call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
 refusal does not show that the list is empty.
@@ -2288,9 +2284,9 @@ come in the order returned with duplicates kept. All three other getters
 must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 
-Discovery reports `fixturePending` for the whole operation until the
-opt-in case has licensed validation. A filter that keeps only operations
-with no recorded gap omits both read modes. Admission is unchanged.
+On Server 0.14.0, discovery reports `fixturePending` for the whole operation
+until the opt-in case has licensed validation. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
 
 This development client rejects Server 0.13.1 and earlier before sending
 the operation. On a raw binary gRPC request, an older server can ignore

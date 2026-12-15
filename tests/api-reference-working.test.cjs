@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 // The proposed Get Relationship Associated Data read, pinned for each family
 // to the commit its method page was written from.
 const partialReadSource = {
-  grpc: 'a0f35a721a57e7142c60dd025fe87bc76a3835b8',
+  grpc: '617f00065b63dff4585f31fdec0ac25a9deac059',
   dotnet: '7ea430e0b76b36e6b4f59f48cd0512bab21914c6',
   python: 'db84eb7c20b6b1df93b74ea2d6bca45a2ac823b6',
   javascript: 'e44f46e9a69b2666d9076a6b5702df3c4d9939e7',
@@ -157,14 +157,21 @@ function checkPartialRead(pages, family, target, get, html) {
   assert.match(get, /sdk-output-getter-refused/, where);
   assert.match(get, /MP code 4/, where);
   assert.match(get, /older server can ignore/i, where);
-  const pending = {grpc: 'FIXTURE_PENDING', dotnet: 'FixturePending', python: 'fixture_pending', javascript: 'fixturePending'};
-  assert.ok(get.includes(`Discovery reports ${pending[family]} for the whole operation`), where);
+  const pending = {
+    grpc: 'OPERATION_VALIDATION_STATUS_FIXTURE_PENDING',
+    dotnet: 'FixturePending',
+    python: 'fixture_pending',
+    javascript: 'fixturePending',
+  }[family];
+  assert.ok(get.includes(`On Server 0.14.0, discovery reports ${pending} for the whole operation`), where);
+  if (family === 'javascript') assert.doesNotMatch(get, /OutputRetrievalFailed/, where);
   if (client) {
     assert.match(get, /development client rejects Server 0\.13\.1 and earlier before sending the operation/, where);
     assert.match(get, /raw binary gRPC request, an older server can ignore the option/, where);
     assert.match(get, /omits both read modes\. Admission is unchanged/, where);
   } else {
     assert.match(get, /development CLI and MCP for Server 0\.14\.0 refuse Server 0\.13\.1 and earlier at discovery/, where);
+    assert.match(get, /Servers 0\.13\.0 and 0\.13\.1 report OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP/, where);
     assert.match(get, /--validated-only and MCP searches with validated_only set to true omit both read modes/, where);
   }
   assert.match(get, /does not (?:establish|show) that (?:the|a) list (?:was|is) empty/, where);
@@ -232,9 +239,15 @@ function checkPartialRead(pages, family, target, get, html) {
       .map((match) => JSON.parse(match[1]))
       .filter((example) => example.associated_data);
     assert.equal(results.length, 1, where);
+    const {execution, associated_data: data} = results[0];
+    assert.equal(execution.state, 'MP_EXECUTION_STATE_SUCCEEDED', where);
+    assert.equal(execution.mp_result_code, 2, where);
+    assert.ok(data.relationship_type.trim(), where);
+    assert.deepEqual(data.individual_points.map((point) => point.target_name), ['P1', 'P2'], where);
+    for (const field of ['point_groups', 'point_clouds', 'objects']) assert.deepEqual(data[field], [], where);
     const retrieved = {state: 'OUTPUT_RETRIEVAL_STATE_RETRIEVED'};
     const refused = {state: 'OUTPUT_RETRIEVAL_STATE_FAILED', diagnostic_code: 'sdk-output-getter-refused'};
-    assert.deepEqual(results[0].execution.output_retrievals, [
+    assert.deepEqual(execution.output_retrievals, [
       {field_name: 'relationship_type', ...retrieved},
       {field_name: 'individual_points', ...retrieved},
       {field_name: 'point_groups', ...refused},
@@ -242,7 +255,6 @@ function checkPartialRead(pages, family, target, get, html) {
       {field_name: 'objects', ...refused},
     ], `${where}: all five getter results in MP order`);
     assert.match(get, /outputs_incomplete/, where);
-    assert.ok(get.includes('"point_groups": [], "point_clouds": [], "objects": []'), `${where}: the three lists are empty on the wire`);
   }
 
   // Prose outside code holds no semicolon, local path, or internal vocabulary.
