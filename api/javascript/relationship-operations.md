@@ -2174,8 +2174,8 @@ It returned MP code `3` for objects alone, point groups with objects, and
 all four lists together. The eight single-omission and empty-list cases
 did not run on this target.
 
-Every Get in that plane-fit probe returned MP code `2` with
-`OutputRetrievalFailed`. The results leave open
+Every Get in that plane-fit probe returned MP code `2`. The worker
+recorded `OutputRetrievalFailed`. The results leave open
 whether SpatialAnalyzer keeps or clears entries in omitted lists.
 Check the relationship in SpatialAnalyzer when those entries matter.
 

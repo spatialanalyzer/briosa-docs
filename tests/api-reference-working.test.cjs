@@ -172,6 +172,8 @@ function checkPartialRead(pages, family, target, get, html) {
   } else {
     assert.match(get, /development CLI and MCP for Server 0\.14\.0 refuse Server 0\.13\.1 and earlier at discovery/, where);
     assert.match(get, /Servers 0\.13\.0 and 0\.13\.1 report OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP/, where);
+    assert.match(get, /0\.13\.0 and 0\.13\.1 tools also refuse Server 0\.14\.0 at discovery/, where);
+    assert.match(get, /describing the operation with the CLI or MCP returns the warning validation-gap-recorded/, where);
     assert.match(get, /--validated-only and MCP searches with validated_only set to true omit both read modes/, where);
   }
   assert.match(get, /does not (?:establish|show) that (?:the|a) list (?:was|is) empty/, where);
@@ -242,7 +244,7 @@ function checkPartialRead(pages, family, target, get, html) {
     const {execution, associated_data: data} = results[0];
     assert.equal(execution.state, 'MP_EXECUTION_STATE_SUCCEEDED', where);
     assert.equal(execution.mp_result_code, 2, where);
-    assert.ok(data.relationship_type.trim(), where);
+    assert.equal(data.relationship_type, 'relationship type text', where);
     assert.deepEqual(data.individual_points.map((point) => point.target_name), ['P1', 'P2'], where);
     for (const field of ['point_groups', 'point_clouds', 'objects']) assert.deepEqual(data[field], [], where);
     const retrieved = {state: 'OUTPUT_RETRIEVAL_STATE_RETRIEVED'};

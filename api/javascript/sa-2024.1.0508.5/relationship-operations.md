@@ -2079,8 +2079,8 @@ Skipping only individual points or only point groups also returned MP
 code `3`. The SDK rejected empty lists for either input before execution.
 These results held with both values of `ignoreEmptyArguments`.
 
-Every Get in that plane-fit probe returned MP code `2` with
-`OutputRetrievalFailed`. The results leave open
+Every Get in that plane-fit probe returned MP code `2`. The worker
+recorded `OutputRetrievalFailed`. The results leave open
 whether SpatialAnalyzer keeps or clears entries in omitted lists.
 Check the relationship in SpatialAnalyzer when those entries matter.
 

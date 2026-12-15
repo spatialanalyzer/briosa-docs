@@ -3120,11 +3120,13 @@ even when the value is `false`. They report `rejected_locally` with
 `input-unknown-field` before sending the operation. Use the first request
 with those tools. The development CLI and MCP for Server 0.14.0 refuse
 Server 0.13.1 and earlier at discovery, before sending the operation.
+The 0.13.0 and 0.13.1 tools also refuse Server 0.14.0 at discovery.
 
 Servers 0.13.0 and 0.13.1 report `OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP`.
 On Server 0.14.0, discovery reports `OPERATION_VALIDATION_STATUS_FIXTURE_PENDING`
 for the whole operation until the opt-in case has licensed validation.
-On that version, CLI searches with `--validated-only` and MCP searches
+On that version, describing the operation with the CLI or MCP returns
+the warning `validation-gap-recorded`. CLI searches with `--validated-only` and MCP searches
 with `validated_only` set to `true` omit both read modes. Admission is unchanged.
 
 **Using the CLI.** For a strict read, save the first request as
