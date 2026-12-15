@@ -139,11 +139,11 @@ the form each application expects. Briosa owns the SDK sequence, checks the MP
 result, retrieves the output, and translates failures into the selected
 client's documented error model.
 
-:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
+:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
-release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
+Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
+release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
 0.13.1 for new installations. It reads the connected SpatialAnalyzer version
@@ -152,10 +152,13 @@ interface (CLI) and local Model Context Protocol (MCP) server supports read-only
 session inspection and opt-in lifecycle controls. The SA `2024.1.0508.5`
 package first included these controls in Server 0.13.0, with validation against
 fakes only. One licensed SA `2026.1.0529.7` station exercised core paths on
-signed Server 0.12.0. Neither target has a licensed check of the signed
-0.13.0 or 0.13.1 packages. Before launch, client 0.5.x checks
-that the installation matches the exact SA target and declares support for this
-client, and rejects Server 0.9.x and earlier. See
+signed Server 0.12.0. No licensed CLI or MCP check has run against the
+signed Server 0.13.0 or 0.13.1 packages on either target.
+Before launch, clients 0.5.x and 0.6.0 check
+that the installation matches the exact SA target and declares support for the
+client, and reject Server 0.9.x and earlier. Before you move an application
+from 0.5.x to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
+[Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client). See
 [Release Status](/docs/releases) for package links and validation limits,
 [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp) for `Briosa.Cli.exe`,
 [installation selection](/docs/deployment/installation-selection) for per-application choices,

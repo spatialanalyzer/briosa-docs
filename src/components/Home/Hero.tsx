@@ -34,10 +34,10 @@ const installs = [
   {
     id: 'npm',
     label: 'npm',
-    command: `npm install briosa@npm:${pk.npm}@${versions.javascript}`,
+    command: `npm install --save-exact briosa@npm:${pk.npm}@${versions.javascript}`,
     code: (
       <>
-        npm install briosa@npm:<span className={styles.pk}>{pk.npm}</span>@{versions.javascript}
+        npm install --save-exact briosa@npm:<span className={styles.pk}>{pk.npm}</span>@{versions.javascript}
       </>
     ),
   },

@@ -42,21 +42,21 @@ application state again before acting on either.
 
 ## Client Installation Selection Failures
 
-Client 0.5.x checks installation evidence before starting SA. Use its inert discovery report to inspect candidate rejection codes and the overall selection result.
+A 0.5.x or 0.6.0 client checks installation evidence before starting SA. Use its inert discovery report to inspect candidate rejection codes and the overall selection result.
 
 | Code | Action |
 | --- | --- |
 | `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or provide an explicit validated path. |
 | `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. Python 0.5.2 also reports this code for the Briosa Installer's own product in a package store. Python 0.5.3 skips that product. |
-| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. A Python `executable_path` pin needs `"portable"` in `allowed_scopes`. Python 0.5.3 explains this when the scope excludes an otherwise valid pin. A missing executable fails first with `server-installation-invalid`. |
+| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. A Python `executable_path` pin needs `"portable"` in `allowed_scopes`. Python 0.5.3 explains this when the scope excludes an otherwise valid pin. A missing executable fails first with `server-installation-invalid`. |
 | `server-installation-ambiguous` | Resolve conflicting installation identities or constrain the application to one valid installation. |
-| `server-installation-unprotected` | In .NET 0.5.2, Python 0.5.3, and JavaScript/TypeScript 0.5.3, check the installation's permissions. Use a protected machine installation for an elevated client. Python 0.5.2 reports `server-distribution-not-found` when the protection check alone excludes every installation. |
+| `server-installation-unprotected` | In .NET 0.5.2 and 0.6.0, Python 0.5.3, and JavaScript/TypeScript 0.5.3 and 0.6.0, check the installation's permissions. Use a protected machine installation for an elevated client. Python 0.5.2 reports `server-distribution-not-found` when the protection check alone excludes every installation. |
 | `server-installation-changed` | The selected files changed before launch. Finish installation or repair, then start a new session and resolve again. |
 | `server-installation-identity-mismatch` | The live server does not match selected installation evidence. Stop it, verify the package and launch path, and resolve a fresh session. |
 | `server-sa-target-mismatch` | Use the server for the client package's exact SA target. |
 | `server-protocol-package-mismatch` | Verify the expected protocol identity and repair the mismatched distribution. |
 
-When .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 detects an
+When .NET 0.5.2 or 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.5.3 or 0.6.0 detects an
 early exit of the server it launched, the client maps exit code 2 to
 `server-configuration-invalid` and
 exit code 3 to `server-endpoint-bind-failed`. Server 0.13.1 exits with 2 for

@@ -189,7 +189,7 @@ carry Briosa's Authenticode signature in signed releases; the two third-party
 MCP assemblies (`ModelContextProtocol.Core.dll` and
 `Microsoft.Extensions.AI.Abstractions.dll`) are not signed by Briosa.
 
-Validation status is tracked separately per target: no licensed check has run
+No licensed CLI or MCP check has run
 against the signed Server `0.13.0` or `0.13.1` packages on either target. On SA
 `2026.1.0529.7`, core lifecycle paths passed on one licensed SA `2026.1.0529.7`
 station against signed Server `0.12.0` and remaining commands and failure cases

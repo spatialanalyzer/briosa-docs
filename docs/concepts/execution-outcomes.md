@@ -154,7 +154,7 @@ Policy, readiness, and queue-capacity failures occur before field validation
 and carry no validation detail. If the server reports `INTERNAL` with
 diagnostic `request-violation-after-mapping` and disposition **outcome
 unknown**, execution may have started: follow the returned replay guidance
-rather than treating it as an ordinary invalid request. Published 0.5.x
+rather than treating it as an ordinary invalid request. Published 0.5.x and 0.6.0
 first-party clients ignore `request_validation`; direct gRPC callers can read
 it using bindings generated from the 0.10.2, 0.11.0, 0.12.0, 0.13.0, or 0.13.1 protocol artifact. See
 [Request Validation Details](/api/grpc/sa-2026.1.0529.7/discovery#request-validation-details).

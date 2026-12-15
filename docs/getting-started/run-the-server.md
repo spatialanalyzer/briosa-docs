@@ -17,16 +17,18 @@ The Briosa server, SDK, and SpatialAnalyzer application still have independent
 lifecycles. Direct gRPC users can start and control each resource separately,
 and client applications can diagnose or recover the SDK without restarting SA.
 
-:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
+:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
-release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
+Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
+release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
-0.13.1 for new installations. Before launch, client 0.5.x checks that
-the installation matches the exact SA target and declares support for this client, and
-rejects Server 0.9.x and earlier. See
+0.13.1 for new installations. Before launch, clients 0.5.x and 0.6.0 check that
+the installation matches the exact SA target and declares support for the client, and
+reject Server 0.9.x and earlier. Before you move an application from 0.5.x
+to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
+[Install the Exact-Target Client](#install-the-exact-target-client). See
 [Release Status](/docs/releases) for package links and validation limits,
 [installation selection](/docs/deployment/installation-selection) for per-application choices,
 and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.
@@ -85,25 +87,41 @@ Use Server **0.13.1** for the same exact target as your client. You can select
 compatible server updates without rebuilding the application. Keep each SA
 target in its own application environment.
 
-With Server 0.13.1, the .NET and Python clients can omit unused lists for
-**Set Relationship Associated Data** and the bounding points for **Extract
-Geometry From Point Clouds** on SA 2026. Supply at least one relationship
-list. Server 0.13.0 and earlier compatible servers still require all four
-lists and the bounding points. You can also omit the report template in .NET
-and Python. JavaScript still requires the template, the lists and the
-bounding points. See [Optional Inputs](/docs/releases#optional-inputs).
+With Server 0.13.1, the current .NET, Python and JavaScript/TypeScript
+clients can omit unused lists for **Set Relationship Associated Data** on
+both targets and the bounding points for **Extract Geometry From Point
+Clouds** on SA 2026. That operation exists in the SA 2026 packages only.
+Supply at least one relationship list. Server 0.13.0 and earlier compatible
+servers still require all four lists and the bounding points. You can also
+omit the report template in all three clients. JavaScript/TypeScript 0.5.x
+requires the template, all four lists and, on SA 2026, the bounding points.
+See [Optional Inputs](/docs/releases#optional-inputs).
 
 <Tabs groupId="briosa-client-language" queryString="client-language">
   <TabItem value="dotnet" label=".NET (C#)" default>
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.5.2
+dotnet add package Briosa.2026.1.0529.7 --version 0.6.0
 ```
 
-For SA 2024, use `dotnet add package Briosa.2024.1.0508.5 --version 0.5.2`.
+For SA 2024, use `dotnet add package Briosa.2024.1.0508.5 --version 0.6.0`.
 
-The assembly has the same exact-target identity, while C# source continues to
-use the stable `Briosa` namespace.
+The package targets .NET 10 on Windows x64. The assembly has the same
+exact-target identity, while C# source continues to use the stable `Briosa`
+namespace.
+
+Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
+It changes the signatures of `CreatePictureCalloutAsync` and
+`LrApdisActivateMcmCalibrationAsync`, the defaults of five optional arguments
+and how a `Vector` is built. Rebuild every application and library that calls
+either method. A binary compiled against 0.5.2 can throw
+`MissingMethodException` when it runs with Client 0.6.0. After you rebuild,
+omitting one of the five arguments leaves its field out of the request, so
+pass the earlier value explicitly to keep sending it. A `Vector` needs `X`,
+`Y` and `Z`. Review
+[Client and Installer Updates](/docs/releases#client-and-installer-updates)
+before you upgrade. To stay on Client 0.5.2 for now, keep `--version 0.5.2`
+in the command.
 
   </TabItem>
   <TabItem value="python" label="Python">
@@ -128,18 +146,35 @@ in more detail.
   <TabItem value="typescript" label="JavaScript / TypeScript">
 
 ```powershell
-npm install briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.5.3
+npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.6.0
 ```
 
 For SA 2024, use
-`npm install briosa@npm:@spatialanalyzer/briosa-2024.1.0508.5@0.5.3`.
+`npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2024.1.0508.5@0.6.0`.
 
-Use Node.js 20.19.0 or later. The npm alias lets ES modules import from
-`'briosa'`. In CommonJS, use `await import('briosa')` inside an async function.
-Synchronous `require('briosa')` is unsupported. In TypeScript, set both
-`module` and `moduleResolution` to `NodeNext` to preserve the dynamic import.
+The `--save-exact` option records the exact release in `package.json`. The
+npm alias installs the target package under the name `briosa`, so application
+code imports from `'briosa'`.
 
-Version 0.5.3 keeps the larger HTTP/2 receive window introduced in 0.5.2.
+Client 0.6.0 supports Node.js 20.19 or later in 20.x, 22.13 or later in 22.x,
+23.5 or later in 23.x, and 24.x through 26.x. Its `engines.node` range is
+`^20.19.0 || ^22.13.0 || >=23.5.0 <27`. On a Node.js version outside that
+range, `npm install` prints an `EBADENGINE` warning. With npm's
+`engine-strict` setting turned on, the install stops with an `EBADENGINE`
+error. Client 0.5.3 accepts Node.js 20.19.0 or later and remains installable
+with `@0.5.3` at the end of the command.
+
+ES modules import from `'briosa'` as they did with Client 0.5.x. CommonJS
+modules can load the client with `require('briosa')` or with
+`await import('briosa')` inside an async function. All three forms load the
+same ES module build. In a CommonJS TypeScript file, TypeScript 6.0.3 accepts
+`import briosa = require('briosa');` with `module` set to `NodeNext` or
+`CommonJS`. With TypeScript 5.6.3 and `NodeNext`, keep
+`await import('briosa')`. With `@bufbuild/protobuf` 2.13.0, upgrade to
+TypeScript 6.0.3 or set `skipLibCheck` to `true` on 5.6.3. See
+[JavaScript Module Loading](/docs/releases#javascript-module-loading).
+
+Version 0.6.0 keeps the larger HTTP/2 receive window introduced in 0.5.2.
 A call can [still receive no reply after a large response](/docs/releases#known-issue-a-javascript-call-can-occasionally-receive-no-reply).
 
   </TabItem>
@@ -308,8 +343,7 @@ SpatialAnalyzerSdkLifecycleState sdk =
 
 if (sdk.RecoveryState == SpatialAnalyzerSdkRecoveryState.RecoveryAvailable)
 {
-    sdk = await briosa.RecoverSpatialAnalyzerSdkAsync(
-        SpatialAnalyzerSdkRecoveryMode.ReplaceWithoutReplay);
+    sdk = await briosa.RecoverSpatialAnalyzerSdkAsync();
     sdk = await briosa.ConnectToSpatialAnalyzerAsync();
 }
 ```

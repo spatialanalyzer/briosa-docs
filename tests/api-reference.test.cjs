@@ -268,8 +268,81 @@ test('search prefers the release of the reference being read, including release-
   assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current']]);
   assert.equal(searchFilters('/docs/intro', current), undefined);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
-  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.3', javascript: '0.5.3'})) {
+  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.6.0', python: '0.5.3', javascript: '0.6.0'})) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) assert.equal(built[family][target], release, `${family} ${target}`);
+  }
+});
+
+test('shared client history links each release and SA target to its own gRPC contract', () => {
+  const id = 'analysis-operations/get-cone-properties';
+  for (const [family, releases] of Object.entries({dotnet: ['0.6.0', '0.5.2'], javascript: ['0.6.0', '0.5.3'], python: ['0.5.3', '0.5.2']})) {
+    const $ = read(`/api/${family}/${id}`);
+    for (const release of releases) {
+      const section = revision(family, id, release, '2024.1.0508.5');
+      assert.equal(section.length, 1);
+      for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+        const key = pair(release, target);
+        const entry = section.find(`li[id="${key}"]`);
+        const contract = entry.find('a[href^="/api/grpc/"]');
+        assert.equal(contract.length, 1, `${family} ${key}`);
+        assert.equal(contract.text(), 'gRPC Contract');
+        assert.equal(contract.attr('href'), `/api/grpc/sa-${target}/${id}`);
+        assert.equal(entry.find('a').filter((_, a) => $(a).text() === 'Released Source').length, 1);
+      }
+      const body = section.find('.api-revision-contract');
+      assert.equal(body.find('a[href^="/api/grpc/"]').length, 0);
+      assert.equal(body.find('a[href^="/mp-command-catalog/"]').length, 1);
+    }
+    const first = revision(family, id, '0.1.0', '2026.1.0529.7');
+    assert.equal(first.find('a[href^="/api/grpc/"]').attr('href'), `/api/grpc/${id}#${pair('0.5.1', '2026.1.0529.7')}`);
+  }
+});
+
+test('LADAR indexes preserve target-specific bookmarks alongside the original group headings', () => {
+  const group = 'instrument-operations-api-ladar';
+  const method = 'set-ladar-automeas-point';
+  for (const [family, previous, alternate] of [
+    ['dotnet', '0.5.2', 'setladarautomeaspointasync'],
+    ['javascript', '0.5.3', 'setladarautomeaspoint'],
+    ['python', '0.5.2', 'set_ladar_auto_meas_point'],
+  ]) {
+    for (const release of ['', previous]) for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      const base = `/api/${family}/sa-${target}`;
+      const route = `${base}${release && '/' + release}/${group}`;
+      const $ = read(route);
+      const available = target === '2026.1.0529.7';
+      const anchor = available ? method : alternate;
+      const index = $(`[id="${anchor}"]`);
+      assert.equal(index.length, 1, `${route}#${anchor}`);
+      assert.ok(index.is('li'));
+      const destination = available ? '#' + pair(release, target) : `?release=${release}&sa=${target}`;
+      assert.equal(index.find('a').attr('href'), release ? `/api/${family}/${group}/${method}${destination}` : `${base}/${group}/${method}`);
+      if (available) {
+        assert.equal($(`[id="${alternate}"]`).length, 1, route);
+        assert.ok($(`[id="${alternate}"]`).is('h2'));
+      }
+    }
+  }
+});
+
+test('a method from another target never claims the local availability heading', () => {
+  const target = '2024.1.0508.5';
+  for (const [family, previous, group, method] of [
+    ['grpc', '0.10.2', 'instrument-operations-api-ladar', 'set-ladar-automeas-point'],
+    ['dotnet', '0.5.2', 'relationship-operations', 'extract-geometry-from-point-clouds'],
+  ]) {
+    for (const release of ['', previous]) {
+      const route = `/api/${family}/sa-${target}${release && '/' + release}/${group}`;
+      const $ = read(route);
+      const heading = $(`[id="${method}"]`);
+      assert.equal(heading.length, 1, `${route}#${method}`);
+      assert.ok(heading.is('h2'));
+      assert.equal(heading.find('a.hash-link').attr('href'), '#' + method);
+      const href = release ? `/api/${family}/${group}/${method}?release=${release}&sa=${target}` : `${route}/${method}`;
+      const link = $(`.api-method-index a[href="${href}"]`);
+      assert.equal(link.length, 1, route);
+      assert.notEqual(link.closest('li').attr('id'), method);
+    }
   }
 });
 
@@ -407,6 +480,45 @@ test('group readouts and history chips count only what was documented', () => {
   assert.equal(readings(read('/api/grpc/sa-2024.1.0508.5/construction-operations-ellipses'))['First Documented'], undefined, 'every SA 2024 snapshot says Construct Ellipse is absent');
   assert.equal(readings(read('/api/grpc/sa-2026.1.0529.7/construction-operations-ellipses'))['First Documented'], '0.7.0', 'Server 0.5.1 listed it only in a table');
 });
+
+for (const family of ['dotnet', 'javascript', 'python', 'grpc']) {
+  test(`${family} SA links switch targets within the selected release`, () => {
+    const versions = JSON.parse(readFileSync(path.join(root, family + '_versions.json'), 'utf8'));
+    const t24 = '2024.1.0508.5';
+    const t26 = '2026.1.0529.7';
+    const hrefs = ($, target) => $('article a').filter((_, a) => $(a).text().startsWith('SA ' + target.slice(0, 4)))
+      .toArray().map((a) => a.attribs.href);
+    for (const release of versions) {
+      if (!existsSync(path.join(root, family + '_versioned_docs', 'version-' + release, 'sa-' + t24))) continue;
+      const current = release === versions[0];
+      const base = (target) => `/api/${family}/sa-${target}` + (current ? '' : '/' + release);
+      const method = (id) => current ? base(t26) + '/' + id : `/api/${family}/${id}#${pair(release, t26)}`;
+      for (const [from, to] of [[t24, t26], [t26, t24]]) {
+        const links = hrefs(read(base(from)), to);
+        assert.deepEqual(links, Array(family === 'grpc' ? 1 : 2).fill(base(to)), base(from));
+      }
+      const ellipses = '/construction-operations-ellipses';
+      const ellipse = 'construction-operations-ellipses/construct-ellipse';
+      assert.deepEqual(hrefs(read(base(t24) + ellipses), t26), [method(ellipse)], base(t24));
+      const ladar = '/instrument-operations-api-ladar';
+      const group = read(base(t24) + ladar);
+      const link = group('article aside a').filter((_, a) => group(a).text() === 'SA ' + t26 + ' reference');
+      assert.equal(link.length, 1, base(t24) + ladar);
+      assert.equal(link.attr('href'), base(t26) + ladar);
+      if (current && ['dotnet', 'javascript'].includes(family)) {
+        assert.ok(link.closest('aside').text().includes('client ' + release), family);
+        for (const page of [group, read(base(t24) + ellipses)]) {
+          assert.ok(page('meta[name="description"]').attr('content').includes(release), family);
+        }
+      }
+      if (family === 'grpc') {
+        assert.deepEqual(hrefs(read(base(t24) + '/lifecycle'), t26),
+          ['application', 'sdk'].map((name) => base(t26) + '/lifecycle#spatialanalyzer-' + name + '-service'));
+        assert.ok(hrefs(group, t26).includes(method('instrument-operations-api-ladar/set-ladar-automeas-point')));
+      }
+    }
+  });
+}
 
 test('titles never show literal backticks, and overview links read as the overview heading', () => {
   const $ = read('/api/grpc/sa-2026.1.0529.7/get-spatial-analyzer-state');

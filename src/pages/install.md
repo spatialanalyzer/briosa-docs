@@ -33,8 +33,9 @@ on both targets (`2026.1.0529.7` and `2024.1.0508.5`). Each package includes
 `Briosa.Cli.exe`, the [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
 Validation of the opt-in lifecycle commands on SA `2024.1.0508.5` used fakes.
 On SA `2026.1.0529.7`, one licensed station exercised core lifecycle paths on
-signed Server 0.12.0. Neither target has a licensed check of signed Server
-0.13.0 or 0.13.1. See [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status).
+signed Server 0.12.0. No licensed CLI or MCP check has run against signed
+Server 0.13.0 or 0.13.1 on either target. See
+[Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status).
 
 Server 0.13.1 also corrects several operation results and inputs and reports
 startup failures with exit codes. See [Server 0.13.1](/docs/releases#server-0131).
@@ -310,12 +311,16 @@ Hexagon.
 
 Servers 0.9.0 through 0.13.1 use schema-3 distributions, which require **Briosa Installer 0.3.0** or later (use **Briosa Installer 0.4.2**).
 
-[Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3](/docs/getting-started/run-the-server#install-the-exact-target-client)
-for your exact SA target. Published 0.5.x clients work with Servers 0.10.0
+[Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for your exact SA target. .NET 0.6.0 targets .NET 10, and
+JavaScript/TypeScript 0.6.0 supports a narrower Node.js range than 0.5.3.
+Check the [client runtimes](/docs/getting-started/prerequisites) and the
+upgrade cautions beside each installation command before you move an
+application from 0.5.x. Published 0.5.x and 0.6.0 clients work with Servers 0.10.0
 through 0.13.1. Client 0.4.0 works with Server 0.9.x (0.9.0 through 0.9.2).
 Each client rejects the other server line. On a fresh start with automatic
-selection, 0.5.x clients choose Server 0.13.1 when it is the newest eligible installed server for their exact SA target. Direct gRPC (remote procedure call) from the published protocol artifact is also supported. Install each exact SA target independently, and keep Server 0.9.2 beside 0.13.1 while applications still use client 0.4.0. Use the Control Center from the same package as the server.
+selection, 0.5.x and 0.6.0 clients choose Server 0.13.1 when it is the newest eligible installed server for their exact SA target. Direct gRPC (remote procedure call) from the published protocol artifact is also supported. Install each exact SA target independently, and keep Server 0.9.2 beside 0.13.1 while applications still use client 0.4.0. Use the Control Center from the same package as the server.
 
 On both targets, Servers 0.12.0 through 0.13.1 read the connected SpatialAnalyzer version after establishing that the activated SDK matches the target. If the reading matches, you can leave the connected SpatialAnalyzer fields in **Connection setup** empty. If the server cannot read the activated SDK version and that fallback is left empty, Connect returns `runtime-identity-not-ready` even on a matching installation. If it cannot recognize the connected version text, it requires an independently verified matching version and an evidence reference.
 
-On Servers 0.10.x and 0.11.x, an operator must still confirm the connected SpatialAnalyzer version in **Connection setup** (**SA version** and **SA evidence reference**, saved while the server is stopped) for Control Center-launched servers, or in server configuration for servers started by a client library or by hand (see the [health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)). The installer does not supply SpatialAnalyzer or its license. See [Installation Selection](/docs/deployment/installation-selection) for client 0.5.x discovery and migration.
+On Servers 0.10.x and 0.11.x, an operator must still confirm the connected SpatialAnalyzer version in **Connection setup** (**SA version** and **SA evidence reference**, saved while the server is stopped) for Control Center-launched servers, or in server configuration for servers started by a client library or by hand (see the [health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)). The installer does not supply SpatialAnalyzer or its license. See [Installation Selection](/docs/deployment/installation-selection) for client 0.5.x and 0.6.0 discovery and migration.

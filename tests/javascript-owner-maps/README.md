@@ -39,20 +39,20 @@ that a pinned method has, because the check cannot tell it from a misplaced
 pinned method. Describe such a method in prose, for example
 `FeatureValidator.makeFeatureChecks`, and leave it out of the declaration.
 
-The counts are the blocks that use each form across the fifteen reference
-folders, which have 19,293 blocks in all.
+The counts are the blocks that use each form across the seventeen reference
+folders, which have 21,886 blocks in all.
 
 | Form | Example | Blocks |
 | --- | --- | ---: |
-| Group interface: a root, unexported interface whose label names its only method; an overload set repeats that name | `// Member of GdtOperations (briosa.gdtOperations.makeFeatureChecks(...))`<br>`interface GdtOperations { makeFeatureChecks(collection: CollectionName): Promise<void>; }` | 6,279 |
-| Bare member signature, for a client member: a root statement on its own line that parses as one interface member; indentation and a space before `(` are allowed | `stop(): Promise<void>;` | 188 |
-| Package-level function: a root `function`, `export function` or `export declare function` without a body | `export declare function getWorkingDirectory(client: BriosaClient): Promise<string>;` | 8,777 |
-| Data interface: an exported interface whose methods and function-typed properties are not pinned methods | `export interface BriosaServerSnapshot { readonly briosaVersion: string; supports(method: string): boolean; }` | 16,060 |
-| Data type: a type alias with no method, call signature or function type | `export type InstallationScope = 'machine' \| 'user' \| 'portable';` | 794 |
-| Value object: an exported constant with no function value | `export const AngularUnits = Object.freeze({ degrees: 'degrees' });` | 786 |
-| Error class: an exported class that extends another, with only properties and getters | `export class BriosaOperationError extends BriosaError { readonly operationId: string; }` | 31 |
+| Group interface: a root, unexported interface whose label names its only method; an overload set repeats that name | `// Member of GdtOperations (briosa.gdtOperations.makeFeatureChecks(...))`<br>`interface GdtOperations { makeFeatureChecks(collection: CollectionName): Promise<void>; }` | 7,170 |
+| Bare member signature, for a client member: a root statement on its own line that parses as one interface member; indentation and a space before `(` are allowed | `stop(): Promise<void>;` | 214 |
+| Package-level function: a root `function`, `export function` or `export declare function` without a body | `export declare function getWorkingDirectory(client: BriosaClient): Promise<string>;` | 9,899 |
+| Data interface: an exported interface whose methods and function-typed properties are not pinned methods | `export interface BriosaServerSnapshot { readonly briosaVersion: string; supports(method: string): boolean; }` | 18,231 |
+| Data type: a type alias with no method, call signature or function type | `export type InstallationScope = 'machine' \| 'user' \| 'portable';` | 956 |
+| Value object: an exported constant with no function value | `export const AngularUnits = Object.freeze({ degrees: 'degrees' });` | 962 |
+| Error class: an exported class that extends another, with only properties and getters | `export class BriosaOperationError extends BriosaError { readonly operationId: string; }` | 37 |
 | Enum | `export enum GdtFeatureType { Diameter = "diameter" }` | 1 |
-| Example: imports, statements and local constants; a function value only as a call argument | `await getWorkingDirectory(briosa, { onMpCompletion: ({ state }) => {} });` | 915 |
+| Example: imports, statements and local constants; a function value only as a call argument | `await getWorkingDirectory(briosa, { onMpCompletion: ({ state }) => {} });` | 955 |
 | Placeholder: `...` standing for a value before `,`, `)`, `]` or `}` | `await getLineProperties(briosa, { lineName: ... });` | 371 |
 
 A labelled client interface (`// Member of BriosaClient`) is not a supported
@@ -99,8 +99,8 @@ git clone https://github.com/spatialanalyzer/briosa-js ../briosa-js
 node scripts/javascript-owner-maps.mjs ../briosa-js 0.5.0
 ```
 
-For a newly published client release, pass its version instead, such as
-`0.6.0` once tag `v0.6.0` and its npm packages exist. The script writes
+For the 0.6.0 map, pass `0.6.0` in place of `0.5.0`. The script reads
+both npm packages and tag `v0.6.0`. It writes
 `tests/javascript-owner-maps/<release>.json`. Build the map when you cut a
 JavaScript reference snapshot for that release. Pass several releases to
 rebuild several maps.
@@ -130,7 +130,7 @@ page is fixed, remove its entries. Never add entries by rerunning the check.
     `createInstrumentOperations`,
     `createRobotCalibrationApplianceNodeOperations` and `createRobotOperations`
     are missing from the eleven folders for versions through 0.5.2. The working
-    reference and 0.5.3 document all five functions. Every release exports these
+    reference, 0.5.3 and 0.6.0 document all five functions. Every release exports these
     package-level functions, which build an operation group from a client.
   - `BriosaClient.getServerSnapshot` is missing from 0.1.0 and from both
     targets of 0.2.0, 0.3.0 and 0.4.0.

@@ -64,8 +64,9 @@ a separate product:
 
 [Briosa Server 0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
 ships the CLI and MCP server for both targets and changes how they report
-failures. See [Changes in Server 0.13.1](#changes-in-server-0131). No licensed check has
-run against the published Server `0.13.1` packages.
+failures. See [Changes in Server 0.13.1](#changes-in-server-0131).
+No licensed CLI or MCP check has run against the published Server
+`0.13.1` packages.
 
 :::
 

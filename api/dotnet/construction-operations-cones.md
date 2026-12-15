@@ -1,6 +1,6 @@
 ---
 title: Construction Operations / Cones
-description: Released .NET 0.5.2 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/construction-operations-cones) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/construction-operations-cones)
 
-This reference covers **SA 2026.1.0529.7**, client **0.5.2**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -47,4 +47,4 @@ public Task ConstructConesFromSurfaceFacesRuntimeSelectAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.5.2/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2026.1.0529.7)
