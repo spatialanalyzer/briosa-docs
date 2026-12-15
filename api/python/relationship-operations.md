@@ -1964,10 +1964,15 @@ come in the order returned with duplicates kept. All three other getters
 must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 
-An older server can ignore the option and return the strict failure.
-The client sends no second request.
+Discovery reports `fixture_pending` for the whole operation until the
+opt-in case has licensed validation. A filter that keeps only operations
+with no recorded gap omits both read modes. Admission is unchanged.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/db53a17c3239ef34a08adcc1cefa960e2ff17cfb/targets/2026.1.0529.7)
+This development client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/db84eb7c20b6b1df93b74ea2d6bca45a2ac823b6/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

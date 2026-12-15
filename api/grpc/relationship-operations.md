@@ -3268,7 +3268,13 @@ individual points are useful without the other three lists.
 The CLI and MCP in both 0.13.0 and 0.13.1 reject `allow_partial_results`
 even when the value is `false`. They report `rejected_locally` with
 `input-unknown-field` before sending the operation. Use the first request
-with those tools.
+with those tools. The development CLI and MCP for Server 0.14.0 refuse
+Server 0.13.1 and earlier at discovery, before sending the operation.
+
+Discovery reports `FIXTURE_PENDING` for the whole operation until the
+opt-in case has licensed validation. CLI searches with `--validated-only`
+and MCP searches with `validated_only` set to `true` omit both read modes.
+This status leaves admission unchanged.
 
 **Using the CLI.** For a strict read, save the first request as
 `request.json`. In PowerShell 7.5 or later, capture the reply once.
@@ -3406,7 +3412,7 @@ state. Never retry automatically.
 An older server can ignore the field on a binary request from a newer
 client and still report the strict failure.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/795f3dee39e8114e10e50e61f4aaf2b71e794f04/targets/2026.1.0529.7)
+[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/a0f35a721a57e7142c60dd025fe87bc76a3835b8/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 

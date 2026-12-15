@@ -8,10 +8,10 @@ const root = path.resolve(__dirname, '..');
 // The proposed Get Relationship Associated Data read, pinned for each family
 // to the commit its method page was written from.
 const partialReadSource = {
-  grpc: '795f3dee39e8114e10e50e61f4aaf2b71e794f04',
-  dotnet: 'e652cdcf71518edcce6582555def942bf2b8ac16',
-  python: 'db53a17c3239ef34a08adcc1cefa960e2ff17cfb',
-  javascript: '933fef60b57953c67886453f7d63e83b434dbe3b',
+  grpc: 'a0f35a721a57e7142c60dd025fe87bc76a3835b8',
+  dotnet: '7ea430e0b76b36e6b4f59f48cd0512bab21914c6',
+  python: 'db84eb7c20b6b1df93b74ea2d6bca45a2ac823b6',
+  javascript: 'e44f46e9a69b2666d9076a6b5702df3c4d9939e7',
 };
 
 // Each family's own spelling of the two reads, as its rendered method page
@@ -157,6 +157,16 @@ function checkPartialRead(pages, family, target, get, html) {
   assert.match(get, /sdk-output-getter-refused/, where);
   assert.match(get, /MP code 4/, where);
   assert.match(get, /older server can ignore/i, where);
+  const pending = {grpc: 'FIXTURE_PENDING', dotnet: 'FixturePending', python: 'fixture_pending', javascript: 'fixturePending'};
+  assert.ok(get.includes(`Discovery reports ${pending[family]} for the whole operation`), where);
+  if (client) {
+    assert.match(get, /development client rejects Server 0\.13\.1 and earlier before sending the operation/, where);
+    assert.match(get, /raw binary gRPC request, an older server can ignore the option/, where);
+    assert.match(get, /omits both read modes\. Admission is unchanged/, where);
+  } else {
+    assert.match(get, /development CLI and MCP for Server 0\.14\.0 refuse Server 0\.13\.1 and earlier at discovery/, where);
+    assert.match(get, /--validated-only and MCP searches with validated_only set to true omit both read modes/, where);
+  }
   assert.match(get, /does not (?:establish|show) that (?:the|a) list (?:was|is) empty/, where);
 
   if (family === 'grpc') {

@@ -1705,10 +1705,15 @@ must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 Passing `false` requires all outputs and still returns the retrieval records.
 
-An older server can ignore the option and return the strict failure.
-The client sends no second request.
+Discovery reports `FixturePending` for the whole operation until the
+opt-in case has licensed validation. A filter that keeps only operations
+with no recorded gap omits both read modes. Admission is unchanged.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/e652cdcf71518edcce6582555def942bf2b8ac16/targets/2024.1.0508.5)
+This development client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/7ea430e0b76b36e6b4f59f48cd0512bab21914c6/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
