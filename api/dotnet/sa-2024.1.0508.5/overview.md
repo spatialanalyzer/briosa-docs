@@ -14,7 +14,7 @@ to look up client lifecycle, operation methods, result types, exceptions,
 timeouts, and cancellation behavior from C# and other .NET languages.
 
 This is the **0.6.0** client reference for **SA 2024.1.0508.5**.
-The [SA 2026 reference](/api/dotnet) covers the other released exact target. Arguments, choices, and command availability can differ.
+The [SA 2026 reference](/api/dotnet/sa-2026.1.0529.7) covers the other released exact target. Arguments, choices, and command availability can differ.
 
 Use .NET 10 on Windows x64 with a separately installed, running and licensed
 copy of SpatialAnalyzer. Reference one exact-target package per project. Both
@@ -123,7 +123,7 @@ for every change.
 
 ## Changes in Client 0.5.2
 
-You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Servers 0.13.0 and 0.13.1.
+You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Servers 0.10.0 through 0.13.1.
 This change preserved the compiled signature of `MakeNewSaReportAsync`.
 
 Server 0.13.1 lets you supply just one association list. Supply at least
@@ -168,7 +168,7 @@ See [Release Status](/docs/releases) for product availability and validation lim
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet). Both references belong to product release 0.6.0.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet/sa-2026.1.0529.7). Both references belong to product release 0.6.0.
 
 ## Selection and Value Types
 

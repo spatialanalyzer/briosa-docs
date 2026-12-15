@@ -933,8 +933,8 @@ SpatialAnalyzer `2026.1.0529.7` and SpatialAnalyzer `2024.1.0508.5` are
 separate products; validation results from one release do not carry over to the
 other.
 
-- **SpatialAnalyzer `2026.1.0529.7`:** No licensed check has been run against
-  the signed Server `0.13.0` or `0.13.1` package for SpatialAnalyzer `2026.1.0529.7`. On
+- **SpatialAnalyzer `2026.1.0529.7`** — No licensed CLI or MCP check has run
+  against the signed Server `0.13.0` or `0.13.1` package for this target. On
   December 4, 2026, two runs against the signed Server `0.12.0` Windows package
   for SpatialAnalyzer `2026.1.0529.7` passed on one licensed station (see the
   [December 4, 2026 licensed CLI lifecycle record](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)):

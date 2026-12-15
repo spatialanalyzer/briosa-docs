@@ -152,8 +152,9 @@ interface (CLI) and local Model Context Protocol (MCP) server supports read-only
 session inspection and opt-in lifecycle controls. The SA `2024.1.0508.5`
 package first included these controls in Server 0.13.0, with validation against
 fakes only. One licensed SA `2026.1.0529.7` station exercised core paths on
-signed Server 0.12.0. Neither target has a licensed check of the signed
-0.13.0 or 0.13.1 packages. Before launch, clients 0.5.x and 0.6.0 check
+signed Server 0.12.0. No licensed CLI or MCP check has run against the
+signed Server 0.13.0 or 0.13.1 packages on either target.
+Before launch, clients 0.5.x and 0.6.0 check
 that the installation matches the exact SA target and declares support for the
 client, and reject Server 0.9.x and earlier. Before you move an application
 from 0.5.x to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under

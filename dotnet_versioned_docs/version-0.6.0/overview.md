@@ -125,7 +125,7 @@ for every change.
 
 ## Changes in Client 0.5.2
 
-You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Servers 0.13.0 and 0.13.1.
+You can omit `saReportTemplate` from `MakeNewSaReportAsync` on Servers 0.10.0 through 0.13.1.
 This change preserved the compiled signature of `MakeNewSaReportAsync`.
 
 Server 0.13.1 lets you supply just one association list. Supply at least

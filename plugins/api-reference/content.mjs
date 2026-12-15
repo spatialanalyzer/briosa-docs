@@ -379,10 +379,15 @@ export async function compileReference(siteDir) {
       const family = parts.shift();
       let release;
       if (releases[family].includes(parts[0])) release = parts.shift();
-      let target = targets[family].includes(ctx.target) ? ctx.target : targets[family][0];
+      // Rooted links within a snapshot use its default SA target. Links to
+      // another family follow the reader's target unless the URL names one.
+      const sameFamily = family === ctx.family;
+      let target = sameFamily ? ctx.defaultTarget : ctx.target;
+      if (!targets[family].includes(target)) target = targets[family][0];
       if (parts[0]?.startsWith('sa-')) target = parts.shift().slice(3);
       // Accept both canonical SA/release links and older release/SA snapshots.
       if (releases[family].includes(parts[0])) release = parts.shift();
+      if (sameFamily) release ??= ctx.release;
       dest = release ? lookup(family, release, target) : current[family][target];
       if (!dest) return href;
       destId = parts.join('/') || 'overview';
@@ -394,7 +399,9 @@ export async function compileReference(siteDir) {
   }
 
   async function html(markdown, ctx, id, {prefix = '', demote = 0, operation = false} = {}) {
-    markdown = markdown.replace(/^\[SA \d[^\n]+\n/gm, '')
+    // Only the old two-link selector is redundant. A standalone reference
+    // can start a Markdown line in the middle of a sentence.
+    markdown = markdown.replace(/^\[SA [\d.]+\]\([^)\n]+\) · \[SA [\d.]+\]\([^)\n]+\)[ \t]*$/gm, '')
       .replaceAll('Choose the other exact target in the sidebar;', 'Choose the SpatialAnalyzer target above;')
       .replace(/^:::([a-z]+)(?:\[([^\]]+)\])?\s*$/gm, (_, type, title) => calloutOpen(type, title))
       .replace(/^:::\s*$/gm, '\n</div>\n</aside>\n').replaceAll('className=', 'class=');

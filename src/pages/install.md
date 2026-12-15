@@ -33,8 +33,9 @@ on both targets (`2026.1.0529.7` and `2024.1.0508.5`). Each package includes
 `Briosa.Cli.exe`, the [Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp).
 Validation of the opt-in lifecycle commands on SA `2024.1.0508.5` used fakes.
 On SA `2026.1.0529.7`, one licensed station exercised core lifecycle paths on
-signed Server 0.12.0. Neither target has a licensed check of signed Server
-0.13.0 or 0.13.1. See [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status).
+signed Server 0.12.0. No licensed CLI or MCP check has run against signed
+Server 0.13.0 or 0.13.1 on either target. See
+[Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status).
 
 Server 0.13.1 also corrects several operation results and inputs and reports
 startup failures with exit codes. See [Server 0.13.1](/docs/releases#server-0131).

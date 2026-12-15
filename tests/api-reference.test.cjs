@@ -408,6 +408,45 @@ test('group readouts and history chips count only what was documented', () => {
   assert.equal(readings(read('/api/grpc/sa-2026.1.0529.7/construction-operations-ellipses'))['First Documented'], '0.7.0', 'Server 0.5.1 listed it only in a table');
 });
 
+for (const family of ['dotnet', 'javascript', 'python', 'grpc']) {
+  test(`${family} SA links switch targets within the selected release`, () => {
+    const versions = JSON.parse(readFileSync(path.join(root, family + '_versions.json'), 'utf8'));
+    const t24 = '2024.1.0508.5';
+    const t26 = '2026.1.0529.7';
+    const hrefs = ($, target) => $('article a').filter((_, a) => $(a).text().startsWith('SA ' + target.slice(0, 4)))
+      .toArray().map((a) => a.attribs.href);
+    for (const release of versions) {
+      if (!existsSync(path.join(root, family + '_versioned_docs', 'version-' + release, 'sa-' + t24))) continue;
+      const current = release === versions[0];
+      const base = (target) => `/api/${family}/sa-${target}` + (current ? '' : '/' + release);
+      const method = (id) => current ? base(t26) + '/' + id : `/api/${family}/${id}#${pair(release, t26)}`;
+      for (const [from, to] of [[t24, t26], [t26, t24]]) {
+        const links = hrefs(read(base(from)), to);
+        assert.deepEqual(links, Array(family === 'grpc' ? 1 : 2).fill(base(to)), base(from));
+      }
+      const ellipses = '/construction-operations-ellipses';
+      const ellipse = 'construction-operations-ellipses/construct-ellipse';
+      assert.deepEqual(hrefs(read(base(t24) + ellipses), t26), [method(ellipse)], base(t24));
+      const ladar = '/instrument-operations-api-ladar';
+      const group = read(base(t24) + ladar);
+      const link = group('article aside a').filter((_, a) => group(a).text() === 'SA ' + t26 + ' reference');
+      assert.equal(link.length, 1, base(t24) + ladar);
+      assert.equal(link.attr('href'), base(t26) + ladar);
+      if (current && ['dotnet', 'javascript'].includes(family)) {
+        assert.ok(link.closest('aside').text().includes('client ' + release), family);
+        for (const page of [group, read(base(t24) + ellipses)]) {
+          assert.ok(page('meta[name="description"]').attr('content').includes(release), family);
+        }
+      }
+      if (family === 'grpc') {
+        assert.deepEqual(hrefs(read(base(t24) + '/lifecycle'), t26),
+          ['application', 'sdk'].map((name) => base(t26) + '/lifecycle#spatialanalyzer-' + name + '-service'));
+        assert.ok(hrefs(group, t26).includes(method('instrument-operations-api-ladar/set-ladar-automeas-point')));
+      }
+    }
+  });
+}
+
 test('titles never show literal backticks, and overview links read as the overview heading', () => {
   const $ = read('/api/grpc/sa-2026.1.0529.7/get-spatial-analyzer-state');
   assert.equal($('h1 code').text(), 'GetSpatialAnalyzerState');

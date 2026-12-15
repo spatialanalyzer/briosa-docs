@@ -27,8 +27,11 @@ for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
 0.13.1 for new installations. On both targets, you can also inspect a running
 server from the command line or a local Model Context Protocol (MCP) host with
-[`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp) (validated against fakes only
-on SA `2024.1.0508.5`, with no licensed check yet on signed Server 0.13.0 or 0.13.1). Before launch, clients 0.5.x and 0.6.0 check that
+[`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp). CLI and MCP validation on
+SA `2024.1.0508.5` used fakes. No licensed CLI or MCP check has run against
+signed Server 0.13.0 or 0.13.1 on either target.
+
+Before launch, clients 0.5.x and 0.6.0 check that
 the installation matches the exact SA target and declares support for the client, and
 reject Server 0.9.x and earlier. Before you move an application from 0.5.x
 to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under

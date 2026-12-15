@@ -93,8 +93,8 @@ both targets and the bounding points for **Extract Geometry From Point
 Clouds** on SA 2026. That operation exists in the SA 2026 packages only.
 Supply at least one relationship list. Server 0.13.0 and earlier compatible
 servers still require all four lists and the bounding points. You can also
-omit the report template in all three clients. JavaScript/TypeScript 0.5.3
-and earlier still require the template, the lists and the bounding points.
+omit the report template in all three clients. JavaScript/TypeScript 0.5.x
+requires the template, all four lists and, on SA 2026, the bounding points.
 See [Optional Inputs](/docs/releases#optional-inputs).
 
 <Tabs groupId="briosa-client-language" queryString="client-language">

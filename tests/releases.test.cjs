@@ -294,6 +294,22 @@ test('the recovery examples pass the mode only where the client requires it', ()
   }
 });
 
+test('optional input advice preserves earlier JavaScript requirements and the .NET template floor', () => {
+  const guide = html('docs/getting-started/run-the-server')('article').text().replace(/\s+/g, ' ');
+  assert.match(guide, /JavaScript\/TypeScript 0\.5\.x requires the template, all four lists and, on SA 2026, the bounding points\./);
+  for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    const net = html('api/dotnet/sa-' + target)('article').text().replace(/\s+/g, ' ');
+    assert.match(net, /You can omit saReportTemplate from MakeNewSaReportAsync on Servers 0\.10\.0 through 0\.13\.1\./);
+    const set = 'relationship-operations/set-relationship-associated-data';
+    for (const [version, optional] of [['0.4.0', true], ['0.5.3', false], ['0.6.0', true]]) {
+      const declaration = revision('javascript', set, version, target).find('pre').first().text();
+      for (const name of ['individualPoints', 'pointGroups', 'pointClouds', 'objects']) {
+        assert.ok(declaration.includes(name + (optional ? '?:' : ':')), `${target} ${version} ${name}`);
+      }
+    }
+  }
+});
+
 test('the install guide and enum warning match the client and installer releases', () => {
   const install = html('install');
   const installer = 'https://github.com/spatialanalyzer/briosa-installer/releases/download/v0.4.2/briosa-installer-0.4.2-win-x64';
@@ -701,6 +717,10 @@ test('licensed frame observations stay separate from radial and command-line che
   assert.match(validation, /On each target, a later frame check used the published Server 0\.13\.1 package\. The separate radial check used its worker directly\. Neither check exercised the CLI or MCP\./);
   const windows = html('docs/deployment/windows')('article').text().replace(/\s+/g, ' ');
   assert.match(windows, /No licensed CLI or MCP check has run against the signed Server 0\.13\.0 or 0\.13\.1 packages on either target/);
+  for (const route of ['install', 'docs/intro', 'docs/getting-started/first-request', 'docs/deployment/agent-lifecycle-control', 'docs/deployment/cli-and-mcp']) {
+    const text = html(route)('main').text().replace(/\s+/g, ' ');
+    assert.match(text, /No licensed CLI or MCP check has run against (?:the )?(?:signed|published) Server (?:0\.13\.0 or )?0\.13\.1/, route);
+  }
 });
 
 test('the Python upgrade notes separate wheel verification from the Server 0.13.1 release', () => {

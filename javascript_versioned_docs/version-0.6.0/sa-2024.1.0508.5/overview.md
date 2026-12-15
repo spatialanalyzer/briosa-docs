@@ -14,7 +14,7 @@ client library. Use it to look up client lifecycle, operation methods, result
 types, errors, timeouts, and cancellation behavior for Node.js applications.
 
 This is the **0.6.0** client reference for **SA 2024.1.0508.5**.
-Use the [SA 2026 reference](/api/javascript) for the other released exact target. Arguments, choices, and command availability can differ.
+Use the [SA 2026 reference](/api/javascript/sa-2026.1.0529.7) for the other released exact target. Arguments, choices, and command availability can differ.
 
 Check `node --version` before upgrading. Client 0.6.0 supports Node.js
 `^20.19.0 || ^22.13.0 || >=23.5.0 <27`. That includes 20.x from 20.19,
@@ -185,7 +185,7 @@ export declare function createRobotOperations(briosa: BriosaClient): RobotOperat
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/javascript). Both references belong to product release 0.6.0.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/javascript/sa-2026.1.0529.7). Both references belong to product release 0.6.0.
 
 ## Selection and Value Types
 
