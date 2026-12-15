@@ -212,7 +212,7 @@ test('product guides and landing pages use DocSearch selectors with page-level d
 test('API methods emit one clean contract record per target with real code spellings and no boilerplate spam', () => {
   for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
-      const release = {grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.3', javascript: '0.5.3'}[family];
+      const release = {grpc: '0.12.0', dotnet: '0.6.0', python: '0.5.3', javascript: '0.6.0'}[family];
       const previous = family === 'grpc' ? '0.9.0' : '0.4.0';
       const route = `api/${family}/sa-${target}/construction-operations-points-and-groups/construct-a-point-in-working-coordinates`;
       const records = run(route);

@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: JavaScript and TypeScript 0.5.3 operations and proposed changes to relationship inputs for SA 2024.1.0508.5.
+description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,9 +8,9 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/relationship-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.3**, except where a method names a planned version. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
-[MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
+[MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed. See [MP Completion](./lifecycle.md#mp-completion).
 
 ## Enable/Disable Relationships for Optimization {/* #enabledisable-relationships-for-optimization */}
 
@@ -2051,23 +2051,38 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-**Planned for JavaScript 0.6.0.** To supply just the point
-groups, call
+With Client 0.6.0 and Server 0.13.1, supply `relationshipName` and one or
+more of `individualPoints`, `pointGroups`, `pointClouds` and `objects`.
+To send only point groups, call
 `await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })`.
-Supply at least one list. Omit unused lists or pass `undefined`. Passing
-`null` raises a local `TypeError`. An empty iterable sends a present, empty
-list and fails server validation. The client sends `ignoreEmptyArguments`
-as `true` by default and preserves an explicit `false`. The flag does not
-change validation.
 
-Server 0.13.1 accepts omitted lists. Server 0.13.0 and JavaScript 0.5.x
-require all four lists. TypeScript code that reads an input object must check
-for absent lists before iterating over them.
+- Omit a list or pass `undefined` to skip its setter. The server rejects
+  requests that omit all four lists.
+- Passing `null` rejects the call locally with a `TypeError` before dispatch.
+- Every supplied list must contain at least one entry. The client sends an
+  empty iterable as a present, empty list. The server rejects it even if
+  another list has entries.
+- `ignoreEmptyArguments` defaults to `true`. The client preserves an
+  explicit `false`. Both values use the same validation rules.
 
-The linked development build still carries package version `0.5.3`. The
-published 0.5.3 package requires all four lists.
+Client 0.5.x and Servers 0.10.0 through 0.13.0 require all four lists.
+When reading a Client 0.6.0 input, check each list for `undefined` before
+iterating over it.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/27ff6a08f83ef969588c1e8191a21bad00a0ee83/targets/2024.1.0508.5)
+An objects-only request passes the list checks in Server 0.13.1.
+SpatialAnalyzer can still reject the update. In [licensed session 5, probe 47](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/testing/evidence/probe-session-5-2024.1.0508.5-2026-12-11.md),
+the worker tested a plane-fit relationship on SA 2024.1.0508.5. Set returned
+MP code `2` for individual points, point groups or point clouds alone.
+It returned MP code `3` for objects alone, point groups with objects, and
+all four lists together.
+Skipping only individual points or only point groups also returned MP
+code `3`. The SDK rejected empty lists for either input before execution.
+These results held with both values of `ignoreEmptyArguments`.
+
+Every Get in that plane-fit probe returned MP code `2` with
+`OutputRetrievalFailed`. The results leave open
+whether SpatialAnalyzer keeps or clears entries in omitted lists.
+Check the relationship in SpatialAnalyzer when those entries matter.
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -2087,9 +2102,12 @@ export declare function getRelationshipAssociatedData(
 ): Promise<RelationshipAssociatedData>;
 ```
 
-The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+Get still requires the relationship type and all four list outputs.
+If an SDK getter fails, the operation reports `OutputRetrievalFailed`
+even with MP code `2`. Briosa returns no partial `RelationshipAssociatedData`
+in that case.
 
-**JavaScript 0.5.3 with Server 0.13.1.** This read is strict.
+**JavaScript 0.6.0 with Server 0.13.1.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
 refusal does not show that the list is empty.
@@ -2476,4 +2494,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.5.3/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2024.1.0508.5)

@@ -1,6 +1,6 @@
 ---
 title: Construction Operations / Ellipses
-description: Briosa 0.5.3 JavaScript and TypeScript API for the selected ellipse-construction MP command.
+description: Briosa 0.6.0 JavaScript and TypeScript API for the selected ellipse-construction MP command.
 toc_max_heading_level: 2
 ---
 
@@ -10,4 +10,4 @@ toc_max_heading_level: 2
 
 ## Construct Ellipse
 
-This operation is absent from the released SA 2024.1.0508.5 API. See the [SA 2026 reference](/api/javascript/construction-operations-ellipses#construct-ellipse) for that target’s contract.
+This operation is absent from the released SA 2024.1.0508.5 API. See the [SA 2026 reference](/api/javascript/sa-2026.1.0529.7/construction-operations-ellipses#construct-ellipse) for that target’s contract.

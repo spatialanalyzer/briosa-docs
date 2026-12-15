@@ -18,19 +18,24 @@ Before continuing, install and license the supported SpatialAnalyzer release,
 close competing SA and SDK instances, and complete the
 [startup prerequisites](./prerequisites).
 
-:::note[Clients 0.5.2 and 0.5.3 with Server 0.13.1]
+:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
 
 Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3 for your exact SA
-release. All published 0.5.x clients work with Servers 0.10.0 through 0.13.1
+Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
+release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
 for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
 gRPC from the published protocol artifact. Use Server
 0.13.1 for new installations. On both targets, you can also inspect a running
 server from the command line or a local Model Context Protocol (MCP) host with
-[`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp) (validated against fakes only
-on SA `2024.1.0508.5`, with no licensed check yet on signed Server 0.13.0 or 0.13.1). Before launch, client 0.5.x checks that
-the installation matches the exact SA target and declares support for this client, and
-rejects Server 0.9.x and earlier. See
+[`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp). CLI and MCP validation on
+SA `2024.1.0508.5` used fakes. No licensed CLI or MCP check has run against
+signed Server 0.13.0 or 0.13.1 on either target.
+
+Before launch, clients 0.5.x and 0.6.0 check that
+the installation matches the exact SA target and declares support for the client, and
+reject Server 0.9.x and earlier. Before you move an application from 0.5.x
+to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
+[Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client). See
 [Release Status](/docs/releases) for package links and validation limits,
 [installation selection](/docs/deployment/installation-selection) for per-application choices,
 and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.

@@ -24,9 +24,12 @@ initialization).
 Use it for new installations and move existing 0.10.0 installations to it: the
 Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, and Server 0.10.1 and later include them under
-`licenses/`. Install .NET 0.5.2, Python 0.5.3, or JavaScript/TypeScript 0.5.3. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
-before repeating earlier work. With Server 0.13.1, .NET 0.5.2 and Python
-0.5.2 and later can omit unused relationship lists and the SA 2026 bounding
+`licenses/`. Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0.
+.NET 0.6.0 has breaking changes for applications built with 0.5.2, and
+JavaScript/TypeScript 0.6.0 accepts fewer Node.js versions than 0.5.x. See
+[Release Status](/docs/releases) before you install either. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
+before repeating earlier work. With Server 0.13.1, .NET 0.5.2 and 0.6.0, Python
+0.5.2 and later, and JavaScript/TypeScript 0.6.0 can omit unused relationship lists and the SA 2026 bounding
 points. Server 0.13.0
 and earlier compatible servers still require all four relationship
 lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs),
@@ -36,8 +39,8 @@ and the [Server 0.13.0 release notes](/docs/releases#server-0130).
 :::
 
 The current API references document Server 0.12.0 (same protobuf and public API
-schemas in Servers 0.13.0 and 0.13.1), .NET client 0.5.2, and Python and
-JavaScript/TypeScript client 0.5.3.
+schemas in Servers 0.13.0 and 0.13.1), .NET and JavaScript/TypeScript client
+0.6.0, and Python client 0.5.3.
 Each method's history page keeps
 the Server 0.10.2 (same schemas in Server 0.11.0), Server 0.10.1, Server 0.10.0,
 and client 0.5.0 versions, and the Server
@@ -49,9 +52,9 @@ and [JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/ma
 
 ## Upgrade the Client and Server Together
 
-All published 0.5.x clients work with
+All published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 work with
 Servers 0.10.0 through 0.13.1, and Client 0.4.0 works with Server 0.9.x. Before
-launch, client 0.5.x
+launch, a 0.5.x or 0.6.0 client
 checks that the installation matches the exact SA target and declares support
 for this client; it rejects Server 0.9.x and earlier. Client 0.4.0 checks for a
 Server 0.9.x-compatible installation and rejects Server 0.10.x, 0.11.0, 0.12.0,
@@ -182,15 +185,15 @@ explicitly empty nominal object name is sent blank, and an empty
   pressure, and humidity are required only when it is `false`; when it is
   `true`, SpatialAnalyzer ignores them.
 
-**Check the server version before omitting lists.** In .NET 0.5.2 and in
-Python 0.5.2 and later,
+**Check the server version before omitting lists.** In .NET 0.5.2 and 0.6.0, in
+Python 0.5.2 and later, and in JavaScript/TypeScript 0.6.0,
 the signatures allow you to leave out individual lists for Set Relationship
 Associated Data and the bounding points for Extract Geometry From Point Clouds
 on SA 2026. Server 0.13.1 accepts those omissions when you supply at least
 one association list. Server 0.13.0 and earlier compatible servers reject
 them, so keep supplying all four association lists and the bounding points
 there. You can already omit the template for Make New SA Report.
-JavaScript/TypeScript 0.5.3 still requires the template, the lists and the
+JavaScript/TypeScript 0.5.x requires the template, the lists and the
 bounding points. See [Optional Inputs](/docs/releases#optional-inputs).
 
 **Required in the clients.** Client 0.5.0 made the server's required inputs

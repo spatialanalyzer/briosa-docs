@@ -13,7 +13,7 @@ const revision = (family, id, release, target) => {
 
 test('current, historical, and exact-target references have distinct identities', () => {
   for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
-    const current = {grpc: '0.12.0', dotnet: '0.5.2', python: '0.5.3', javascript: '0.5.3'}[family];
+    const current = {grpc: '0.12.0', dotnet: '0.6.0', python: '0.5.3', javascript: '0.6.0'}[family];
     const previous = family === 'grpc' ? '0.5.1' : '0.1.0';
     const root = `api/${family}`;
     assert.match(html(`${root}/sa-2026.1.0529.7/analysis-operations`)('title').text(), new RegExp(`${current} · SA 2026`));
@@ -117,9 +117,9 @@ test('released clients show the inputs their packages accept on each target', ()
   const extract = 'relationship-operations/extract-geometry-from-point-clouds';
   for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     for (const [family, repo, version, previous] of [
-      ['dotnet', 'briosa-dotnet', '0.5.2', '0.5.1'],
+      ['dotnet', 'briosa-dotnet', '0.6.0', '0.5.1'],
       ['python', 'briosa-py', '0.5.3', '0.5.1'],
-      ['javascript', 'briosa-js', '0.5.3', '0.5.2'],
+      ['javascript', 'briosa-js', '0.6.0', '0.5.3'],
     ]) {
       const current = (method) => {
         const page = html(`api/${family}/sa-${target}/${method}`);
@@ -136,26 +136,176 @@ test('released clients show the inputs their packages accept on each target', ()
       const input = {
         dotnet: (snake, camel, type, optional) => `IEnumerable<${type}>${optional ? '?' : ''} ${camel}${optional ? ' = null' : ''},`,
         python: (snake, camel, type, optional) => `${snake}: Iterable[${type}]${optional ? ' | None = None' : ''},`,
-        javascript: (snake, camel, type) => `readonly ${camel}: Iterable<${type}>;`,
+        javascript: (snake, camel, type, optional) => `readonly ${camel}${optional ? '?' : ''}: Iterable<${type}>${optional ? ' | undefined' : ''};`,
       }[family];
       const checkList = (method, snake, camel, type) => {
         const first = revision(family, method, previous, target).find('pre').first().text();
         assert.ok(first.includes(input(snake, camel, type, false)), `${family} ${previous} ${target} requires ${snake}`);
-        assert.ok(current(method).includes(input(snake, camel, type, family !== 'javascript')), `${family} ${version} ${target} ${snake}`);
+        assert.ok(current(method).includes(input(snake, camel, type, true)), `${family} ${version} ${target} ${snake}`);
+        if (family === 'dotnet') {
+          const last = revision(family, method, '0.5.2', target).find('pre').first().text();
+          assert.ok(last.includes(input(snake, camel, type, true)), `.NET 0.5.2 already accepted ${snake} on ${target}`);
+        }
+        if (family === 'javascript') {
+          const last = revision(family, method, '0.5.2', target).find('pre').first().text();
+          assert.ok(last.includes(input(snake, camel, type, false)), `JavaScript 0.5.2 still required ${snake} on ${target}`);
+        }
       };
       for (const [snake, camel] of [['individual_points', 'individualPoints'], ['point_groups', 'pointGroups'], ['point_clouds', 'pointClouds'], ['objects', 'objects']]) {
         checkList(set, snake, camel, snake === 'individual_points' ? 'PointName' : 'CollectionObjectName');
       }
       if (target === '2026.1.0529.7') {
         checkList(extract, 'bounding_points', 'boundingPoints', 'PointName');
-        assert.ok(current(extract).includes(input('seed_points', 'seedPoints', 'PointName', false)));
+        const signature = current(extract);
+        assert.ok(signature.includes(input('seed_points', 'seedPoints', 'PointName', false)));
+        assert.ok(signature.includes({
+          dotnet: 'GeometryType geometryType,',
+          python: 'geometry_type: GeometryType,',
+          javascript: 'readonly geometryType: GeometryType;',
+        }[family]), family + ' requires the geometry type');
+      } else {
+        const page = html('api/' + family + '/sa-' + target + '/' + extract);
+        assert.equal(page('meta[name="briosa:api-release"]').attr('content'), version);
+        assert.equal(page('meta[name="briosa:sa-target"]').attr('content'), target);
+        assert.equal(page('.api-op').length, 0);
+        assert.ok(page('article').text().includes('This method is not documented as available in Briosa ' + version + ' for SA ' + target + '.'));
+        assert.ok(page('article a[href="/api/' + family + '/sa-2026.1.0529.7/' + extract + '"]').length > 0);
       }
       assert.ok(current(report).includes({
         dotnet: 'CollectionObjectName? saReportTemplate = null',
         python: 'sa_report_template: CollectionObjectName | None = None',
-        javascript: 'readonly saReportTemplate: CollectionObjectName;',
+        javascript: 'readonly saReportTemplate?: CollectionObjectName | undefined;',
       }[family]));
-      assert.ok(current(get).length > 0);
+      if (family === 'javascript') {
+        assert.ok(revision(family, report, previous, target).find('pre').first().text().includes('readonly saReportTemplate: CollectionObjectName;'));
+      }
+      const strict = current(get);
+      const last = revision(family, get, {dotnet: '0.5.2', javascript: '0.5.3', python: '0.5.2'}[family], target).find('pre').first().text();
+      assert.ok(strict.length > 0);
+      assert.equal(strict, last, `${family} ${target} keeps its strict Get signature`);
+    }
+  }
+});
+
+for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+  test('the .NET 0.6.0 migration matches the previous and current declarations on SA ' + target, () => {
+    const root = 'api/dotnet/sa-' + target;
+    const page = html(root);
+    const overview = page('article');
+    const text = overview.text().replace(/\s+/g, ' ');
+    assert.equal(overview.find('pre').first().text().trim(), 'dotnet add package Briosa.' + target + ' --version 0.6.0');
+    assert.match(text, /scaleImagePercent and calibrationId changed from int to int\?\. Either call can throw MissingMethodException/);
+    assert.match(text, /custom delegate supplies its own optional defaults\. Set those defaults to null/);
+    assert.match(text, /default now omits the field\. Both 0 and default\(int\) send zero/);
+    assert.match(text, /missing coordinate throws JsonException.*applications built against 0\.5\.2 that load 0\.6\.0 without rebuilding/);
+    const previousDefaults = overview.find('table').filter((_, table) =>
+      page(table).text().includes('Value Sent on Omission in 0.5.2'));
+    assert.equal(previousDefaults.length, 1);
+    const rows = previousDefaults.find('tbody tr').toArray().map(row =>
+      page(row).find('td').toArray().map(cell => page(cell).text().trim()));
+    const points = 'construction-operations-points-and-groups/';
+    const calibration = 'instrument-operations-nikon-metrology-laser-radars-lr/lr-apdis-activate-mcm-calibration';
+    const cases = [
+      [points + 'construct-point-groups-from-vector-groups', 'ConstructPointGroupsFromVectorGroupsAsync', 'string', 'optionalGroupNameSuffix', '""'],
+      [points + 'construct-points-at-intersection-of-principle-object-axes-and-surfaces', 'ConstructPointsAtIntersectionOfPrincipalObjectAxesAndSurfacesAsync', 'string', 'pointSuffix', '""'],
+      ['construction-operations-callout-views-and-callouts/create-picture-callout', 'CreatePictureCalloutAsync', 'int', 'scaleImagePercent', '100'],
+      [calibration, 'LrApdisActivateMcmCalibrationAsync', 'string', 'calibrationName', '""'],
+      [calibration, 'LrApdisActivateMcmCalibrationAsync', 'int', 'calibrationId', '-1'],
+    ];
+    assert.deepEqual(rows, cases.map(([, method, , name, value]) => [method, name, value]));
+    for (const [route, method, type, name, value] of cases) {
+      const prior = revision('dotnet', route, '0.5.2', target).find('pre').first().text();
+      const current = html(root + '/' + route)('.api-op pre').first().text();
+      assert.ok(prior.includes(method + '(') && prior.includes(type + ' ' + name + ' = ' + value + ','), name);
+      assert.ok(current.includes(method + '(') && current.includes(type + '? ' + name + ' = null,'), name);
+      assert.equal(revision('dotnet', route, '0.6.0', target).find('pre').first().text(), current);
+    }
+    for (const [path, required] of [['/0.5.2/value-types', false], ['/value-types', true]]) {
+      const page = html(root + path);
+      const vector = page('article pre').filter((_, node) => page(node).text().includes('public sealed record Vector\n'));
+      assert.equal(vector.length, 1);
+      assert.equal(vector.text().includes('[System.Diagnostics.CodeAnalysis.SetsRequiredMembers]'), required);
+      for (const axis of ['X', 'Y', 'Z']) {
+        assert.ok(vector.text().includes('public ' + (required ? 'required ' : '') + 'double ' + axis + ' { get; init; }'), axis);
+      }
+    }
+  });
+
+  test('JavaScript 0.6.0 pins the right package and explains both module systems on SA ' + target, () => {
+    const root = 'api/javascript/sa-' + target;
+    const overview = html(root)('article');
+    const text = overview.text().replace(/\s+/g, ' ');
+    const alias = 'briosa@npm:@spatialanalyzer/briosa-' + target;
+    assert.equal(overview.find('pre').first().text().trim(), 'npm install --save-exact ' + alias + '@0.6.0');
+    assert.equal(html(root + '/0.5.3')('article pre').first().text().trim(), 'npm install ' + alias + '@0.5.3');
+    assert.ok(text.includes('^20.19.0 || ^22.13.0 || >=23.5.0 <27'));
+    assert.match(text, /engine-strict=true, npm stops with EBADENGINE/);
+    assert.ok(text.includes("const { createBriosaClient } = require('briosa')"));
+    assert.match(text, /0\.5\.x, use dynamic import\. Synchronous require\('briosa'\) fails with ERR_PACKAGE_PATH_NOT_EXPORTED/);
+    assert.match(text, /TypeScript 6\.0\.3.*NodeNext or CommonJS.*import briosa = require\('briosa'\)/);
+    assert.match(text, /TypeScript 5\.6\.3.*NodeNext.*await import\('briosa'\).*'resolution-mode': 'import'.*skipLibCheck to true/);
+    assert.match(text, /pass undefined to leave it out of the request\. Passing null rejects the call locally with a TypeError/);
+    const report = html(root + '/reporting-operations/make-new-sa-report')('.api-op').text().replace(/\s+/g, ' ');
+    assert.match(report, /await makeNewSaReport\(briosa, \{ newSaReportName \}\).*Servers 0\.10\.0 through 0\.13\.1 accept this request\. Client 0\.5\.x requires a template/);
+  });
+}
+
+test('installation guidance identifies the public packages and keeps a fallback for mirrors', () => {
+  const installPage = html('install');
+  const releases = html('docs/releases');
+  const checkLink = (page, label, href) => {
+    const link = page('article a').filter((_, node) => page(node).text().trim() === label);
+    assert.equal(link.length, 1, label);
+    assert.equal(link.attr('href'), href, label);
+  };
+  for (const [page, catalogLabel, assetsLabel] of [
+    [installPage, 'Public downloads catalog', 'Server 0.13.1 release assets'],
+    [html('docs/deployment/windows'), 'signed public catalog', 'Server 0.13.1 assets'],
+    [releases, 'Briosa Downloads', 'Server 0.13.1 release assets'],
+  ]) {
+    const text = page('article').text().replace(/\s+/g, ' ');
+    assert.match(text, /signed public catalog (?:includes|offers) Installer 0\.4\.2 and Server 0\.13\.1 for (?:both SA targets|SA 2024\.1\.0508\.5 and 2026\.1\.0529\.7)\./, catalogLabel);
+    assert.doesNotMatch(text, /public catalog (?:listed|offered|included) (?:Installer 0\.4\.1|0\.4\.1|Server 0\.13\.0)/, catalogLabel);
+    checkLink(page, catalogLabel, 'https://briosa.dev/downloads');
+    checkLink(page, assetsLabel, 'https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1');
+  }
+  checkLink(releases, 'Choose the matching server', '/install#install-a-briosa-server');
+  checkLink(installPage, 'run the GitHub setup package', '#install-and-open-the-app');
+  assert.equal(installPage('#install-a-briosa-server').length, 1);
+  assert.equal(installPage('#install-and-open-the-app').length, 1);
+  const install = installPage('article').text().replace(/\s+/g, ' ');
+  assert.ok(install.includes('on both targets (2026.1.0529.7 and 2024.1.0508.5)'));
+  assert.match(install, /If your catalog or mirror lacks Server 0\.13\.1, download .*?verify its SHA-256 checksum/);
+  assert.match(install, /If your source lacks Installer 0\.4\.2, close the app and run the GitHub setup package/);
+});
+
+test('the recovery examples pass the mode only where the client requires it', () => {
+  const $ = html('docs/getting-started/run-the-server');
+  const section = $('#diagnose-or-recover-the-sdk').nextUntil('h2');
+  const examples = {
+    csharp: /await briosa\.RecoverSpatialAnalyzerSdkAsync\(\);\s*sdk = await briosa\.ConnectToSpatialAnalyzerAsync\(\);/,
+    python: /await briosa\.recover_spatial_analyzer_sdk\(\s*SpatialAnalyzerSdkRecoveryMode\.REPLACE_WITHOUT_REPLAY,?\s*\)\s*sdk = await briosa\.connect_to_spatial_analyzer\(\)/,
+    ts: /await briosa\.recoverSpatialAnalyzerSdk\('replaceWithoutReplay'\);\s*sdk = await briosa\.connectToSpatialAnalyzer\(\);/,
+  };
+  for (const [language, expected] of Object.entries(examples)) {
+    const block = section.find('.language-' + language + ' pre');
+    assert.equal(block.length, 1, language);
+    assert.match(block.text(), expected, language);
+  }
+});
+
+test('optional input advice preserves earlier JavaScript requirements and the .NET template floor', () => {
+  const guide = html('docs/getting-started/run-the-server')('article').text().replace(/\s+/g, ' ');
+  assert.match(guide, /JavaScript\/TypeScript 0\.5\.x requires the template, all four lists and, on SA 2026, the bounding points\./);
+  for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    const net = html('api/dotnet/sa-' + target)('article').text().replace(/\s+/g, ' ');
+    assert.match(net, /You can omit saReportTemplate from MakeNewSaReportAsync on Servers 0\.10\.0 through 0\.13\.1\./);
+    const set = 'relationship-operations/set-relationship-associated-data';
+    for (const [version, optional] of [['0.4.0', true], ['0.5.3', false], ['0.6.0', true]]) {
+      const declaration = revision('javascript', set, version, target).find('pre').first().text();
+      for (const name of ['individualPoints', 'pointGroups', 'pointClouds', 'objects']) {
+        assert.ok(declaration.includes(name + (optional ? '?:' : ':')), `${target} ${version} ${name}`);
+      }
     }
   }
 });
@@ -168,9 +318,9 @@ test('the install guide and enum warning match the client and installer releases
   }
   const guide = html('docs/getting-started/run-the-server')('article').text();
   for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
-    assert.ok(guide.includes(`Briosa.${target} --version 0.5.2`));
+    assert.ok(guide.includes(`dotnet add package Briosa.${target} --version 0.6.0`));
     assert.ok(guide.includes(`briosa-${target.replaceAll('.', '-')}==0.5.3`));
-    assert.ok(guide.includes(`briosa@npm:@spatialanalyzer/briosa-${target}@0.5.3`));
+    assert.ok(guide.includes(`npm install --save-exact briosa@npm:@spatialanalyzer/briosa-${target}@0.6.0`));
     const values = html(`api/python/sa-${target}/value-types`)('article').text();
     assert.match(values, /0\.5\.0 (?:and|or) 0\.5\.1/);
     assert.match(values, /ObjectType\s*SURFACE\s*POLY_SURFACE/);
@@ -185,7 +335,7 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     const selection = html('api/javascript/sa-' + target + '/installation-selection')('article');
     assert.match(selection.find('pre').text(), /resolveInstallation\(\s*selection\?: BriosaServerSelection,\s*signal\?: AbortSignal,\s*platform\?: DiscoveryPlatform,\s*\): Promise<BriosaInstallation>;/);
     assert.match(selection.text(), /abort reason/i);
-    const resolver = 'https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/' + target + '/src/serverDiscovery.ts#L283';
+    const resolver = 'https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/' + target + '/src/serverDiscovery.ts#L283';
     assert.equal(selection.find('a[href="' + resolver + '"]').length, 1);
     assert.doesNotMatch(selection.find('pre').text(), /discoverInstallations\([^)]*signal/);
   });
@@ -218,7 +368,7 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     for (const member of ['Vector VectorRepresentation', 'double XValue', 'double YValue', 'double ZValue', 'double Magnitude']) {
       assert.ok(distance.includes('public required ' + member + ' { get; init; }'), member);
     }
-    const url = 'https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.5.2/targets/' + target + '/src/Briosa.Client/OperationResults.cs';
+    const url = 'https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/' + target + '/src/Briosa.Client/OperationResults.cs';
     assert.ok(types.find('a[href="' + url + '"]').length > 0);
     const cone = records.find(code => code.includes('record GetConePropertiesResult'));
     assert.ok(cone);
@@ -308,14 +458,31 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
       for (const method of methods) {
         const page = html('api/' + family + '/sa-' + target + '/relationship-operations/' + method);
         const text = page('.api-op').text().replace(/\s+/g, ' ');
+        const version = family === 'python' ? '0.5.3' : '0.6.0';
+        assert.equal(page('meta[name="briosa:api-release"]').attr('content'), version);
+        assert.equal(page('meta[name="briosa:sa-target"]').attr('content'), target);
+        assert.deepEqual(page('.api-applies .sl-chip').toArray().map(node => page(node).text().trim()),
+          ['SA ' + target, 'Client ' + version]);
         assert.match(text, /Server 0\.13\.1/);
-        assert.match(text, /Server 0\.13\.0/);
-        assert.doesNotMatch(text, /planned for Server 0\.13\.1|0\.6\.0|0\.14\.0/i);
+        assert.doesNotMatch(text, /planned for Server 0\.13\.1|planned for JavaScript|0\.14\.0|allow_?partial_?results/i);
         if (family === 'javascript') {
-          assert.match(text, method === association ? /JavaScript 0\.5\.3 requires all four lists/ : /JavaScript 0\.5\.3 requires both/);
-        } else if (method === association) {
-          assert.match(text, /at least one list/i);
-          assert.match(text, /empty list.*fails validation/i);
+          assert.match(text, /With Client 0\.6\.0 and Server 0\.13\.1/);
+          assert.match(text, /undefined.*null.*TypeError.*empty list.*reject/i);
+          assert.match(text, /Client 0\.5\.x and Servers 0\.10\.0 through 0\.13\.0 require/);
+          if (method === association) {
+            assert.match(text, /rejects requests that omit all four lists/);
+            assert.match(text, /MP code 2 for individual points, point groups or point clouds alone/);
+            assert.match(text, /MP code 3 for objects alone, point groups with objects, and all four lists together/);
+          } else {
+            assert.match(text, /nonempty seedPoints/);
+          }
+        } else {
+          assert.match(text, /Server 0\.13\.0/);
+          assert.doesNotMatch(text, /0\.6\.0/);
+          if (method === association) {
+            assert.match(text, /at least one list/i);
+            assert.match(text, /empty list.*fails validation/i);
+          }
         }
       }
     }
@@ -482,6 +649,79 @@ for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
     }
   });
 }
+
+test('the client release table and install commands agree for both SpatialAnalyzer releases', () => {
+  const page = html('docs/releases');
+  const products = page('#available-products').nextUntil('h2').find('tbody tr');
+  const home = html('index');
+  const commands = home('main code').map((_, item) => home(item).text().trim().replace(/^>\s*/, '')).get();
+  for (const [label, repo, heading] of [
+    ['.NET client', 'briosa-dotnet', 'breaking-changes-in-net-060'],
+    ['JavaScript/TypeScript client', 'briosa-js', 'javascript-module-loading'],
+  ]) {
+    const product = products.filter((_, row) => page(row).children().first().text() === label);
+    assert.equal(product.length, 1, label);
+    assert.equal(product.find('a[href="https://github.com/spatialanalyzer/' + repo + '/releases/tag/v0.6.0"]').text(), '0.6.0');
+    assert.equal(product.find('a[href="#' + heading + '"]').length, 1);
+    const installs = page('#' + heading).nextUntil('h2,h3').find('tbody tr');
+    for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      const net = repo === 'briosa-dotnet';
+      const id = net ? 'Briosa.' + target : '@spatialanalyzer/briosa-' + target;
+      const url = net ? 'https://www.nuget.org/packages/' + id + '/0.6.0' : 'https://www.npmjs.com/package/' + id + '/v/0.6.0';
+      const command = net ? 'dotnet add package ' + id + ' --version 0.6.0' : 'npm install --save-exact briosa@npm:' + id + '@0.6.0';
+      assert.equal(product.find('a[href="' + url + '"]').text(), 'SA ' + target.slice(0, 4));
+      const row = installs.filter((_, item) => page(item).children().first().text() === target);
+      assert.equal(row.length, 1, target);
+      assert.equal(row.find('a[href="' + url + '"]').text(), id);
+      assert.equal(row.find('code').text(), command);
+      if (target === '2026.1.0529.7') assert.ok(commands.includes(command), command);
+    }
+  }
+});
+
+test('the four 0.6.0 registry packages have separate simulator results', () => {
+  const page = html('docs/releases');
+  const updates = page('#client-and-installer-updates').nextUntil('h2,h3').text().replace(/\s+/g, ' ');
+  assert.match(updates, /\.NET 0\.6\.0 reached NuGet and JavaScript\/TypeScript 0\.6\.0 reached npm on December 15, 2026/);
+  const checks = page('#package-verification').nextUntil('h2,h3');
+  const record = checks.find('a[href="https://github.com/spatialanalyzer/briosa/issues/612#issuecomment-7720235501"]');
+  assert.equal(record.length, 1);
+  const summary = record.closest('li').text().replace(/\s+/g, ' ');
+  assert.match(summary, /Each of the four 0\.6\.0 packages passed 16 scenarios against both the Server 0\.13\.0 and Server 0\.13\.1 simulators for its target/);
+  assert.match(summary, /All four rejected Server 0\.9\.2 before launch/);
+  assert.match(summary, /128 passes and four rejections were separate from the Server 0\.13\.1 release checks/);
+  const evidence = checks.text().replace(/\s+/g, ' ');
+  assert.match(evidence, /NuGet signatures verified for both \.NET 0\.6\.0 packages/);
+  assert.match(evidence, /npm tarballs for JavaScript\/TypeScript 0\.6\.0 matched the publishing artifacts byte for byte/);
+});
+
+test('licensed frame observations stay separate from radial and command-line checks', () => {
+  const page = html('docs/releases');
+  const limits = page('#known-limits-in-server-0131').nextUntil('h2,h3');
+  const evidence = [
+    ['SA 2024.1.0508.5', 'https://github.com/spatialanalyzer/briosa/issues/607#issuecomment-7721197759'],
+    ['SA 2026.1.0529.7', 'https://github.com/spatialanalyzer/briosa/issues/607#issuecomment-7720144313'],
+  ];
+  const item = limits.find('a[href="https://github.com/spatialanalyzer/briosa/issues/551"]').closest('li');
+  assert.equal(item.length, 1);
+  for (const [label, href] of evidence) {
+    const link = item.find('a').filter((_, a) => page(a).text() === label);
+    assert.equal(link.length, 1, label);
+    assert.equal(link.attr('href'), href, label);
+  }
+  const observation = item.text().replace(/\s+/g, ' ');
+  assert.match(observation, /On each fixture, all three copies returned MP code 2\. Each reversed only the requested coordinate and preserved the origin\./);
+  assert.match(observation, /On both targets, the first shipped positive X radial trial stopped with an unknown outcome\. No unsigned radial trial ran\./);
+  assert.match(observation, /An axis error dialog appeared on each target\. Do not repeat the call to recover a result\./);
+  const validation = page('#validation-of-server-0131').nextUntil('h2,h3').text().replace(/\s+/g, ' ');
+  assert.match(validation, /On each target, a later frame check used the published Server 0\.13\.1 package\. The separate radial check used its worker directly\. Neither check exercised the CLI or MCP\./);
+  const windows = html('docs/deployment/windows')('article').text().replace(/\s+/g, ' ');
+  assert.match(windows, /No licensed CLI or MCP check has run against the signed Server 0\.13\.0 or 0\.13\.1 packages on either target/);
+  for (const route of ['install', 'docs/intro', 'docs/getting-started/first-request', 'docs/deployment/agent-lifecycle-control', 'docs/deployment/cli-and-mcp']) {
+    const text = html(route)('main').text().replace(/\s+/g, ' ');
+    assert.match(text, /No licensed CLI or MCP check has run against (?:the )?(?:signed|published) Server (?:0\.13\.0 or )?0\.13\.1/, route);
+  }
+});
 
 test('the Python upgrade notes separate wheel verification from the Server 0.13.1 release', () => {
   const page = html('docs/releases');

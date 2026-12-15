@@ -35,7 +35,7 @@ for explicit control, diagnosis, and recovery.
 
 ## Client Construction
 
-Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.5.3/targets/2024.1.0508.5/src/models.ts) from `'briosa'` to compare states,
+Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/2024.1.0508.5/src/models.ts) from `'briosa'` to compare states,
 for example `completion.state === MpCompletionState.partialSuccess`.
 The same names remain available as TypeScript types.
 
