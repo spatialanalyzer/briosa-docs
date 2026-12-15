@@ -541,7 +541,10 @@ export async function compileReference(siteDir) {
     for (const group of ctx.groups) {
       const original = ctx.pages[group.id] ?? ctx.pool.map((s) => s.pages[group.id]).find(Boolean);
       if (!original) continue;
-      const methods = [...new Map(ctx.pool.flatMap((s) => s.pages[group.id]?.methods ?? []).map((m) => [m.id, m])).values()];
+      // Keep the combined index order, but use this target's own heading anchors.
+      const methodsById = new Map(ctx.pool.flatMap((s) => s.pages[group.id]?.methods ?? []).map((m) => [m.id, m]));
+      for (const method of original.methods ?? []) methodsById.set(method.id, method);
+      const methods = [...methodsById.values()];
       nav.groups.push({id: group.id, title: group.label ?? original.title, parents: group.parents, methods: methods.map((m) => ({...m, available: documentedIn(ctx, m.id)}))});
     }
     navigation[ctx.url] = nav;
@@ -570,10 +573,26 @@ export async function compileReference(siteDir) {
       if (original) {
         const rendered = await html(original.kind === 'method' ? methodMarkdown(ctx, original, id) : original.body, ctx, id, {operation: original.kind === 'method'});
         Object.assign(page, {html: rendered.html, toc: rendered.toc});
+        if (original.kind === 'group') {
+          // A method borrowed from another target can share its slug with a
+          // local availability note. Keep that bookmark on the original heading.
+          const methods = nav.groups.find((g) => g.id === id)?.methods ?? [];
+          const reserved = new Set([...rendered.anchors, ...methods.map((m) => m.anchor)]);
+          for (const method of methods) {
+            if (ctx.pages[method.id] || !rendered.anchors.includes(method.anchor)) continue;
+            let anchor = 'method-' + method.anchor;
+            while (reserved.has(anchor)) anchor = 'method-' + anchor;
+            method.anchor = anchor;
+            reserved.add(anchor);
+          }
+        }
       }
       pages.push(page);
     }
   }
+
+  // Only the contract link beside the catalog belongs to the method's metadata.
+  const catalogContract = /^(\[MP Catalog\]\(\/mp-command-catalog\/[^)\s]+\)) · \[gRPC Contract\]\((\/api\/grpc\/[^)\s]+)\)$/m;
 
   // One history page per method identity: every documented release and target,
   // with each distinct published contract shown once, newest first.
@@ -587,7 +606,16 @@ export async function compileReference(siteDir) {
     for (const revision of [...list].reverse()) {
       const original = revision.ctx.pages[id];
       const prefix = `revision-${revision.n}-`;
-      const rendered = await html(methodMarkdown(revision.ctx, original, id, {notes: false}), revision.ctx, id, {prefix, demote: 1, operation: true});
+      // Equal client signatures can point to different gRPC responses. Show
+      // those links beside their release and SA target, keeping one shared body.
+      const contracts = new Map();
+      for (const ctx of revision.pairs) {
+        const href = ctx.pages[id].body.match(catalogContract)?.[2];
+        if (href) contracts.set(ctx, resolveLink(href, ctx, id));
+      }
+      const separateContracts = new Set(contracts.values()).size > 1;
+      const markdown = methodMarkdown(revision.ctx, original, id, {notes: false});
+      const rendered = await html(separateContracts ? markdown.replace(catalogContract, '$1') : markdown, revision.ctx, id, {prefix, demote: 1, operation: true});
       revision.anchors = rendered.anchors.map((a) => a.slice(prefix.length));
       const releasesIn = [...new Set(revision.pairs.map((c) => c.release))].sort((a, b) => compareVersions(b, a));
       const heading = `Revision ${revision.n}: ${releaseLabel(family)} ${releasesIn.join(', ')}`;
@@ -601,7 +629,13 @@ export async function compileReference(siteDir) {
         const source = c.pages[id].releasedSource.match(/^\[([^\]]+)\]\(([^)\s]+)\)/);
         const group = c.pages[id].group;
         const guide = !c.current && Object.keys(firstCalls).find((k) => firstCalls[k] === id && c.rendered.has(k));
-        const links = [group && `<a href="${escape(locate(c, group))}">Group Notes</a>`, guide && `<a href="${escape(locate(c, guide))}">First Call Walkthrough</a>`, source && `<a href="${escape(source[2])}">${escape(source[1])}</a>`].filter(Boolean).join(' · ');
+        const contract = separateContracts && contracts.get(c);
+        const links = [
+          group && `<a href="${escape(locate(c, group))}">Group Notes</a>`,
+          guide && `<a href="${escape(locate(c, guide))}">First Call Walkthrough</a>`,
+          contract && `<a href="${escape(contract)}">gRPC Contract</a>`,
+          source && `<a href="${escape(source[2])}">${escape(source[1])}</a>`,
+        ].filter(Boolean).join(' · ');
         return `<li id="${pairAnchor(c.release, c.target)}">${releaseLabel(family)} ${escape(c.release)} · SA ${escape(c.target)}${c.current ? ' (current reference)' : ''}${links ? ` — ${links}` : ''}</li>`;
       }).join('');
       sections.push(`<section class="api-revision" aria-labelledby="revision-${revision.n}"><h2 id="revision-${revision.n}">${escape(heading)}<a href="#revision-${revision.n}" class="hash-link" aria-label="Link to ${escape(heading)}">#</a></h2><p class="api-revision-scope">Documented for:</p><ul class="api-revision-pairs">${pairs}</ul><p class="api-revision-changes">${escape(change)}</p><div class="api-revision-contract">${rendered.html}</div></section>`);

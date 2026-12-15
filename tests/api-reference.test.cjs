@@ -273,6 +273,79 @@ test('search prefers the release of the reference being read, including release-
   }
 });
 
+test('shared client history links each release and SA target to its own gRPC contract', () => {
+  const id = 'analysis-operations/get-cone-properties';
+  for (const [family, releases] of Object.entries({dotnet: ['0.6.0', '0.5.2'], javascript: ['0.6.0', '0.5.3'], python: ['0.5.3', '0.5.2']})) {
+    const $ = read(`/api/${family}/${id}`);
+    for (const release of releases) {
+      const section = revision(family, id, release, '2024.1.0508.5');
+      assert.equal(section.length, 1);
+      for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+        const key = pair(release, target);
+        const entry = section.find(`li[id="${key}"]`);
+        const contract = entry.find('a[href^="/api/grpc/"]');
+        assert.equal(contract.length, 1, `${family} ${key}`);
+        assert.equal(contract.text(), 'gRPC Contract');
+        assert.equal(contract.attr('href'), `/api/grpc/sa-${target}/${id}`);
+        assert.equal(entry.find('a').filter((_, a) => $(a).text() === 'Released Source').length, 1);
+      }
+      const body = section.find('.api-revision-contract');
+      assert.equal(body.find('a[href^="/api/grpc/"]').length, 0);
+      assert.equal(body.find('a[href^="/mp-command-catalog/"]').length, 1);
+    }
+    const first = revision(family, id, '0.1.0', '2026.1.0529.7');
+    assert.equal(first.find('a[href^="/api/grpc/"]').attr('href'), `/api/grpc/${id}#${pair('0.5.1', '2026.1.0529.7')}`);
+  }
+});
+
+test('LADAR indexes preserve target-specific bookmarks alongside the original group headings', () => {
+  const group = 'instrument-operations-api-ladar';
+  const method = 'set-ladar-automeas-point';
+  for (const [family, previous, alternate] of [
+    ['dotnet', '0.5.2', 'setladarautomeaspointasync'],
+    ['javascript', '0.5.3', 'setladarautomeaspoint'],
+    ['python', '0.5.2', 'set_ladar_auto_meas_point'],
+  ]) {
+    for (const release of ['', previous]) for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      const base = `/api/${family}/sa-${target}`;
+      const route = `${base}${release && '/' + release}/${group}`;
+      const $ = read(route);
+      const available = target === '2026.1.0529.7';
+      const anchor = available ? method : alternate;
+      const index = $(`[id="${anchor}"]`);
+      assert.equal(index.length, 1, `${route}#${anchor}`);
+      assert.ok(index.is('li'));
+      const destination = available ? '#' + pair(release, target) : `?release=${release}&sa=${target}`;
+      assert.equal(index.find('a').attr('href'), release ? `/api/${family}/${group}/${method}${destination}` : `${base}/${group}/${method}`);
+      if (available) {
+        assert.equal($(`[id="${alternate}"]`).length, 1, route);
+        assert.ok($(`[id="${alternate}"]`).is('h2'));
+      }
+    }
+  }
+});
+
+test('a method from another target never claims the local availability heading', () => {
+  const target = '2024.1.0508.5';
+  for (const [family, previous, group, method] of [
+    ['grpc', '0.10.2', 'instrument-operations-api-ladar', 'set-ladar-automeas-point'],
+    ['dotnet', '0.5.2', 'relationship-operations', 'extract-geometry-from-point-clouds'],
+  ]) {
+    for (const release of ['', previous]) {
+      const route = `/api/${family}/sa-${target}${release && '/' + release}/${group}`;
+      const $ = read(route);
+      const heading = $(`[id="${method}"]`);
+      assert.equal(heading.length, 1, `${route}#${method}`);
+      assert.ok(heading.is('h2'));
+      assert.equal(heading.find('a.hash-link').attr('href'), '#' + method);
+      const href = release ? `/api/${family}/${group}/${method}?release=${release}&sa=${target}` : `${route}/${method}`;
+      const link = $(`.api-method-index a[href="${href}"]`);
+      assert.equal(link.length, 1, route);
+      assert.notEqual(link.closest('li').attr('id'), method);
+    }
+  }
+});
+
 test('every released MP method preserves its original code at its current page or history revision', async () => {
   const {contexts, compatibility} = await reference();
   let methods = 0;
