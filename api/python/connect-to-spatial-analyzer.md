@@ -15,8 +15,7 @@ async def connect_to_spatial_analyzer(
 ```
 
 Checks activated-SDK identity, calls `ConnectEx("localhost", ...)` on Briosa's
-current SDK, proves execution readiness and verifies connected-SA identity (on
-Servers 0.12.0 through 0.13.1, through the readiness probe), and opens MP admission.
+current SDK, proves execution readiness and verifies connected-SA identity through the readiness probe, and opens MP admission.
 The client supplies the current SDK generation guard automatically.
 
 ```python
@@ -42,7 +41,7 @@ caller stops waiting. After a cancelled or timed-out call, refresh with
 "refresh and retry later". See
 [After an Abandoned Lifecycle Call](./lifecycle.md#after-an-abandoned-lifecycle-call).
 
-If the SDK reports `APPLICATION_NOT_FOUND`, Python 0.5.3 raises
+If the SDK reports `APPLICATION_NOT_FOUND`, Python 0.6.0 raises
 `BriosaSpatialAnalyzerError` with a [state derived from the failure](./lifecycle.md#application-state-on-sdk-application-errors).
 Call `get_spatial_analyzer_state()` to check the current application before
 acting on the error.

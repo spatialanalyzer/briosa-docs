@@ -13,10 +13,10 @@ This section follows the public API of the Briosa JavaScript and TypeScript
 client library. Use it to look up client lifecycle, operation methods, result
 types, errors, timeouts, and cancellation behavior for Node.js applications.
 
-This is the **0.6.0** client reference for **SA 2026.1.0529.7**.
+This is the **0.7.0** client reference for **SA 2026.1.0529.7**.
 Use the [SA 2024 reference](/api/javascript/sa-2024.1.0508.5) for the other released exact target. Arguments, choices, and command availability can differ.
 
-Check `node --version` before upgrading. Client 0.6.0 supports Node.js
+Check `node --version` before upgrading. Clients 0.6.0 and 0.7.0 support Node.js
 `^20.19.0 || ^22.13.0 || >=23.5.0 <27`. That includes 20.x from 20.19,
 22.x from 22.13, 23.x from 23.5, and all of 24.x, 25.x and 26.x.
 Outside that range npm normally warns with `EBADENGINE` and installs the
@@ -26,7 +26,7 @@ Install the package for your exact SA release under the `briosa` alias.
 Use `--save-exact` to keep the version pinned in `package.json`.
 
 ```shell
-npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.6.0
+npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.7.0
 ```
 
 In an ES module (ESM), use `import { createBriosaClient } from 'briosa'`.
@@ -36,7 +36,8 @@ All three load the same ES module, so classes and enums share their identity.
 
 Client 0.5.x supports Node.js 20.19.0 or later. If you need 21.x, 22.0
 through 22.12, 23.0 through 23.4, or 27 or later, you can keep the
-`@0.5.3` pin until you change Node.js versions. In CommonJS with 0.5.x,
+`@0.5.3` pin with Servers 0.10.0 through 0.13.1 until you change Node.js
+versions. In CommonJS with 0.5.x,
 use dynamic import. Synchronous `require('briosa')` fails with
 `ERR_PACKAGE_PATH_NOT_EXPORTED`.
 
@@ -58,6 +59,64 @@ underlying service contract, use the [gRPC API Reference](/api/grpc).
 
 [View the JavaScript client repository](https://github.com/spatialanalyzer/briosa-js)
 
+## Upgrading from Client 0.6.0 to 0.7.0
+
+**Client 0.7.0 requires Server 0.14.0 or a later compatible release for the
+same exact SA target.** It
+rejects Server 0.13.1 and earlier before launch, even when you pin a version
+or an executable path. Keep Client 0.6.0 for applications that use Servers
+0.10.0 through 0.13.1. The servers install side by side, and each client
+selects one it supports. See
+[Installation Selection and Discovery](./installation-selection.md).
+
+The [package upgrade guide](https://github.com/spatialanalyzer/briosa-js/blob/v0.7.0/targets/2026.1.0529.7/README.md#client-070-and-server-0140)
+summarizes the changes. Node.js support and module loading are the same as in
+Client 0.6.0.
+
+### Explicit Values in Nested Inputs
+
+Server 0.14.0 rejects a request before dispatch when a required member of a
+nested value is missing. An explicit `0`, `false` or unit scale counts as
+supplied.
+
+| Value | Members to Supply |
+| --- | --- |
+| [`CollectionInstrumentId`](./value-types.md#collectioninstrumentid) and [`CollectionMachineId`](./value-types.md#collectionmachineid) | A nonblank collection name and the ID, on every entry in a list |
+| [`Vector`](./value-types.md#vector) | All three coordinates |
+| [`FilterProximitySettings`](./value-types.md#filterproximitysettings) | All six distances, all three modes and both flags |
+| [`WorldTransform`](./value-types.md#worldtransform) | The transform and the scale factor, with `1` for unit scale |
+
+For `CollectionMachineId`, the client now throws a local `TypeError` when
+`collectionName` or `machineId` is missing, `undefined` or `null`. This check
+also covers plain JavaScript and TypeScript values that bypass type checking.
+Optional inputs on MP functions remain optional.
+
+### Relationship Reads with Unavailable Lists
+
+[`getRelationshipAssociatedData`](./relationship-operations.md#get-relationship-associated-data)
+still requires all five outputs. The new
+`getRelationshipAssociatedDataWithOutputs` takes `allowPartialResults: true`
+and returns one retrieval record per output. It accepts a points-only result
+when SpatialAnalyzer refuses the other three lists. Each refused list is
+`undefined`. A list that was retrieved empty is `[]`.
+
+Server 0.14.0 reports `fixturePending` for this operation, including the strict
+read. This status is part of the shipped discovery data. Admission is
+unchanged. A filter that keeps only `noRecordedGap` operations omits both
+reads.
+
+### Caller Restrictions and SDK Recovery
+
+`PolicyDenialDetails` now identifies restrictions that a caller attached to
+its own request. Its `rule` stays `'unknown'` for these denials, so check
+`callerRule`. See [Caller Restrictions](./lifecycle.md#caller-restrictions).
+
+When an SDK generation needs replacement, Server 0.14.0 refuses later calls
+with `workerReplacement` guidance. Server 0.13.1 reported `waitForReadiness`
+with the same `sdk-recovery-required` code. Update code that waits after
+this failure. See
+[SDK Recovery and Earlier Calls](./lifecycle.md#sdk-recovery-and-earlier-calls).
+
 ## Changes in Client 0.6.0
 
 Client 0.6.0 keeps the fixes in 0.5.3 and adds synchronous CommonJS loading.
@@ -65,13 +124,14 @@ The [0.6.0 release notes](https://github.com/spatialanalyzer/briosa-js/releases/
 cover the upgrade. Existing calls that supply all inputs keep sending the
 same values. Check the server version before omitting an input. The
 [Server 0.13.1 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
-cover the changes to relationship operations.
+cover the changes to relationship operations. Client 0.7.0 keeps these optional
+inputs and requires Server 0.14.0 or a later compatible release.
 
 | Method | Inputs You Can Omit | Server Versions |
 | --- | --- | --- |
-| [`makeNewSaReport`](./reporting-operations.md#make-new-sa-report) | `saReportTemplate` | 0.10.0 through 0.13.1 |
-| [`setRelationshipAssociatedData`](./relationship-operations.md#set-relationship-associated-data) | Up to three of `individualPoints`, `pointGroups`, `pointClouds` and `objects`. Supply at least one list. | 0.13.1 |
-| [`extractGeometryFromPointClouds`](./relationship-operations.md#extract-geometry-from-point-clouds) | `boundingPoints` | 0.13.1 |
+| [`makeNewSaReport`](./reporting-operations.md#make-new-sa-report) | `saReportTemplate` | 0.10.0 through 0.14.0 |
+| [`setRelationshipAssociatedData`](./relationship-operations.md#set-relationship-associated-data) | Up to three of `individualPoints`, `pointGroups`, `pointClouds` and `objects`. Supply at least one list. | 0.13.1 and 0.14.0 |
+| [`extractGeometryFromPointClouds`](./relationship-operations.md#extract-geometry-from-point-clouds) | `boundingPoints` | 0.13.1 and 0.14.0 |
 
 Omit the property or pass `undefined` to leave it out of the request.
 Passing `null` rejects the call locally with a `TypeError`. The client sends
@@ -102,7 +162,8 @@ Use TypeScript 6.0.3 to check them directly. If you stay on 5.6.3, set
 Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Before
 launch, the client checks the SA target and the installation's declared
-compatibility. It rejects Server 0.9.x and earlier. Server 0.10.x installs
+compatibility. It rejects Server 0.9.x and earlier. These clients cannot use
+Server 0.14.0, which works with Client 0.7.0. Server 0.10.x installs
 beside Server 0.9.x. Client 0.4.0 remains available with Server 0.9.x for
 rollback.
 

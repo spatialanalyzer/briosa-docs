@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released Python 0.5.3 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/relationship-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -1780,10 +1780,10 @@ async def set_relationship_associated_data(
 
 **New in Python 0.5.2.** The client can omit individual lists. Server 0.13.0
 requires all four lists. Each supplied list must contain at least one item.
-For Server 0.13.0, use the original positional order, as in
+With a compatible 0.5.x client on Server 0.13.0, use the original positional order, as in
 `await client.set_relationship_associated_data(relationship, [point], [group], [cloud], [obj])`.
 
-With Server 0.13.1, you can supply just the point groups.
+With Server 0.14.0, you can supply just the point groups.
 The client call is `await client.set_relationship_associated_data(relationship, point_groups=[group])`.
 Supply at least one list. Leave out unused arguments or pass `None`.
 An empty list is sent and fails validation. `ignore_empty_arguments` defaults to `True` and accepts `False`.
@@ -1802,13 +1802,14 @@ async def get_relationship_associated_data(
         self,
         relationship_name: CollectionItemName,
         *,
+        allow_partial_results: Literal[False] | None = None,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> RelationshipAssociatedData: ...
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**Python 0.5.3 with Server 0.13.1.** This read is strict.
+**Python 0.6.0 with Server 0.14.0.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call raises `BriosaOperationError` with kind
 `OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal does not show that
@@ -1827,12 +1828,14 @@ for point in data.individual_points:
 print(len(data.point_groups), "point groups")
 ```
 
-**Proposed for Server 0.14.0 and an unreleased Python client build.** The
-method would accept a keyword-only `allow_partial_results` argument that
-applies to only that call. Omitting it, `None` and `False` keep the strict
-read and its return type. Passing `True` selects the overload below.
-Released Python clients do not accept the keyword. The proposed read has not
-been run against a licensed SpatialAnalyzer installation.
+**Reading the available outputs.** The keyword-only `allow_partial_results` argument affects only this call.
+Omitting it, `None` and `False` keep the strict read and its return type.
+Passing `True` selects the first overload below. A value typed as `bool`
+can select either result. Python 0.5.3 for Server 0.13.1 has no such keyword.
+
+See the [gRPC contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#get-relationship-associated-data)
+for the licensed observations on this target. The client examples use
+controlled replies.
 
 ```python
 async def get_relationship_associated_data(
@@ -1842,6 +1845,14 @@ async def get_relationship_associated_data(
         allow_partial_results: Literal[True],
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> RelationshipAssociatedDataRead: ...
+
+async def get_relationship_associated_data(
+        self,
+        relationship_name: CollectionItemName,
+        *,
+        allow_partial_results: bool | None,
+        on_mp_completion: MpCompletionObserver | None = None,
+    ) -> RelationshipAssociatedData | RelationshipAssociatedDataRead: ...
 ```
 
 The two reads are alternatives. Call one of them. Never repeat a read to
@@ -1879,15 +1890,15 @@ come in the order returned with duplicates kept. All three other getters
 must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 
-On Server 0.14.0, discovery reports `fixture_pending` for the whole operation
-until the opt-in case has licensed validation. A filter that keeps only
+On Server 0.14.0, discovery reports `fixture_pending` for the whole operation,
+including strict reads. A filter that keeps only
 operations with no recorded gap omits both read modes. Admission is unchanged.
 
-This development client rejects Server 0.13.1 and earlier before sending
+This client rejects Server 0.13.1 and earlier before sending
 the operation. On a raw binary gRPC request, an older server can ignore
 the option and return the strict failure. The client sends no second request.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-py/tree/db84eb7c20b6b1df93b74ea2d6bca45a2ac823b6/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -2152,4 +2163,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.3/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2024.1.0508.5)

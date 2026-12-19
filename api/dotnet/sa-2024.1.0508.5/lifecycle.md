@@ -81,12 +81,12 @@ value the property returns. Two minutes covers the server's default worst case
 of about 100 seconds for a start that launches SpatialAnalyzer, plus a
 20-second margin.
 
-With Server 0.10.1 or later, an unset budget is
-sized once, at the first validated discovery of the server: it becomes the
-longer of two minutes and the server's startup allowance for the selected
-phases plus 20 seconds, counted from the start of the call. It only grows, it
-never revives a startup whose two minutes have already run out, and it stays
-two minutes when an allowance the selection needs is missing.
+An unset budget is sized once, at the first validated discovery of the
+server. It becomes the longer of two minutes and the server's startup
+allowance for the selected phases plus 20 seconds, counted from the start of
+the call. It only grows, it never revives a startup whose two minutes have
+already run out, and it stays two minutes when an allowance the selection
+needs is missing.
 
 | Selected Phases | Allowance |
 | --- | --- |
@@ -102,10 +102,10 @@ budget or not, so no startup request is sent after the deadline. A step that
 fails after the deadline reports `startup-timeout`, with that failure as its
 `InnerException`. If startup fails after the client takes ownership of the
 session, MP commands stay refused (`mp-command-admission-closed`) whatever
-state the client reads afterwards; call `StopAsync()`, then a new
-`StartAsync()`. With Server 0.10.0, which publishes no
-bounds, the budget stays two minutes, only its timer ends the start, and you
-raise it yourself when that server's lifecycle bounds are raised.
+state the client reads afterwards. Call `StopAsync()`, then a new
+`StartAsync()`. If the server publishes no bounds, the budget stays at two
+minutes and only its timer ends the start. Set a longer timeout yourself if
+you raise that server's lifecycle bounds.
 
 SpatialAnalyzer launch, SDK connection, identity verification, and readiness
 probing retain their own server-configured safety bounds. Lifecycle methods add
@@ -388,8 +388,13 @@ completes, and only for a successful call. `State` is `Succeeded` with MP code
 command did its work but not its full intended effect. The server reports it as
 a success, so the method never retries it and returns its outputs when all of
 them are retrieved. If an output can't be retrieved, the method throws
-`BriosaOperationException` and the observer doesn't run; see
-[Operation Failures](#operation-failures). Four operations
+`BriosaOperationException` and the observer doesn't run. See
+[Operation Failures](#operation-failures).
+[`GetRelationshipAssociatedDataWithRetrievalsAsync`](./relationship-operations.md#get-relationship-associated-data)
+has one exception for MP code 2. With `allowPartialResults: true`, it can
+return the relationship type and individual points when the other three lists
+are refused. The observer then reports `Succeeded` with code 2. MP code 4
+still requires every output. Four operations
 report code 4 as an ordinary `MpFailure` instead.
 `ConstructPointFromSurveyTargetCenterAsync` and `SetReportOptionsForObjectAsync`
 do so because their target documentation says the work was not done.
@@ -530,19 +535,60 @@ public sealed class BriosaTransportException : BriosaException
   shows such dialogs. SpatialAnalyzer keeps the mode across restarts, and
   clients don't set it.
 - A call the server's admission policy denies fails with `PolicyDenied` and
-  `NotStarted`; see
+  `NotStarted`. See
   [Server Snapshot and Admission](./installation-selection.md#server-snapshot-and-admission).
-  With Server 0.10.1 or later, `PolicyDenial` says which policy step denied it: the
-  `PolicyDenialRule`, the denied risk flag, the admission profile, or the
-  request field the server attributed the denial to. It is `null` with Server
-  0.10.0 and for every other kind. It never changes the kind, disposition, or
-  guidance.
+  `PolicyDenial` identifies the `PolicyDenialRule` and the denied risk flag,
+  admission profile or request field the server sent. For the rules
+  `CallerProfile` and `CallerFlag`, read `CallerAdmissionProfile` or
+  `CallerDeniedFlag` as described in
+  [Caller Restrictions](./installation-selection.md#caller-restrictions).
+  `PolicyDenial` is `null` for every other failure kind and when the server
+  sends no detail. It never changes the kind, disposition, or guidance.
 - A transport failure without a typed trailer is a `BriosaTransportException`
   whose `DiagnosticCode` is `transport-` plus the gRPC status name in lower
   kebab case, such as `transport-deadline-exceeded` or `transport-unavailable`.
   A status gRPC doesn't define maps to `transport-failure`. Client 0.4.0 used
   `grpc-` plus the status name, for example `grpc-DeadlineExceeded`. A cancelled
   call is still `OperationCanceledException`.
+
+### SDK Recovery and Earlier Calls
+
+A timeout or worker failure can leave an SDK generation that needs
+replacement. While its `RecoveryState` is `RecoveryAvailable`, Server 0.14.0
+refuses later admitted MP calls before dispatch. The exception carries these
+details.
+
+| Property | Value |
+| --- | --- |
+| `Kind` | `WorkerUnavailable` |
+| `DiagnosticCode` | `sdk-recovery-required` |
+| `ExecutionDisposition` | `NotStarted` |
+| `RecoveryGuidance` | `WorkerReplacement` |
+| `ReplayGuidance` | `MayReplay` |
+
+**These details describe the refused call only.** The call that was
+interrupted earlier keeps its own exception, which can report
+`StartedOutcomeUnknown` and different replay guidance. Reconcile that call
+against the current job before you decide whether to repeat it.
+
+1. Call `GetSpatialAnalyzerSdkStateAsync()` and check `RecoveryState` and
+   `LastIncident`.
+2. If the state is `RecoveryAvailable`, the application that owns the
+   lifecycle can call
+   [`RecoverSpatialAnalyzerSdkAsync()`](./recover-spatial-analyzer-sdk.md).
+3. Connect the replacement with
+   [`ConnectToSpatialAnalyzerAsync()`](./connect-to-spatial-analyzer.md). It
+   starts disconnected, and calls sent before it is ready are refused with
+   `WaitForReadiness`.
+
+Waiting does not restore a retired generation. Recovery never replays an
+earlier command, and the client repeats neither call. `LastIncident` still
+describes the earlier failure after the replacement starts.
+
+With `OperatorActionRequired`, a refused call reports
+`OperatorInterventionRequired`. Inspect the station before requesting any
+lifecycle change. A generation that is stopped or disconnected without a
+fault reports `WaitForReadiness`.
 
 ## Complete Example
 

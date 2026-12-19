@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released .NET 0.7.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/relationship-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -1676,10 +1676,10 @@ public Task SetRelationshipAssociatedDataAsync(
 
 **New in .NET 0.5.2.** The client can omit individual lists. Server 0.13.0
 requires all four lists. Each supplied list must contain at least one item.
-For Server 0.13.0, use the original positional order, as in
+With a compatible 0.5.x client on Server 0.13.0, use the original positional order, as in
 `await client.SetRelationshipAssociatedDataAsync(relationship, [point], [group], [cloud], [obj]);`.
 
-With Server 0.13.1, you can supply just the point groups.
+With Server 0.14.0, you can supply just the point groups.
 The client call is `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
 Supply at least one list. Leave out unused arguments or pass `null`.
 An empty list is sent and fails validation. `ignoreEmptyArguments` defaults to `true` and accepts `false`.
@@ -1702,7 +1702,7 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**.NET 0.6.0 with Server 0.13.1.** This read is strict.
+**.NET 0.7.0 with Server 0.14.0.** This read is strict.
 If the only failure after the step completes is a list getter refusal, the
 call throws `BriosaOperationException` with kind `OutputRetrievalFailure`. A
 refusal does not show that the list is empty.
@@ -1724,11 +1724,14 @@ foreach (PointName point in data.IndividualPoints)
 Console.WriteLine($"{data.PointGroups.Count} point groups");
 ```
 
-**Proposed for Server 0.14.0 and an unreleased .NET client build.** A second
-method would return the delivered values with one record per output. Its
-`allowPartialResults` argument is required and applies to only that call.
-Released .NET clients have the strict method alone. The proposed read has not
-been run against a licensed SpatialAnalyzer installation.
+**Reading the available outputs.** Call `GetRelationshipAssociatedDataWithRetrievalsAsync` to receive one
+record per output. The required `allowPartialResults` argument affects only
+this call. Pass `true` to permit the points-only result. The older .NET
+0.6.0 client for Server 0.13.1 has only the strict method.
+
+See the [gRPC contract](/api/grpc/relationship-operations#get-relationship-associated-data)
+for the licensed observations on this target. The client examples use
+controlled replies.
 
 ```csharp
 public Task<RelationshipAssociatedDataWithRetrievals> GetRelationshipAssociatedDataWithRetrievalsAsync(
@@ -1782,15 +1785,15 @@ must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 Passing `false` requires all outputs and still returns the retrieval records.
 
-On Server 0.14.0, discovery reports `FixturePending` for the whole operation
-until the opt-in case has licensed validation. A filter that keeps only
+On Server 0.14.0, discovery reports `FixturePending` for the whole operation,
+including strict reads. A filter that keeps only
 operations with no recorded gap omits both read modes. Admission is unchanged.
 
-This development client rejects Server 0.13.1 and earlier before sending
+This client rejects Server 0.13.1 and earlier before sending
 the operation. On a raw binary gRPC request, an older server can ignore
 the option and return the strict failure. The client sends no second request.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/7ea430e0b76b36e6b4f59f48cd0512bab21914c6/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.7.0/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -1928,8 +1931,8 @@ public Task ExtractGeometryFromPointCloudsAsync(
 ```
 
 **New in .NET 0.5.2.** Server 0.13.0 requires a nonempty `boundingPoints` list.
-To omit the boundary, leave out the argument or pass `null`. This
-requires Server 0.13.1. A supplied boundary must contain at least one point.
+To omit the boundary, leave out the argument or pass `null`. Server 0.14.0
+allows this omission, as did 0.13.1 with its matching clients.
 
 For example, `await client.ExtractGeometryFromPointCloudsAsync(relationship, cloud, [seed], geometryType);`
 sends no boundary. Always supply nonempty `seedPoints` and a `geometryType` value.
@@ -2061,4 +2064,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.7.0/targets/2026.1.0529.7)

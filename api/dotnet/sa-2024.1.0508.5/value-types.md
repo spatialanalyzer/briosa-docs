@@ -1,6 +1,6 @@
 ---
 title: MP Value Types
-description: Released client 0.6.0 MP value types and choices for SA 2024.1.0508.5.
+description: Released client 0.7.0 MP value types and choices for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,11 +8,11 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/value-types) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/value-types)
 
-These declarations describe the handwritten client **0.6.0** for **SA 2024.1.0508.5**. Generated transport types remain private. Operation pages define required inputs and omission behavior. Numeric protobuf values and public language values have different representations. Use the choices for your exact target.
+These declarations describe the handwritten client **0.7.0** for **SA 2024.1.0508.5**. Generated transport types remain private. Operation pages define required inputs and omission behavior. Numeric protobuf values and public language values have different representations. Use the choices for your exact target.
 
 ## `AngularUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum AngularUnits
@@ -30,7 +30,7 @@ public enum AngularUnits
 
 ## `AsciiFileFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum AsciiFileFormat
@@ -84,7 +84,7 @@ public enum AsciiFileFormat
 
 ## `AxisIdentifier`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum AxisIdentifier
@@ -100,7 +100,7 @@ public enum AxisIdentifier
 
 ## `BSplineFitOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record BSplineFitOptions
@@ -124,7 +124,7 @@ public sealed record BSplineFitOptions
 
 ## `BSplinePointSortMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum BSplinePointSortMode
@@ -137,7 +137,7 @@ public enum BSplinePointSortMode
 
 ## `BaseColorType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum BaseColorType { Red = 1, Green = 2, Blue = 3 }
@@ -145,7 +145,7 @@ public enum BaseColorType { Red = 1, Green = 2, Blue = 3 }
 
 ## `BaseMidColorType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum BaseMidColorType { Red = 1, Green = 2, Gray = 3, Blue = 4 }
@@ -153,7 +153,7 @@ public enum BaseMidColorType { Red = 1, Green = 2, Gray = 3, Blue = 4 }
 
 ## `CalloutViewProperties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record CalloutViewProperties
@@ -172,7 +172,7 @@ public sealed record CalloutViewProperties
 
 ## `ChartName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ChartName { public required string Name { get; init; } }
@@ -180,7 +180,7 @@ public sealed record ChartName { public required string Name { get; init; } }
 
 ## `ChartType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ChartType { RunChart = 1, IndividualXMovingRange = 2, BullseyeChart = 3 }
@@ -188,7 +188,7 @@ public enum ChartType { RunChart = 1, IndividualXMovingRange = 2, BullseyeChart 
 
 ## `CloudBoxType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum CloudBoxType
@@ -202,7 +202,7 @@ public enum CloudBoxType
 
 ## `CloudThinningMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum CloudThinningMode
@@ -215,7 +215,7 @@ public enum CloudThinningMode
 
 ## `CloudThinningOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record CloudThinningOptions
@@ -229,7 +229,7 @@ public sealed record CloudThinningOptions
 
 ## `CloudToCadAlignmentResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record CloudToCadAlignmentResult
@@ -243,7 +243,7 @@ public sealed record CloudToCadAlignmentResult
 
 ## `CollectionGroupName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionGroupName
@@ -255,7 +255,7 @@ public sealed record CollectionGroupName
 
 ## `CollectionInstrumentId`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionInstrumentId
@@ -265,9 +265,11 @@ public sealed record CollectionInstrumentId
 }
 ```
 
+Set a nonblank collection name and the instrument ID, including an ID of zero.
+
 ## `CollectionItemName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionItemName
@@ -280,19 +282,23 @@ public sealed record CollectionItemName
 
 ## `CollectionMachineId`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record CollectionMachineId
 {
     public required string CollectionName { get; init; }
-    public int MachineId { get; init; }
+    public required int MachineId { get; init; }
 }
 ```
 
+Set a nonblank collection name and the machine ID, including an ID of zero.
+`MachineId` is required since Client 0.7.0. With default `System.Text.Json`
+settings, deserializing a value without it throws `JsonException`.
+
 ## `CollectionName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionName { public required string Name { get; init; } }
@@ -300,7 +306,7 @@ public sealed record CollectionName { public required string Name { get; init; }
 
 ## `CollectionObjectName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionObjectName
@@ -313,7 +319,7 @@ public sealed record CollectionObjectName
 
 ## `CollectionVectorGroupName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record CollectionVectorGroupName
@@ -325,7 +331,7 @@ public sealed record CollectionVectorGroupName
 
 ## `CollimationBaselineMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum CollimationBaselineMethod
@@ -338,7 +344,7 @@ public enum CollimationBaselineMethod
 
 ## `CollimationTiltMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum CollimationTiltMode
@@ -350,7 +356,7 @@ public enum CollimationTiltMode
 
 ## `Color`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record Color
@@ -367,7 +373,7 @@ public sealed record Color
 
 ## `ColorRangeMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ColorRangeMethod
@@ -383,7 +389,7 @@ public enum ColorRangeMethod
 
 ## `ColorizationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ColorizationOptions
@@ -412,7 +418,7 @@ public sealed record ColorizationOptions
 
 ## `CompTechnique`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum CompTechnique { Standard = 1, MaxInscribed = 2, MinCircumscribed = 3 }
@@ -420,7 +426,7 @@ public enum CompTechnique { Standard = 1, MaxInscribed = 2, MinCircumscribed = 3
 
 ## `ConstructObjectType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum ConstructObjectType
@@ -441,7 +447,7 @@ public enum ConstructObjectType
 
 ## `CoordinateSystemType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum CoordinateSystemType { Cartesian = 1, Cylindric = 2, Polar = 3 }
@@ -449,7 +455,7 @@ public enum CoordinateSystemType { Cartesian = 1, Cylindric = 2, Polar = 3 }
 
 ## `CurrentTrappingStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record CurrentTrappingStatus
@@ -462,7 +468,7 @@ public sealed record CurrentTrappingStatus
 
 ## `DatasetType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum DatasetType { X = 1, Y = 2, Z = 3, Magnitude = 4 }
@@ -470,7 +476,7 @@ public enum DatasetType { X = 1, Y = 2, Z = 3, Magnitude = 4 }
 
 ## `DegreeOfFreedom`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum DegreeOfFreedom { Any = 1, LockFocusLocation = 2, LockVertexLocation = 3 }
@@ -478,7 +484,7 @@ public enum DegreeOfFreedom { Any = 1, LockFocusLocation = 2, LockVertexLocation
 
 ## `DistanceUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum DistanceUnits { Meters = 1, Centimeters = 2, Millimeters = 3, Feet = 4, Inches = 5, UsSurveyFeet = 6 }
@@ -486,7 +492,7 @@ public enum DistanceUnits { Meters = 1, Centimeters = 2, Millimeters = 3, Feet =
 
 ## `DoubleVector6`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record DoubleVector6
@@ -497,7 +503,7 @@ public sealed record DoubleVector6
 
 ## `DynamicCircleMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum DynamicCircleMode
@@ -514,7 +520,7 @@ public enum DynamicCircleMode
 
 ## `DynamicEllipseMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum DynamicEllipseMode
@@ -526,7 +532,7 @@ public enum DynamicEllipseMode
 
 ## `DynamicLineMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum DynamicLineMode
@@ -541,7 +547,7 @@ public enum DynamicLineMode
 
 ## `DynamicPlaneMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum DynamicPlaneMode
@@ -559,7 +565,7 @@ public enum DynamicPlaneMode
 
 ## `DynamicPointMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum DynamicPointMode
@@ -574,7 +580,7 @@ public enum DynamicPointMode
 
 ## `EdgePointMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum EdgePointMode
@@ -587,7 +593,7 @@ public enum EdgePointMode
 
 ## `EmbeddedReportFile`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record EmbeddedReportFile
@@ -599,7 +605,7 @@ public sealed record EmbeddedReportFile
 
 ## `ExportDataDelimeterType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ExportDataDelimeterType { Space = 1, Comma = 2, Tab = 3 }
@@ -607,7 +613,7 @@ public enum ExportDataDelimeterType { Space = 1, Comma = 2, Tab = 3 }
 
 ## `ExportTargetNameFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ExportTargetNameFormat { CollectionGroupTarget = 1, GroupTarget = 2, Target = 3, None = 4 }
@@ -615,7 +621,7 @@ public enum ExportTargetNameFormat { CollectionGroupTarget = 1, GroupTarget = 2,
 
 ## `ExportVectorNameFormat`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ExportVectorNameFormat { CollectionGroupVector = 1, GroupVector = 2, Vector = 3, None = 4 }
@@ -623,7 +629,7 @@ public enum ExportVectorNameFormat { CollectionGroupVector = 1, GroupVector = 2,
 
 ## `FeatureCheckCylinderEvalOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record FeatureCheckCylinderEvalOptions
@@ -635,7 +641,7 @@ public sealed record FeatureCheckCylinderEvalOptions
 
 ## `FeatureCheckDatumReference`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record FeatureCheckDatumReference
@@ -651,7 +657,7 @@ public sealed record FeatureCheckDatumReference
 
 ## `FeatureCheckReportingOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record FeatureCheckReportingOptions
@@ -667,7 +673,7 @@ public sealed record FeatureCheckReportingOptions
 
 ## `FileReference`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record FileReference
@@ -679,7 +685,7 @@ public sealed record FileReference
 
 ## `FilterProximitySettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record FilterProximitySettings
@@ -698,9 +704,12 @@ public sealed record FilterProximitySettings
 }
 ```
 
+Set all six distances, all three modes and both flags. Zero and `false` are
+valid explicit values.
+
 ## `FitConstraintScalarOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public readonly record struct FitConstraintScalarOptions(
@@ -710,7 +719,7 @@ public readonly record struct FitConstraintScalarOptions(
 
 ## `FitDofOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record FitDofOptions
@@ -727,7 +736,7 @@ public sealed record FitDofOptions
 
 ## `FitMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum FitMethod { MinimumRms = 1, BestAxis = 2 }
@@ -735,7 +744,7 @@ public enum FitMethod { MinimumRms = 1, BestAxis = 2 }
 
 ## `Font`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record Font
@@ -748,7 +757,7 @@ public sealed record Font
 
 ## `FrameAxis`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum FrameAxis
@@ -761,7 +770,7 @@ public enum FrameAxis
 
 ## `FrameConstructionMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum FrameConstructionMethod
@@ -777,7 +786,7 @@ public enum FrameConstructionMethod
 
 ## `FrameName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record FrameName { public required string Name { get; init; } }
@@ -785,7 +794,7 @@ public sealed record FrameName { public required string Name { get; init; } }
 
 ## `GdtDistanceBetweenMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GdtDistanceBetweenMode
@@ -797,7 +806,7 @@ public enum GdtDistanceBetweenMode
 
 ## `GdtEvaluationMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GdtEvaluationMethod
@@ -814,7 +823,7 @@ public enum GdtEvaluationMethod
 
 ## `GdtExtendedEvaluationMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GdtExtendedEvaluationMethod
@@ -835,7 +844,7 @@ public enum GdtExtendedEvaluationMethod
 
 ## `GdtFeatureType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GdtFeatureType
@@ -866,7 +875,7 @@ public enum GdtFeatureType
 
 ## `GdtMeasurements`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record GdtMeasurements
@@ -878,7 +887,7 @@ public sealed record GdtMeasurements
 
 ## `GdtOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record GdtOptions
@@ -897,7 +906,7 @@ public sealed record GdtOptions
 
 ## `GdtToleranceZoneType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GdtToleranceZoneType
@@ -916,7 +925,7 @@ public enum GdtToleranceZoneType
 
 ## `GeometryRelationshipOutlierFilterMetrics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record GeometryRelationshipOutlierFilterMetrics
@@ -936,7 +945,7 @@ public sealed record GeometryRelationshipOutlierFilterMetrics
 
 ## `GeometryRelationshipPointEditMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum GeometryRelationshipPointEditMode
@@ -949,7 +958,7 @@ public enum GeometryRelationshipPointEditMode
 
 ## `GeometryType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum GeometryType { Line = 1, Plane = 2, Circle = 3, Sphere = 4, Cylinder = 5, Cone = 6, Paraboloid = 7, Ellipse = 8, Slot = 9, Torus = 10 }
@@ -957,7 +966,7 @@ public enum GeometryType { Line = 1, Plane = 2, Circle = 3, Sphere = 4, Cylinder
 
 ## `GroupAverageResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record GroupAverageResult
@@ -970,7 +979,7 @@ public sealed record GroupAverageResult
 
 ## `InspectionFilter`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum InspectionFilter
@@ -983,7 +992,7 @@ public enum InspectionFilter
 
 ## `InstrumentPositionReportingFrame`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum InstrumentPositionReportingFrame
@@ -996,7 +1005,7 @@ public enum InstrumentPositionReportingFrame
 
 ## `InstrumentTargetStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record InstrumentTargetStatus
@@ -1010,7 +1019,7 @@ public sealed record InstrumentTargetStatus
 
 ## `InstrumentTypeName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record InstrumentTypeName
@@ -1021,7 +1030,7 @@ public sealed record InstrumentTypeName
 
 ## `ItemType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ItemType
@@ -1072,7 +1081,7 @@ public enum ItemType
 
 ## `LrFlipTestResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record LrFlipTestResult
@@ -1093,7 +1102,7 @@ public sealed record LrFlipTestResult
 
 ## `LrLoSeparationTestResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record LrLoSeparationTestResult
@@ -1115,7 +1124,7 @@ public sealed record LrLoSeparationTestResult
 
 ## `LrSnrInfo`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record LrSnrInfo
@@ -1130,7 +1139,7 @@ public sealed record LrSnrInfo
 
 ## `MakeGdtDatumAnnotationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record MakeGdtDatumAnnotationOptions
@@ -1148,7 +1157,7 @@ public sealed record MakeGdtDatumAnnotationOptions
 
 ## `MakeGdtFeatureCheckAnnotationOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record MakeGdtFeatureCheckAnnotationOptions
@@ -1188,7 +1197,7 @@ public sealed record MakeGdtFeatureCheckAnnotationOptions
 
 ## `MeasuredSideForPlanarOffset`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum MeasuredSideForPlanarOffset { AbovePlane = 1, ProbeCenter = 2, BelowPlane = 3 }
@@ -1196,7 +1205,7 @@ public enum MeasuredSideForPlanarOffset { AbovePlane = 1, ProbeCenter = 2, Below
 
 ## `MeasuredSideForRadialOffset`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum MeasuredSideForRadialOffset { Inside = 1, ProbeCenter = 2, Outside = 3 }
@@ -1204,7 +1213,7 @@ public enum MeasuredSideForRadialOffset { Inside = 1, ProbeCenter = 2, Outside =
 
 ## `MpDialogInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum MpDialogInteractionMode { BlockApplicationInteraction = 1, AllowApplicationInteraction = 2 }
@@ -1212,7 +1221,7 @@ public enum MpDialogInteractionMode { BlockApplicationInteraction = 1, AllowAppl
 
 ## `MpInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum MpInteractionMode { HaltOnFailureOnly = 1, HaltOnFailureOrPartialSuccess = 2, NeverHalt = 3 }
@@ -1220,7 +1229,7 @@ public enum MpInteractionMode { HaltOnFailureOnly = 1, HaltOnFailureOrPartialSuc
 
 ## `NormalDirection`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum NormalDirection { ProbingDirection = 1, WorkingOriginPositive = 2, RightHandRule = 3 }
@@ -1228,7 +1237,7 @@ public enum NormalDirection { ProbingDirection = 1, WorkingOriginPositive = 2, R
 
 ## `ObjectOriginResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record ObjectOriginResult
@@ -1242,7 +1251,7 @@ public sealed record ObjectOriginResult
 
 ## `ObjectType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ObjectType
@@ -1277,7 +1286,7 @@ public enum ObjectType
 
 ## `ObservationInfo`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record ObservationInfo
@@ -1296,7 +1305,7 @@ public sealed record ObservationInfo
 
 ## `ObservationSphericalValues`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record ObservationSphericalValues
@@ -1309,7 +1318,7 @@ public sealed record ObservationSphericalValues
 
 ## `OffsetDirectionType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum OffsetDirectionType
@@ -1322,7 +1331,7 @@ public enum OffsetDirectionType
 
 ## `PerimeterLists`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record PerimeterLists
@@ -1334,7 +1343,7 @@ public sealed record PerimeterLists
 
 ## `PointDeltaReportOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record PointDeltaReportOptions
@@ -1356,7 +1365,7 @@ public sealed record PointDeltaReportOptions
 
 ## `PointFilterInputType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum PointFilterInputType { CardinalPoints = 1, InputPoints = 2, NominalCardinalPoints = 3 }
@@ -1364,7 +1373,7 @@ public enum PointFilterInputType { CardinalPoints = 1, InputPoints = 2, NominalC
 
 ## `PointName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record PointName
@@ -1377,7 +1386,7 @@ public sealed record PointName
 
 ## `PointOutputType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum PointOutputType
@@ -1389,7 +1398,7 @@ public enum PointOutputType
 
 ## `PointsToPointsRelationshipAssociatedData`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record PointsToPointsRelationshipAssociatedData
@@ -1401,7 +1410,7 @@ public sealed record PointsToPointsRelationshipAssociatedData
 
 ## `ProjectedPointGradient`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record ProjectedPointGradient
@@ -1415,7 +1424,7 @@ public sealed record ProjectedPointGradient
 
 ## `ProjectionOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ProjectionOptions
@@ -1431,7 +1440,7 @@ public sealed record ProjectionOptions
 
 ## `RGBColorChannel`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum RGBColorChannel
@@ -1445,7 +1454,7 @@ public enum RGBColorChannel
 
 ## `RGBFilterOperation`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum RGBFilterOperation
@@ -1458,7 +1467,7 @@ public enum RGBFilterOperation
 
 ## `RelWeightingMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum RelWeightingMode { NormalizeEquationCount = 1, NormalizeEquationCountAndToleranceWidth = 2, ResetAllWeights = 3, NormalizeSquareRootEquationCount = 4, NormalizeSquareRootAndToleranceWidth = 5 }
@@ -1466,7 +1475,7 @@ public enum RelWeightingMode { NormalizeEquationCount = 1, NormalizeEquationCoun
 
 ## `RelationshipAssociatedData`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RelationshipAssociatedData
@@ -1479,9 +1488,31 @@ public sealed record RelationshipAssociatedData
 }
 ```
 
+## `RelationshipAssociatedDataWithRetrievals`
+
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/BriosaClient.RelationshipReads.cs)
+
+```csharp
+public sealed record RelationshipAssociatedDataWithRetrievals
+{
+    public required string RelationshipType { get; init; }
+    public required IReadOnlyList<PointName> IndividualPoints { get; init; }
+    public required IReadOnlyList<CollectionObjectName>? PointGroups { get; init; }
+    public required IReadOnlyList<CollectionObjectName>? PointClouds { get; init; }
+    public required IReadOnlyList<CollectionObjectName>? Objects { get; init; }
+    public required IReadOnlyList<OutputRetrieval> OutputRetrievals { get; init; }
+}
+```
+
+A `null` list was refused, and its record in `OutputRetrievals` reports the
+failure. An empty list was retrieved and has no entries. `OutputRetrievals` holds one
+[`OutputRetrieval`](./lifecycle.md#operation-failures) for each of the five
+outputs, in MP order. See
+[Get Relationship Associated Data](./relationship-operations.md#get-relationship-associated-data).
+
 ## `RelationshipStatusFlags`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RelationshipStatusFlags
@@ -1496,7 +1527,7 @@ public sealed record RelationshipStatusFlags
 
 ## `RelationshipWatchWindowTemplateOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RelationshipWatchWindowTemplateOptions
@@ -1518,7 +1549,7 @@ public sealed record RelationshipWatchWindowTemplateOptions
 
 ## `RelationshipWatchWindowUdpSettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RelationshipWatchWindowUdpSettings
@@ -1532,7 +1563,7 @@ public sealed record RelationshipWatchWindowUdpSettings
 
 ## `RenderModeType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum RenderModeType { Wireframe = 1, HiddenLineRemoved = 2, SolidAndEdges = 3, Solid = 4 }
@@ -1540,7 +1571,7 @@ public enum RenderModeType { Wireframe = 1, HiddenLineRemoved = 2, SolidAndEdges
 
 ## `ReportOutputOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ReportOutputOptions
@@ -1553,7 +1584,7 @@ public sealed record ReportOutputOptions
 
 ## `ReportOutputType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ReportOutputType { None = 1, SaReport = 2, SaDocument = 3, Pdf = 4, Rtf = 5 }
@@ -1561,7 +1592,7 @@ public enum ReportOutputType { None = 1, SaReport = 2, SaDocument = 3, Pdf = 4, 
 
 ## `ReportPageSettings`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ReportPageSettings { Portrait = 1, Landscape = 2 }
@@ -1569,7 +1600,7 @@ public enum ReportPageSettings { Portrait = 1, Landscape = 2 }
 
 ## `ReportViewOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ReportViewOptions
@@ -1582,7 +1613,7 @@ public sealed record ReportViewOptions
 
 ## `ReportViewType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum ReportViewType { None = 1, CurrentView = 2, CalloutView = 3 }
@@ -1590,7 +1621,7 @@ public enum ReportViewType { None = 1, CurrentView = 2, CalloutView = 3 }
 
 ## `RobotActiveJointComponent`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum RobotActiveJointComponent
@@ -1611,7 +1642,7 @@ public enum RobotActiveJointComponent
 
 ## `RobotCalibrationMetrics`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RobotCalibrationMetrics
@@ -1628,7 +1659,7 @@ public sealed record RobotCalibrationMetrics
 
 ## `RobotModelLinkConfiguration`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record RobotModelLinkConfiguration
@@ -1663,7 +1694,7 @@ public sealed record RobotModelLinkConfiguration
 
 ## `RobotModelLinkType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum RobotModelLinkType
@@ -1675,7 +1706,7 @@ public enum RobotModelLinkType
 
 ## `SaInteractionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum SaInteractionMode { Manual = 1, Automatic = 2, Silent = 3 }
@@ -1683,7 +1714,7 @@ public enum SaInteractionMode { Manual = 1, Automatic = 2, Silent = 3 }
 
 ## `ScalarToleranceLimit`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public readonly record struct ScalarToleranceLimit(bool Enabled = false, double Value = 0);
@@ -1691,7 +1722,7 @@ public readonly record struct ScalarToleranceLimit(bool Enabled = false, double 
 
 ## `ShowUsmnDialog`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum ShowUsmnDialog
@@ -1704,7 +1735,7 @@ public enum ShowUsmnDialog
 
 ## `SigmoidalGapFitConstraints`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record SigmoidalGapFitConstraints
@@ -1722,7 +1753,7 @@ public sealed record SigmoidalGapFitConstraints
 
 ## `SlotType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum SlotType { Round = 1, Square = 2 }
@@ -1730,7 +1761,7 @@ public enum SlotType { Round = 1, Square = 2 }
 
 ## `SolverMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum SolverMode
@@ -1744,7 +1775,7 @@ public enum SolverMode
 
 ## `SphereFitComputationMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum SphereFitComputationMode { Standard = 1, MaxInscribed = 2, MinCircumscribed = 3 }
@@ -1752,7 +1783,7 @@ public enum SphereFitComputationMode { Standard = 1, MaxInscribed = 2, MinCircum
 
 ## `SurfaceAnalysisMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum SurfaceAnalysisMode { None = 1, Relationship = 2, Normals = 3, Curvature = 4, DeviationRms = 5, DeviationMax = 6, DeviationAverage = 7, DeviationMin = 8, DeviationMaxAbsolute = 9, DeviationMaxDelta = 10, PseudoSurface = 11 }
@@ -1760,7 +1791,7 @@ public enum SurfaceAnalysisMode { None = 1, Relationship = 2, Normals = 3, Curva
 
 ## `SurfaceDissectionMode`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum SurfaceDissectionMode
@@ -1772,7 +1803,7 @@ public enum SurfaceDissectionMode
 
 ## `SurfaceFaceList`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record SurfaceFaceList
@@ -1783,7 +1814,7 @@ public sealed record SurfaceFaceList
 
 ## `SurveyTargetType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum SurveyTargetType
@@ -1795,7 +1826,7 @@ public enum SurveyTargetType
 
 ## `SystemString`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum SystemString
@@ -1816,7 +1847,7 @@ public enum SystemString
 
 ## `TargetComputationMethod`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum TargetComputationMethod
@@ -1832,7 +1863,7 @@ public enum TargetComputationMethod
 
 ## `TcpFixtureUncertainties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record TcpFixtureUncertainties
@@ -1851,7 +1882,7 @@ public sealed record TcpFixtureUncertainties
 
 ## `TemperatureUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum TemperatureUnits { Fahrenheit = 1, Celsius = 2 }
@@ -1859,7 +1890,7 @@ public enum TemperatureUnits { Fahrenheit = 1, Celsius = 2 }
 
 ## `ToleranceLimit`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public readonly record struct ToleranceLimit(bool Enabled = false, double Value = 0);
@@ -1867,7 +1898,7 @@ public readonly record struct ToleranceLimit(bool Enabled = false, double Value 
 
 ## `ToleranceScalarOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public readonly record struct ToleranceScalarOptions(
@@ -1877,7 +1908,7 @@ public readonly record struct ToleranceScalarOptions(
 
 ## `ToleranceVectorOptions`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ToleranceVectorOptions
@@ -1897,7 +1928,7 @@ public sealed record ToleranceVectorOptions
 
 ## `Transform`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record Transform
@@ -1919,7 +1950,7 @@ public sealed record Transform
 
 ## `TranslucencyType`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum TranslucencyType { Solid = 1, Translucent = 2, Wireframe = 3 }
@@ -1927,7 +1958,7 @@ public enum TranslucencyType { Solid = 1, Translucent = 2, Wireframe = 3 }
 
 ## `UncertaintyCovarianceMatrix`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record UncertaintyCovarianceMatrix
@@ -1943,7 +1974,7 @@ public sealed record UncertaintyCovarianceMatrix
 
 ## `Vector`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record Vector
@@ -1965,7 +1996,7 @@ settings, deserializing a vector missing any coordinate throws `JsonException`.
 
 ## `VectorName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record VectorName
@@ -1978,7 +2009,7 @@ public sealed record VectorName
 
 ## `ViewName`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record ViewName { public required string Name { get; init; } }
@@ -1986,7 +2017,7 @@ public sealed record ViewName { public required string Name { get; init; } }
 
 ## `WcfAxis`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public enum WcfAxis
@@ -1999,7 +2030,7 @@ public enum WcfAxis
 
 ## `WindowState`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public enum WindowState { Maximize = 1, Minimize = 2, Restore = 3, Show = 4, Hide = 5 }
@@ -2007,7 +2038,7 @@ public enum WindowState { Maximize = 1, Minimize = 2, Restore = 3, Show = 4, Hid
 
 ## `WorldTransform`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationValues.cs)
 
 ```csharp
 public sealed record WorldTransform
@@ -2017,9 +2048,11 @@ public sealed record WorldTransform
 }
 ```
 
+Set `ScaleFactor` to `1` for unit scale.
+
 ## `WrtlChannelStatus`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/WaveBOperationValues.cs)
 
 ```csharp
 public sealed record WrtlChannelStatus
@@ -2559,7 +2592,7 @@ public sealed record WorldFixedXyzTransformVectors
 
 ## `ActiveUnits`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record ActiveUnits
@@ -2572,7 +2605,7 @@ public sealed record ActiveUnits
 
 ## `AskForStringPullDownVersionResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record AskForStringPullDownVersionResult
@@ -2584,7 +2617,7 @@ public sealed record AskForStringPullDownVersionResult
 
 ## `BestFitTransformationGroupToGroupResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record BestFitTransformationGroupToGroupResult
@@ -2601,7 +2634,7 @@ public sealed record BestFitTransformationGroupToGroupResult
 
 ## `ComputeGroupToGroupOrientationRxRyRzResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record ComputeGroupToGroupOrientationRxRyRzResult
@@ -2614,7 +2647,7 @@ public sealed record ComputeGroupToGroupOrientationRxRyRzResult
 
 ## `CreatePointUncertaintyCloudPointSetsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record CreatePointUncertaintyCloudPointSetsResult
@@ -2627,7 +2660,7 @@ public sealed record CreatePointUncertaintyCloudPointSetsResult
 
 ## `DirectCadAccessResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record DirectCadAccessResult
@@ -2641,7 +2674,7 @@ public sealed record DirectCadAccessResult
 
 ## `GetActiveLanguageResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetActiveLanguageResult
@@ -2653,7 +2686,7 @@ public sealed record GetActiveLanguageResult
 
 ## `GetBSplinePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetBSplinePropertiesResult
@@ -2669,7 +2702,7 @@ public sealed record GetBSplinePropertiesResult
 
 ## `GetCirclePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetCirclePropertiesResult
@@ -2683,7 +2716,7 @@ public sealed record GetCirclePropertiesResult
 
 ## `GetConePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetConePropertiesResult
@@ -2699,7 +2732,7 @@ public sealed record GetConePropertiesResult
 
 ## `GetCoordinateForIthPointInPointSetResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetCoordinateForIthPointInPointSetResult
@@ -2711,7 +2744,7 @@ public sealed record GetCoordinateForIthPointInPointSetResult
 
 ## `GetCylinderPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetCylinderPropertiesResult
@@ -2732,7 +2765,7 @@ public sealed record GetCylinderPropertiesResult
 
 ## `GetDimensionValueResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetDimensionValueResult
@@ -2749,7 +2782,7 @@ public sealed record GetDimensionValueResult
 
 ## `GetEllipsePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetEllipsePropertiesResult
@@ -2763,7 +2796,7 @@ public sealed record GetEllipsePropertiesResult
 
 ## `GetEulerParametersForFrameResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetEulerParametersForFrameResult
@@ -2780,7 +2813,7 @@ public sealed record GetEulerParametersForFrameResult
 
 ## `GetEulerParametersForIthFrameInFrameSetResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetEulerParametersForIthFrameInFrameSetResult
@@ -2797,7 +2830,7 @@ public sealed record GetEulerParametersForIthFrameInFrameSetResult
 
 ## `GetGeomRelationshipAutoVectorsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetGeomRelationshipAutoVectorsResult
@@ -2812,7 +2845,7 @@ public sealed record GetGeomRelationshipAutoVectorsResult
 
 ## `GetGeomRelationshipCriteriaResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetGeomRelationshipCriteriaResult
@@ -2832,7 +2865,7 @@ public sealed record GetGeomRelationshipCriteriaResult
 
 ## `GetGeomRelationshipPointListResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetGeomRelationshipPointListResult
@@ -2845,7 +2878,7 @@ public sealed record GetGeomRelationshipPointListResult
 
 ## `GetIthPointFromGroupResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetIthPointFromGroupResult
@@ -2858,7 +2891,7 @@ public sealed record GetIthPointFromGroupResult
 
 ## `GetIthVectorFromVectorGroupResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetIthVectorFromVectorGroupResult
@@ -2874,7 +2907,7 @@ public sealed record GetIthVectorFromVectorGroupResult
 
 ## `GetIthVectorFromVectorNameRefListResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetIthVectorFromVectorNameRefListResult
@@ -2891,7 +2924,7 @@ public sealed record GetIthVectorFromVectorNameRefListResult
 
 ## `GetLinePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetLinePropertiesResult
@@ -2908,7 +2941,7 @@ public sealed record GetLinePropertiesResult
 
 ## `GetMeasurementAuxiliaryDataResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetMeasurementAuxiliaryDataResult
@@ -2920,7 +2953,7 @@ public sealed record GetMeasurementAuxiliaryDataResult
 
 ## `GetMeasurementWeatherDataResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetMeasurementWeatherDataResult
@@ -2933,7 +2966,7 @@ public sealed record GetMeasurementWeatherDataResult
 
 ## `GetNamedDoubleListVariableMinMaxResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetNamedDoubleListVariableMinMaxResult
@@ -2945,7 +2978,7 @@ public sealed record GetNamedDoubleListVariableMinMaxResult
 
 ## `GetPipeRelationshipCutStatusResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPipeRelationshipCutStatusResult
@@ -2959,7 +2992,7 @@ public sealed record GetPipeRelationshipCutStatusResult
 
 ## `GetPipeRelationshipPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPipeRelationshipPropertiesResult
@@ -2979,7 +3012,7 @@ public sealed record GetPipeRelationshipPropertiesResult
 
 ## `GetPipeRelationshipWeightsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPipeRelationshipWeightsResult
@@ -2997,7 +3030,7 @@ public sealed record GetPipeRelationshipWeightsResult
 
 ## `GetPlanePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPlanePropertiesResult
@@ -3010,7 +3043,7 @@ public sealed record GetPlanePropertiesResult
 
 ## `GetPointCoordinateCylindricalResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointCoordinateCylindricalResult
@@ -3023,7 +3056,7 @@ public sealed record GetPointCoordinateCylindricalResult
 
 ## `GetPointCoordinatePolarResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointCoordinatePolarResult
@@ -3036,7 +3069,7 @@ public sealed record GetPointCoordinatePolarResult
 
 ## `GetPointCoordinateResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointCoordinateResult
@@ -3050,7 +3083,7 @@ public sealed record GetPointCoordinateResult
 
 ## `GetPointOfViewParametersResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointOfViewParametersResult
@@ -3068,7 +3101,7 @@ public sealed record GetPointOfViewParametersResult
 
 ## `GetPointPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointPropertiesResult
@@ -3086,7 +3119,7 @@ public sealed record GetPointPropertiesResult
 
 ## `GetPointToLineDistanceResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointToLineDistanceResult
@@ -3101,7 +3134,7 @@ public sealed record GetPointToLineDistanceResult
 
 ## `GetPointToPointDistanceResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointToPointDistanceResult
@@ -3116,7 +3149,7 @@ public sealed record GetPointToPointDistanceResult
 
 ## `GetPointToleranceResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetPointToleranceResult
@@ -3143,7 +3176,7 @@ public sealed record GetPointToleranceResult
 
 ## `GetRelationshipFitConstraintsScalarTypeResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipFitConstraintsScalarTypeResult
@@ -3158,7 +3191,7 @@ public sealed record GetRelationshipFitConstraintsScalarTypeResult
 
 ## `GetRelationshipOutlierRejectionScalarTypeResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipOutlierRejectionScalarTypeResult
@@ -3172,7 +3205,7 @@ public sealed record GetRelationshipOutlierRejectionScalarTypeResult
 
 ## `GetRelationshipProjectionOptionsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipProjectionOptionsResult
@@ -3187,7 +3220,7 @@ public sealed record GetRelationshipProjectionOptionsResult
 
 ## `GetRelationshipSubSamplingOptionsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipSubSamplingOptionsResult
@@ -3201,7 +3234,7 @@ public sealed record GetRelationshipSubSamplingOptionsResult
 
 ## `GetRelationshipToleranceScalarTypeResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipToleranceScalarTypeResult
@@ -3216,7 +3249,7 @@ public sealed record GetRelationshipToleranceScalarTypeResult
 
 ## `GetRelationshipToleranceVectorTypeResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetRelationshipToleranceVectorTypeResult
@@ -3243,7 +3276,7 @@ public sealed record GetRelationshipToleranceVectorTypeResult
 
 ## `GetReportTagValueResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetReportTagValueResult
@@ -3256,7 +3289,7 @@ public sealed record GetReportTagValueResult
 
 ## `GetScaleBarStatsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetScaleBarStatsResult
@@ -3269,7 +3302,7 @@ public sealed record GetScaleBarStatsResult
 
 ## `GetScreenResolutionResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetScreenResolutionResult
@@ -3285,7 +3318,7 @@ public sealed record GetScreenResolutionResult
 
 ## `GetSlotPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetSlotPropertiesResult
@@ -3303,7 +3336,7 @@ public sealed record GetSlotPropertiesResult
 
 ## `GetSpherePropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetSpherePropertiesResult
@@ -3316,7 +3349,7 @@ public sealed record GetSpherePropertiesResult
 
 ## `GetSurfacePhysicalStatsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetSurfacePhysicalStatsResult
@@ -3328,7 +3361,7 @@ public sealed record GetSurfacePhysicalStatsResult
 
 ## `GetTorusPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetTorusPropertiesResult
@@ -3342,7 +3375,7 @@ public sealed record GetTorusPropertiesResult
 
 ## `GetVectorFromVectorGroupByNameResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetVectorFromVectorGroupByNameResult
@@ -3357,7 +3390,7 @@ public sealed record GetVectorFromVectorGroupByNameResult
 
 ## `GetVectorGroupPropertiesResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GetVectorGroupPropertiesResult
@@ -3384,7 +3417,7 @@ public sealed record GetVectorGroupPropertiesResult
 
 ## `GroupToSurfaceFitResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record GroupToSurfaceFitResult
@@ -3397,7 +3430,7 @@ public sealed record GroupToSurfaceFitResult
 
 ## `MushroomTargetHoleInspectionResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record MushroomTargetHoleInspectionResult
@@ -3409,7 +3442,7 @@ public sealed record MushroomTargetHoleInspectionResult
 
 ## `QueryCloudsToObjectsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryCloudsToObjectsResult
@@ -3421,7 +3454,7 @@ public sealed record QueryCloudsToObjectsResult
 
 ## `QueryCloudsToSurfaceResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryCloudsToSurfaceResult
@@ -3433,7 +3466,7 @@ public sealed record QueryCloudsToSurfaceResult
 
 ## `QueryFrameToFrameResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryFrameToFrameResult
@@ -3449,7 +3482,7 @@ public sealed record QueryFrameToFrameResult
 
 ## `QueryGroupsToObjectsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryGroupsToObjectsResult
@@ -3463,7 +3496,7 @@ public sealed record QueryGroupsToObjectsResult
 
 ## `QueryPointToObjectsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryPointToObjectsResult
@@ -3478,7 +3511,7 @@ public sealed record QueryPointToObjectsResult
 
 ## `QueryPointsToObjectsResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record QueryPointsToObjectsResult
@@ -3492,7 +3525,7 @@ public sealed record QueryPointsToObjectsResult
 
 ## `SphereAxisCheckResult`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record SphereAxisCheckResult
@@ -3509,7 +3542,7 @@ public sealed record SphereAxisCheckResult
 
 ## `WorkingFrameProperties`
 
-[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
+[Released Declaration](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/OperationResults.cs)
 
 ```csharp
 public sealed record WorkingFrameProperties

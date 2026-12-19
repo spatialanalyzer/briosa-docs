@@ -13,14 +13,14 @@ This section follows the public API of the Briosa Python client library. Use it
 to look up asynchronous client lifecycle, operation methods, result types,
 exceptions, timeouts, and cancellation behavior.
 
-This is the **0.5.3** client reference for **SA 2024.1.0508.5**.
+This is the **0.6.0** client reference for **SA 2024.1.0508.5**.
 Use this SA 2024 reference; the [SA 2026 reference](/api/python) covers the other released exact target. Arguments, choices, and command availability can differ.
 
 Use Python 3.10 or later and a separate environment for each target.
 Both packages import as `briosa`.
 
 ```shell
-python -m pip install briosa-2024-1-0508-5==0.5.3
+python -m pip install briosa-2024-1-0508-5==0.6.0
 ```
 
 :::note[Local Connections]
@@ -48,17 +48,86 @@ result types, and links to the corresponding gRPC contract and MP catalog.
 The catalog's Current status describes server availability. Client package
 versions and runtime validation are separate claims.
 
-Clients 0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Client 0.4.0
-works with Server 0.9.x. Before launch, the client
-checks that the installation matches the exact SA target and declares support
-for this client, and rejects Server 0.9.x and earlier. Every MP method takes the keyword-only `on_mp_completion`
+Client 0.6.0 requires Server 0.14.0 or a later compatible release for the
+same exact SA target. Clients
+0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0,
+0.13.0 and 0.13.1, and Client 0.4.0 works with Server 0.9.x. Before launch, the
+client checks that the installation matches the exact SA target and declares
+support for this client.
+
+Every MP method takes the keyword-only `on_mp_completion`
 observer, which reports a [partial success](./lifecycle.md#mp-completion)
 without changing the return value. The
 [lifecycle overview](./lifecycle.md#server-snapshot-and-capabilities) also
 covers capability discovery and the [operation errors](./lifecycle.md#operation-errors).
 
 See [Release Status](/docs/releases) for product availability and validation limits.
+
+## Upgrading from Client 0.5.3 to 0.6.0
+
+**Client 0.6.0 requires Server 0.14.0 or a later compatible release for the
+same exact SA target.** It
+rejects Server 0.13.1 and earlier before launch, even when you pin a version
+or an executable path. Keep Client 0.5.3 for applications that use Servers
+0.10.0 through 0.13.1. The servers install side by side, and each client
+selects one it supports. See
+[Installation Selection and Discovery](./installation-selection.md).
+
+The [package upgrade guide](https://github.com/spatialanalyzer/briosa-py/blob/v0.6.0/targets/2024.1.0508.5/README.md#client-060-and-server-0140)
+summarizes the changes. Python 3.10 or later is still required.
+
+### Explicit Values in Nested Inputs
+
+Server 0.14.0 rejects a request before dispatch when a required member of a
+nested value is missing. An explicit `0`, `False` or unit scale counts as
+supplied.
+
+| Value | Members to Supply |
+| --- | --- |
+| [`CollectionInstrumentId`](./value-types.md#collectioninstrumentid) and [`CollectionMachineId`](./value-types.md#collectionmachineid) | A nonblank collection name and the ID, on every entry in a list |
+| [`Vector`](./value-types.md#vector) | All three coordinates |
+| [`FilterProximitySettings`](./value-types.md#filterproximitysettings) | All six distances, all three modes and both flags |
+| [`WorldTransform`](./value-types.md#worldtransform) | The transform and the scale factor, with `1.0` for unit scale |
+
+If the server rejects one of these values, `failure.diagnostic_code` is
+`request-validation-failed`. `OperationFailure` does not include the field path.
+Optional arguments on MP methods remain optional.
+
+### List Annotations
+
+`RelationshipAssociatedData` and `PointsToPointsRelationshipAssociatedData` now
+declare their collections as `list`, which is what Client 0.5.3 returned at
+runtime. `get_geom_relationship_criteria_name_list` and
+`get_objects_from_points_to_objects_map_point_list` also declare the lists they
+already returned. Change matching `tuple` annotations to `list`, or use
+`Sequence` if your code only reads the values. A result that holds lists cannot
+be hashed.
+
+### Relationship Reads with Unavailable Lists
+
+[`get_relationship_associated_data`](./relationship-operations.md#get-relationship-associated-data)
+still requires all five outputs by default. Pass `allow_partial_results=True`
+to receive a `RelationshipAssociatedDataRead` with one retrieval record per
+output. That call accepts a points-only result when SpatialAnalyzer refuses the
+other three lists. Each refused list is `None`. A list that was retrieved empty
+is `()`.
+
+Server 0.14.0 reports `FIXTURE_PENDING` for this operation, including the strict
+read. This status is part of the shipped discovery data. Admission is
+unchanged. A filter that keeps only `NO_RECORDED_GAP` operations omits both
+reads.
+
+### Caller Restrictions and SDK Recovery
+
+`PolicyDenialDetails` now identifies restrictions that a caller attached to
+its own request. Client 0.5.3 reports their rule as `UNKNOWN`. See
+[Caller Restrictions](./lifecycle.md#caller-restrictions).
+
+When an SDK generation needs replacement, Server 0.14.0 refuses later calls
+with `WORKER_REPLACEMENT` guidance. Server 0.13.1 reported `WAIT_FOR_READINESS`
+with the same `sdk-recovery-required` code. Update code that waits after
+this failure. See
+[SDK Recovery and Earlier Calls](./lifecycle.md#sdk-recovery-and-earlier-calls).
 
 ## Changes in Client 0.5.3
 
@@ -108,6 +177,7 @@ changes apply only to `lr_apdis_activate_mcm_calibration`.
 
 Server 0.13.1 lets you supply just one association list. Supply at least
 one entry in every list you send. Server 0.13.0 requires all four lists.
+Client 0.6.0 keeps these omissions with Server 0.14.0.
 
 If a completion observer raises an exception, the caller receives the original exception.
 The command has completed. Check the outcome before deciding whether to
@@ -142,7 +212,7 @@ each target lists the known edge-case differences from 0.5.0:
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/python). Both references belong to product release 0.5.3.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/python). Both references belong to product release 0.6.0.
 
 ## Selection and Value Types
 

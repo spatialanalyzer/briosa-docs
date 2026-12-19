@@ -1,6 +1,6 @@
 ---
 title: GDT Operations / GDT Analysis
-description: Released Python 0.5.3 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released Python 0.6.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/gdt-analysis) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/gdt-analysis)
 
-This reference covers **SA 2026.1.0529.7**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -315,7 +315,7 @@ async def get_gdt_options(
 ```
 
 Use `options = await client.gdt_operations.get_gdt_options()` to read all seven
-settings supplied by Servers 0.13.0 and 0.13.1 with Python 0.5.3.
+settings supplied by Server 0.14.0 with Python 0.6.0.
 The server leaves out `distance_between_mode` and `evaluation_method`,
 so both attributes of `GdtOptions` are `None`. Specify both values when
 calling `client.gdt_operations.set_gdt_options`.
@@ -504,4 +504,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.3/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2026.1.0529.7)

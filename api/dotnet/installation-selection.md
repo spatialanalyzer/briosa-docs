@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.6.0 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2026.1.0529.7.
+description: Client 0.7.0 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2026.1.0529.7.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/dotnet/installation-selection) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.6.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
+These APIs are released in client **0.7.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
 
 ## Discovery and Resolution
 
@@ -24,12 +24,33 @@ Set `ServerSelection` on `BriosaStartOptions`; its default is `new BriosaServerS
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and Server 0.6.1), are rejected before launch; discovery reports `server-installation-incompatible` for them. Keep client 0.4.0 for applications that must run against Server 0.9.x; the two clients and servers install side by side. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
+Client 0.7.0 requires a server for its exact SA target that declares
+compatibility 4.0 or a later revision of 4. Server 0.14.0 declares
+compatibility 4.1. Before launch,
+the client checks that the installation matches the target and declares
+support for this client. It checks the running server again during discovery.
+An explicit version, installation ID or executable path must pass the same
+checks. Servers 0.13.1 and earlier fail selection with
+`server-installation-incompatible`.
 
-On a fresh start, automatic selection chooses Server 0.13.1 when it is the
-newest eligible installation. An explicit version or executable path takes
-precedence and must still pass the same compatibility checks.
+| Client | Compatible Servers |
+| --- | --- |
+| 0.7.0 | 0.14.0 |
+| 0.5.0 through 0.6.0 | 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0 and 0.13.1 |
+| 0.4.0 | 0.9.x |
+
+The servers install side by side, so applications on different client versions
+can share a machine. A patch update to the server keeps the same clients
+working. A minor update may require a client upgrade. A version number alone
+does not make an installation eligible.
+
+On a fresh start, automatic selection removes incompatible installations and
+then chooses the newest stable release that remains. If Servers 0.13.1 and
+0.14.0 are both installed, Client 0.7.0 selects 0.14.0. Prerelease servers
+such as `0.14.0-dev.2` need `AllowPrerelease = true`, even when you pin the
+version or path. Generated artifacts use the protocol checkpoint
+`0.14.0-dev.2`. Runtime selection uses the installation's compatibility
+declaration.
 
 `BRIOSA_SERVER_PATH` is ignored unless the legacy override flag is enabled and no direct selector is supplied. Prefer per-application selection. The chosen installation stays fixed for the session and recovery. Startup checks the live server identity against the selected evidence before SDK or SA activity; server-client compatibility never bypasses exact-target checks, policy, ownership, or readiness.
 
@@ -107,17 +128,15 @@ If the server exits during discovery, the exit code determines the diagnostic.
 | 3 | `server-endpoint-bind-failed` |
 | Other | `server-process-exited` |
 
-Servers 0.10.0 through 0.13.0 use exit 2 only for invalid observability
-settings. A busy port can still produce `server-process-exited`.
-Server 0.13.1 also uses exit 2 for other invalid settings and exit 3
-when the server cannot bind its endpoint.
+Server 0.14.0 uses exit 2 for invalid settings and exit 3 when it cannot
+bind its endpoint.
 
 ## Inspect a Selection Without Starting SA
 
 ```csharp
 using Briosa;
 
-var report = BriosaInstallations.Discover(new BriosaServerSelection { MinimumVersion = "0.10.1" });
+var report = BriosaInstallations.Discover(new BriosaServerSelection { MinimumVersion = "0.14.0" });
 foreach (var diagnostic in report.Diagnostics)
     Console.WriteLine(diagnostic.Code);
 if (report.Selected is { } selected)
@@ -160,9 +179,8 @@ After a manual `ConnectToSpatialAnalyzerAsync` in control-plane-only mode, call
 `GetServerSnapshotAsync` again before MP work: MP admission needs both the
 snapshot and the SDK state to report readiness.
 
-Client 0.5.1 also reads what Server 0.10.1 adds to discovery. Server 0.10.0
-sends none of it, and each value below then reports that the server sent
-nothing:
+The snapshot also includes these details. A value reports that the server sent
+nothing when the field is absent.
 
 - `LifecycleBounds` holds the server's lifecycle wait allowances as optional
   `TimeSpan` values, computed from the server's own configuration. The value is
@@ -180,10 +198,10 @@ nothing:
 - `ConfiguredInteractionMode` is the SpatialAnalyzer interaction mode the server
   is configured to set after each Connect (`Briosa:SpatialAnalyzer:InteractionMode`).
   It is the server's configuration, never SpatialAnalyzer's live mode.
-  `Unknown` stands for an unreported value, as from Server 0.10.0, and for a
-  value this client does not recognize.
+  `Unknown` stands for an unreported value and for a value this client does
+  not recognize.
 - `RequestOptions` lists each operation's reviewed request options: `null` when
-  the server does not describe them (Server 0.10.0), and empty when none apply.
+  the server does not describe them, and empty when none apply.
   Each `OperationRequestOption` names its protobuf field, its effect (operator
   UI or work left running), the condition and enum values that turn it on, what
   omitting it does, and what the policy decides for a request that turns on
@@ -194,14 +212,15 @@ nothing:
   `PolicyDenialDetails` value: the `PolicyDenialRule`, the denied risk flag of a
   flag denial, the admission profile of a profile denial, and the request field
   the server attributed the denial to. It holds names only, never a request
-  value, and it never changes a capability's admission.
+  value, and it never changes a capability's admission. A denied call can also
+  report a [caller restriction](#caller-restrictions).
 
 An unknown rule, effect, condition, omission, or admission value maps to its
 enum's `Unknown` member. It is metadata only: it never admits anything and never
 fails discovery. `BriosaServerSnapshot` and `BriosaOperationCapability` compare,
-hash, and print as in client 0.5.0: the 0.5.1 members take no part in equality
-or hashing, and `ToString()` shows them only when the server sent them.
-Reflection-based serializers do see the 0.5.1 members.
+hash, and print as in client 0.5.0. The members added in 0.5.1 take no part in
+equality or hashing, and `ToString()` shows them only when the server sent them.
+Reflection-based serializers do see them.
 
 ```csharp
 public sealed record BriosaServerSnapshot
@@ -325,6 +344,8 @@ public sealed record PolicyDenialDetails
     public OperationRiskFlag? DeniedFlag { get; init; }
     public string? AdmissionProfile { get; init; }
     public string? RequestOptionField { get; init; }
+    public string? CallerAdmissionProfile { get; init; }
+    public OperationRiskFlag? CallerDeniedFlag { get; init; }
 }
 
 public enum PolicyDenialRule
@@ -336,6 +357,8 @@ public enum PolicyDenialRule
     Override = 3,
     Exclusive = 4,
     Unreviewed = 5,
+    CallerProfile = 6,
+    CallerFlag = 7,
 }
 
 public enum OperationRiskFlag
@@ -416,4 +439,20 @@ device, trapping, watch, robot-interface, and appliance session workflows are
 exclusive, and every profile, flag, and override denies them for now: a call
 fails with `PolicyDenied` and `NotStarted`.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.6.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSnapshot.cs)
+### Caller Restrictions
+
+A caller can restrict an individual request further than the server's policy.
+This client reads the resulting denial details and never sends a restriction
+itself. Discovery describes server policy only.
+
+| `Rule` | Detail to Read |
+| --- | --- |
+| `CallerProfile` | `CallerAdmissionProfile` names the profile the caller required. |
+| `CallerFlag` | `CallerDeniedFlag` names the risk flag the caller denied. An unfamiliar flag is `Unknown`. |
+
+Both properties are `null` when the server did not send them.
+`RequestOptionField` names the request option involved, if there is one.
+`AdmissionProfile` and `DeniedFlag` continue to describe the server's own
+policy. `ToString()` shows the caller properties only when they were sent.
+
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2026.1.0529.7/src/Briosa.Client/BriosaServerSnapshot.cs)

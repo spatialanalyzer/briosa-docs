@@ -35,7 +35,7 @@ for explicit control, diagnosis, and recovery.
 
 ## Client Construction
 
-Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.6.0/targets/2026.1.0529.7/src/models.ts) from `'briosa'` to compare states,
+Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.7.0/targets/2026.1.0529.7/src/models.ts) from `'briosa'` to compare states,
 for example `completion.state === MpCompletionState.partialSuccess`.
 The same names remain available as TypeScript types.
 
@@ -84,9 +84,9 @@ before the client takes ownership of the session, it closes its transport
 and server, including a server that finishes launching after timeout.
 Aborting the `start()` caller's wait leaves the shared startup running.
 
-With Server 0.10.1 or later, an omitted
+An omitted
 `startupTimeoutMs` is sized once, when the client first reads and validates the
-server's identity: the deadline moves to the start of `start()` plus the larger
+server's identity. The deadline moves to the start of `start()` plus the larger
 of two minutes and the server's startup allowance for the selected phases plus
 20 seconds. Time already spent counts, and a startup that has already reached
 its deadline is not extended. When the selected phases need an allowance the
@@ -95,8 +95,7 @@ checks the clock before each later startup request, whether you set the budget
 or not, and reports a step that fails at or past the deadline as
 `startup-timeout` with that failure as its `cause`. If startup fails after the
 client takes ownership of the session, that session refuses MP commands until
-you call `stop()` and a new `start()` succeeds. With Server 0.10.0 the budget is
-two minutes, as in client 0.5.0.
+you call `stop()` and a new `start()` succeeds.
 
 SpatialAnalyzer launch, SDK connection, identity verification, and readiness
 probing retain their own server-configured safety bounds. Lifecycle methods add
@@ -521,6 +520,9 @@ export interface PolicyDenialDetails {
   readonly rule: PolicyDenialRule;
   readonly deniedFlag: OperationRiskFlag | null;
   readonly admissionProfile: string | null;
+  readonly callerRule?: CallerPolicyDenialRule;
+  readonly callerAdmissionProfile?: string;
+  readonly callerDeniedFlag?: OperationRiskFlag;
   readonly requestOptionField: string | null;
 }
 
@@ -535,6 +537,13 @@ export const PolicyDenialRule = Object.freeze({
 } as const);
 export type PolicyDenialRule =
   (typeof PolicyDenialRule)[keyof typeof PolicyDenialRule];
+
+export const CallerPolicyDenialRule = Object.freeze({
+  callerProfile: 'callerProfile',
+  callerFlag: 'callerFlag',
+} as const);
+export type CallerPolicyDenialRule =
+  (typeof CallerPolicyDenialRule)[keyof typeof CallerPolicyDenialRule];
 
 export const OperationRiskFlag = Object.freeze({
   unspecified: 'unspecified',
@@ -633,12 +642,12 @@ export type OperationAdmission =
   package: a denied call fails with `BriosaOperationError` of kind `policyDenied` and
   disposition `notStarted`.
 
-Client 0.5.1 also reads what Server 0.10.1 adds to discovery. Server 0.10.0
-sends none of it: there, `policyDenial` and `requestOptions` are `null`, each
+The snapshot and capability listing also include the details below. When the
+server sends none, `policyDenial` and `requestOptions` are `null`, each
 millisecond allowance in `lifecycleBounds` is `null`, `hostGracefulShutdown` has
 `kind: 'unavailable'`, and `configuredSpatialAnalyzerInteractionMode` is
-`'unknown'`. The client always sets these members; the types mark them optional
-only so that values written for client 0.5.0 still type-check.
+`'unknown'`. The client always sets these members. The types mark them optional
+so that values written for client 0.5.0 still type-check.
 
 - `lifecycleBounds` gives each of the server's lifecycle wait allowances in
   milliseconds, or `null` when it is unavailable; an absent or zero allowance is
@@ -663,7 +672,8 @@ only so that values written for client 0.5.0 still type-check.
   [`policyDenied` error](#operation-errors) names the policy step that denied
   (`rule`), the risk flag set to deny (`deniedFlag`), the admission profile, and
   the request option field the server attributed the denial to. It holds names
-  only, never a request value, and it never changes `admission`.
+  only, never a request value, and it never changes `admission`. A denied call
+  can also report a [caller restriction](#caller-restrictions).
 
 A value this client doesn't know is `'unknown'`, never a permission.
 
@@ -672,6 +682,25 @@ readiness. `start()` refreshes the snapshot itself when it connects the SDK. Whe
 you connect the SDK yourself, for example after a control-plane-only `start()`,
 call `getServerSnapshot()` once the SDK state is ready. Until then, MP calls
 reject with `BriosaLifecycleError` and diagnostic `mp-command-admission-closed`.
+
+### Caller Restrictions
+
+A caller can restrict an individual request further than the server's policy.
+This client reads the resulting denial details and never sends a restriction
+itself. Discovery describes server policy only.
+
+For these denials `rule` is `'unknown'`, as it was in Client 0.6.0. Check
+`callerRule` to identify the restriction.
+
+| `callerRule` | Detail to Read |
+| --- | --- |
+| `'callerProfile'` | `callerAdmissionProfile` names the profile the caller required. |
+| `'callerFlag'` | `callerDeniedFlag` names the risk flag the caller denied. An unfamiliar flag is `'unknown'`. |
+
+The three caller members are absent when the server did not send them.
+`requestOptionField` names the request option involved, if there is one.
+`admissionProfile` and `deniedFlag` continue to describe the server's own
+policy.
 
 ## MP Completion
 
@@ -703,6 +732,12 @@ intended effect. The call is never retried, and it resolves with its outputs
 when the server retrieves all of them. `onMpCompletion` receives the call's
 own `MpCompletion`, `succeeded` with MP code 2 or `partialSuccess` with MP code
 4, so concurrent calls stay distinguishable.
+
+[`getRelationshipAssociatedDataWithOutputs`](./relationship-operations.md#get-relationship-associated-data)
+has one exception for MP code 2. With `allowPartialResults: true`, it can
+resolve with the relationship type and individual points when the other three
+lists are refused. The callback then receives `succeeded` with code 2. MP code
+4 still requires every output.
 
 ```ts
 await getWorkingDirectory(briosa, {
@@ -887,11 +922,12 @@ way.
   after every Connect. SpatialAnalyzer keeps the mode across restarts and has no
   getter for it. Clients don't set it.
 - **Policy denials.** A call that the server's admission policy denies fails with
-  kind `policyDenied` and disposition `notStarted`; see
-  [Server Snapshot and Capabilities](#server-snapshot-and-capabilities). With
-  Server 0.10.1 or later, `policyDenial` says which policy step denied it. It is `null`
-  for every other kind and with Server 0.10.0, and it never changes the error's
-  kind, disposition, or guidance.
+  kind `policyDenied` and disposition `notStarted`. See
+  [Server Snapshot and Capabilities](#server-snapshot-and-capabilities).
+  `policyDenial` identifies the server rule or
+  [caller restriction](#caller-restrictions) that denied it. It is `null` for
+  every other kind and when the server sends no detail. It never changes the
+  error's kind, disposition, or guidance.
 - **Rejected arguments.** Omitted optional inputs follow the method defaults.
   A missing required value or invalid scalar type raises `TypeError` locally.
   An out-of-range 32-bit integer raises `RangeError`. A malformed scalar in
@@ -904,6 +940,45 @@ way.
   without proving that SpatialAnalyzer stopped the command.
 - **No automatic replay.** The client never retries an MP operation; follow the
   failure's replay guidance.
+
+### SDK Recovery and Earlier Calls
+
+A timeout or worker failure can leave an SDK generation that needs
+replacement. While its `recoveryState` is `recoveryAvailable`, Server 0.14.0
+refuses later admitted MP calls before dispatch. The error carries these
+details.
+
+| Property | Value |
+| --- | --- |
+| `kind` | `workerUnavailable` |
+| `diagnosticCode` | `sdk-recovery-required` |
+| `executionDisposition` | `notStarted` |
+| `recoveryGuidance` | `workerReplacement` |
+| `replayGuidance` | `mayReplay` |
+
+**These details describe the refused call only.** The call that was
+interrupted earlier keeps its own error, which can report
+`startedOutcomeUnknown` and different replay guidance. Reconcile that call
+against the current job before you decide whether to repeat it.
+
+1. Call `getSpatialAnalyzerSdkState()` and check `recoveryState` and
+   `lastIncident`.
+2. If the state is `recoveryAvailable`, the application that owns the
+   lifecycle can call
+   [`recoverSpatialAnalyzerSdk('replaceWithoutReplay')`](./recover-spatial-analyzer-sdk.md).
+3. Connect the replacement with
+   [`connectToSpatialAnalyzer()`](./connect-to-spatial-analyzer.md). It starts
+   disconnected, and calls sent before it is ready are refused with
+   `waitForReadiness`.
+
+Waiting does not restore a retired generation. Recovery never replays an
+earlier command, and the client repeats neither call. `lastIncident` still
+describes the earlier failure after the replacement starts.
+
+With `operatorActionRequired`, a refused call reports
+`operatorInterventionRequired`. Inspect the station before requesting any
+lifecycle change. A generation that is stopped or disconnected without a
+fault reports `waitForReadiness`.
 
 ## Complete Example
 

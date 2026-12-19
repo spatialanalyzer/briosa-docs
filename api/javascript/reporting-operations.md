@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released JavaScript and TypeScript 0.7.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/reporting-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed. See [MP Completion](./lifecycle.md#mp-completion).
 
@@ -766,13 +766,13 @@ export declare function makeNewSaReport(
 ```
 
 To create a report without a template, call
-`await makeNewSaReport(briosa, { newSaReportName })`. Servers 0.10.0
-through 0.13.1 accept this request. Client 0.5.x requires a template.
+`await makeNewSaReport(briosa, { newSaReportName })`. Server 0.14.0
+accepts this request. Client 0.5.x requires a template.
 
 | Member | Meaning |
 | --- | --- |
 | `newSaReportName` | Required. Identifies the new report. |
-| `saReportTemplate` | In Client 0.6.0, omit this property or pass `undefined` to skip the template setter. Supply a `CollectionObjectName` to select a template. Passing `null` rejects the call locally with a `TypeError` before dispatch. |
+| `saReportTemplate` | In Client 0.7.0, omit this property or pass `undefined` to skip the template setter. Supply a `CollectionObjectName` to select a template. Passing `null` rejects the call locally with a `TypeError` before dispatch. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -1462,4 +1462,4 @@ export declare function setVectorGroupReportOptions(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2026.1.0529.7)

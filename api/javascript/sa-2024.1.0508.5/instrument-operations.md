@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations
-description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released JavaScript and TypeScript 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/instrument-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/instrument-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 Call `InstrumentOperations` methods through `briosa.instrumentOperations.<method>(...)`. [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -3089,6 +3089,29 @@ interface InstrumentOperations {
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
+**JavaScript 0.7.0 with Server 0.14.0.** This call can complete in
+SpatialAnalyzer and still reject with `BriosaOperationError`. The method
+resolves with a `CollectionObjectName`, and `ObjectType` has no value for a
+TCP fixture. When SpatialAnalyzer reports the type as `TCP Fixture`, the
+error has these values.
+
+| Property | Value |
+| --- | --- |
+| `kind` | `internal` |
+| `diagnosticCode` | `result-mapping-failed` |
+| `executionDisposition` | `completed` |
+| `replayGuidance` | `doNotReplay` |
+
+When SpatialAnalyzer returns the name without a type, `kind` is
+`outputRetrievalFailure` and `diagnosticCode` is
+`sdk-output-collection-item-type-omitted`. `executionDisposition` and
+`replayGuidance` have the same values as in the table. In both cases
+`completionUnknown` and `reconciliationRequired` are `false`.
+
+**Never repeat the call to recover its result, even after you switch client
+or server versions.** Inspect the job before you continue. The fixture may
+already exist, and its name can differ from the requested name.
+
 ## Add Nominal Point to TCP Fixture {/* #add-nominal-point-to-tcp-fixture */}
 
 [MP Catalog](/mp-command-catalog/commands/instrument-operations#add-nominal-point-to-tcp-fixture) · [gRPC Contract](/api/grpc/sa-2024.1.0508.5/instrument-operations#add-nominal-point-to-tcp-fixture)
@@ -3806,4 +3829,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2024.1.0508.5)

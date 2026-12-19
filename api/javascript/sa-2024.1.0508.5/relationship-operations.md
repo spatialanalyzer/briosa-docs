@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released JavaScript and TypeScript 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/relationship-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed. See [MP Completion](./lifecycle.md#mp-completion).
 
@@ -2051,7 +2051,7 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-With Client 0.6.0 and Server 0.13.1, supply `relationshipName` and one or
+With Client 0.7.0 and Server 0.14.0, supply `relationshipName` and one or
 more of `individualPoints`, `pointGroups`, `pointClouds` and `objects`.
 To send only point groups, call
 `await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })`.
@@ -2066,10 +2066,10 @@ To send only point groups, call
   explicit `false`. Both values use the same validation rules.
 
 Client 0.5.x and Servers 0.10.0 through 0.13.0 require all four lists.
-When reading a Client 0.6.0 input, check each list for `undefined` before
+When reading a Client 0.7.0 input, check each list for `undefined` before
 iterating over it.
 
-An objects-only request passes the list checks in Server 0.13.1.
+An objects-only request passes the list checks in Server 0.14.0.
 SpatialAnalyzer can still reject the update. In [licensed session 5, probe 47](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/testing/evidence/probe-session-5-2024.1.0508.5-2026-12-11.md),
 the worker tested a plane-fit relationship on SA 2024.1.0508.5. Set returned
 MP code `2` for individual points, point groups or point clouds alone.
@@ -2093,6 +2093,7 @@ Check the relationship in SpatialAnalyzer when those entries matter.
 ```ts
 export interface GetRelationshipAssociatedDataInput {
   readonly relationshipName: CollectionItemName;
+  readonly allowPartialResults?: false | undefined;
 }
 
 export declare function getRelationshipAssociatedData(
@@ -2102,7 +2103,7 @@ export declare function getRelationshipAssociatedData(
 ): Promise<RelationshipAssociatedData>;
 ```
 
-**JavaScript 0.6.0 with Server 0.13.1.** This read is strict. It requires
+**JavaScript 0.7.0 with Server 0.14.0.** This read is strict. It requires
 the relationship type and all four lists.
 If the only failure after the step completes is a list getter refusal, the
 call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
@@ -2121,24 +2122,29 @@ for (const point of data.individualPoints) {
 console.log(data.pointGroups.length, 'point groups');
 ```
 
-**Proposed for Server 0.14.0 and an unreleased JavaScript client build.** A
-second package-level function,
-`getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`, would
-return the delivered values and one row per output. Its input requires
-`allowPartialResults: true`, which applies to only that call. The strict
-function would also accept `allowPartialResults` as `false` or
-`undefined`. Released JavaScript clients have the strict function alone.
-The proposed read has not been run against a licensed SpatialAnalyzer
-installation.
+**Reading the available outputs.** Call `getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`
+with `allowPartialResults: true` to receive one record per output. The option
+affects only this call. The strict function accepts `false` or `undefined`.
+JavaScript 0.6.0 for Server 0.13.1 has only the strict function.
 
-For exact name comparisons, the proposed function preserves a leading
+For exact name comparisons, the opt-in function preserves a leading
 U+FEFF in a name. The strict function can drop it.
+
+See the [gRPC contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#get-relationship-associated-data)
+for the licensed observations on this target. The client examples use
+controlled replies.
 
 ```ts
 export interface GetRelationshipAssociatedDataWithOutputsInput {
   readonly relationshipName: CollectionItemName;
   readonly allowPartialResults: true;
 }
+
+export declare function getRelationshipAssociatedDataWithOutputs(
+  briosa: BriosaClient,
+  input: GetRelationshipAssociatedDataWithOutputsInput,
+  options?: BriosaCallOptions,
+): Promise<RelationshipAssociatedDataWithOutputs>;
 
 export interface RelationshipAssociatedDataWithOutputs {
   readonly relationshipType: string;
@@ -2189,15 +2195,15 @@ come in the order returned with duplicates kept. All three other getters
 must refuse. A single refusal, a malformed output, a getter fault or a
 refusal after MP code 4 still fails.
 
-On Server 0.14.0, discovery reports `fixturePending` for the whole operation
-until the opt-in case has licensed validation. A filter that keeps only
+On Server 0.14.0, discovery reports `fixturePending` for the whole operation,
+including strict reads. A filter that keeps only
 operations with no recorded gap omits both read modes. Admission is unchanged.
 
-This development client rejects Server 0.13.1 and earlier before sending
+This client rejects Server 0.13.1 and earlier before sending
 the operation. On a raw binary gRPC request, an older server can ignore
 the option and return the strict failure. The client sends no second request.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa-js/tree/e44f46e9a69b2666d9076a6b5702df3c4d9939e7/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -2495,4 +2501,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2024.1.0508.5)
