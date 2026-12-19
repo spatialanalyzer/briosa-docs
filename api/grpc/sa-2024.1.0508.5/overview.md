@@ -9,22 +9,31 @@ slug: /sa-2024.1.0508.5
 
 [SA 2026.1.0529.7](/api/grpc) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5)
 
-This reference documents **Briosa Server 0.12.0** for exact SpatialAnalyzer
-target **2024.1.0508.5**. It covers lifecycle services, MP operations,
-request and result types, and execution outcomes. Servers **0.13.0** and
-**0.13.1** use the same wire schema. You can keep your generated bindings.
-The method pages identify the new behavior in Server 0.13.1, including
-which fields the server now lets you omit. See the
-[upgrade notes](/docs/releases#server-0131) for changes to runtime checks,
-startup failures and recovery.
+This reference documents **Briosa Server 0.14.0** for exact SpatialAnalyzer
+target **2024.1.0508.5**. Use the protocol artifact for this target when
+generating bindings. Its compatibility major is **4** and revision is **1**.
+Keep the protobuf package name `briosa`.
 
-Download the server through [Install Briosa](/install). Use the
-[.NET](/api/dotnet/sa-2024.1.0508.5), [Python](/api/python/sa-2024.1.0508.5), or
-[JavaScript/TypeScript](/api/javascript/sa-2024.1.0508.5) reference for the idiomatic client
-source APIs. For this target, use .NET or Python 0.5.2 or JavaScript 0.5.3.
-Earlier clients in the 0.5.x line also work with these servers. Upgrade
-Python for the [enum corrections](/docs/releases#client-and-installer-updates).
-Client 0.4.0 works with Server 0.9.x.
+| Server | [C#](/api/dotnet/sa-2024.1.0508.5) | [JavaScript and TypeScript](/api/javascript/sa-2024.1.0508.5) | [Python](/api/python/sa-2024.1.0508.5) |
+| --- | --- | --- | --- |
+| 0.14.0 | 0.8.0 | 0.8.0 | 0.7.0 |
+| 0.14.0 with object inputs | 0.7.0 | 0.7.0 | 0.6.0 |
+| 0.13.1 | 0.6.0 | 0.6.0 | 0.5.3 |
+
+Choose the server and client from the same row for the same SA release.
+A version or path pin cannot override an incompatible major. Development
+servers also require prerelease selection. See [Install Briosa](/install)
+and the [Server 0.13.1 upgrade notes](/docs/releases#server-0131).
+
+The clients in the first row require compatibility 4.1 or a later revision
+of 4. The clients in the second row accept revision 0 or later of major 4.
+They send object references for the 95 inputs that gained item fields.
+An object reference cannot name an event, a TCP fixture or another
+item-only type. Development build `0.14.0-dev.2` declares 4.0 and works only
+with the second row.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
 
 :::warning[Local-Only API]
 
@@ -33,6 +42,30 @@ The public endpoint is loopback-only. Secure remote connections remain
 [planned for a future release](https://github.com/spatialanalyzer/briosa/issues/156).
 
 :::
+
+## Changes in Server 0.14.0
+
+- **Typed item inputs.** Revision 1 adds a `CollectionItemName` field beside
+  95 object inputs on 90 operations. `ConstructTcpFixture` also returns an
+  item. Send one encoding for each input. Earlier callers can keep their
+  object fields. See
+  [Collection Item References](./value-types.md#collection-item-references).
+- **Required values.** When you send a vector, supply all three coordinates.
+  Include numeric IDs, scale factors and proximity settings explicitly,
+  including zero, unit scale and false flags. See
+  [required nested values](./value-types.md#required-nested-values).
+- **Relationship reads.** The default still requires all five outputs.
+  [Get Relationship Associated Data](./relationship-operations.md#get-relationship-associated-data)
+  can return a plane fit's named points when exactly the other three list
+  getters refuse. Choose the result policy once per request.
+- **Recovery.** A later call refused before dispatch on a retired worker
+  can ask the lifecycle owner to replace it. Keep that refusal separate from
+  any earlier operation whose completion is unknown. See
+  [recovery after worker loss](./lifecycle.md#recovery-after-worker-loss).
+- **Tools.** Both Windows packages include the matching `Briosa.Cli.exe`
+  for [CLI and MCP use](/docs/deployment/cli-and-mcp). Use the tool from the
+  same server package. The 0.13.1 and 0.14.0 tools reject the other major
+  during discovery. The 0.14.0 tools also require revision 1.
 
 ## Changes in Server 0.12.0
 
@@ -68,15 +101,12 @@ Keep a gRPC client receive limit of at least 4 MiB to receive results up to the
   `1204`, `ConnectedSaVersionUnrecognized`). See
   [Server Discovery](./discovery.md) and
   [`ConnectToSpatialAnalyzer`](./connect-to-spatial-analyzer.md).
-- **Windows package scope.** The SA `2024.1.0508.5` Windows package continues to
-  ship Briosa Server and Control Center without `Briosa.Cli.exe` (CLI and MCP
-  server parity is tracked in
-  [briosa#447](https://github.com/spatialanalyzer/briosa/issues/447) and
-  [briosa#498](https://github.com/spatialanalyzer/briosa/issues/498)).
+- **Windows package scope in 0.12.0.** The SA `2024.1.0508.5` package
+  included the server and Control Center. Both current targets also
+  include the CLI and MCP host.
 
-No RPC or MP operation was added or removed, and `policy_fingerprint` is
-unchanged. `GetServerInfoResponse.compatibility` reports `major` `3` and
-`revision` `3`. See [Release Status](/docs/releases) for the full release
+Server 0.12.0 kept the RPCs, MP operations and `policy_fingerprint` unchanged.
+Servers 0.12.0, 0.13.0 and 0.13.1 reported compatibility 3.3. See [Release Status](/docs/releases) for the full release
 summary.
 
 ## Lifecycle Services
@@ -125,15 +155,18 @@ for every command. Hardware, external software, interactive workflows, and
 fixture-dependent operations retain their individual At Risk qualifications.
 See [Release Status](/docs/releases) for the current v1.0 gates.
 
+Portable checks cover both encodings of every typed item input. No licensed
+check has covered these inputs on this target.
+
 `RunCribSheet`, `ProjectObjects`, and `StopProjection` are released for this target. They are absent from the SA 2026 service.
 
-The [released protobuf source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2024.1.0508.5/proto/briosa)
+The [released protobuf source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5/proto/briosa)
 and handwritten runtime registration define the implemented API. Catalog
 membership and retained message types do not create an RPC.
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/grpc). Both references belong to product release 0.12.0.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/grpc). Both references belong to product release 0.14.0.
 
 ## Discovery and Shared Values
 

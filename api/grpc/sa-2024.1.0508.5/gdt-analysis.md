@@ -1,6 +1,6 @@
 ---
 title: GDT Operations / GDT Analysis
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/gdt-analysis) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/gdt-analysis)
 
-This reference covers **SA 2024.1.0508.5**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -48,7 +48,7 @@ message GetFeatureCheckDatumReferencesResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Get Datum Measurements {/* #get-datum-measurements */}
 
@@ -91,7 +91,7 @@ message GetDatumMeasurementsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Set Datum Measurements {/* #set-datum-measurements */}
 
@@ -138,7 +138,7 @@ message SetDatumMeasurementsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Get Feature Check Measurements {/* #get-feature-check-measurements */}
 
@@ -230,7 +230,7 @@ message GetFeatureCheckCylinderEvalOptionsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Set Feature Check Cylinder Eval Options {/* #set-feature-check-cylinder-eval-options */}
 
@@ -266,7 +266,7 @@ message SetFeatureCheckCylinderEvalOptionsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Feature Inspection Auto Filter {/* #feature-inspection-auto-filter */}
 
@@ -320,7 +320,7 @@ message FeatureInspectionAutoFilterResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Set Global Force Simultaneous Evaluation {/* #set-global-force-simultaneous-evaluation */}
 
@@ -419,7 +419,7 @@ message EvaluateFeatureCheckResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Evaluate Feature Checks {/* #evaluate-feature-checks */}
 
@@ -461,7 +461,7 @@ message EvaluateFeatureChecksResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Generate Feature Check Summary {/* #generate-feature-check-summary */}
 
@@ -495,7 +495,7 @@ message GenerateFeatureCheckSummaryResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Start/Stop Feature Check Trapping {/* #startstop-feature-check-trapping */}
 
@@ -565,7 +565,7 @@ message EnableDisableDatumAlignmentForFeatureCheckResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Datum Alignment {/* #datum-alignment */}
 
@@ -603,7 +603,7 @@ message DatumAlignmentResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Get GD&amp;T Options {/* #get-gdt-options */}
 
@@ -729,7 +729,7 @@ message SetFeatureCheckReportingFrameResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Get Feature Check Reporting Frame {/* #get-feature-check-reporting-frame */}
 
@@ -763,7 +763,7 @@ message GetFeatureCheckReportingFrameResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Set Feature Check Reporting Options {/* #set-feature-check-reporting-options */}
 
@@ -807,7 +807,7 @@ message SetFeatureCheckReportingOptionsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Get Feature Check Reporting Options {/* #get-feature-check-reporting-options */}
 
@@ -841,7 +841,7 @@ message GetFeatureCheckReportingOptionsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)
 
 ## Shared Types {/* #shared-types */}
 
@@ -871,4 +871,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)

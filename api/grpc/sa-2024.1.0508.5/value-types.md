@@ -1,13 +1,155 @@
 ---
 title: MP Value Types
-description: Server 0.12.0 exact-target protobuf values for SA 2024.1.0508.5.
+description: Server 0.14.0 exact-target protobuf values for SA 2024.1.0508.5.
 ---
 
 # MP Value Types
 
 [SA 2026.1.0529.7](/api/grpc/value-types) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/value-types)
 
-These are the released Server **0.12.0** protobuf values for **SA 2024.1.0508.5**. Preserve reserved numbers and exact-target domains. Client libraries expose their own handwritten representations.
+These are the released Server **0.14.0** protobuf values for **SA 2024.1.0508.5**. Preserve reserved numbers and exact-target domains. Client libraries expose their own handwritten representations.
+
+## Required Nested Values
+
+On Server 0.14.0, a supplied message can require fields even when the protobuf
+declaration says `optional`. That keyword preserves whether the caller sent a
+value. An optional outer argument can still be omitted.
+
+| Message | Required Members in a Request |
+| --- | --- |
+| `Vector` | Send `x`, `y` and `z`, including zeros. An origin is `{ "x": 0, "y": 0, "z": 0 }`. |
+| `CollectionInstrumentId` | A nonblank `collection_name` and an explicit `instrument_id` |
+| `CollectionMachineId` | A nonblank `collection_name` and an explicit `machine_id` |
+| `FilterProximitySettings` | All six distances, three supported modes and both flags, including explicit `false` |
+| `WorldTransform` | Both `transform` and `scale_factor`. Send `1.0` for unit scale. |
+
+A missing required member produces `InvalidArgument` with `REQUIRED` and
+`NotStarted` before worker dispatch. Check `request_validation.field_path`.
+A repeated path such as `instruments.instrument_id` names the field across
+the list. Check each entry. A numeric ID of zero counts as supplied.
+A blank collection name on either ID fails `NOT_BLANK`. An explicitly
+unspecified proximity mode fails `SUPPORTED_CHOICE`. Point and object
+references retain their own collection-name rules.
+
+## Collection Item References
+
+Revision 1 of compatibility major 4 adds a `CollectionItemName` field beside 95
+inputs on 90 operations that name a SpatialAnalyzer item. These inputs name
+dimensions, events, relationships, SA reports, report templates, report items,
+charts, scale bars, calibration appliance nodes, the relationship watch window
+and TCP fixtures. `ConstructTcpFixture` also gains the result
+`resulting_tcp_fixture_item`. Check the exact target and compatibility 4.1 or a
+later revision of 4 before you send an item field. An older server can ignore
+unknown fields.
+
+For example, this `GetRelationshipType` request names a relationship. Omit
+`relationship_name` from it.
+
+```json
+{
+  "relationship_item": {
+    "collection_name": "Inspection",
+    "item_name": "PlaneFit",
+    "item_type": "ITEM_TYPE_RELATIONSHIP"
+  }
+}
+```
+
+- **One encoding per input.** Each item field sits beside the original object
+  field for the same MP argument. Send one of the two. Sending both fails
+  before dispatch, even when the names agree. Every input stays independent,
+  so `RenameEvent` still needs a source and a destination.
+- **Item type.** Supply a nonblank `item_name`, keep the collection name and
+  choose the type by meaning. Omitting `item_type` selects `Any`. An explicit
+  `ITEM_TYPE_UNSPECIFIED` or an undefined number fails `SUPPORTED_CHOICE`. In an
+  original object field, an omitted or zero `object_type` keeps its earlier
+  `Any` behavior.
+- **No numeric conversion.** The two enums number their choices differently.
+  `OBJECT_TYPE_PLANE` is 17, `ITEM_TYPE_PLANE` is 26 and item 17 is
+  `ITEM_TYPE_ELLIPSE`. This target defines 41 item choices and 25 object choices.
+  It reserves Enhanced Cloud as object 5 and item 10, and neither can be
+  supplied.
+- **Ordered lists.** `LocateInstrumentBestFitNominalGeometry` takes
+  `geometry_relationship_items` and `AppendItemsToSaReport` takes
+  `report_items`. Put the entries in exactly one of the two list fields.
+  Entries keep their order and their own types. A collection or item name in a
+  list cannot start or end with `:` or contain `::`.
+- **Optional template.** `MakeNewSaReport` keeps its template optional. Omit
+  both `sa_report_template` and `sa_report_template_item` to skip the template.
+  The new report name stays required.
+- **Watch window.** In `ShowHideRelationshipWatch`, use
+  `ITEM_TYPE_RELATIONSHIP` for `relationship_item`. No item type names the
+  watch window, so send `ITEM_TYPE_ANY` or omit the type in
+  `relationship_watch_window_properties_item`.
+
+Other arguments, results, admission and replay rules keep their contracts.
+Geometry inputs of the same operations keep `CollectionObjectName`. A rejected
+request dispatches no MP step. A missing response after dispatch can leave the
+outcome unknown. Never switch encodings to repeat a call. The
+[field map for this target](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/typed-item-inputs.md#field-map)
+lists each input with its field number.
+
+### TCP Fixture Results
+
+A TCP fixture is an item with `ITEM_TYPE_TCP_FIXTURE` (40). No `ObjectType`
+represents it.
+
+| RPC | Item Field | Result |
+| --- | --- | --- |
+| `ConstructTcpFixture` | `requested_tcp_fixture_item` (4) | `resulting_tcp_fixture_item` (2) |
+| `AddNominalPointToTcpFixture` | `tcp_fixture_item` (10) | Unchanged |
+| `CalculateTcpFixtureUncertainties` | `tcp_fixture_item` (4) | Unchanged |
+| `GetLastSolvedTcpFixtureUncertaintyCovarianceMatrix` | `tcp_fixture_item` (2) | Unchanged |
+
+:::warning[Changes the Job]
+
+These two requests change the open job. `ConstructTcpFixture` creates a
+fixture and carries a destructive risk flag. `AddNominalPointToTcpFixture`
+adds a nominal point to it. Check admission and use a disposable job.
+
+:::
+
+```json
+{
+  "requested_tcp_fixture_item": {
+    "collection_name": "Fixtures",
+    "item_name": "Tool",
+    "item_type": "ITEM_TYPE_TCP_FIXTURE"
+  },
+  "point_match_threshold": 0.25,
+  "replace_existing_tcp_fixture": false
+}
+```
+
+Copy `resulting_tcp_fixture_item` from the successful result into the next
+request. Its name can differ from the requested one.
+
+```json
+{
+  "tcp_fixture_item": {
+    "collection_name": "Fixtures",
+    "item_name": "Tool",
+    "item_type": "ITEM_TYPE_TCP_FIXTURE"
+  },
+  "nominal_point_name": "P1",
+  "nominal_point_location": { "x": 0, "y": 0, "z": 0 }
+}
+```
+
+A successful reply to this item request carries one complete
+`resulting_tcp_fixture_item` and one retrieved row for it. Treat any other OK
+reply to that request as malformed. The fixture may already exist.
+
+Two failures arrive after the step completed. Each returns `DATA_LOSS` with
+`EXECUTION_DISPOSITION_COMPLETED` and `REPLAY_GUIDANCE_DO_NOT_REPLAY`.
+
+| Cause | Failure Detail |
+| --- | --- |
+| SpatialAnalyzer returns the fixture without its type | `OPERATION_FAILURE_KIND_OUTPUT_RETRIEVAL_FAILURE`, with the fixture's retrieval row failed |
+| A request with `requested_tcp_fixture` receives an item-only type such as TCP Fixture | `OPERATION_FAILURE_KIND_INTERNAL` and `result-mapping-failed`, with the getter row retrieved |
+
+In each case inspect the job before any further action. Never repeat the
+construction to recover its answer, even after an upgrade.
 
 ## `AngularUnits`
 
@@ -253,6 +395,9 @@ message CollectionItemName {
   optional ItemType item_type = 3;
 }
 ```
+
+See [Collection Item References](#collection-item-references) for the
+typed item inputs and the TCP fixture result.
 
 ## `CollectionMachineId`
 
@@ -1309,6 +1454,10 @@ enum RelWeightingMode {
 
 ## `RelationshipAssociatedData`
 
+For [Get Relationship Associated Data](./relationship-operations.md#get-relationship-associated-data),
+inspect each `execution.output_retrievals` row. The repeated fields alone
+cannot distinguish a retrieved empty list from an unavailable one.
+
 ```proto
 message RelationshipAssociatedData {
   string relationship_type = 1;
@@ -1760,4 +1909,4 @@ message WrtlChannelStatus {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2024.1.0508.5/proto/briosa)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5/proto/briosa)

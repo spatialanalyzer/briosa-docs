@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/relationship-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -74,7 +74,8 @@ message GeomRelationshipIgnoreInputPointsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -82,6 +83,7 @@ rpc GeomRelationshipReuseIgnoredInputPoints(GeomRelationshipReuseIgnoredInputPoi
 
 message GeomRelationshipReuseIgnoredInputPointsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GeomRelationshipReuseIgnoredInputPointsResult {
@@ -99,7 +101,8 @@ message GeomRelationshipReuseIgnoredInputPointsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `auto_vectors_nominal_enabled` | `optional bool` | Auto Vectors Nominal (AVN) - Enabled? | — |
 | Result | 2 | `auto_vectors_nominal_name` | `optional CollectionObjectName` | Auto Vectors Nominal (AVN) - Name | — |
 | Result | 3 | `auto_vectors_fit_enabled` | `optional bool` | Auto Vectors Fit (AVF) - Enabled? | — |
@@ -112,6 +115,7 @@ rpc GetGeomRelationshipAutoVectors(GetGeomRelationshipAutoVectorsRequest) return
 
 message GetGeomRelationshipAutoVectorsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipAutoVectorsResult {
@@ -143,7 +147,8 @@ Parameter and result notes:
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `cardinal_point_name_list` | `repeated PointName` | Cardinal Point Name List | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -152,6 +157,7 @@ rpc GetGeomRelationshipCardinalPoints(GetGeomRelationshipCardinalPointsRequest) 
 
 message GetGeomRelationshipCardinalPointsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipCardinalPointsResult {
@@ -177,8 +183,9 @@ here.
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `criteria` | `optional string` | Criteria | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `nominal` | `optional double` | Nominal | — |
 | Result | 2 | `measured` | `optional double` | Measured | — |
 | Result | 3 | `delta` | `optional double` | Delta | — |
@@ -197,6 +204,7 @@ rpc GetGeomRelationshipCriteria(GetGeomRelationshipCriteriaRequest) returns (Get
 message GetGeomRelationshipCriteriaRequest {
   optional CollectionObjectName relationship_name = 1;
   optional string criteria = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message GetGeomRelationshipCriteriaResult {
@@ -214,7 +222,7 @@ message GetGeomRelationshipCriteriaResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Get Geom Relationship Measured Avg Point {/* #get-geom-relationship-measured-avg-point */}
 
@@ -226,7 +234,8 @@ message GetGeomRelationshipCriteriaResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `measured_average_point` | `optional PointName` | Measured Average Point | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -235,6 +244,7 @@ rpc GetGeomRelationshipMeasuredAvgPoint(GetGeomRelationshipMeasuredAvgPointReque
 
 message GetGeomRelationshipMeasuredAvgPointRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipMeasuredAvgPointResult {
@@ -253,7 +263,8 @@ message GetGeomRelationshipMeasuredAvgPointResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `measured_geometry` | `optional CollectionObjectName` | Measured Geometry | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -262,6 +273,7 @@ rpc GetGeomRelationshipMeasuredGeometry(GetGeomRelationshipMeasuredGeometryReque
 
 message GetGeomRelationshipMeasuredGeometryRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipMeasuredGeometryResult {
@@ -280,7 +292,8 @@ message GetGeomRelationshipMeasuredGeometryResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `nominal_average_point` | `optional PointName` | Nominal Average Point | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -289,6 +302,7 @@ rpc GetGeomRelationshipNominalAvgPoint(GetGeomRelationshipNominalAvgPointRequest
 
 message GetGeomRelationshipNominalAvgPointRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipNominalAvgPointResult {
@@ -307,7 +321,8 @@ message GetGeomRelationshipNominalAvgPointResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `nominal_geometry` | `optional CollectionObjectName` | Nominal Geometry | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -316,6 +331,7 @@ rpc GetGeomRelationshipNominalGeometry(GetGeomRelationshipNominalGeometryRequest
 
 message GetGeomRelationshipNominalGeometryRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipNominalGeometryResult {
@@ -334,7 +350,8 @@ message GetGeomRelationshipNominalGeometryResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `all_points` | `repeated PointName` | All Points | — |
 | Result | 2 | `used_points` | `repeated PointName` | Used Points | — |
 | Result | 3 | `ignored_points` | `repeated PointName` | Ignored Points | — |
@@ -345,6 +362,7 @@ rpc GetGeomRelationshipPointList(GetGeomRelationshipPointListRequest) returns (G
 
 message GetGeomRelationshipPointListRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipPointListResult {
@@ -365,7 +383,8 @@ message GetGeomRelationshipPointListResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `projection_plane_name` | `optional CollectionObjectName` | Projection Plane Name | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -374,6 +393,7 @@ rpc GetGeomRelationshipProjectionPlane(GetGeomRelationshipProjectionPlaneRequest
 
 message GetGeomRelationshipProjectionPlaneRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetGeomRelationshipProjectionPlaneResult {
@@ -392,7 +412,8 @@ message GetGeomRelationshipProjectionPlaneResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `pipe_1_cut_available` | `optional bool` | Pipe 1 - Cut Available? | — |
 | Result | 2 | `pipe_1_cut_active` | `optional bool` | Pipe 1 - Cut Active? | — |
 | Result | 3 | `pipe_2_cut_available` | `optional bool` | Pipe 2 - Cut Available? | — |
@@ -404,6 +425,7 @@ rpc GetPipeRelationshipCutStatus(GetPipeRelationshipCutStatusRequest) returns (G
 
 message GetPipeRelationshipCutStatusRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetPipeRelationshipCutStatusResult {
@@ -425,7 +447,8 @@ message GetPipeRelationshipCutStatusResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `pipe_1_object_name` | `optional CollectionObjectName` | Pipe 1 - Object Name | — |
 | Result | 2 | `pipe_1_inner_diameter` | `optional double` | Pipe 1 - Inner Diameter | — |
 | Result | 3 | `pipe_1_outer_diameter` | `optional double` | Pipe 1 - Outer Diameter | — |
@@ -443,6 +466,7 @@ rpc GetPipeRelationshipProperties(GetPipeRelationshipPropertiesRequest) returns 
 
 message GetPipeRelationshipPropertiesRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetPipeRelationshipPropertiesResult {
@@ -470,7 +494,8 @@ message GetPipeRelationshipPropertiesResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `overall_weight` | `optional double` | Overall Weight | — |
 | Result | 2 | `axis_offset` | `optional double` | Axis Offset | — |
 | Result | 3 | `axis_alignment` | `optional double` | Axis Alignment | — |
@@ -486,6 +511,7 @@ rpc GetPipeRelationshipWeights(GetPipeRelationshipWeightsRequest) returns (GetPi
 
 message GetPipeRelationshipWeightsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetPipeRelationshipWeightsResult {
@@ -579,7 +605,8 @@ message GetRelationshipOutlierRejectionScalarTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `ignore_edge_projections` | `optional bool` | Ignore Edge Projections? | — |
 | Result | 2 | `probe_offsets_override_target_values` | `optional bool` | Probe Offsets - Override Target Values? | — |
 | Result | 3 | `probe_offsets_override_value` | `optional double` | Probe Offsets - Override Value | — |
@@ -592,6 +619,7 @@ rpc GetRelationshipProjectionOptions(GetRelationshipProjectionOptionsRequest) re
 
 message GetRelationshipProjectionOptionsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipProjectionOptionsResult {
@@ -614,7 +642,8 @@ message GetRelationshipProjectionOptionsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `reporting_frame` | `optional CollectionObjectName` | Reporting Frame | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -623,6 +652,7 @@ rpc GetRelationshipReportingFrame(GetRelationshipReportingFrameRequest) returns 
 
 message GetRelationshipReportingFrameRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipReportingFrameResult {
@@ -668,7 +698,8 @@ message GetRelationshipSigmoidalGapFitConstraintsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `use_every_ith_point` | `optional bool` | Use every i-th point | — |
 | Result | 2 | `i_value` | `optional int32` | i value | — |
 | Result | 3 | `use_no_more_than_n_points` | `optional bool` | Use no more than n points | — |
@@ -680,6 +711,7 @@ rpc GetRelationshipSubSamplingOptions(GetRelationshipSubSamplingOptionsRequest) 
 
 message GetRelationshipSubSamplingOptionsRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipSubSamplingOptionsResult {
@@ -701,7 +733,8 @@ message GetRelationshipSubSamplingOptionsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `use_high_tolerance` | `optional bool` | Use High Tolerance? | — |
 | Result | 2 | `high_tolerance` | `optional double` | High Tolerance | — |
 | Result | 3 | `use_low_tolerance` | `optional bool` | Use Low Tolerance? | — |
@@ -714,6 +747,7 @@ rpc GetRelationshipToleranceScalarType(GetRelationshipToleranceScalarTypeRequest
 
 message GetRelationshipToleranceScalarTypeRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipToleranceScalarTypeResult {
@@ -736,7 +770,8 @@ message GetRelationshipToleranceScalarTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `use_high_x_tolerance` | `optional bool` | Use High X Tolerance? | — |
 | Result | 2 | `high_x_tolerance` | `optional double` | High X Tolerance | — |
 | Result | 3 | `use_high_y_tolerance` | `optional bool` | Use High Y Tolerance? | — |
@@ -761,6 +796,7 @@ rpc GetRelationshipToleranceVectorType(GetRelationshipToleranceVectorTypeRequest
 
 message GetRelationshipToleranceVectorTypeRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipToleranceVectorTypeResult {
@@ -795,7 +831,8 @@ message GetRelationshipToleranceVectorTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `relationship_type` | `optional string` | Relationship Type | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -804,6 +841,7 @@ rpc GetRelationshipType(GetRelationshipTypeRequest) returns (GetRelationshipType
 
 message GetRelationshipTypeRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipTypeResult {
@@ -822,7 +860,8 @@ message GetRelationshipTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 2 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1 | `weight` | `optional double` | Weight | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -831,6 +870,7 @@ rpc GetRelationshipWeighting(GetRelationshipWeightingRequest) returns (GetRelati
 
 message GetRelationshipWeightingRequest {
   optional CollectionObjectName relationship_name = 1;
+  optional CollectionItemName relationship_item = 2;
 }
 
 message GetRelationshipWeightingResult {
@@ -849,9 +889,10 @@ message GetRelationshipWeightingResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `pipe_1_object_name` | `optional CollectionObjectName` | Pipe 1 - Object Name | Required |
 | Request | 3 | `pipe_2_object_name` | `optional CollectionObjectName` | Pipe 2 - Object Name | Required |
+| Request | 4 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -861,6 +902,7 @@ message MakePipeFittingRelationshipRequest {
   optional CollectionObjectName relationship_name = 1;
   optional CollectionObjectName pipe_1_object_name = 2;
   optional CollectionObjectName pipe_2_object_name = 3;
+  optional CollectionItemName relationship_item = 4;
 }
 
 message MakePipeFittingRelationshipResult {
@@ -878,13 +920,14 @@ message MakePipeFittingRelationshipResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `pipe_1_make_cut` | `optional bool` | Pipe 1 - Make Cut | true |
 | Request | 3 | `pipe_1_create_frame` | `optional bool` | Pipe 1 - Create Frame | false |
 | Request | 4 | `pipe_1_frame_name` | `optional CollectionObjectName` | Pipe 1 - Frame Name | Required |
 | Request | 5 | `pipe_2_make_cut` | `optional bool` | Pipe 2 - Make Cut | true |
 | Request | 6 | `pipe_2_create_frame` | `optional bool` | Pipe 2 - Create Frame | false |
 | Request | 7 | `pipe_2_frame_name` | `optional CollectionObjectName` | Pipe 2 - Frame Name | Required |
+| Request | 8 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -898,6 +941,7 @@ message MakePipeRelationshipCutRequest {
   optional bool pipe_2_make_cut = 5;
   optional bool pipe_2_create_frame = 6;
   optional CollectionObjectName pipe_2_frame_name = 7;
+  optional CollectionItemName relationship_item = 8;
 }
 
 message MakePipeRelationshipCutResult {
@@ -915,11 +959,12 @@ message MakePipeRelationshipCutResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `pipe_1_force_cut_to_frame` | `optional bool` | Pipe 1 - Force Cut to Frame? | true |
 | Request | 3 | `pipe_1_frame_name` | `optional CollectionObjectName` | Pipe 1 - Frame Name | Required |
 | Request | 4 | `pipe_2_force_cut_to_frame` | `optional bool` | Pipe 2 - Force Cut to Frame? | true |
 | Request | 5 | `pipe_2_frame_name` | `optional CollectionObjectName` | Pipe 2 - Frame Name | Required |
+| Request | 6 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -931,6 +976,7 @@ message PipeRelationshipForceCutToFrameRequest {
   optional CollectionObjectName pipe_1_frame_name = 3;
   optional bool pipe_2_force_cut_to_frame = 4;
   optional CollectionObjectName pipe_2_frame_name = 5;
+  optional CollectionItemName relationship_item = 6;
 }
 
 message PipeRelationshipForceCutToFrameResult {
@@ -982,7 +1028,7 @@ Parameter and result notes:
 | --- | --- |
 | `trap_clouds` | False selects geometry. |
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Set Geom Relationship Auto Vectors Nominal (AVN) {/* #set-geom-relationship-auto-vectors-nominal-avn */}
 
@@ -994,11 +1040,12 @@ Parameter and result notes:
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `create_auto_vectors_avn` | `optional bool` | Create Auto Vectors AVN | false |
 | Request | 3 | `points_type` | `optional PointFilterInputType` | Points Type | Cardinal Points |
 | Request | 4 | `use_vector_group_custom_prefix` | `optional bool` | Use Vector Group Custom Prefix? | false |
 | Request | 5 | `vector_group_custom_prefix` | `optional string` | Vector Group Custom Prefix | Empty |
+| Request | 6 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1010,6 +1057,7 @@ message SetGeomRelationshipAutoVectorsNominalAvnRequest {
   optional PointFilterInputType points_type = 3;
   optional bool use_vector_group_custom_prefix = 4;
   optional string vector_group_custom_prefix = 5;
+  optional CollectionItemName relationship_item = 6;
 }
 
 message SetGeomRelationshipAutoVectorsNominalAvnResult {
@@ -1027,10 +1075,11 @@ message SetGeomRelationshipAutoVectorsNominalAvnResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `create_cardinal_pts_when_fitting` | `optional bool` | Create Cardinal Pts when Fitting? | true |
 | Request | 3 | `prefix_cardinal_pts_name_with_rel_name` | `optional bool` | Prefix Cardinal Pts name with Rel name? | true |
 | Request | 4 | `cardinal_pts_group_name` | `optional string` | Cardinal Pts Group Name | GR-Cardinal Pts |
+| Request | 5 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1041,6 +1090,7 @@ message SetGeomRelationshipCardinalPointsRequest {
   optional bool create_cardinal_pts_when_fitting = 2;
   optional bool prefix_cardinal_pts_name_with_rel_name = 3;
   optional string cardinal_pts_group_name = 4;
+  optional CollectionItemName relationship_item = 5;
 }
 
 message SetGeomRelationshipCardinalPointsResult {
@@ -1065,12 +1115,13 @@ here.
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `criteria` | `optional string` | Criteria | Empty string in 0.13.1, the word Empty in 0.12.0 and 0.13.0 |
 | Request | 3 | `show_in_report` | `optional bool` | Show in Report | true |
 | Request | 4 | `tolerance_options` | `optional ToleranceScalarOptions` | Tolerance Options | 0.000000 |
 | Request | 5 | `optimization_delta_weight` | `optional double` | Optimization: Delta Weight | 0.000000 |
 | Request | 6 | `optimization_out_of_tolerance_weight` | `optional double` | Optimization: Out of Tolerance Weight | 0.000000 |
+| Request | 7 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1083,6 +1134,7 @@ message SetGeomRelationshipCriteriaRequest {
   optional ToleranceScalarOptions tolerance_options = 4;
   optional double optimization_delta_weight = 5;
   optional double optimization_out_of_tolerance_weight = 6;
+  optional CollectionItemName relationship_item = 7;
 }
 
 message SetGeomRelationshipCriteriaResult {
@@ -1090,7 +1142,7 @@ message SetGeomRelationshipCriteriaResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Set Geom Relationship Measured Geometry {/* #set-geom-relationship-measured-geometry */}
 
@@ -1102,8 +1154,9 @@ message SetGeomRelationshipCriteriaResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `measured_geometry` | `optional CollectionObjectName` | Measured Geometry | Required |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1112,6 +1165,7 @@ rpc SetGeomRelationshipMeasuredGeometry(SetGeomRelationshipMeasuredGeometryReque
 message SetGeomRelationshipMeasuredGeometryRequest {
   optional CollectionObjectName relationship_name = 1;
   optional CollectionObjectName measured_geometry = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetGeomRelationshipMeasuredGeometryResult {
@@ -1158,9 +1212,10 @@ message SetGeomRelationshipNominalAvgPointResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `compare_to_nominal` | `optional bool` | Compare To Nominal? | true |
 | Request | 3 | `nominal_geometry` | `optional CollectionObjectName` | Nominal Geometry | Required |
+| Request | 4 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1170,6 +1225,7 @@ message SetGeomRelationshipNominalGeometryRequest {
   optional CollectionObjectName relationship_name = 1;
   optional bool compare_to_nominal = 2;
   optional CollectionObjectName nominal_geometry = 3;
+  optional CollectionItemName relationship_item = 4;
 }
 
 message SetGeomRelationshipNominalGeometryResult {
@@ -1187,9 +1243,10 @@ message SetGeomRelationshipNominalGeometryResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `project_to_plane` | `optional bool` | Project to Plane? | true |
 | Request | 3 | `projection_plane_name` | `optional CollectionObjectName` | Projection Plane Name | Required |
+| Request | 4 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1199,6 +1256,7 @@ message SetGeomRelationshipProjectionPlaneRequest {
   optional CollectionObjectName relationship_name = 1;
   optional bool project_to_plane = 2;
   optional CollectionObjectName projection_plane_name = 3;
+  optional CollectionItemName relationship_item = 4;
 }
 
 message SetGeomRelationshipProjectionPlaneResult {
@@ -1216,9 +1274,10 @@ message SetGeomRelationshipProjectionPlaneResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `angle_between_vectors_fit_constraints` | `optional FitConstraintScalarOptions` | Angle Between Vectors Fit Constraints | 0.000000 |
 | Request | 3 | `mutual_perpendicular_length_fit_constraints` | `optional FitConstraintScalarOptions` | Mutual Perpendicular Length Fit Constraints | 0.000000 |
+| Request | 4 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1228,6 +1287,7 @@ message SetObjectToObjectDirectionRelationshipFitConstraintsRequest {
   optional CollectionObjectName relationship_name = 1;
   optional FitConstraintScalarOptions angle_between_vectors_fit_constraints = 2;
   optional FitConstraintScalarOptions mutual_perpendicular_length_fit_constraints = 3;
+  optional CollectionItemName relationship_item = 4;
 }
 
 message SetObjectToObjectDirectionRelationshipFitConstraintsResult {
@@ -1274,7 +1334,7 @@ message SetObjectToObjectDirectionRelationshipTolerancesResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `pipe_1_inner_diameter` | `optional double` | Pipe 1 - Inner Diameter | 0.000000 |
 | Request | 3 | `pipe_1_outer_diameter` | `optional double` | Pipe 1 - Outer Diameter | 0.000000 |
 | Request | 4 | `pipe_1_cut_begin` | `optional double` | Pipe 1 - Cut Begin | 0.000000 |
@@ -1283,6 +1343,7 @@ message SetObjectToObjectDirectionRelationshipTolerancesResult {
 | Request | 7 | `pipe_2_outer_diameter` | `optional double` | Pipe 2 - Outer Diameter | 0.000000 |
 | Request | 8 | `pipe_2_cut_begin` | `optional double` | Pipe 2 - Cut Begin | 0.000000 |
 | Request | 9 | `pipe_2_cut_end` | `optional double` | Pipe 2 - Cut End | 0.000000 |
+| Request | 10 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1298,6 +1359,7 @@ message SetPipeRelationshipSegmentPropertiesRequest {
   optional double pipe_2_outer_diameter = 7;
   optional double pipe_2_cut_begin = 8;
   optional double pipe_2_cut_end = 9;
+  optional CollectionItemName relationship_item = 10;
 }
 
 message SetPipeRelationshipSegmentPropertiesResult {
@@ -1356,10 +1418,11 @@ message SetPipeRelationshipWeightsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `create_auto_vectors_avf` | `optional bool` | Create Auto Vectors AVF | false |
 | Request | 3 | `use_vector_group_custom_prefix` | `optional bool` | Use Vector Group Custom Prefix? | false |
 | Request | 4 | `vector_group_custom_prefix` | `optional string` | Vector Group Custom Prefix | Empty |
+| Request | 5 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1370,6 +1433,7 @@ message SetRelationshipAutoVectorsFitAvfRequest {
   optional bool create_auto_vectors_avf = 2;
   optional bool use_vector_group_custom_prefix = 3;
   optional string vector_group_custom_prefix = 4;
+  optional CollectionItemName relationship_item = 5;
 }
 
 message SetRelationshipAutoVectorsFitAvfResult {
@@ -1414,7 +1478,7 @@ message SetRelationshipAutoVectorsGroupDefaultPrefixResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Set Relationship Desired Meas Count {/* #set-relationship-desired-meas-count */}
 
@@ -1426,8 +1490,9 @@ message SetRelationshipAutoVectorsGroupDefaultPrefixResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `desired_measurement_count` | `optional int32` | Desired Measurement Count | 0 |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1436,6 +1501,7 @@ rpc SetRelationshipDesiredMeasCount(SetRelationshipDesiredMeasCountRequest) retu
 message SetRelationshipDesiredMeasCountRequest {
   optional CollectionObjectName relationship_name = 1;
   optional int32 desired_measurement_count = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipDesiredMeasCountResult {
@@ -1480,8 +1546,9 @@ message SetRelationshipDormantStatusResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `fit_constraint_options` | `optional FitConstraintScalarOptions` | Fit Constraint Options | 0.000000 |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1490,6 +1557,7 @@ rpc SetRelationshipFitConstraintsScalarType(SetRelationshipFitConstraintsScalarT
 message SetRelationshipFitConstraintsScalarTypeRequest {
   optional CollectionObjectName relationship_name = 1;
   optional FitConstraintScalarOptions fit_constraint_options = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipFitConstraintsScalarTypeResult {
@@ -1507,8 +1575,9 @@ message SetRelationshipFitConstraintsScalarTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `orientation_vector_constraint` | `optional ToleranceVectorOptions` | Orientation Vector Constraint | Required |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1517,6 +1586,7 @@ rpc SetRelationshipOrientationFitConstraintsVectorType(SetRelationshipOrientatio
 message SetRelationshipOrientationFitConstraintsVectorTypeRequest {
   optional CollectionObjectName relationship_name = 1;
   optional ToleranceVectorOptions orientation_vector_constraint = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipOrientationFitConstraintsVectorTypeResult {
@@ -1559,8 +1629,9 @@ message SetRelationshipOutlierRejectionScalarTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `position_vector_constraint` | `optional ToleranceVectorOptions` | Position Vector Constraint | Required |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1569,6 +1640,7 @@ rpc SetRelationshipPositionFitConstraintsVectorType(SetRelationshipPositionFitCo
 message SetRelationshipPositionFitConstraintsVectorTypeRequest {
   optional CollectionObjectName relationship_name = 1;
   optional ToleranceVectorOptions position_vector_constraint = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipPositionFitConstraintsVectorTypeResult {
@@ -1586,8 +1658,9 @@ message SetRelationshipPositionFitConstraintsVectorTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `projection_options` | `optional ProjectionOptions` | Projection Options | Object To Probe Vectors |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1596,6 +1669,7 @@ rpc SetRelationshipProjectionOptions(SetRelationshipProjectionOptionsRequest) re
 message SetRelationshipProjectionOptionsRequest {
   optional CollectionObjectName relationship_name = 1;
   optional ProjectionOptions projection_options = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipProjectionOptionsResult {
@@ -1613,8 +1687,9 @@ message SetRelationshipProjectionOptionsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `reporting_frame` | `optional CollectionObjectName` | Reporting Frame | Required |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1623,6 +1698,7 @@ rpc SetRelationshipReportingFrame(SetRelationshipReportingFrameRequest) returns 
 message SetRelationshipReportingFrameRequest {
   optional CollectionObjectName relationship_name = 1;
   optional CollectionObjectName reporting_frame = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipReportingFrameResult {
@@ -1667,11 +1743,12 @@ message SetRelationshipSigmoidalGapFitConstraintsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `use_every_ith_point` | `optional bool` | Use every i-th point | false |
 | Request | 3 | `i_value` | `optional int32` | i value | 20 |
 | Request | 4 | `use_no_more_than_n_points` | `optional bool` | Use no more than n points | true |
 | Request | 5 | `n_value` | `optional int32` | n value | 10000 |
+| Request | 6 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1683,6 +1760,7 @@ message SetRelationshipSubSamplingOptionsRequest {
   optional int32 i_value = 3;
   optional bool use_no_more_than_n_points = 4;
   optional int32 n_value = 5;
+  optional CollectionItemName relationship_item = 6;
 }
 
 message SetRelationshipSubSamplingOptionsResult {
@@ -1700,8 +1778,9 @@ message SetRelationshipSubSamplingOptionsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `tolerance_options` | `optional ToleranceScalarOptions` | Tolerance Options | 0.000000 |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1710,6 +1789,7 @@ rpc SetRelationshipToleranceScalarType(SetRelationshipToleranceScalarTypeRequest
 message SetRelationshipToleranceScalarTypeRequest {
   optional CollectionObjectName relationship_name = 1;
   optional ToleranceScalarOptions tolerance_options = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipToleranceScalarTypeResult {
@@ -1727,8 +1807,9 @@ message SetRelationshipToleranceScalarTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `vector_tolerance` | `optional ToleranceVectorOptions` | Vector Tolerance | Required |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1737,6 +1818,7 @@ rpc SetRelationshipToleranceVectorType(SetRelationshipToleranceVectorTypeRequest
 message SetRelationshipToleranceVectorTypeRequest {
   optional CollectionObjectName relationship_name = 1;
   optional ToleranceVectorOptions vector_tolerance = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipToleranceVectorTypeResult {
@@ -1754,7 +1836,7 @@ message SetRelationshipToleranceVectorTypeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `enable_voxel_cloud_display` | `optional bool` | Enable Voxel Cloud Display? | true |
 | Request | 3 | `voxel_size` | `optional double` | Voxel Size (-1.0 autodetect) | -1.000000 |
 | Request | 4 | `min_pts_count_per_voxel` | `optional int32` | Min Pts Count Per Voxel | 3 |
@@ -1762,6 +1844,7 @@ message SetRelationshipToleranceVectorTypeResult {
 | Request | 6 | `surface_analysis_mode` | `optional SurfaceAnalysisMode` | Surface Analysis Mode | Relationship |
 | Request | 7 | `colorization_options` | `optional ColorizationOptions` | Colorization Options | Red |
 | Request | 8 | `show_color_bar_in_view` | `optional bool` | Show Color Bar in View? | false |
+| Request | 9 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1776,6 +1859,7 @@ message SetRelationshipVoxelCloudDisplayRequest {
   optional SurfaceAnalysisMode surface_analysis_mode = 6;
   optional ColorizationOptions colorization_options = 7;
   optional bool show_color_bar_in_view = 8;
+  optional CollectionItemName relationship_item = 9;
 }
 
 message SetRelationshipVoxelCloudDisplayResult {
@@ -1800,8 +1884,9 @@ Parameter and result notes:
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `weight` | `optional double` | Weight | 0.000000 |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1810,6 +1895,7 @@ rpc SetRelationshipWeighting(SetRelationshipWeightingRequest) returns (SetRelati
 message SetRelationshipWeightingRequest {
   optional CollectionObjectName relationship_name = 1;
   optional double weight = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipWeightingResult {
@@ -1876,7 +1962,7 @@ message GenerateGeometryRelationshipSummaryResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Edit Geometry Relationship Point List {/* #edit-geometry-relationship-point-list */}
 
@@ -2000,7 +2086,7 @@ Parameter and result notes:
 | `show_deviation_y` | MP qualifier: Ry. |
 | `show_deviation_z` | MP qualifier: Rz. |
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Make Point to Point Relationship {/* #make-point-to-point-relationship */}
 
@@ -3165,7 +3251,7 @@ message SetRelationshipAssociatedDataResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Get Relationship Associated Data {/* #get-relationship-associated-data */}
 
@@ -3177,7 +3263,7 @@ The result binds five MP outputs to `associated_data`. In order, they are
 Relationship Type, Individual Points, Point Groups, Point Clouds and Objects.
 The server reads each output once after the MP step succeeds.
 
-The call returns a result only when all five reads succeed. A list that
+By default the call returns a result only when all five reads succeed. A list that
 SpatialAnalyzer delivers without entries is a successful read and comes back
 as an empty list. If the step returns MP code 2 and the only retrieval
 problem is that one or more list getters return false, the call fails with
@@ -3188,7 +3274,7 @@ diagnostic code `sdk-output-retrieval-failed`. The execution disposition is
 `Failed`. No partial `associated_data` is returned. A refusal does not establish
 that the list was empty. Servers 0.12.0, 0.13.0 and 0.13.1 all fail this way.
 
-On Server 0.13.1, if the worker reports a per-call SDK getter fault, that
+On Servers 0.13.1 and 0.14.0, if the worker reports a per-call SDK getter fault, that
 fault takes precedence even when other getters return false. The call
 reports `DataLoss` and `Completed` with failure kind
 `OPERATION_FAILURE_KIND_SDK_CALL_FAULTED` and diagnostic code
@@ -3204,17 +3290,23 @@ retry it automatically. If the worker exits before replying, completion
 can be unknown. Check the returned replay guidance and application state
 before deciding whether to make a new call.
 
-**Proposed for Server 0.14.0.** The read stays strict unless a request sets
-`allow_partial_results` to `true`. The option applies to only that request.
-The examples after the signature show both requests. The proposed handling
-has not been run against a licensed SpatialAnalyzer installation.
+**Server 0.14.0.** The read stays strict unless the request sets
+`allow_partial_results` to `true`. This choice affects only that request.
+
+On SA 2026.1.0529.7, [probe 60](https://github.com/spatialanalyzer/briosa/issues/616)
+verified this opt-in with the Server 0.14.0-dev.2 Windows package.
+Generated gRPC, the CLI and MCP each made one read of a fresh plane fit.
+Each returned MP code 2, the relationship type and a nonempty list of
+named points. The check did not compare the list's membership or length
+with the fit inputs. The other three getters refused. That observation
+covers this fixture and development package only.
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `read-only`, `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `relationship_name` | `optional CollectionItemName` | Relationship Name | Required |
-| Request | 2 | `allow_partial_results` | `optional bool` | Not an MP argument | false, proposed for Server 0.14.0 |
+| Request | 2 | `allow_partial_results` | `optional bool` | Not an MP argument | false |
 | Result | 1 | `associated_data` | `optional RelationshipAssociatedData` | Relationship Type, Individual Points, Point Groups, Point Clouds and Objects | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -3223,6 +3315,7 @@ rpc GetRelationshipAssociatedData(GetRelationshipAssociatedDataRequest) returns 
 
 message GetRelationshipAssociatedDataRequest {
   optional CollectionItemName relationship_name = 1;
+  optional bool allow_partial_results = 2;
 }
 
 message GetRelationshipAssociatedDataResult {
@@ -3231,16 +3324,8 @@ message GetRelationshipAssociatedDataResult {
 }
 ```
 
-The signature above is the released contract. Server 0.14.0 would add one
-optional request field. It is a Briosa result handling option. It changes no
-MP argument and no admission rule.
-
-```proto
-message GetRelationshipAssociatedDataRequest {
-  optional CollectionItemName relationship_name = 1;
-  optional bool allow_partial_results = 2;
-}
-```
+The field controls result handling in Briosa. It changes no MP argument
+and no admission rule.
 
 The two requests below are alternatives. Send one of them for a read. Never
 repeat a read to recover a list. The JSON uses the protobuf field names, as
@@ -3268,13 +3353,13 @@ individual points are useful without the other three lists.
 The CLI and MCP in both 0.13.0 and 0.13.1 reject `allow_partial_results`
 even when the value is `false`. They report `rejected_locally` with
 `input-unknown-field` before sending the operation. Use the first request
-with those tools. The development CLI and MCP for Server 0.14.0 refuse
+with those tools. The CLI and MCP for Server 0.14.0 refuse
 Server 0.13.1 and earlier at discovery, before sending the operation.
 The 0.13.0 and 0.13.1 tools also refuse Server 0.14.0 at discovery.
 
 Servers 0.13.0 and 0.13.1 report `OPERATION_VALIDATION_STATUS_NO_RECORDED_GAP`.
 On Server 0.14.0, discovery reports `OPERATION_VALIDATION_STATUS_FIXTURE_PENDING`
-for the whole operation until the opt-in case has licensed validation.
+for the whole operation, including strict reads.
 On that version, describing the operation with the CLI or MCP returns
 the warning `validation-gap-recorded`. CLI searches with `--validated-only` and MCP searches
 with `validated_only` set to `true` omit both read modes. Admission is unchanged.
@@ -3339,7 +3424,7 @@ foreach ($point in $result.associated_data.individual_points) {
 }
 ```
 
-**Opting in with the proposed tools.** To allow a partial result for
+**Opting in with the 0.14.0 tools.** To allow a partial result for
 one read, use the second request for the CLI or these arguments for MCP.
 Choose the request before sending the call.
 
@@ -3415,7 +3500,7 @@ state. Never retry automatically.
 An older server can ignore the field on a binary request from a newer
 client and still report the strict failure.
 
-[Candidate Source](https://github.com/spatialanalyzer/briosa/tree/617f00065b63dff4585f31fdec0ac25a9deac059/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -3673,7 +3758,7 @@ message ExtractGeometryFromPointCloudsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Create Points to Objects Map {/* #create-points-to-objects-map */}
 
@@ -3715,7 +3800,7 @@ message CreatePointsToObjectsMapResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Get Objects From Points to Objects Map (Point List) {/* #get-objects-from-points-to-objects-map-point-list */}
 
@@ -3753,7 +3838,7 @@ message GetObjectsFromPointsToObjectsMapPointListResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Compute Geometry Relationship Uncertainties {/* #compute-geometry-relationship-uncertainties */}
 
@@ -3830,7 +3915,7 @@ message MakeCloudToSwatchRelationshipResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Get Geom Relationship Criteria Name List {/* #get-geom-relationship-criteria-name-list */}
 
@@ -3908,4 +3993,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

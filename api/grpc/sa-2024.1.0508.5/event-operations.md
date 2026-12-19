@@ -1,6 +1,6 @@
 ---
 title: Event Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/event-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/event-operations)
 
-This reference covers **SA 2024.1.0508.5**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Released implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -22,7 +22,8 @@ This reference covers **SA 2024.1.0508.5**, Server **0.12.0**. Choose the other 
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `event_name` | `optional CollectionObjectName` | Event Name | Required |
+| Request | 1 | `event_name` | `optional CollectionObjectName` | Event Name | Exactly one of `event_name` and `event_item` |
+| Request | 2 | `event_item` | `optional CollectionItemName` | Event Name | Exactly one of `event_name` and `event_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -30,6 +31,7 @@ rpc DeleteEvent(DeleteEventRequest) returns (DeleteEventResult);
 
 message DeleteEventRequest {
   optional CollectionObjectName event_name = 1;
+  optional CollectionItemName event_item = 2;
 }
 
 message DeleteEventResult {
@@ -134,9 +136,11 @@ message GetNumberOfEventsInEventRefListResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `original_event_name` | `optional CollectionObjectName` | Original Event Name | Required |
-| Request | 2 | `new_event_name` | `optional CollectionObjectName` | New Event Name | Required |
+| Request | 1 | `original_event_name` | `optional CollectionObjectName` | Original Event Name | Exactly one of `original_event_name` and `original_event_item` |
+| Request | 2 | `new_event_name` | `optional CollectionObjectName` | New Event Name | Exactly one of `new_event_name` and `new_event_item` |
 | Request | 3 | `overwrite_if_exists` | `optional bool` | Overwrite if exists? | false |
+| Request | 4 | `original_event_item` | `optional CollectionItemName` | Original Event Name | Exactly one of `original_event_name` and `original_event_item` |
+| Request | 5 | `new_event_item` | `optional CollectionItemName` | New Event Name | Exactly one of `new_event_name` and `new_event_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -146,6 +150,8 @@ message RenameEventRequest {
   optional CollectionObjectName original_event_name = 1;
   optional CollectionObjectName new_event_name = 2;
   optional bool overwrite_if_exists = 3;
+  optional CollectionItemName original_event_item = 4;
+  optional CollectionItemName new_event_item = 5;
 }
 
 message RenameEventResult {
@@ -153,4 +159,4 @@ message RenameEventResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2024.1.0508.5)

@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/reporting-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -190,12 +190,14 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Required |
-| Request | 2 | `item_name` | `optional CollectionObjectName` | Item Name | Required |
+| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Exactly one of `report_name` and `report_item` |
+| Request | 2 | `item_name` | `optional CollectionObjectName` | Item Name | Exactly one of `item_name` and `item` |
 | Request | 3 | `page_number` | `optional int32` | Page Number | 0 |
 | Request | 4 | `horizontal_location` | `optional double` | Horizontal Location | 1.000000 |
 | Request | 5 | `vertical_location` | `optional double` | Vertical Location | 1.000000 |
 | Request | 6 | `show_report` | `optional bool` | Show Report? | false |
+| Request | 7 | `report_item` | `optional CollectionItemName` | Report Name | Exactly one of `report_name` and `report_item` |
+| Request | 8 | `item` | `optional CollectionItemName` | Item Name | Exactly one of `item_name` and `item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -208,6 +210,8 @@ message AddItemToSaReportAtLocationRequest {
   optional double horizontal_location = 4;
   optional double vertical_location = 5;
   optional bool show_report = 6;
+  optional CollectionItemName report_item = 7;
+  optional CollectionItemName item = 8;
 }
 
 message AddItemToSaReportAtLocationResult {
@@ -308,10 +312,12 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Required |
-| Request | 2 | `items_to_report` | `repeated CollectionObjectName` | Items To Report | Required |
+| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Exactly one of `report_name` and `report_item` |
+| Request | 2 | `items_to_report` | `repeated CollectionObjectName` | Items To Report | Entries in exactly one of `items_to_report` and `report_items` |
 | Request | 3 | `show_report` | `optional bool` | Show Report? | false |
 | Request | 4 | `begin_on_new_page` | `optional bool` | Begin On New Page? | false |
+| Request | 5 | `report_item` | `optional CollectionItemName` | Report Name | Exactly one of `report_name` and `report_item` |
+| Request | 6 | `report_items` | `repeated CollectionItemName` | Items To Report | Entries in exactly one of `items_to_report` and `report_items` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -322,12 +328,20 @@ message AppendItemsToSaReportRequest {
   repeated CollectionObjectName items_to_report = 2;
   optional bool show_report = 3;
   optional bool begin_on_new_page = 4;
+  optional CollectionItemName report_item = 5;
+  repeated CollectionItemName report_items = 6;
 }
 
 message AppendItemsToSaReportResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+Parameter and result notes:
+
+| Member | Meaning |
+| --- | --- |
+| `report_items` | Entries keep their order and individual item types. |
 
 ## Capture Current View {/* #capture-current-view */}
 
@@ -465,8 +479,9 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `sa_reports_to_combine` | `repeated CollectionItemName` | SA Reports to Combine | Required |
-| Request | 2 | `output_sa_report_name` | `optional CollectionObjectName` | Output SA Report Name | Required |
+| Request | 2 | `output_sa_report_name` | `optional CollectionObjectName` | Output SA Report Name | Exactly one of `output_sa_report_name` and `output_sa_report_item` |
 | Request | 3 | `show_report` | `optional bool` | Show Report? | false |
+| Request | 4 | `output_sa_report_item` | `optional CollectionItemName` | Output SA Report Name | Exactly one of `output_sa_report_name` and `output_sa_report_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -476,6 +491,7 @@ message CombineSaReportsRequest {
   repeated CollectionItemName sa_reports_to_combine = 1;
   optional CollectionObjectName output_sa_report_name = 2;
   optional bool show_report = 3;
+  optional CollectionItemName output_sa_report_item = 4;
 }
 
 message CombineSaReportsResult {
@@ -589,7 +605,8 @@ Parameter and result notes:
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `chart_name` | `optional CollectionObjectName` | Chart Name | Required |
+| Request | 1 | `chart_name` | `optional CollectionObjectName` | Chart Name | Exactly one of `chart_name` and `chart_item` |
+| Request | 2 | `chart_item` | `optional CollectionItemName` | Chart Name | Exactly one of `chart_name` and `chart_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -597,6 +614,7 @@ rpc DeleteChart(DeleteChartRequest) returns (DeleteChartResult);
 
 message DeleteChartRequest {
   optional CollectionObjectName chart_name = 1;
+  optional CollectionItemName chart_item = 2;
 }
 
 message DeleteChartResult {
@@ -689,7 +707,8 @@ message DeleteSaDocResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Required |
+| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Exactly one of `report_name` and `report_item` |
+| Request | 2 | `report_item` | `optional CollectionItemName` | Report Name | Exactly one of `report_name` and `report_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -697,6 +716,7 @@ rpc DeleteSaReport(DeleteSaReportRequest) returns (DeleteSaReportResult);
 
 message DeleteSaReportRequest {
   optional CollectionObjectName report_name = 1;
+  optional CollectionItemName report_item = 2;
 }
 
 message DeleteSaReportResult {
@@ -714,7 +734,8 @@ message DeleteSaReportResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_template_name` | `optional CollectionObjectName` | Report Template Name | Required |
+| Request | 1 | `report_template_name` | `optional CollectionObjectName` | Report Template Name | Exactly one of `report_template_name` and `report_template_item` |
+| Request | 2 | `report_template_item` | `optional CollectionItemName` | Report Template Name | Exactly one of `report_template_name` and `report_template_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -722,6 +743,7 @@ rpc DeleteSaReportTemplate(DeleteSaReportTemplateRequest) returns (DeleteSaRepor
 
 message DeleteSaReportTemplateRequest {
   optional CollectionObjectName report_template_name = 1;
+  optional CollectionItemName report_template_item = 2;
 }
 
 message DeleteSaReportTemplateResult {
@@ -795,7 +817,8 @@ message GenerateStandardHtmlReportResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_template` | `optional CollectionObjectName` | Report Template | Required |
+| Request | 1 | `report_template` | `optional CollectionObjectName` | Report Template | Exactly one of `report_template` and `report_template_item` |
+| Request | 2 | `report_template_item` | `optional CollectionItemName` | Report Template | Exactly one of `report_template` and `report_template_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -803,6 +826,7 @@ rpc GenerateUpdateTemplatedReport(GenerateUpdateTemplatedReportRequest) returns 
 
 message GenerateUpdateTemplatedReportRequest {
   optional CollectionObjectName report_template = 1;
+  optional CollectionItemName report_template_item = 2;
 }
 
 message GenerateUpdateTemplatedReportResult {
@@ -993,8 +1017,10 @@ message MakeCustomTableResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `new_sa_report_name` | `optional CollectionObjectName` | New SA Report Name | Required |
+| Request | 1 | `new_sa_report_name` | `optional CollectionObjectName` | New SA Report Name | Exactly one of `new_sa_report_name` and `new_sa_report_item` |
 | Request | 2 | `sa_report_template` | `optional CollectionObjectName` | SA Report Template (optional) | Omitted |
+| Request | 3 | `new_sa_report_item` | `optional CollectionItemName` | New SA Report Name | Exactly one of `new_sa_report_name` and `new_sa_report_item` |
+| Request | 4 | `sa_report_template_item` | `optional CollectionItemName` | SA Report Template (optional) | Omitted |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1003,6 +1029,8 @@ rpc MakeNewSaReport(MakeNewSaReportRequest) returns (MakeNewSaReportResult);
 message MakeNewSaReportRequest {
   optional CollectionObjectName new_sa_report_name = 1;
   optional CollectionObjectName sa_report_template = 2;
+  optional CollectionItemName new_sa_report_item = 3;
+  optional CollectionItemName sa_report_template_item = 4;
 }
 
 message MakeNewSaReportResult {
@@ -1014,7 +1042,8 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `sa_report_template` | If you omit the template, the server skips the template setter. If you supply a template, its `object_name` must be nonblank. |
+| `sa_report_template` | Omit this field and `sa_report_template_item` to skip the template setter. Supply at most one of them. A supplied template needs a nonblank `object_name`. |
+| `sa_report_template_item` | A supplied template needs a nonblank `item_name`. A server that reports compatibility below 4.1 can ignore this field. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -1189,9 +1218,10 @@ A request that sets `show_file` to true also needs the [interactive opt-in](/doc
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Required |
+| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Exactly one of `report_name` and `report_item` |
 | Request | 2 | `file_name` | `optional FileReference` | File Name | Required |
 | Request | 3 | `show_file` | `optional bool` | Show File? | false |
+| Request | 4 | `report_item` | `optional CollectionItemName` | Report Name | Exactly one of `report_name` and `report_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1201,6 +1231,7 @@ message OutputSaReportToExcelRequest {
   optional CollectionObjectName report_name = 1;
   optional FileReference file_name = 2;
   optional bool show_file = 3;
+  optional CollectionItemName report_item = 4;
 }
 
 message OutputSaReportToExcelResult {
@@ -1220,9 +1251,10 @@ A request that sets `show_pdf` to true also needs the [interactive opt-in](/docs
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Required |
+| Request | 1 | `report_name` | `optional CollectionObjectName` | Report Name | Exactly one of `report_name` and `report_item` |
 | Request | 2 | `file_name` | `optional FileReference` | File Name | Required |
 | Request | 3 | `show_pdf` | `optional bool` | Show PDF? | false |
+| Request | 4 | `report_item` | `optional CollectionItemName` | Report Name | Exactly one of `report_name` and `report_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1232,6 +1264,7 @@ message OutputSaReportToPdfRequest {
   optional CollectionObjectName report_name = 1;
   optional FileReference file_name = 2;
   optional bool show_pdf = 3;
+  optional CollectionItemName report_item = 4;
 }
 
 message OutputSaReportToPdfResult {
@@ -1249,9 +1282,10 @@ message OutputSaReportToPdfResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `item_name` | `optional CollectionObjectName` | Item Name | Required |
+| Request | 1 | `item_name` | `optional CollectionObjectName` | Item Name | Exactly one of `item_name` and `item` |
 | Request | 2 | `report_name` | `optional string` | Report Name (optional) | Empty |
 | Request | 3 | `open_report` | `optional bool` | Open Report? | false |
+| Request | 4 | `item` | `optional CollectionItemName` | Item Name | Exactly one of `item_name` and `item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1261,6 +1295,7 @@ message QuickReportRequest {
   optional CollectionObjectName item_name = 1;
   optional string report_name = 2;
   optional bool open_report = 3;
+  optional CollectionItemName item = 4;
 }
 
 message QuickReportResult {
@@ -1727,8 +1762,9 @@ message SetPointGroupReportOptionsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `report_options` | `optional PointDeltaReportOptions` | Report Options | Single |
+| Request | 3 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1737,6 +1773,7 @@ rpc SetRelationshipReportOptions(SetRelationshipReportOptionsRequest) returns (S
 message SetRelationshipReportOptionsRequest {
   optional CollectionObjectName relationship_name = 1;
   optional PointDeltaReportOptions report_options = 2;
+  optional CollectionItemName relationship_item = 3;
 }
 
 message SetRelationshipReportOptionsResult {
@@ -1929,4 +1966,4 @@ message SetVectorGroupReportOptionsResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
