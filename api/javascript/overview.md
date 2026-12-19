@@ -13,10 +13,10 @@ This section follows the public API of the Briosa JavaScript and TypeScript
 client library. Use it to look up client lifecycle, operation methods, result
 types, errors, timeouts, and cancellation behavior for Node.js applications.
 
-This is the **0.7.0** client reference for **SA 2026.1.0529.7**.
+This is the **0.8.0** client reference for **SA 2026.1.0529.7**.
 Use the [SA 2024 reference](/api/javascript/sa-2024.1.0508.5) for the other released exact target. Arguments, choices, and command availability can differ.
 
-Check `node --version` before upgrading. Clients 0.6.0 and 0.7.0 support Node.js
+Check `node --version` before upgrading. Clients 0.6.0 through 0.8.0 support Node.js
 `^20.19.0 || ^22.13.0 || >=23.5.0 <27`. That includes 20.x from 20.19,
 22.x from 22.13, 23.x from 23.5, and all of 24.x, 25.x and 26.x.
 Outside that range npm normally warns with `EBADENGINE` and installs the
@@ -26,7 +26,7 @@ Install the package for your exact SA release under the `briosa` alias.
 Use `--save-exact` to keep the version pinned in `package.json`.
 
 ```shell
-npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.7.0
+npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.8.0
 ```
 
 In an ES module (ESM), use `import { createBriosaClient } from 'briosa'`.
@@ -59,19 +59,120 @@ underlying service contract, use the [gRPC API Reference](/api/grpc).
 
 [View the JavaScript client repository](https://github.com/spatialanalyzer/briosa-js)
 
+## Upgrading from Client 0.7.0 to 0.8.0
+
+**Client 0.8.0 requires Server 0.14.0 with compatibility 4.1 or a later
+revision of 4 for the same exact SA target.** It checks the installation before
+launch and the running server again at discovery. It rejects
+`0.14.0-dev.2`, which declares 4.0, and Server 0.13.1 and earlier, even when
+you pin a version or an executable path. Keep Client 0.7.0 for a server
+that declares 4.0.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
+Node.js support and module loading are the same as in Client 0.7.0.
+
+### Typed Item Inputs
+
+Client 0.8.0 changes 95 inputs on 90 functions and methods from
+`CollectionObjectName` to [`CollectionItemName`](./value-types.md#collectionitemname).
+`constructTcpFixture` also returns a `CollectionItemName`. The inputs name
+relationships, events, dimensions, scale bars, charts, SA reports, report
+templates, report items, the relationship watch window, calibration appliance
+nodes and TCP fixtures. Function, method and property names stay the same, as
+do defaults, results and all other inputs. Required inputs stay required.
+TypeScript reports each call that needs a change.
+
+```ts
+import { ItemType, getRelationshipType } from 'briosa';
+
+// Client 0.7.0 took objectName and objectType: ObjectType.any here.
+const relationshipType = await getRelationshipType(briosa, {
+  relationshipName: {
+    collectionName: 'Inspection',
+    itemName: 'PlaneFit',
+    itemType: ItemType.relationship,
+  },
+});
+```
+
+- Set `itemType` by name and never as a number. The same number means
+  different types, so 17 is a Plane among objects and an Ellipse among items.
+  A numeric `itemType`, including `0`, raises a local `TypeError`.
+- If you omit `itemType`, the server uses `Any`, which can select another item
+  with the same name. `ItemType.any` sends `Any` explicitly. No item type names
+  the watch window, so use `ItemType.any` for `relationshipWatchWindowProperties`
+  of `showHideRelationshipWatch`.
+- In plain JavaScript, a reference with `objectName` or `objectType` raises a
+  local `TypeError` before any call, even when it also has `itemName`. In a list
+  the message names the position, such as `itemsToReport[1]`, and one object
+  refuses the whole call.
+- `itemsToReport` of `appendItemsToSaReport` and `geometryRelationships` of
+  `briosa.instrumentOperations.locateInstrumentBestFitNominalGeometry` are
+  ordered lists. The client sends the entries in order with their own types.
+- `saReportTemplate` of `makeNewSaReport` stays optional. Omit it to skip the
+  template. `newSaReportName` stays required.
+- Geometry in these calls stays `CollectionObjectName`. So do inputs that have
+  not been confirmed as items, such as the node of
+  `getCalibrationApplianceNodeData`. TypeScript shows the type each one takes.
+
+### Reusing a Returned TCP Fixture
+
+A reference that one call returns can go straight into the next call.
+
+:::warning[Changes the Job]
+
+This example creates a TCP fixture and adds a nominal point to it. Both calls
+change the open job, and construction carries a destructive risk flag. Check
+admission and run it only on a disposable job.
+
+:::
+
+```ts
+import { ItemType } from 'briosa';
+
+const tcpFixture = await briosa.instrumentOperations.constructTcpFixture({
+  requestedTcpFixture: {
+    collectionName: 'Fixtures',
+    itemName: 'Tool',
+    itemType: ItemType.tcpFixture,
+  },
+  pointMatchThreshold: 0.25,
+});
+await briosa.instrumentOperations.addNominalPointToTcpFixture({
+  tcpFixture,
+  nominalPointName: 'P1',
+  nominalPointLocation: { x: 0, y: 0, z: 0 },
+});
+```
+
+The returned name can differ from the requested one. If construction fails
+after the MP step ran, the fixture may already exist. See
+[Returned References and Completed Failures](./lifecycle.md#returned-references-and-completed-failures).
+Inspect the job and never repeat construction, even after an upgrade or a
+rollback.
+
+Portable tests send each changed input to a local test server on both targets
+and check the bytes that arrive. No licensed run has checked these calls on
+either SpatialAnalyzer release.
+
 ## Upgrading from Client 0.6.0 to 0.7.0
 
-**Client 0.7.0 requires Server 0.14.0 or a later compatible release for the
-same exact SA target.** It
+**Client 0.7.0 requires Server 0.14.0 for the same exact SA target.** It
 rejects Server 0.13.1 and earlier before launch, even when you pin a version
 or an executable path. Keep Client 0.6.0 for applications that use Servers
 0.10.0 through 0.13.1. The servers install side by side, and each client
 selects one it supports. See
 [Installation Selection and Discovery](./installation-selection.md).
 
-The [package upgrade guide](https://github.com/spatialanalyzer/briosa-js/blob/v0.7.0/targets/2026.1.0529.7/README.md#client-070-and-server-0140)
+The [package upgrade guide](https://github.com/spatialanalyzer/briosa-js/blob/v0.8.0/targets/2026.1.0529.7/README.md#client-070-and-server-0140)
 summarizes the changes. Node.js support and module loading are the same as in
 Client 0.6.0.
+
+Client 0.7.0 accepts compatibility 4.0 or a later revision of 4, so it
+also works with Server 0.14.0 at 4.1. Its `CollectionObjectName` inputs
+cannot name an event, a TCP fixture or another item-only type. Use Client
+0.8.0 for those inputs.
 
 ### Explicit Values in Nested Inputs
 
@@ -124,8 +225,8 @@ The [0.6.0 release notes](https://github.com/spatialanalyzer/briosa-js/releases/
 cover the upgrade. Existing calls that supply all inputs keep sending the
 same values. Check the server version before omitting an input. The
 [Server 0.13.1 release notes](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1)
-cover the changes to relationship operations. Client 0.7.0 keeps these optional
-inputs and requires Server 0.14.0 or a later compatible release.
+cover the changes to relationship operations. Clients 0.7.0 and 0.8.0 keep
+these optional inputs and require Server 0.14.0.
 
 | Method | Inputs You Can Omit | Server Versions |
 | --- | --- | --- |
@@ -163,7 +264,7 @@ Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. Before
 launch, the client checks the SA target and the installation's declared
 compatibility. It rejects Server 0.9.x and earlier. These clients cannot use
-Server 0.14.0, which works with Client 0.7.0. Server 0.10.x installs
+Server 0.14.0, which requires Client 0.7.0 or later. Server 0.10.x installs
 beside Server 0.9.x. Client 0.4.0 remains available with Server 0.9.x for
 rollback.
 

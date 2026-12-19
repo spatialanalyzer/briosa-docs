@@ -13,7 +13,7 @@ This section follows the public API of the Briosa .NET client library. Use it
 to look up client lifecycle, operation methods, result types, exceptions,
 timeouts, and cancellation behavior from C# and other .NET languages.
 
-This is the **0.7.0** client reference for **SA 2024.1.0508.5**.
+This is the **0.8.0** client reference for **SA 2024.1.0508.5**.
 The [SA 2026 reference](/api/dotnet/sa-2026.1.0529.7) covers the other released exact target. Arguments, choices, and command availability can differ.
 
 Use .NET 10 on Windows x64 with a separately installed, running and licensed
@@ -21,7 +21,7 @@ copy of SpatialAnalyzer. Reference one exact-target package per project. Both
 packages use the `Briosa` namespace.
 
 ```shell
-dotnet add package Briosa.2024.1.0508.5 --version 0.7.0
+dotnet add package Briosa.2024.1.0508.5 --version 0.8.0
 ```
 
 :::note[Local Connections]
@@ -42,18 +42,114 @@ underlying service contract, use the [gRPC API Reference](/api/grpc/sa-2024.1.05
 
 [View the .NET client repository](https://github.com/spatialanalyzer/briosa-dotnet)
 
+## Upgrading from Client 0.7.0 to 0.8.0
+
+**Client 0.8.0 requires Server 0.14.0 with compatibility 4.1 or a later
+revision of 4 for the same exact SA target.** It checks the installation before
+launch and the running server again at discovery. It rejects
+`0.14.0-dev.2`, which declares 4.0, and Server 0.13.1 and earlier, even when
+you pin a version or an executable path. Keep Client 0.7.0 for a server
+that declares 4.0.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
+
+### Typed Item Inputs
+
+Client 0.8.0 changes 95 inputs on 90 methods from `CollectionObjectName` to
+[`CollectionItemName`](./value-types.md#collectionitemname).
+`ConstructTcpFixtureAsync` also returns a `CollectionItemName`. The inputs name
+relationships, events, dimensions, scale bars, charts, SA reports, report
+templates, report items, the relationship watch window, calibration appliance
+nodes and TCP fixtures. Method names, parameter names, parameter order,
+defaults and all other inputs stay the same, and required inputs stay required.
+No overload takes the old type, so the compiler reports every call to update.
+Rebuild each application and library that calls these methods.
+
+```csharp
+// Client 0.7.0 took ObjectName and ObjectType = ObjectType.Any here.
+string relationshipType = await briosa.GetRelationshipTypeAsync(new CollectionItemName
+{
+    CollectionName = "Inspection",
+    ItemName = "PlaneFit",
+    ItemType = ItemType.Relationship,
+});
+```
+
+- Choose `ItemType` by name and never cast an `ObjectType`. The numbers differ.
+  `ObjectType.Plane` is 17, `ItemType.Plane` is 26 and item 17 is `Ellipse`. A
+  cast compiles and can name the wrong type.
+- Leave `ItemType` unset to let the server use `Any`. `ItemType.Any` sends
+  `Any` explicitly. Zero or another value outside the enum throws
+  `ArgumentOutOfRangeException` before anything is sent.
+- `ShowHideRelationshipWatchAsync` takes `ItemType.Relationship` for
+  `relationshipName`. Neither target defines an item type for the watch window,
+  so use `ItemType.Any` or leave the type unset for
+  `relationshipWatchWindowProperties`.
+- `itemsToReport` on `AppendItemsToSaReportAsync` and `geometryRelationships`
+  on `InstrumentOperations.LocateInstrumentBestFitNominalGeometryAsync` are
+  ordered lists. The client sends the entries in order and keeps duplicates and
+  each entry's type.
+- `saReportTemplate` on `MakeNewSaReportAsync` stays optional. Omit it to skip
+  the template. `newSaReportName` stays required.
+- Geometry inputs of the same methods keep `CollectionObjectName`. So do inputs
+  that have not been confirmed as items, such as the node of
+  `GetCalibrationApplianceNodeDataAsync`. The signature shows which type each
+  method takes.
+
+### Reusing a Returned TCP Fixture
+
+A reference that one method returns can go straight into the next call.
+
+:::warning[Changes the Job]
+
+This example creates a TCP fixture and adds a nominal point to it. Both calls
+change the open job, and construction carries a destructive risk flag. Check
+admission and run it only on a disposable job.
+
+:::
+
+```csharp
+CollectionItemName fixture =
+    await briosa.InstrumentOperations.ConstructTcpFixtureAsync(
+        new CollectionItemName
+        {
+            CollectionName = "Fixtures",
+            ItemName = "Tool",
+            ItemType = ItemType.TcpFixture,
+        },
+        pointMatchThreshold: 0.25);
+
+await briosa.InstrumentOperations.AddNominalPointToTcpFixtureAsync(
+    fixture, "P1", new Vector(0, 0, 0));
+```
+
+The returned name can differ from the requested one. If construction fails
+after the MP step ran, the fixture may already exist. See
+[Returned References and Completed Failures](./lifecycle.md#returned-references-and-completed-failures).
+Inspect the job and never repeat construction, even after an upgrade or a
+rollback.
+
+Portable tests send every changed input over gRPC to a local test peer and
+compare the bytes. No licensed check of these inputs has run from this client
+on either target.
+
 ## Upgrading from Client 0.6.0 to 0.7.0
 
-**Client 0.7.0 requires Server 0.14.0 or a later compatible release for the
-same exact SA target.** It
+**Client 0.7.0 requires Server 0.14.0 for the same exact SA target.** It
 rejects Server 0.13.1 and earlier before launch, even when you pin a version
 or an executable path. Keep Client 0.6.0 for applications that use Server
 0.13.1. The servers install side by side, and each client selects one it
 supports. See [Installation Selection and Discovery](./installation-selection.md).
 
+Client 0.7.0 accepts compatibility 4.0 or a later revision of 4, so it
+also works with Server 0.14.0 at 4.1. Its `CollectionObjectName` inputs
+cannot name an event, a TCP fixture or another item-only type. Use Client
+0.8.0 for those inputs.
+
 Rebuild applications and libraries against the new package, then review the
 changes below. The
-[package upgrade guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/README.md#moving-to-client-070)
+[package upgrade guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.8.0/targets/2024.1.0508.5/README.md#moving-to-client-070)
 also covers local package testing.
 
 ### Required Machine IDs
@@ -115,8 +211,8 @@ this failure. See
 
 ## Upgrading from Client 0.5.2 to 0.6.0
 
-Client 0.7.0 keeps these changes. Review them when you move from 0.5.2 or
-earlier.
+Clients 0.7.0 and 0.8.0 keep these changes. Review them when you move from
+0.5.2 or earlier.
 
 **Rebuild every application and library that calls `CreatePictureCalloutAsync`
 or `LrApdisActivateMcmCalibrationAsync`.** The parameters `scaleImagePercent`
@@ -177,13 +273,13 @@ unverified. Licensed checks have yet to compare omitted scale with 100
 percent or test either calibration selector on Nikon hardware.
 
 See the [.NET 0.6.0 release notes](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.6.0)
-and the [package upgrade guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/README.md#breaking-changes-in-060).
+and the [package upgrade guide](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.8.0/targets/2024.1.0508.5/README.md#breaking-changes-in-060).
 
 ## Server 0.10 and Client 0.5 Compatibility {/* #contract-major-3 */}
 
 Clients 0.5.0 through 0.6.0 work with Servers 0.10.0, 0.10.1, 0.10.2,
 0.11.0, 0.12.0, 0.13.0 and 0.13.1 for the same exact SA target. They cannot
-use Server 0.14.0, which works with Client 0.7.0. Client 0.4.0
+use Server 0.14.0, which requires Client 0.7.0 or later. Client 0.4.0
 works with Server 0.9.x. Before launch, each 0.5.x or 0.6.0 client
 checks that the installation matches the exact SA target and declares support
 for this client, and rejects Server 0.9.x and earlier. Keep client 0.4.0 for
@@ -203,7 +299,7 @@ This change preserved the compiled signature of `MakeNewSaReportAsync`.
 
 Server 0.13.1 lets you supply just one association list. Supply at least
 one entry in every list you send. Server 0.13.0 requires all four lists.
-Client 0.7.0 keeps these omissions with Server 0.14.0.
+Clients 0.7.0 and 0.8.0 keep these omissions with Server 0.14.0.
 
 If a completion observer throws, the caller receives the original exception.
 The command has completed. Check the outcome before deciding whether to
@@ -244,7 +340,7 @@ See [Release Status](/docs/releases) for product availability and validation lim
 
 ## Exact Target
 
-This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet/sa-2026.1.0529.7). Both references belong to product release 0.7.0.
+This section covers **SA 2024.1.0508.5**. Return to [SA 2026.1.0529.7](/api/dotnet/sa-2026.1.0529.7). Both references belong to product release 0.8.0.
 
 ## Selection and Value Types
 

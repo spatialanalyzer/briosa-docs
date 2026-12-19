@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released Python 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/reporting-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -134,8 +134,8 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 ```python
 async def add_item_to_sa_report_at_location(
         self,
-        report_name: CollectionObjectName,
-        item_name: CollectionObjectName,
+        report_name: CollectionItemName,
+        item_name: CollectionItemName,
         *,
         page_number: int = 0,
         horizontal_location: float = 1.000000,
@@ -212,8 +212,8 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 ```python
 async def append_items_to_sa_report(
         self,
-        report_name: CollectionObjectName,
-        items_to_report: Iterable[CollectionObjectName],
+        report_name: CollectionItemName,
+        items_to_report: Iterable[CollectionItemName],
         *,
         show_report: bool = False,
         begin_on_new_page: bool = False,
@@ -314,7 +314,7 @@ A request that sets `show_report` to true also needs the [interactive opt-in](/d
 async def combine_sa_reports(
         self,
         sa_reports_to_combine: Iterable[CollectionItemName],
-        output_sa_report_name: CollectionObjectName,
+        output_sa_report_name: CollectionItemName,
         *,
         show_report: bool = False,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -397,7 +397,7 @@ Parameter and result notes:
 ```python
 async def delete_chart(
         self,
-        chart_name: CollectionObjectName,
+        chart_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -465,7 +465,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def delete_sa_report(
         self,
-        report_name: CollectionObjectName,
+        report_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -482,7 +482,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def delete_sa_report_template(
         self,
-        report_template_name: CollectionObjectName,
+        report_template_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -537,7 +537,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def generate_update_templated_report(
         self,
-        report_template: CollectionObjectName,
+        report_template: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -659,8 +659,8 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def make_new_sa_report(
         self,
-        new_sa_report_name: CollectionObjectName,
-        sa_report_template: CollectionObjectName | None = None,
+        new_sa_report_name: CollectionItemName,
+        sa_report_template: CollectionItemName | None = None,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -788,7 +788,7 @@ A request that sets `show_file` to true also needs the [interactive opt-in](/doc
 ```python
 async def output_sa_report_to_excel(
         self,
-        report_name: CollectionObjectName,
+        report_name: CollectionItemName,
         file_name: FileReference,
         *,
         show_file: bool = False,
@@ -809,7 +809,7 @@ A request that sets `show_pdf` to true also needs the [interactive opt-in](/docs
 ```python
 async def output_sa_report_to_pdf(
         self,
-        report_name: CollectionObjectName,
+        report_name: CollectionItemName,
         file_name: FileReference,
         *,
         show_pdf: bool = False,
@@ -828,7 +828,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def quick_report(
         self,
-        item_name: CollectionObjectName,
+        item_name: CollectionItemName,
         *,
         report_name: str = "",
         open_report: bool = False,
@@ -1141,7 +1141,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_report_options(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         report_options: PointDeltaReportOptions = PointDeltaReportOptions.DEFAULT,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -1274,4 +1274,4 @@ async def set_vector_group_report_options(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.7.0/targets/2024.1.0508.5)

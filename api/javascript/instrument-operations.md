@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations
-description: Released JavaScript and TypeScript 0.7.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released JavaScript and TypeScript 0.8.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/instrument-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/instrument-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 Call `InstrumentOperations` methods through `briosa.instrumentOperations.<method>(...)`. [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -1180,7 +1180,7 @@ A request that sets `showInterface` to true also needs the [interactive opt-in](
 ```ts
 export interface LocateInstrumentBestFitNominalGeometryInput {
   readonly instrument: CollectionInstrumentId;
-  readonly geometryRelationships: Iterable<CollectionObjectName>;
+  readonly geometryRelationships: Iterable<CollectionItemName>;
   readonly showInterface?: boolean;
   readonly rmsTolerance?: number;
   readonly maximumAbsoluteTolerance?: number;
@@ -3239,7 +3239,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface CalculateTcpFixtureUncertaintiesInput {
-  readonly tcpFixture: CollectionObjectName;
+  readonly tcpFixture: CollectionItemName;
   readonly tcpMeasurements: readonly PointName[];
   readonly tcpInWorking: Transform;
 }
@@ -3263,7 +3263,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface ConstructTcpFixtureInput {
-  readonly requestedTcpFixture: CollectionObjectName;
+  readonly requestedTcpFixture: CollectionItemName;
   readonly pointMatchThreshold?: number;
   readonly replaceExistingTcpFixture?: boolean;
 }
@@ -3273,34 +3273,13 @@ interface InstrumentOperations {
   constructTcpFixture(
     input: ConstructTcpFixtureInput,
     callOptions?: BriosaCallOptions,
-  ): Promise<CollectionObjectName>;
+  ): Promise<CollectionItemName>;
 }
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**JavaScript 0.7.0 with Server 0.14.0.** This call can complete in
-SpatialAnalyzer and still reject with `BriosaOperationError`. The method
-resolves with a `CollectionObjectName`, and `ObjectType` has no value for a
-TCP fixture. When SpatialAnalyzer reports the type as `TCP Fixture`, the
-error has these values.
-
-| Property | Value |
-| --- | --- |
-| `kind` | `internal` |
-| `diagnosticCode` | `result-mapping-failed` |
-| `executionDisposition` | `completed` |
-| `replayGuidance` | `doNotReplay` |
-
-When SpatialAnalyzer returns the name without a type, `kind` is
-`outputRetrievalFailure` and `diagnosticCode` is
-`sdk-output-collection-item-type-omitted`. `executionDisposition` and
-`replayGuidance` have the same values as in the table. In both cases
-`completionUnknown` and `reconciliationRequired` are `false`.
-
-**Never repeat the call to recover its result, even after you switch client
-or server versions.** Inspect the job before you continue. The fixture may
-already exist, and its name can differ from the requested name.
+Pass the returned reference to the other TCP fixture methods, because its name can differ from the requested one. A call can fail after construction completes, for example when the fixture comes back without its type. The fixture may then exist. Inspect the job before you continue, and do not repeat the call.
 
 ## Add Nominal Point to TCP Fixture {/* #add-nominal-point-to-tcp-fixture */}
 
@@ -3310,7 +3289,7 @@ already exist, and its name can differ from the requested name.
 
 ```ts
 export interface AddNominalPointToTcpFixtureInput {
-  readonly tcpFixture: CollectionObjectName;
+  readonly tcpFixture: CollectionItemName;
   readonly nominalPointName: string;
   readonly nominalPointLocation: Vector;
   readonly varXx?: number;
@@ -3340,7 +3319,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixInput {
-  readonly tcpFixture: CollectionObjectName;
+  readonly tcpFixture: CollectionItemName;
 }
 
 // Member of InstrumentOperations (briosa.instrumentOperations.getLastSolvedTcpFixtureUncertaintyCovarianceMatrix(...))
@@ -4019,4 +3998,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.8.0/targets/2026.1.0529.7)

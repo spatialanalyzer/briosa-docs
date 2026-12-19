@@ -416,6 +416,31 @@ throws, the caller receives that exception unchanged, even for an
 `RpcException`. The command has completed. The client skips output mapping
 and never retries the command. Inspect the result before taking further action.
 
+### Returned References and Completed Failures
+
+From Client 0.8.0, a single object or item that a method returns must have a
+nonblank collection and name, a type defined for this target and consistent
+retrieval details. This includes `FocusedItem` in a successful trapping status
+read. A stored variable can hold an explicit `Any`. A reporting frame must
+have a concrete type. If an otherwise successful reply breaks this rule, the method throws
+`BriosaProtocolException` after the valid completion reaches `onMpCompletion`.
+The command ran, and the client does not repeat it.
+
+`ConstructTcpFixtureAsync` can fail in three ways after its MP step completes.
+
+| Case | Exception | `onMpCompletion` |
+| --- | --- | --- |
+| A successful reply holds an object reference, both kinds, neither, or an item without a collection, name or type | `BriosaProtocolException` | Called first |
+| SpatialAnalyzer returns the fixture without its type | `BriosaOperationException` with `Kind` `OutputRetrievalFailure` | Not called |
+| Client 0.7.0 sent an object reference and the result is a TCP fixture | `BriosaOperationException` with `DiagnosticCode` `result-mapping-failed` | Not called |
+
+The server reports both typed failures as `DATA_LOSS` with
+`ExecutionDisposition.Completed` and `ReplayGuidance.DoNotReplay`. The fixture
+may already exist. Inspect the job before you act, and never call the method
+again to get the reference, even after you upgrade or roll back the client or
+server. Other failures can report `StartedOutcomeUnknown`, so check both
+properties first.
+
 ### Operation Failures
 
 ```csharp

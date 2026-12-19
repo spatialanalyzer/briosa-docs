@@ -1,6 +1,6 @@
 ---
 title: Robot Calibration Appliance Node Operations
-description: Released Python 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/robot-calibration-appliance-node-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/robot-calibration-appliance-node-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -21,7 +21,7 @@ This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target sel
 ```python
 async def add_calibration_appliance_node(
         self,
-        calibration_appliance_node_to_add: CollectionObjectName,
+        calibration_appliance_node_to_add: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -38,7 +38,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def delete_calibration_appliance_node(
         self,
-        calibration_appliance_node_to_delete: CollectionObjectName,
+        calibration_appliance_node_to_delete: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -55,7 +55,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def connect_disconnect_calibration_appliance_node(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         connect: bool = True,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -73,7 +73,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_instrument(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         instrument: CollectionInstrumentId,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -91,7 +91,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_measurement_profile(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         measurement_profile: str = "",
         on_mp_completion: MpCompletionObserver | None = None,
@@ -109,7 +109,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_measurement_target(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         measurement_target: str = "",
         on_mp_completion: MpCompletionObserver | None = None,
@@ -127,7 +127,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def enable_disable_calibration_appliance_node_instrument_auto_point(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         enable_instrument_auto_point: bool = True,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -145,7 +145,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_instrument_dwell_time(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         measurement_dwell_time: float = 0.0,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -169,7 +169,7 @@ Parameter and result notes:
 ```python
 async def skip_calibration_appliance_node_measurement(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -186,7 +186,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_measurement_frame(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         measurement_reference_frame: CollectionObjectName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -204,7 +204,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_measurement_offset_transform(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         measurement_offset_transform: Transform,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -222,7 +222,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_measurement_point_group(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         point_group_name: CollectionObjectName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -240,7 +240,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_calibration_appliance_ip_address(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         calibration_appliance_ip_address: str = "0.0.0.0",
         on_mp_completion: MpCompletionObserver | None = None,
@@ -258,7 +258,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_trapping_node_id(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         trapping_node_id: int = 0,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -276,7 +276,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def enable_disable_calibration_appliance_node_trap_manager(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         enable: bool = True,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -294,7 +294,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def clear_calibration_appliance_node_trap_manager_requests(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -311,7 +311,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_integer_value(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         index_offset: int = 0,
         integer_value: int = 0,
@@ -330,7 +330,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_calibration_appliance_node_integer_value(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         index_offset: int = 0,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -348,7 +348,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_real_value(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         index_offset: int = 0,
         real_value: float = 0.0,
@@ -367,7 +367,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_calibration_appliance_node_real_value(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         index_offset: int = 0,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -421,7 +421,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_calibration_appliance_node_display_robot(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         machine_id: CollectionMachineId,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -439,7 +439,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def update_calibration_appliance_node_display_robot_joints(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         enable_display_robot_joint_updates: bool = True,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -457,7 +457,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_calibration_appliance_node_status(
         self,
-        calibration_appliance_node: CollectionObjectName,
+        calibration_appliance_node: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> CalibrationApplianceNodeStatus: ...
@@ -569,4 +569,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.7.0/targets/2024.1.0508.5)

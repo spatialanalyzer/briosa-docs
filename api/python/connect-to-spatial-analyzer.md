@@ -41,7 +41,7 @@ caller stops waiting. After a cancelled or timed-out call, refresh with
 "refresh and retry later". See
 [After an Abandoned Lifecycle Call](./lifecycle.md#after-an-abandoned-lifecycle-call).
 
-If the SDK reports `APPLICATION_NOT_FOUND`, Python 0.6.0 raises
+If the SDK reports `APPLICATION_NOT_FOUND`, Python 0.7.0 raises
 `BriosaSpatialAnalyzerError` with a [state derived from the failure](./lifecycle.md#application-state-on-sdk-application-errors).
 Call `get_spatial_analyzer_state()` to check the current application before
 acting on the error.

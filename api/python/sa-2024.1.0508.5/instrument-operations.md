@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations
-description: Released Python 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/instrument-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/instrument-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -961,7 +961,7 @@ A request that sets `show_interface` to true also needs the [interactive opt-in]
 async def locate_instrument_best_fit_nominal_geometry(
         self,
         instrument: CollectionInstrumentId,
-        geometry_relationships: Sequence[CollectionObjectName],
+        geometry_relationships: Sequence[CollectionItemName],
         *,
         show_interface: bool = False,
         rms_tolerance: float = 0.0,
@@ -2482,7 +2482,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def calculate_tcp_fixture_uncertainties(
         self,
-        tcp_fixture: CollectionObjectName,
+        tcp_fixture: CollectionItemName,
         tcp_measurements: Iterable[PointName],
         *,
         tcp_in_working: Transform,
@@ -2501,39 +2501,17 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def construct_tcp_fixture(
         self,
-        requested_tcp_fixture: CollectionObjectName,
+        requested_tcp_fixture: CollectionItemName,
         *,
         point_match_threshold: float = 0.0,
         replace_existing_tcp_fixture: bool = False,
         on_mp_completion: MpCompletionObserver | None = None,
-    ) -> CollectionObjectName: ...
+    ) -> CollectionItemName: ...
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-**Python 0.6.0 with Server 0.14.0.** This call can complete in SpatialAnalyzer
-and still raise `BriosaOperationError`. The method returns a
-`CollectionObjectName`, and `ObjectType` has no value for a TCP fixture.
-When SpatialAnalyzer reports the type as `TCP Fixture`, the exception's
-`status_code` is `DATA_LOSS` and its `failure` has these values.
-
-| Field | Value |
-| --- | --- |
-| `kind` | `INTERNAL` |
-| `diagnostic_code` | `result-mapping-failed` |
-| `execution_disposition` | `COMPLETED` |
-| `replay_guidance` | `DO_NOT_REPLAY` |
-
-When SpatialAnalyzer returns the name without a type, `kind` is
-`OUTPUT_RETRIEVAL_FAILURE` and `diagnostic_code` is
-`sdk-output-collection-item-type-omitted`. `status_code`,
-`execution_disposition` and `replay_guidance` have the same values as in the
-first case. In both cases `completion_unknown` and `reconciliation_required`
-are `False`.
-
-**Never repeat the call to recover its result, even after you switch client
-or server versions.** Inspect the job before you continue. The fixture may
-already exist, and its name can differ from the requested name.
+Pass the returned reference to the other TCP fixture methods, because its name can differ from the requested one. A call can fail after construction completes, for example when the fixture comes back without its type. The fixture may then exist. Inspect the job before you continue, and do not repeat the call.
 
 ## Add Nominal Point to TCP Fixture {/* #add-nominal-point-to-tcp-fixture */}
 
@@ -2544,7 +2522,7 @@ already exist, and its name can differ from the requested name.
 ```python
 async def add_nominal_point_to_tcp_fixture(
         self,
-        tcp_fixture: CollectionObjectName,
+        tcp_fixture: CollectionItemName,
         nominal_point_name: str,
         nominal_point_location: Vector,
         *,
@@ -2569,7 +2547,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_last_solved_tcp_fixture_uncertainty_covariance_matrix(
         self,
-        tcp_fixture: CollectionObjectName,
+        tcp_fixture: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> UncertaintyCovarianceMatrix: ...
@@ -3222,4 +3200,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.7.0/targets/2024.1.0508.5)

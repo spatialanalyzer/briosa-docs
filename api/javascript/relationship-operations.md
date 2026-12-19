@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released JavaScript and TypeScript 0.7.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released JavaScript and TypeScript 0.8.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/relationship-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2026.1.0529.7**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed. See [MP Completion](./lifecycle.md#mp-completion).
 
@@ -61,7 +61,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GeomRelationshipReuseIgnoredInputPointsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function geomRelationshipReuseIgnoredInputPoints(
@@ -81,7 +81,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipAutoVectorsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipAutoVectors(
@@ -110,7 +110,7 @@ Parameter and result notes:
 
 ```ts
 export interface GetGeomRelationshipCardinalPointsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipCardinalPoints(
@@ -130,7 +130,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipCriteriaInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly criteria?: string;
 }
 
@@ -151,7 +151,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipMeasuredAvgPointInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipMeasuredAvgPoint(
@@ -171,7 +171,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipMeasuredGeometryInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipMeasuredGeometry(
@@ -191,7 +191,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipNominalAvgPointInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipNominalAvgPoint(
@@ -211,7 +211,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipNominalGeometryInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipNominalGeometry(
@@ -231,7 +231,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipPointListInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipPointList(
@@ -251,7 +251,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetGeomRelationshipProjectionPlaneInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getGeomRelationshipProjectionPlane(
@@ -271,7 +271,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetPipeRelationshipCutStatusInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getPipeRelationshipCutStatus(
@@ -291,7 +291,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetPipeRelationshipPropertiesInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getPipeRelationshipProperties(
@@ -311,7 +311,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetPipeRelationshipWeightsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getPipeRelationshipWeights(
@@ -371,7 +371,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipProjectionOptionsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipProjectionOptions(
@@ -391,7 +391,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipReportingFrameInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipReportingFrame(
@@ -431,7 +431,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipSubSamplingOptionsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipSubSamplingOptions(
@@ -451,7 +451,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipToleranceScalarTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipToleranceScalarType(
@@ -471,7 +471,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipToleranceVectorTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipToleranceVectorType(
@@ -491,7 +491,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipType(
@@ -511,7 +511,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetRelationshipWeightingInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
 }
 
 export declare function getRelationshipWeighting(
@@ -531,7 +531,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface MakePipeFittingRelationshipInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly pipe1ObjectName: CollectionObjectName;
   readonly pipe2ObjectName: CollectionObjectName;
 }
@@ -553,7 +553,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface MakePipeRelationshipCutInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly pipe1MakeCut?: boolean;
   readonly pipe1CreateFrame?: boolean;
   readonly pipe1FrameName: CollectionObjectName;
@@ -579,7 +579,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface PipeRelationshipForceCutToFrameInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly pipe1ForceCutToFrame?: boolean;
   readonly pipe1FrameName: CollectionObjectName;
   readonly pipe2ForceCutToFrame?: boolean;
@@ -632,7 +632,7 @@ Parameter and result notes:
 
 ```ts
 export interface SetGeomRelationshipAutoVectorsNominalAvnInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly createAutoVectorsAvn?: boolean;
   readonly pointsType?: PointFilterInputType;
   readonly useVectorGroupCustomPrefix?: boolean;
@@ -656,7 +656,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetGeomRelationshipCardinalPointsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly createCardinalPtsWhenFitting?: boolean;
   readonly prefixCardinalPtsNameWithRelName?: boolean;
   readonly cardinalPtsGroupName?: string;
@@ -679,7 +679,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetGeomRelationshipCriteriaInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly criteria?: string;
   readonly showInReport?: boolean;
   readonly toleranceOptions?: ToleranceScalarOptions;
@@ -704,7 +704,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetGeomRelationshipMeasuredGeometryInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly measuredGeometry: CollectionObjectName;
 }
 
@@ -747,7 +747,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetGeomRelationshipNominalGeometryInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly compareToNominal?: boolean;
   readonly nominalGeometry: CollectionObjectName;
 }
@@ -769,7 +769,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetGeomRelationshipProjectionPlaneInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly projectToPlane?: boolean;
   readonly projectionPlaneName: CollectionObjectName;
 }
@@ -791,7 +791,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetObjectToObjectDirectionRelationshipFitConstraintsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly angleBetweenVectorsFitConstraints?: FitConstraintScalarOptions;
   readonly mutualPerpendicularLengthFitConstraints?: FitConstraintScalarOptions;
 }
@@ -835,7 +835,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetPipeRelationshipSegmentPropertiesInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly pipe1InnerDiameter?: number;
   readonly pipe1OuterDiameter?: number;
   readonly pipe1CutBegin?: number;
@@ -891,7 +891,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipAutoVectorsFitAvfInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly createAutoVectorsAvf?: boolean;
   readonly useVectorGroupCustomPrefix?: boolean;
   readonly vectorGroupCustomPrefix?: string;
@@ -936,7 +936,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipDesiredMeasCountInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly desiredMeasurementCount?: number;
 }
 
@@ -978,7 +978,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipFitConstraintsScalarTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly fitConstraintOptions?: FitConstraintScalarOptions;
 }
 
@@ -999,7 +999,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipOrientationFitConstraintsVectorTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly orientationVectorConstraint: ToleranceVectorOptions;
 }
 
@@ -1040,7 +1040,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipPositionFitConstraintsVectorTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly positionVectorConstraint: ToleranceVectorOptions;
 }
 
@@ -1061,7 +1061,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipProjectionOptionsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly projectionOptions?: ProjectionOptions;
 }
 
@@ -1082,7 +1082,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipReportingFrameInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly reportingFrame: CollectionObjectName;
 }
 
@@ -1124,7 +1124,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipSubSamplingOptionsInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly useEveryIthPoint?: boolean;
   readonly iValue?: number;
   readonly useNoMoreThanNPoints?: boolean;
@@ -1148,7 +1148,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipToleranceScalarTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly toleranceOptions?: ToleranceScalarOptions;
 }
 
@@ -1169,7 +1169,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipToleranceVectorTypeInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly vectorTolerance: ToleranceVectorOptions;
 }
 
@@ -1190,7 +1190,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetRelationshipVoxelCloudDisplayInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly enableVoxelCloudDisplay?: boolean;
   readonly voxelSize?: number;
   readonly minPtsCountPerVoxel?: number;
@@ -1224,7 +1224,7 @@ Parameter and result notes:
 
 ```ts
 export interface SetRelationshipWeightingInput {
-  readonly relationshipName: CollectionObjectName;
+  readonly relationshipName: CollectionItemName;
   readonly weight?: number;
 }
 
@@ -2148,7 +2148,7 @@ export declare function setRelationshipAssociatedData(
 ): Promise<void>;
 ```
 
-With Client 0.7.0 and Server 0.14.0, supply `relationshipName` and one or
+With Client 0.8.0 and Server 0.14.0, supply `relationshipName` and one or
 more of `individualPoints`, `pointGroups`, `pointClouds` and `objects`.
 To send only point groups, call
 `await setRelationshipAssociatedData(briosa, { relationshipName, pointGroups: [group] })`.
@@ -2163,7 +2163,7 @@ To send only point groups, call
   explicit `false`. Both values use the same validation rules.
 
 Client 0.5.x and Servers 0.10.0 through 0.13.0 require all four lists.
-When reading a Client 0.7.0 input, check each list for `undefined` before
+When reading a Client 0.8.0 input, check each list for `undefined` before
 iterating over it.
 
 An objects-only request passes the list checks in Server 0.14.0.
@@ -2198,7 +2198,7 @@ export declare function getRelationshipAssociatedData(
 ): Promise<RelationshipAssociatedData>;
 ```
 
-**JavaScript 0.7.0 with Server 0.14.0.** This read is strict. It requires
+**JavaScript 0.8.0 with Server 0.14.0.** This read is strict. It requires
 the relationship type and all four lists.
 If the only failure after the step completes is a list getter refusal, the
 call rejects with `BriosaOperationError` with kind `outputRetrievalFailure`. A
@@ -2220,10 +2220,12 @@ console.log(data.pointGroups.length, 'point groups');
 **Reading the available outputs.** Call `getRelationshipAssociatedDataWithOutputs(briosa, input, options?)`
 with `allowPartialResults: true` to receive one record per output. The option
 affects only this call. The strict function accepts `false` or `undefined`.
+JavaScript 0.7.0 added `getRelationshipAssociatedDataWithOutputs`.
 JavaScript 0.6.0 for Server 0.13.1 has only the strict function.
 
-For exact name comparisons, the opt-in function preserves a leading
-U+FEFF in a name. The strict function can drop it.
+For exact name comparisons, JavaScript 0.8.0 preserves a leading U+FEFF
+in a name with either function. In JavaScript 0.7.0, the opt-in function
+preserves it and the strict function can drop it.
 
 See the [gRPC contract](/api/grpc/relationship-operations#get-relationship-associated-data)
 for the licensed observations on this target. The client examples use
@@ -2298,7 +2300,7 @@ This client rejects Server 0.13.1 and earlier before sending
 the operation. On a raw binary gRPC request, an older server can ignore
 the option and return the strict failure. The client sends no second request.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.8.0/targets/2026.1.0529.7)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -2470,7 +2472,7 @@ export declare function extractGeometryFromPointClouds(
 ): Promise<void>;
 ```
 
-With Client 0.7.0 and Server 0.14.0, omit `boundingPoints` or pass
+With Client 0.8.0 and Server 0.14.0, omit `boundingPoints` or pass
 `undefined` to extract without a boundary. Passing `null` rejects the
 call locally with a `TypeError` before dispatch. The client sends an
 empty iterable as a present, empty list, which the server rejects.
@@ -2638,4 +2640,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.7.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.8.0/targets/2026.1.0529.7)

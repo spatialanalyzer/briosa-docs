@@ -35,7 +35,7 @@ for explicit control, diagnosis, and recovery.
 
 ## Client Construction
 
-Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.7.0/targets/2024.1.0508.5/src/models.ts) from `'briosa'` to compare states,
+Import [runtime enum objects](https://github.com/spatialanalyzer/briosa-js/blob/v0.8.0/targets/2024.1.0508.5/src/models.ts) from `'briosa'` to compare states,
 for example `completion.state === MpCompletionState.partialSuccess`.
 The same names remain available as TypeScript types.
 
@@ -773,6 +773,31 @@ because their target documentation says that code leaves the work undone.
 `openSaFile` and `openTemplateFile` keep the failure mapping on this target too,
 although the SA 2024.1.0508.5 documentation doesn't list code 4 for them,
 because a false success would discard the open job.
+
+### Returned References and Completed Failures
+
+From Client 0.8.0, a single object or item that a call returns must have a
+nonblank collection and name, a type defined for this target and consistent
+retrieval rows. This includes `focusedItem` in a successful trapping status
+read. A stored variable can hold an explicit `any`. A reporting frame must
+have a concrete type. A successful reply that breaks this rule rejects with
+`BriosaProtocolError` after `onMpCompletion` runs. The command ran, and the
+client never repeats it.
+
+`constructTcpFixture` can fail in three ways after its MP step completes.
+
+| Case | Error | `onMpCompletion` |
+| --- | --- | --- |
+| A successful reply returns an object, both forms, nothing or an item without a collection, name or known type | `BriosaProtocolError` | Called first |
+| SpatialAnalyzer returns the fixture without its type | `BriosaOperationError` with kind `outputRetrievalFailure` | Not called |
+| Client 0.7.0 sent an object reference and the result is a TCP fixture | `BriosaOperationError` with diagnostic code `result-mapping-failed` | Not called |
+
+The server reports both typed failures as `DATA_LOSS` with the
+`executionDisposition` `completed` and the `replayGuidance` `doNotReplay`. The
+fixture may already exist. Inspect the job before you act, and never call
+`constructTcpFixture` again to get the reference, even after you upgrade or
+roll back the client or server. Other failures can report
+`startedOutcomeUnknown`, so check both properties first.
 
 ## Operation Errors
 

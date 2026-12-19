@@ -729,6 +729,33 @@ Both have disposition `COMPLETED` and replay guidance `DO_NOT_REPLAY`.
 reports it. It doesn't always identify the getter: an undeliverable result, or
 a getter fault without per-output evidence, marks every output `FAILED`.
 
+### Returned References and Completed Failures
+
+From Client 0.7.0, a single object or item that a method returns must have a
+nonblank collection and name, a type defined for this target and consistent
+retrieval details. This includes `focused_item` in a successful trapping
+status read. A stored variable can hold an explicit `ANY`. A reporting frame
+must have a concrete type. A successful reply that breaks this rule raises
+`BriosaProtocolError` after the valid completion reaches `on_mp_completion`.
+The command ran, and the client never repeats it.
+
+`construct_tcp_fixture` can fail in three ways after its MP step completes.
+
+| Case | Exception | `on_mp_completion` |
+| --- | --- | --- |
+| A successful reply holds a missing or incomplete item, an unknown type or a result in the older object form | `BriosaProtocolError` | Called first |
+| SpatialAnalyzer returns the fixture without its type | `BriosaOperationError` with `failure.kind` `OUTPUT_RETRIEVAL_FAILURE` | Not called |
+| Client 0.6.0 sent an object reference and the result is a TCP fixture | `BriosaOperationError` with `failure.diagnostic_code` `result-mapping-failed` | Not called |
+
+The server reports both typed failures as `DATA_LOSS`. Their
+`failure.execution_disposition` is `ExecutionDisposition.COMPLETED`, their
+`failure.replay_guidance` is `ReplayGuidance.DO_NOT_REPLAY` and
+`failure.mp_execution` keeps the completion. The fixture may already exist.
+Inspect the job before you act, and never call `construct_tcp_fixture` again
+to get the reference, even after you upgrade or roll back the client or
+server. Other failures can report `STARTED_OUTCOME_UNKNOWN`, so check both
+fields first.
+
 ## Operation Errors
 
 ```python

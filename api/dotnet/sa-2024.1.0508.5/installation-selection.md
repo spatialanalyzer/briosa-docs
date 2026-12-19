@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.7.0 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2024.1.0508.5.
+description: Client 0.8.0 server selectors, inert discovery, selection reports, startup failures, and the capability snapshot for SA 2024.1.0508.5.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/dotnet/installation-selection) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.7.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
+These APIs are documented for client **0.8.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
 
 ## Discovery and Resolution
 
@@ -24,20 +24,23 @@ Set `ServerSelection` on `BriosaStartOptions`; its default is `new BriosaServerS
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Client 0.7.0 requires a server for its exact SA target that declares
-compatibility 4.0 or a later revision of 4. Server 0.14.0 declares
-compatibility 4.1. Before launch,
-the client checks that the installation matches the target and declares
-support for this client. It checks the running server again during discovery.
-An explicit version, installation ID or executable path must pass the same
-checks. Servers 0.13.1 and earlier fail selection with
-`server-installation-incompatible`.
+Client 0.8.0 requires Server 0.14.0 with compatibility 4.1 or a later revision
+of 4 for its exact SA target. Before launch, the client checks that the
+installation matches the target and declares support for this client. It
+checks the running server again during discovery. An explicit version,
+installation ID or executable path must pass the same checks. Server
+`0.14.0-dev.2`, which declares 4.0, and Servers 0.13.1 and earlier fail
+selection with `server-installation-incompatible`.
 
 | Client | Compatible Servers |
 | --- | --- |
-| 0.7.0 | 0.14.0 |
+| 0.8.0 | 0.14.0 |
+| 0.7.0 | 0.14.0 and `0.14.0-dev.2` |
 | 0.5.0 through 0.6.0 | 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0 and 0.13.1 |
 | 0.4.0 | 0.9.x |
+
+Client 0.7.0 accepts revision 0 or later of compatibility major 4.
+Its `CollectionObjectName` inputs cannot name an event, a TCP fixture or another item-only type.
 
 The servers install side by side, so applications on different client versions
 can share a machine. A patch update to the server keeps the same clients
@@ -46,11 +49,14 @@ does not make an installation eligible.
 
 On a fresh start, automatic selection removes incompatible installations and
 then chooses the newest stable release that remains. If Servers 0.13.1 and
-0.14.0 are both installed, Client 0.7.0 selects 0.14.0. Prerelease servers
-such as `0.14.0-dev.2` need `AllowPrerelease = true`, even when you pin the
+0.14.0 are both installed, Client 0.8.0 selects 0.14.0. Prerelease servers
+such as `0.14.0-dev.4` need `AllowPrerelease = true`, even when you pin the
 version or path. Generated artifacts use the protocol checkpoint
-`0.14.0-dev.2`. Runtime selection uses the installation's compatibility
+`0.14.0-dev.4`. Runtime selection uses the installation's compatibility
 declaration.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
 
 `BRIOSA_SERVER_PATH` is ignored unless the legacy override flag is enabled and no direct selector is supplied. Prefer per-application selection. The chosen installation stays fixed for the session and recovery. Startup checks the live server identity against the selected evidence before SDK or SA activity; server-client compatibility never bypasses exact-target checks, policy, ownership, or readiness.
 
@@ -455,4 +461,4 @@ Both properties are `null` when the server did not send them.
 `AdmissionProfile` and `DeniedFlag` continue to describe the server's own
 policy. `ToString()` shows the caller properties only when they were sent.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.7.0/targets/2024.1.0508.5/src/Briosa.Client/BriosaServerSnapshot.cs)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.8.0/targets/2024.1.0508.5/src/Briosa.Client/BriosaServerSelection.cs) · [Released Snapshot Source](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.8.0/targets/2024.1.0508.5/src/Briosa.Client/BriosaServerSnapshot.cs)
