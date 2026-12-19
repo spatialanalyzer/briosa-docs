@@ -50,9 +50,33 @@ SDK accepted the execution request. Briosa then calls `GetMPStepResult` to learn
 whether the MP command itself succeeded. For the current SpatialAnalyzer target,
 MP result code `2` indicates success, and code `4` a partial success.
 
-Briosa retrieves command outputs only after it confirms MP success. If an output
-cannot be retrieved, Briosa reports that problem instead of substituting an
-empty string, zero, or another value that could be mistaken for a real result.
+Check the output retrievals as well as the MP code. If a required getter
+fails after a successful step, the command can have completed without
+returning usable data.
+
+On Server 0.14.0, `GetRelationshipAssociatedData` makes one narrow exception
+when you request `allow_partial_results` for that read. MP code `2` can
+return a nonblank type and named individual points with refusals for point
+groups, point clouds and objects. Read all five `execution.output_retrievals`
+rows. Treat each refused list as unavailable. A retrieved list with no
+entries is empty. The strict default still fails on a refused getter, as
+does a getter fault in either mode. See the
+[relationship read example](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data).
+
+On Server 0.14.0, `ConstructTcpFixture` can also fail after its MP step
+completes. A request with `requested_tcp_fixture` can return an object if
+the actual type has an object equivalent. An item-only type such as
+`TCP Fixture` makes that request fail with `DATA_LOSS` and
+`result-mapping-failed`. A missing type causes `DATA_LOSS` during retrieval
+with either encoding. Both report `COMPLETED` and `DO_NOT_REPLAY`. A client can also
+reject a successful reply that omits the fixture details and raise a protocol
+error. The fixture may already exist after any of these failures. Inspect the
+job and never repeat the construction. See
+[Use Item References](/docs/releases#use-item-references).
+
+Apply the same rule to every completed operation that changes the job. Never
+repeat it to recover a result, even after an upgrade or a
+[rollback](/docs/releases#roll-back-without-replaying-work).
 
 ## When a Command Partly Succeeds
 
@@ -150,13 +174,20 @@ request field (such as `request-encoding-rejected` or
 `caller-restriction-invalid`), and neither field paths nor request values are
 recorded in audit logs, traces, or metrics.
 
-Policy, readiness, and queue-capacity failures occur before field validation
+Server 0.14.0 requires explicit [nested values](/docs/releases#check-required-values-before-dispatch).
+For example, omit an instrument ID and the path can be
+`instruments.instrument_id`. Inspect every list entry. Explicit zero
+coordinates, false flags and unit scale count as supplied. A blank
+instrument collection name fails `NOT_BLANK`. An explicitly unspecified
+proximity mode fails `SUPPORTED_CHOICE`.
+
+Policy, readiness and queue-capacity failures occur before field validation
 and carry no validation detail. If the server reports `INTERNAL` with
 diagnostic `request-violation-after-mapping` and disposition **outcome
-unknown**, execution may have started: follow the returned replay guidance
-rather than treating it as an ordinary invalid request. Published 0.5.x and 0.6.0
-first-party clients ignore `request_validation`; direct gRPC callers can read
-it using bindings generated from the 0.10.2, 0.11.0, 0.12.0, 0.13.0, or 0.13.1 protocol artifact. See
+unknown**, execution may have started. Follow the returned replay guidance.
+The 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 ignore
+`request_validation`. Direct gRPC callers can read it using the protocol
+artifact from Server 0.10.2 onward. See
 [Request Validation Details](/api/grpc/sa-2026.1.0529.7/discovery#request-validation-details).
 
 ## The Three Outcomes That Matter
@@ -177,7 +208,7 @@ as not started with diagnostic `queued-request-abandoned`. A gRPC caller that
 cancelled does not receive that detail, so it still treats the outcome as
 unknown.
 
-In Server 0.13.1, an abandoned queued request also releases its queue slot and
+From Server 0.13.1, an abandoned queued request also releases its queue slot and
 reserved bytes. When the server refuses a queued or later request with
 `sdk-recovery-required`, that request did not start. The call that was
 interrupted keeps its own disposition, which can still be unknown.
@@ -185,6 +216,27 @@ Server 0.13.0 could report `worker-not-ready` or
 `worker-execution-queue-closed` for the refused request. Server 0.13.1 uses
 the new code when recovery is available for that request's SDK generation.
 See [Server 0.13.1](/docs/releases#server-0131).
+
+## When a Worker Retires
+
+On Server 0.14.0, keep the interrupted call and the next refusal separate.
+For example, call A lost its reply after dispatch and call B reached the
+same retired worker generation. B can report `NOT_STARTED` and `MAY_REPLAY`.
+A still has `STARTED_OUTCOME_UNKNOWN`. Never replay A automatically.
+
+Check `GetSpatialAnalyzerSdkState` and compare the generation before taking
+action. The guidance below applies to the later refusal.
+
+| SDK State | Recovery Guidance | Action for the Lifecycle Owner |
+| --- | --- | --- |
+| `RECOVERY_AVAILABLE` | `WORKER_REPLACEMENT` with `sdk-recovery-required` | Request recovery for the observed generation, then reconnect without replay. |
+| `OPERATOR_ACTION_REQUIRED` | `OPERATOR_INTERVENTION_REQUIRED` | Inspect the station first. A cleanup hold before connection can report `sdk-operator-action-required`. |
+| Never started, stopped or disconnected | `WAIT_FOR_READINESS` | Start the SDK or connect as needed. |
+
+During a cleanup hold the CLI and MCP refuse both stop and recovery with
+`lifecycle-operator-action-required`. After inspection the owner can use
+`StopSpatialAnalyzerSdk` or `RecoverSpatialAnalyzerSdk` directly with the
+observed generation. Never infer a completed operation from a new worker.
 
 ## When a SpatialAnalyzer Dialog Blocks a Command
 

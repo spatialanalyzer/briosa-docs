@@ -34,7 +34,7 @@ Do not include hostnames, process IDs, SDK status codes, local paths,
 credentials, license information, evidence contents, raw Measurement Plan (MP) arguments, returned
 values, or complete logs.
 
-When a Python 0.5.3 SDK lifecycle call fails because no SpatialAnalyzer
+When an SDK lifecycle call in Python 0.5.3 or later fails because no SpatialAnalyzer
 application was found, the error's application state comes from that failure.
 It shows `NOT_RUNNING` with no application generation. Python 0.5.2 could
 attach an earlier reading that still showed a running application. Read the
@@ -42,32 +42,39 @@ application state again before acting on either.
 
 ## Client Installation Selection Failures
 
-A 0.5.x or 0.6.0 client checks installation evidence before starting SA. Use its inert discovery report to inspect candidate rejection codes and the overall selection result.
+From version 0.5.0, the first-party clients check installation evidence
+before starting the server. Use the client's discovery report to see which
+installations it rejected and why. This check can run without starting a server.
+
+For Server 0.14.0, use .NET or JavaScript/TypeScript 0.8.0 or Python 0.7.0.
+.NET and JavaScript/TypeScript 0.7.0 and Python 0.6.0 also work with it.
+For Server 0.13.1, use .NET or JavaScript/TypeScript 0.6.0 or Python 0.5.3.
+See [Installation Selection](./installation-selection) for earlier versions.
 
 | Code | Action |
 | --- | --- |
-| `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or provide an explicit validated path. |
-| `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. Python 0.5.2 also reports this code for the Briosa Installer's own product in a package store. Python 0.5.3 skips that product. |
-| `server-installation-incompatible` | Check that the server matches the client's exact SA target and declares support for this client (published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x), as well as any version constraints, exclusions, and allowed scopes. A Python `executable_path` pin needs `"portable"` in `allowed_scopes`. Python 0.5.3 explains this when the scope excludes an otherwise valid pin. A missing executable fails first with `server-installation-invalid`. |
+| `server-distribution-not-found` | Install the exact-target distribution with Installer 0.3.0 or later, rescan its registered store, or [select an extracted ZIP](./installation-selection#select-an-extracted-zip) by its absolute path. A version pin alone does not find one. |
+| `server-installation-invalid` | Verify or repair the selected package, manifest, receipt, and executable path. Python 0.5.2 also reports this code for the Briosa Installer's own product in a package store. Python 0.5.3 and later skip that product. |
+| `server-installation-incompatible` | Check the SA target, client and server versions, exclusions and allowed scopes. A Python `executable_path` pin needs `"portable"` in `allowed_scopes`. Python 0.5.3 and later explain when the scope excludes an otherwise valid pin. A missing executable fails first with `server-installation-invalid`. |
 | `server-installation-ambiguous` | Resolve conflicting installation identities or constrain the application to one valid installation. |
-| `server-installation-unprotected` | In .NET 0.5.2 and 0.6.0, Python 0.5.3, and JavaScript/TypeScript 0.5.3 and 0.6.0, check the installation's permissions. Use a protected machine installation for an elevated client. Python 0.5.2 reports `server-distribution-not-found` when the protection check alone excludes every installation. |
+| `server-installation-unprotected` | Check the installation's permissions. Use a protected machine installation for an elevated client. Python 0.5.2 reports `server-distribution-not-found` when the protection check alone excludes every installation. |
 | `server-installation-changed` | The selected files changed before launch. Finish installation or repair, then start a new session and resolve again. |
 | `server-installation-identity-mismatch` | The live server does not match selected installation evidence. Stop it, verify the package and launch path, and resolve a fresh session. |
 | `server-sa-target-mismatch` | Use the server for the client package's exact SA target. |
 | `server-protocol-package-mismatch` | Verify the expected protocol identity and repair the mismatched distribution. |
 
-When .NET 0.5.2 or 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.5.3 or 0.6.0 detects an
-early exit of the server it launched, the client maps exit code 2 to
-`server-configuration-invalid` and
-exit code 3 to `server-endpoint-bind-failed`. Server 0.13.1 exits with 2 for
-invalid configuration and with 3 when it cannot bind its endpoint. See
+When an owned server exits during startup, .NET 0.5.2 and later, Python
+0.5.3 and later, and JavaScript/TypeScript 0.5.3 and later map exit
+code 2 to `server-configuration-invalid` and exit code 3 to
+`server-endpoint-bind-failed`. Server 0.13.1 and later use 2 for invalid
+configuration and 3 for failure to bind the endpoint. See
 [Startup Refusals](./windows.md#startup-refusals). Servers 0.10.0 through 0.13.0
 use 2 only for invalid observability settings and never report 3. Check for a
 busy port if you see `server-process-exited` from one of those servers.
 
-Python 0.5.3 applies this mapping until it accepts the first `GetServerInfo`
-and `ListCapabilities` replies from the server it launched. Any other early
-exit, or an exit whose code is unavailable, gives `server-process-exited`. If
+Python 0.5.3 and later apply this mapping until the client accepts the first
+`GetServerInfo` and `ListCapabilities` replies from the server it launched.
+Any other early exit, or an exit whose code is unavailable, gives `server-process-exited`. If
 the server keeps running and nothing answers on its port, the client reports
 `startup-timeout` when the startup budget expires. After both replies, a
 transport failure in a later step such as starting the SDK can raise

@@ -8,9 +8,7 @@
  *   ("The server registry includes 1,018 MP operations").
  * - SA 2024 dispositions: mp-command-catalog/2024.1.0508.5/overview.md
  *   (1,283 captured commands, 987 Current) and mp-command-catalog/overview.md.
- * - gRPC services: the gRPC 0.12.0 reference for SA 2026.1.0529.7
- *   (grpc_versioned_docs/version-0.12.0; Servers 0.13.0 and 0.13.1 serve the
- *   same contract): 20 MP
+ * - The gRPC 0.14.0 reference for SA 2026.1.0529.7 lists 20 MP
  *   operation services plus DiscoveryService, SpatialAnalyzerLifecycle, and
  *   SpatialAnalyzerSdkLifecycle.
  * - MP root groups: mp-command-catalog/2026.1.0529.7/group-hierarchy.md, the
@@ -18,10 +16,10 @@
  */
 
 export const versions = {
-  server: '0.13.1',
-  dotnet: '0.6.0',
-  python: '0.5.3',
-  javascript: '0.6.0',
+  server: '0.14.0',
+  dotnet: '0.8.0',
+  python: '0.7.0',
+  javascript: '0.8.0',
   installer: '0.4.2',
 } as const;
 
@@ -124,7 +122,7 @@ export const featuredOperations = [
   },
 ] as const;
 
-/** Released RPC names for the decorative ticker; each exists in the gRPC 0.12.0 reference. */
+/** The decorative ticker uses RPC names from the gRPC 0.14.0 reference. */
 export const tickerRpcs = [
   [
     'GetPointCoordinate', 'GetPointToPointDistance', 'ConstructPointInWorkingCoordinates',

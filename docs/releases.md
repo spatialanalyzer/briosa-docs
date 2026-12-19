@@ -13,11 +13,11 @@ not mean that every documented API is only a proposal.
 
 | Product | Released Version | Availability |
 | --- | --- | --- |
-| Briosa Server, Control Center, and CLI/MCP | [0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1) | Windows packages and gRPC protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and 2026.1.0529.7. Use an exact-target client from 0.5.0 through 0.6.0 or the gRPC protocol artifact. Both Windows packages include `Briosa.Cli.exe` and the MCP server. See [Server 0.13.1](#server-0131) for upgrade steps and [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status) for validation by target. [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2) remains available for client 0.4.0. |
+| Briosa Server, Control Center, and CLI/MCP | [0.14.0](https://github.com/spatialanalyzer/briosa/releases/tag/v0.14.0) | Windows x64 packages and gRPC protocols for SpatialAnalyzer (SA) 2024.1.0508.5 and 2026.1.0529.7. See [Server 0.14.0](#server-0140) for upgrade steps, [earlier client packages](#packages-for-earlier-clients) and [validation by target](#validation-of-server-0140). |
 | Briosa Installer | [0.4.2](https://github.com/spatialanalyzer/briosa-installer/releases/tag/v0.4.2) | [Windows x64 setup and portable ZIP](/install) on GitHub and [Briosa Downloads](https://briosa.dev/downloads). |
-| .NET client | [0.6.0](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.6.0) | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.6.0), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.6.0). Rebuild before upgrading from 0.5.2. See [Breaking Changes in .NET 0.6.0](#breaking-changes-in-net-060). |
-| Python client | [0.5.3](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.3) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.3/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.3/) |
-| JavaScript/TypeScript client | [0.6.0](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.6.0) | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.6.0), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.6.0). Check your Node.js version before upgrading from 0.5.3. See [JavaScript Module Loading](#javascript-module-loading). |
+| .NET client | [0.8.0](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.8.0) | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.8.0), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.8.0). Update calls to [item references](#use-item-references) and rebuild. |
+| Python client | [0.7.0](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.7.0) | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.7.0/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.7.0/). Update calls to [item references](#use-item-references). |
+| JavaScript/TypeScript client | [0.8.0](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.8.0) | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.8.0), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.8.0). Update calls to [item references](#use-item-references). Check your Node.js version before upgrading from 0.5.3. See [JavaScript Module Loading](#javascript-module-loading). |
 
 Use [Install Briosa](/install) to obtain the released Windows products and
 [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
@@ -25,31 +25,290 @@ for registry installation commands. A separately installed and licensed
 SpatialAnalyzer environment remains required for Measurement Plan (MP)
 execution. Connections remain local and use loopback.
 
-Each package name contains the exact SA target; its package version is
-independent of SA and the server version. The .NET clients **0.5.0** through
-**0.5.2** and **0.6.0**, the Python clients **0.5.0** through **0.5.3**, and
-the JavaScript/TypeScript clients **0.5.0** through **0.5.3** and **0.6.0**
-work with Servers **0.10.0**,
-**0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, **0.13.0**, and **0.13.1**, and Client
-**0.4.0** works with Server **0.9.x**. Servers 0.13.1, 0.13.0, 0.12.0, 0.11.0 and 0.10.2 shipped
-independently of the clients and Briosa Installer.
-Before launch, clients 0.5.0 through 0.6.0 check that the installation matches
-the exact SA target and declares support for the client, and reject Server
-0.9.x and earlier. A server minor release can add features while keeping the same
-compatible client versions, as Servers 0.13.0, 0.12.0, and 0.11.0 do, or it can
-require a client upgrade; each release's notes state which client versions work
-with it.
+The package name identifies the SA target. The package version identifies
+the client release. Current clients require Server 0.14.0 for the same
+target, as do .NET and JavaScript/TypeScript **0.7.0** and Python **0.6.0**.
+For older applications, these versions work with Servers **0.10.0**,
+**0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, **0.13.0** and **0.13.1**.
+
+- .NET **0.5.0** through **0.5.2** and **0.6.0**
+- Python **0.5.0** through **0.5.3**
+- JavaScript/TypeScript **0.5.0** through **0.5.3** and **0.6.0**
+
 Clients 0.5.1 and 0.5.2 in all three languages, Python and
 JavaScript/TypeScript 0.5.3, and .NET and JavaScript/TypeScript 0.6.0 use
 protocol checkpoint `0.10.1-dev.1`,
 whose protobuf files are identical to the Server 0.10.1 release; client 0.5.0's
 generation artifact is pinned to the frozen Server 0.10.0 protocol. Client
-0.4.0 rejects Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x, so keep Server 0.9.2
-installed beside 0.13.1 until its applications migrate. Direct gRPC from the published
+0.4.0 works with Server 0.9.x only. Keep
+[Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2)
+installed until its applications migrate. Direct gRPC from the published
 protocol artifact is also supported. C# uses `using Briosa;`, Python uses
 `import briosa`, and JavaScript uses the npm alias `briosa`. Use separate
 environments or applications for different targets.
 See [installation selection and migration](/docs/deployment/installation-selection).
+
+## Server 0.14.0
+
+**Upgrade the server and client together.** Both SpatialAnalyzer targets,
+`2024.1.0508.5` and `2026.1.0529.7`, use the same version pairings.
+
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| 0.14.0 | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| 0.14.0 | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Server 0.14.0 declares compatibility 4.1 on both targets. .NET and
+JavaScript/TypeScript 0.8.0 and Python 0.7.0 send
+[item references](#use-item-references) and require 4.1 or a later 4.x
+revision. They reject a development build that declares 4.0, such as
+`0.14.0-dev.2`.
+
+.NET and JavaScript/TypeScript 0.7.0 and Python 0.6.0 send object references
+and accept 4.0 or a later 4.x revision. An object reference cannot carry the
+type of an event, a TCP fixture or another item-only type.
+
+JavaScript/TypeScript 0.8.0 also combines every part of a split Protobuf
+reply. Client 0.7.0 could lose points, list entries or error details from one.
+
+A Python application on Server 0.13.1 needs Python 0.5.3 to follow these
+instructions. Python 0.6.0 and 0.7.0 filter out that server before launch,
+even with a path or version pin. The same compatibility check applies to .NET
+and JavaScript/TypeScript. Keep existing installations until each application
+has migrated. Prerelease builds still require explicit opt-in.
+
+### Install the Matching Packages
+
+1. In [Briosa Installer](/install), select 0.14.0 for the exact SA release you
+   use. The signed public catalog includes 0.13.1 and 0.14.0 on both targets.
+   GitHub releases have a separate publication step, and a mirror can lag
+   behind the public catalog.
+2. For a manual installation, download the Windows x64 ZIP and matching
+   `.zip.sha256` from the [0.14.0 release](https://github.com/spatialanalyzer/briosa/releases/tag/v0.14.0).
+   Verify the checksum and [extract to a new folder](/docs/deployment/windows).
+   Keep the server, worker, Control Center and `Briosa.Cli.exe` together.
+   Clients do not find that folder automatically.
+   [Select the extracted ZIP](/docs/deployment/installation-selection#select-an-extracted-zip)
+   by its absolute path in each application.
+3. Update any path overrides and your MCP host configuration. Review settings
+   before moving them. Use the [matching client installation command](/docs/getting-started/run-the-server#install-the-exact-target-client)
+   or generate gRPC bindings from the [target's protocol archive](/docs/deployment/protocol-artifacts).
+   Rebuild .NET applications and libraries. Check the target and compatibility
+   reported by `GetServerInfo` before using an existing endpoint.
+
+### Packages for Earlier Clients
+
+Keep an earlier client until its application is ready to change. Match the
+package to your exact SA release.
+
+| Client | Servers | Packages |
+| --- | --- | --- |
+| .NET [0.7.0](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.7.0) | 0.14.0 | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.7.0), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.7.0) |
+| Python [0.6.0](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.6.0) | 0.14.0 | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.6.0/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.6.0/) |
+| JavaScript/TypeScript [0.7.0](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.7.0) | 0.14.0 | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.7.0), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.7.0) |
+| .NET [0.6.0](https://github.com/spatialanalyzer/briosa-dotnet/releases/tag/v0.6.0) | 0.10.0 through 0.13.1 | NuGet · [SA 2024](https://www.nuget.org/packages/Briosa.2024.1.0508.5/0.6.0), [SA 2026](https://www.nuget.org/packages/Briosa.2026.1.0529.7/0.6.0) |
+| Python [0.5.3](https://github.com/spatialanalyzer/briosa-py/releases/tag/v0.5.3) | 0.10.0 through 0.13.1 | PyPI · [SA 2024](https://pypi.org/project/briosa-2024-1-0508-5/0.5.3/), [SA 2026](https://pypi.org/project/briosa-2026-1-0529-7/0.5.3/) |
+| JavaScript/TypeScript [0.6.0](https://github.com/spatialanalyzer/briosa-js/releases/tag/v0.6.0) | 0.10.0 through 0.13.1 | npm · [SA 2024](https://www.npmjs.com/package/@spatialanalyzer/briosa-2024.1.0508.5/v/0.6.0), [SA 2026](https://www.npmjs.com/package/@spatialanalyzer/briosa-2026.1.0529.7/v/0.6.0) |
+
+### Check Required Values Before Dispatch
+
+Earlier servers could supply zero, false or unit scale for missing members.
+When you supply a value, include every required member.
+
+| Value | Required Members |
+| --- | --- |
+| `Vector` | Supply `x`, `y` and `z`, including zero coordinates. |
+| `CollectionInstrumentId` or `CollectionMachineId` | Include a nonblank collection name and the numeric ID for each entry. An explicit zero counts. |
+| `FilterProximitySettings` | Supply six distances, three supported modes and both flags. Include false flags. |
+| `WorldTransform` | Include the transform and `scale_factor`. Set it to `1.0` for unit scale. |
+
+In C#, supply `CollectionMachineId.MachineId` in code and in serialized
+input. JavaScript checks machine references before sending a request.
+Optional outer arguments remain optional. A missing required member that
+reaches the server returns `InvalidArgument`, `REQUIRED` and `NotStarted`.
+Follow `request_validation.field_path`. A path like `instruments.instrument_id`
+applies to every entry in the list.
+
+### Use Item References
+
+Server 0.14.0 adds a `CollectionItemName` field beside 95 inputs on 90
+operations. These inputs name dimensions, events, relationships, SA reports,
+report templates, report items, charts, scale bars, calibration appliance
+nodes, the relationship watch window and TCP fixtures. See the field map for
+[SA 2024](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/typed-item-inputs.md#field-map)
+or [SA 2026](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/typed-item-inputs.md#field-map).
+
+.NET and JavaScript/TypeScript 0.8.0 and Python 0.7.0 replace these 95 inputs
+and the `ConstructTcpFixture` result with `CollectionItemName`. Method and
+argument names stay the same. In each affected call, replace the object name
+and object type with an item name and item type. Rebuild .NET applications.
+
+Choose the item type by name. Never cast an object type number. On each
+target, `Plane` is object 17 and item 26, and item 17 is `Ellipse`. Omitting
+the item type selects `Any`. Explicit `ITEM_TYPE_UNSPECIFIED` fails validation.
+
+Check these report and instrument inputs when you update.
+
+| Operation | Input | Reference in These Clients |
+| --- | --- | --- |
+| `AppendItemsToSaReport` | `items_to_report` | List of items |
+| `LocateInstrumentBestFitNominalGeometry` | `geometry_relationships` | List of items |
+| `DefineReportTemplate` | `report_template_name` | Object, unchanged |
+| `DefineReportTemplate` | `items_to_report` | List of objects, unchanged |
+| `MakeNewSaReport` | `sa_report_template` | Optional item. Omit it to skip the template. |
+
+See the item reference guides for
+[.NET](https://github.com/spatialanalyzer/briosa-dotnet/blob/v0.8.0/docs/item-reference-migration.md),
+[JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/v0.8.0/docs/item-reference-migration.md),
+[Python on SA 2024](https://github.com/spatialanalyzer/briosa-py/blob/v0.7.0/targets/2024.1.0508.5/README.md#item-references-after-client-060)
+and [Python on SA 2026](https://github.com/spatialanalyzer/briosa-py/blob/v0.7.0/targets/2026.1.0529.7/README.md#item-references-after-client-060)
+for every changed method.
+
+.NET and JavaScript/TypeScript 0.7.0 and Python 0.6.0 keep object references
+for these 95 inputs. They work with Server 0.14.0 for every value an object
+reference can express.
+
+If you call gRPC directly, follow these rules.
+
+- Send one of the two fields for each required input. Sending both fails before
+  dispatch, even when the names agree.
+- Omit both template fields of `MakeNewSaReport` to skip the template. The
+  new report name stays required.
+- List entries keep their order and their own types.
+
+A TCP fixture is an item with no object type. Send
+`requested_tcp_fixture_item` to `ConstructTcpFixture` and read
+`resulting_tcp_fixture_item` from the result. Pass that returned item to
+`AddNominalPointToTcpFixture`, `CalculateTcpFixtureUncertainties` and
+`GetLastSolvedTcpFixtureUncertaintyCovarianceMatrix`. Its name can differ
+from the requested one. Construction changes the job and carries a
+destructive risk flag. Check admission before you call it.
+
+A request with `requested_tcp_fixture` can return `resulting_tcp_fixture`
+when the actual type has an object equivalent. If the SDK returns an
+item-only type such as `TCP Fixture` after the step completes, the server
+returns `DATA_LOSS` with `result-mapping-failed`. A missing type causes
+`DATA_LOSS` during retrieval with either encoding. Both failures report
+`COMPLETED` and `DO_NOT_REPLAY`. The fixture may already exist. Inspect the
+job and never repeat the construction, even after you upgrade.
+
+A client can also reject a successful reply that omits the fixture details.
+It raises `BriosaProtocolException` in .NET or `BriosaProtocolError` in
+Python and JavaScript/TypeScript. The fixture may already exist here too.
+Never repeat any completed operation that changes the job to recover a
+result, even after an upgrade or a [rollback](#roll-back-without-replaying-work).
+
+Portable tests cover the item fields and the TCP fixture path. Licensed
+checks remain open on SA `2024.1.0508.5` and SA `2026.1.0529.7`. See the TCP
+fixture guide for
+[SA 2024](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/tcp-fixtures.md)
+or [SA 2026](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/tcp-fixtures.md).
+
+### Check the Reason for a Refusal
+
+Check [caller restrictions and server policy](/docs/deployment/operation-admission)
+separately. In JavaScript/TypeScript, a caller restriction sets `callerRule`
+while `rule` stays `'unknown'`. When a worker has retired, inspect the SDK
+state and the [guidance for the refused call](/docs/concepts/execution-outcomes).
+`NOT_STARTED` and `MAY_REPLAY` apply only to that refusal. Keep any earlier
+`STARTED_OUTCOME_UNKNOWN` record. Never automatically repeat the interrupted
+operation.
+
+Control Center continues checking a server it started after a temporary
+status pipe timeout. It keeps the original startup deadline and reports the
+exit reason if the server refuses to start.
+
+### Choose Whether to Accept Partial Relationship Data
+
+[Get Relationship Associated Data](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data)
+keeps its strict default. Set `allow_partial_results` to `true` on a single
+read only if the application can use the available outputs. With MP code 2,
+a retrieved type and individual points, the point group, point cloud and
+object getters can each report a refusal. Check all five retrieval rows.
+A refused list is unavailable. Only a retrieved list with zero entries is
+known to be empty. Other incomplete results still fail.
+
+[Separate licensed checks](https://github.com/spatialanalyzer/briosa/issues/616)
+on SA `2024.1.0508.5` and `2026.1.0529.7` confirmed this case with
+Server `0.14.0-dev.2`. On each release, generated gRPC, the packaged CLI
+and MCP each read one fresh plane fit. The CLI and MCP warned about the
+unavailable lists. Each result covers only that target, fixture and
+development package.
+The operation remains `FIXTURE_PENDING` in discovery.
+
+### Radial Projection
+
+For `ConstructPointsAtProjectionOnSurfacesRadialFromWcfAxis`, keep
+using the same X, Y and Z choices. Server 0.14.0 sends the corresponding
+unsigned names to the SDK. Parallel projection is unchanged.
+
+[Separate checks](https://github.com/spatialanalyzer/briosa/issues/614)
+on SA `2024.1.0508.5` and `2026.1.0529.7` verified the destination for each
+unsigned axis using the 0.14.0-dev.2 worker. The harness changed the
+axis argument before sending each command. The corrected public RPC
+has portable tests with a recording SDK and still needs a licensed check.
+
+The earlier signed X trials used the worker from the 0.13.1 package
+directly. Both outcomes remain unknown. Inspect the job before deciding
+how to proceed. Never repeat an interrupted projection to recover the
+result, even after upgrading.
+
+### Roll Back Without Replaying Work
+
+Rolling back a client or server leaves every earlier change in the job. A
+call with an unknown outcome keeps that outcome. Inspect the job before you
+continue. Never repeat a completed or uncertain operation to recover its
+result.
+
+To return to object references on Server 0.14.0, install .NET or
+JavaScript/TypeScript 0.7.0 or Python 0.6.0. Restore the application build
+made for that client.
+
+To return to Server 0.13.1, keep the same exact SA release and follow these
+steps.
+
+1. Stop workflows that need an item-only type such as Event or TCP Fixture.
+2. Restore the server, worker, CLI and MCP server together from one 0.13.1
+   package.
+3. Install .NET or JavaScript/TypeScript 0.6.0 or Python 0.5.3 from
+   [Packages for Earlier Clients](#packages-for-earlier-clients). Restore the
+   application build made for it. Direct gRPC callers restore their earlier
+   request fields.
+4. Update version pins, server paths, any `Briosa:Worker:ExecutablePath`
+   override and the `Briosa.Cli.exe` path in your MCP host.
+5. Check that `GetServerInfo` reports your exact target and compatibility 3.3
+   before you send work.
+
+### Validation of Server 0.14.0
+
+On December 19, 2026, each signed Windows package was checked on its exact
+SA release ([briosa#619](https://github.com/spatialanalyzer/briosa/issues/619)).
+
+| Check | SA 2024.1.0508.5 | SA 2026.1.0529.7 |
+| --- | --- | --- |
+| `Silent` interaction mode sweep in a new job | 57 of 57 steps passed | 57 of 57 steps passed |
+| Final variable read in the sweep | Expected collection, object name and `Plane` type | Expected collection, object name and `Plane` type |
+| .NET 0.7.0, Python 0.6.0 and JavaScript/TypeScript 0.7.0 | Passed | Passed |
+| CLI and MCP server from the package | Passed with MP code 2 | Passed with MP code 2 |
+
+In each client session, the activated SDK and connected application matched
+the exact release.
+
+Licensed checks remain open on both targets for the following cases.
+
+- .NET and JavaScript/TypeScript 0.8.0 and Python 0.7.0
+- The corrected [radial projection](#radial-projection) RPC
+- Item inputs and TCP fixtures
+- Partial relationship reads from the signed packages
+- Operations that need particular hardware or fixtures
+
+See [Lifecycle Control for Agents](/docs/deployment/agent-lifecycle-control#current-validation-status)
+for the lifecycle checks on each target.
+
+See [Installation Selection](/docs/deployment/installation-selection) for
+path and version pins and the
+[changes since Server 0.13.1](https://github.com/spatialanalyzer/briosa/compare/v0.13.1...v0.14.0).
 
 ## Server 0.13.1
 
@@ -62,15 +321,15 @@ package that matches your installed SpatialAnalyzer release. A matching
 SpatialAnalyzer installation and license remain required for SDK operations.
 
 Server 0.13.1 works with all published 0.5.x clients and with the .NET and
-JavaScript/TypeScript 0.6.0 clients for the matching exact target. For a new
-installation, use .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 on
+JavaScript/TypeScript 0.6.0 clients for the matching exact target. If you
+keep 0.13.1, use .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 on
 a [supported Node.js version](#javascript-module-loading). The Server 0.13.1
 release checks covered Python clients through 0.5.2 and predate the 0.6.0
 clients. Applications on client 0.4.0 keep using
 [Server 0.9.2](https://github.com/spatialanalyzer/briosa/releases/tag/v0.9.2).
 
-The RPCs, messages, fields and enum values are unchanged, so the current
-[Server 0.12.0 gRPC API reference](/api/grpc) also covers Server 0.13.1.
+The RPCs, messages, fields and enum values are unchanged, so the earlier
+[Server 0.12.0 gRPC API reference](#documentation-versions) also covers Server 0.13.1.
 Bindings generated for Servers 0.10.2 through 0.13.0 keep working. Only
 comments changed in the `.proto` files, which gives
 `descriptor/briosa.protoset` a new checksum on each target. Update any build
@@ -258,8 +517,10 @@ These changes apply to both targets unless stated.
   On each fixture, all three copies returned MP code 2. Each reversed only
   the requested coordinate and preserved the origin.
   On both targets, the first shipped positive X radial trial stopped
-  with an unknown outcome. No unsigned radial trial ran. An axis error
-  dialog appeared on each target. Do not repeat the call to recover a result.
+  with an unknown outcome. Neither 0.13.1 trial reached an unsigned name.
+  An axis error dialog appeared while the 2026 call was pending and
+  during recovery on 2024. Do not repeat the call to recover a result.
+  See the [later unsigned checks](#radial-projection).
 - **Frame-set import and export keep their layout choices**
   ([briosa#558](https://github.com/spatialanalyzer/briosa/issues/558)). On SA
   2026, one import stopped with unknown completion and was never repeated.
@@ -828,8 +1089,8 @@ installed for applications using client 0.4.0.
   targets (`087741893e8b309d28f48f54d84d800edc77ae1b02c9a9cdaee7cd7649a0ea6e`
   for `2026.1.0529.7`;
   `954e17bf5d9f608b8d9ec70c11c4af73cecb615becbae923ed88838a8f0512a5` for
-  `2024.1.0508.5`), so Server 0.13.0 uses the current
-  [Server 0.12.0 gRPC API reference](/api/grpc) unchanged. Bindings generated
+  `2024.1.0508.5`), so Server 0.13.0 uses the earlier
+  [Server 0.12.0 gRPC API reference](#documentation-versions) unchanged. Bindings generated
   for Server 0.10.2, 0.11.0, or 0.12.0 continue to work with Server 0.13.0, and
   bindings for 0.10.0 or 0.10.1 remain compatible; keep a gRPC receive limit of
   at least 4 MiB. Both targets now share the same Windows package layout on
@@ -948,7 +1209,7 @@ run against the signed Server `0.13.0` packages on either target. The December
 `2026.1.0529.7` ran against signed Server `0.12.0`, not `0.13.0` (see
 [Validation of Server 0.12.0](#validation-of-server-0120) and the
 [December 4, 2026 record](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/testing/evidence/cli-lifecycle-licensed-2026-12-04.md)).
-On SA `2024.1.0508.5`, no licensed CLI or MCP check has been run
+On SA `2024.1.0508.5`, no licensed CLI or MCP lifecycle check has been run
 ([briosa#534](https://github.com/spatialanalyzer/briosa/issues/534)), and SA
 `2026.1.0529.7` licensed observations do not carry over. The connected-SA
 readiness probe remains **Provisional** on both targets, the release workflow
@@ -1937,15 +2198,17 @@ The [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-
 explains the Server 0.10.0 and client 0.5.0 upgrade, and the
 [runtime redesign migration guide](/docs/runtime-redesign-migration) covers
 Server 0.9.x and client 0.4.0. The current [gRPC reference](/api/grpc) documents
-**Server 0.12.0**. The [.NET](/api/dotnet) and
+**Server 0.14.0** with compatibility 4.1. The [.NET](/api/dotnet) and
 [JavaScript/TypeScript](/api/javascript) references document
-**client 0.6.0**, and the [Python](/api/python) reference documents
-**client 0.5.3**. JavaScript/TypeScript client 0.5.1
+**client 0.8.0**, and the [Python](/api/python) reference documents
+**client 0.7.0**. .NET and JavaScript/TypeScript client 0.7.0 and Python
+client 0.6.0 keep object references for the [95 changed inputs](#use-item-references).
+JavaScript/TypeScript client 0.5.1
 shares the 0.5.2 API and has no separate reference.
 Each includes a separate SA 2024 section alongside SA 2026, and each method's
-history page keeps every earlier version. Servers 0.13.0 and 0.13.1 keep the same protobuf
+history page keeps earlier versions. Servers 0.13.0 and 0.13.1 keep the same protobuf
 and public API schemas as Server 0.12.0, so the
-[Server 0.12.0 reference](/api/grpc) also describes them (their changes
+Server 0.12.0 reference also describes them (their changes
 are listed in [Server 0.13.0](#server-0130) and [Server 0.13.1](#server-0131)). Server 0.11.0 kept the same protobuf
 and public API schemas as Server 0.10.2, so the
 [Server 0.10.2 reference](/api/grpc/sa-2026.1.0529.7/0.10.2) also describes
@@ -1956,7 +2219,16 @@ protobuf and public API schemas as 0.9.0, so the
 services and messages; their runtime corrections are listed in
 [Server 0.9.2 Corrections](#server-092-corrections) and
 [Server 0.9.1 Corrections](#server-091-corrections).
-Historical references include [Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2),
+For example, compare the earlier strict relationship read with the
+current one in the version history for
+[gRPC 0.12.0](/api/grpc/relationship-operations/get-relationship-associated-data#release-0.12.0-sa-2026.1.0529.7),
+[.NET 0.6.0](/api/dotnet/relationship-operations/get-relationship-associated-data#release-0.6.0-sa-2026.1.0529.7),
+[JavaScript/TypeScript 0.6.0](/api/javascript/relationship-operations/get-relationship-associated-data#release-0.6.0-sa-2026.1.0529.7)
+or [Python 0.5.3](/api/python/relationship-operations/get-relationship-associated-data#release-0.5.3-sa-2026.1.0529.7).
+The availability table on each page links to both SA targets.
+
+Earlier references include
+[Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2),
 [Server 0.10.1](/api/grpc/sa-2026.1.0529.7/0.10.1),
 [Server 0.10.0](/api/grpc/sa-2026.1.0529.7/0.10.0),
 [JavaScript/TypeScript 0.5.2](/api/javascript/sa-2026.1.0529.7/0.5.2),
@@ -1981,9 +2253,14 @@ Historical references include [Server 0.10.2](/api/grpc/sa-2026.1.0529.7/0.10.2)
 | 0.5.2 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Same API as 0.5.1, with a 16 MiB HTTP/2 receive window |
 | 0.5.2 (.NET and Python) | Servers 0.10.0 through 0.13.1 | Previous .NET API. Python 0.5.3 keeps the same operations and inputs. Check [Optional Inputs](#optional-inputs) and [Python Enum Corrections](#python-enum-corrections). |
 | 0.5.3 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Previous JavaScript/TypeScript API for Node.js 20.19.0 or later. See [JavaScript Module Loading](#javascript-module-loading). |
-| 0.5.3 (Python) | Servers 0.10.0 through 0.13.1 | Current Python API. See [Python Startup and Discovery Diagnostics](#python-startup-and-discovery-diagnostics). |
-| 0.6.0 (.NET) | Servers 0.10.0 through 0.13.1 | Current .NET API. Rebuild applications built against 0.5.2. See [Breaking Changes in .NET 0.6.0](#breaking-changes-in-net-060). |
-| 0.6.0 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Current JavaScript/TypeScript API. Check the Node.js range under [JavaScript Module Loading](#javascript-module-loading) and the [Optional Inputs](#optional-inputs). |
+| 0.5.3 (Python) | Servers 0.10.0 through 0.13.1 | Previous Python API. See [Python Startup and Discovery Diagnostics](#python-startup-and-discovery-diagnostics). |
+| 0.6.0 (.NET) | Servers 0.10.0 through 0.13.1 | Previous .NET API. Rebuild applications built against 0.5.2. See [Breaking Changes in .NET 0.6.0](#breaking-changes-in-net-060). |
+| 0.6.0 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1 | Previous JavaScript/TypeScript API. Check the Node.js range under [JavaScript Module Loading](#javascript-module-loading) and the [Optional Inputs](#optional-inputs). |
+| 0.6.0 (Python) | Server 0.14.0 | Earlier Python API with object references. Check list annotations and [nested values](#check-required-values-before-dispatch). |
+| 0.7.0 (.NET) | Server 0.14.0 | Earlier .NET API with object references. Rebuild with `MachineId`. |
+| 0.7.0 (JavaScript/TypeScript) | Server 0.14.0 | Earlier JavaScript/TypeScript API with object references. See [client runtimes](/docs/getting-started/prerequisites). |
+| 0.7.0 (Python) | Server 0.14.0 with compatibility 4.1 | Current Python reference. Uses [item references](#use-item-references). |
+| 0.8.0 (.NET and JavaScript/TypeScript) | Server 0.14.0 with compatibility 4.1 | Current .NET and JavaScript/TypeScript references. Use [item references](#use-item-references). |
 
 The [public compatibility matrix](https://github.com/spatialanalyzer/briosa/blob/main/compatibility/matrix.json) records the tested package identities and their fake-SDK scenarios, distinguishing published artifacts from development candidates. This is compatibility evidence, not licensed validation of every MP operation. Preserve legacy installations until their consuming applications migrate. `BRIOSA_SERVER_PATH` requires explicit opt-in; prefer per-application selectors.
 The product guides, installation instructions, release status, and MP catalog

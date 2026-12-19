@@ -227,9 +227,19 @@ its field name, its effect (`INTERACTIVE_UI` or `BACKGROUND_WORK`), the
 condition that activates it, and what omitting it does, with the admission of a
 request that turns on that option alone. Discovery never reports `CALLER_PROFILE`
 or `CALLER_FLAG` because `ListCapabilities` ignores the caller restriction
-header. Starting with 0.5.1, the first-party clients expose the Server
-0.10.1 values. The 0.5.0 clients ignore them. See
+header. The 0.5.0 clients ignore policy details. From 0.5.1 the clients
+expose the server's own denial details. See
 [Server Discovery](/api/grpc/sa-2026.1.0529.7/discovery#policy-denial-details).
+
+When the server admits the operation but a caller restriction blocks the
+request, read the caller fields from the operation error. The server's profile
+and denied flag describe a different decision.
+
+| Client for Server 0.14.0 | Where to Find a Caller Denial |
+| --- | --- |
+| .NET 0.7.0 and 0.8.0 | `Rule` is `CallerProfile` or `CallerFlag`. Read `CallerAdmissionProfile` or `CallerDeniedFlag`. |
+| JavaScript/TypeScript 0.7.0 and 0.8.0 | `rule` stays `'unknown'`. Read `callerRule` and either `callerAdmissionProfile` or `callerDeniedFlag`. |
+| Python 0.6.0 and 0.7.0 | `rule` is `CALLER_PROFILE` or `CALLER_FLAG`. Read `caller_admission_profile` or `caller_denied_flag`. |
 
 ## Caller Restriction
 
@@ -373,5 +383,7 @@ safety `Safe` to `Unsafe`, because replaying one prompts the operator again.
 An operation whose replay safety is `Unknown` or `Unspecified` is denied as
 unreviewed (`operation-risk-unreviewed`) under every setting.
 
-The [authoritative policy guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/command-policy-and-auditing.md)
-gives the full precedence and the audit records.
+See the policy guides for
+[SA 2026](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/command-policy-and-auditing.md)
+and [SA 2024](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/command-policy-and-auditing.md)
+for the full precedence and audit records.

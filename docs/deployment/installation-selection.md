@@ -10,16 +10,30 @@ client from the Briosa server distribution it can run. One workstation can keep
 SpatialAnalyzer (SA) 2024.1.0508.5 and SA 2026.1.0529.7 products, including several Briosa versions
 for either target. Each application makes its own selection.
 
-:::note[Clients 0.6.0 and 0.5.3]
+:::note[Match the Server and Client]
 
-This guide describes Server 0.13.1 and the current clients, .NET and
-JavaScript/TypeScript 0.6.0 and Python 0.5.3, available for both exact SA targets. See
-[Release Status](/docs/releases) for package links and validation. Client 0.4.0
-keeps selecting Server 0.9.x (such as 0.9.2) and rejects Server 0.10.x, 0.11.0,
-0.12.0, and 0.13.x, so keep 0.9.2 installed beside 0.13.1 until its applications
-migrate.
-Published 0.1.1 clients keep their exact Server 0.6.1 pin; installing a newer
-server does not change those clients.
+Choose one row for your exact SpatialAnalyzer release, `2024.1.0508.5` or
+`2026.1.0529.7`. Install the server and the package for your language.
+
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](/docs/releases#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Use the first row for a new application. Its clients send
+[item references](/docs/releases#use-item-references) for 95 inputs and
+require compatibility 4.1 or a later 4.x revision. The clients in the second
+row send object references and accept 4.0 or a later 4.x revision.
+
+The clients check the target and compatibility before launch. A path or
+version pin cannot make a client work with a server outside its row.
+Use the [CLI and MCP server](/docs/deployment/cli-and-mcp) or the gRPC
+protocol artifact from the same server release.
+
+See [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for commands. Applications on client 0.4.0 need Server 0.9.x
+until they [migrate](/docs/server-0-10-and-client-0-5-migration).
 
 :::
 
@@ -29,22 +43,31 @@ server does not change those clients.
 | --- | --- |
 | Client package SA target | Exactly matches the selected server product |
 | Activated software development kit (SDK) and connected SA | Each exactly matches the server target before execution |
-| Declared client compatibility | Server installation matches the exact SA target and declares support for this client (published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 work with Servers 0.10.0 through 0.13.1 and Client 0.4.0 works with Server 0.9.x) |
+| Declared client compatibility | Same contract major and at least the minimum revision required by the client |
 | Server package version | Meets the application's optional version constraints |
 | Generation artifact | Remains pinned for reproducible client builds |
 | Running server provenance | Matches the selected installation's manifest |
 
 Server-client compatibility covers lifecycle, errors, execution outcomes,
 presence, capabilities, admission, and ownership. A matching protobuf package
-or version number alone is insufficient. All published **0.5.x** clients and .NET and JavaScript/TypeScript **0.6.0** work with Servers **0.10.0** through
-**0.13.1**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through
-0.9.2). Before launch, a 0.5.x or 0.6.0 client
-checks that the installation matches the exact SA target and declares support
-for this client; it rejects Server 0.9.x and earlier, while client 0.4.0 rejects
-Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x. A server minor release can keep the same
-compatible client versions, as Servers 0.11.0, 0.12.0, and 0.13.0 do, or it can require a
-client upgrade;
-each release's notes state which client versions work with it. Earlier pairings:
+or version number alone is insufficient. Server **0.14.0** declares
+compatibility **4.1**.
+
+- .NET and JavaScript/TypeScript **0.8.0** and Python **0.7.0** require
+  **4.1** or a later 4.x revision and send
+  [item references](/docs/releases#use-item-references). They reject a
+  development build that declares 4.0, such as `0.14.0-dev.2`.
+- .NET and JavaScript/TypeScript **0.7.0** and Python **0.6.0** require
+  **4.0** or a later 4.x revision and send object references.
+
+All of these clients reject **0.13.1** even if you pin its path.
+
+All published **0.5.x** clients and .NET and JavaScript/TypeScript **0.6.0**
+work with Servers **0.10.0** through **0.13.1**. They reject Server 0.14.0.
+Client **0.4.0** works with Server **0.9.x** (0.9.0 through 0.9.2).
+Check the [release notes](/docs/releases) before upgrading either package.
+
+
 Servers **0.7.0** and **0.8.0** work with clients **0.2.0** and **0.3.0**, and
 Server **0.6.0** works only with client **0.1.0**. Client 0.1.1 pins the exact
 Server 0.6.1 build; clients 0.2.0 and 0.3.0 also accept that reviewed build as
@@ -79,7 +102,7 @@ using Briosa;
 
 var selection = new BriosaServerSelection
 {
-    Version = "0.13.1",
+    Version = "0.14.0",
     SearchRoots = [@"D:\Briosa Packages"],
 };
 var report = BriosaInstallations.Discover(selection);
@@ -97,7 +120,7 @@ For Node.js with the exact-target package installed under the `briosa` alias:
 ```typescript
 import { createBriosaClient, discoverInstallations } from 'briosa';
 
-const serverSelection = { version: '0.13.1' };
+const serverSelection = { version: '0.14.0' };
 const report = await discoverInstallations(serverSelection);
 const client = createBriosaClient();
 try {
@@ -117,7 +140,7 @@ from briosa import BriosaClient, BriosaServerSelection, BriosaStartOptions
 
 
 async def main():
-    selection = BriosaServerSelection(version="0.13.1")
+    selection = BriosaServerSelection(version="0.14.0")
     client = BriosaClient()
     try:
         await client.start(BriosaStartOptions(
@@ -145,27 +168,55 @@ inclusive minimum/exclusive maximum versions, exclusions, permitted scopes, and
 prerelease opt-in. An ID and executable path are mutually exclusive. Invalid
 explicit choices fail; the client does not silently choose another installation.
 
-In .NET 0.5.2 and 0.6.0 and in JavaScript/TypeScript 0.5.3 and 0.6.0, include the portable scope
-when specifying an executable path. Check the discovery report for exclusions
+In .NET 0.5.2 and later and JavaScript/TypeScript 0.5.3 and later, include
+the portable scope when specifying an executable path. Check the discovery report for exclusions
 and for [installation protection errors](./diagnostics).
 
 In Python, an `executable_path` pin always has the `portable` scope, even for
 a file inside a package store, so include `"portable"` in `allowed_scopes`.
 The client checks the executable first. A pin whose executable is missing
 fails with `server-installation-invalid`. A valid pin that `allowed_scopes`
-excludes fails with `server-installation-incompatible`. Python 0.5.3 adds the
-scope requirement to that message and suggests `installation_id` for a store
+excludes fails with `server-installation-incompatible`. Python 0.5.3 and
+later explain the scope requirement and suggest `installation_id` for a store
 installation. A path pin bypasses the protection check. An `installation_id`
 pin keeps its store scope and, for an elevated client, that check. Python
-0.5.3 also lists each unprotected machine installation in the discovery
-report and skips the Briosa Installer's own product in a package store.
+0.5.3 and later also list each unprotected machine installation in the discovery
+report and skip the Briosa Installer's own product in a package store.
 
-The selection remains fixed for the session. Recovery uses the same distribution.
-A newly installed release becomes eligible only on a fresh explicit startup. On
-a fresh start with automatic selection, published 0.5.x and 0.6.0 clients choose Server
-0.13.1 when it is the newest eligible installed server for their exact SA
-target. An application that pins
-`0.12.0` keeps that server until you update its pin.
+The selection stays fixed throughout the session, including recovery. Suppose
+you install both Server 0.13.1 and 0.14.0 for the same SA target. On a fresh
+start with automatic selection, Python 0.5.3 chooses 0.13.1 and Python 0.6.0
+and 0.7.0 choose 0.14.0. A Python 0.5.3 application pinned to `0.12.0` keeps using
+that installation. Change the pin when you upgrade the client.
+
+### Select an Extracted ZIP
+
+Automatic selection ignores a ZIP that you extract to a folder such as
+`C:\Briosa`. A version pin alone does not make that folder eligible. A search
+root works only for a folder that uses the Installer package store layout.
+Set these options in each application that starts the extracted server.
+
+| Setting | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- |
+| Absolute path of the extracted `Briosa.Server.exe` | `ExecutablePath` | `executable_path` | `executablePath` |
+| Include `portable` if you restrict scopes | `AllowedScopes` | `allowed_scopes` | `allowedScopes` |
+| Leave the installation ID unset | `InstallationId` | `installation_id` | `installationId` |
+| Match the extracted server if you pin a version | `Version` | `version` | `version` |
+
+Choose the folder for your exact SA release.
+
+- SA 2024 uses `C:\Briosa\briosa-0.14.0-sa-2024.1.0508.5-win-x64\Briosa.Server.exe`
+- SA 2026 uses `C:\Briosa\briosa-0.14.0-sa-2026.1.0529.7-win-x64\Briosa.Server.exe`
+
+The server starts the `Briosa.Worker.exe` beside it by default. Remove an
+older `Briosa:Worker:ExecutablePath` setting or
+`Briosa__Worker__ExecutablePath` environment variable, or point it at the
+worker in the same folder.
+
+A client starts the selected server on its own loopback port. If you start a
+server yourself, it listens on `127.0.0.1:50051` by default. Give each server
+that runs at the same time its own `Briosa:Endpoint:Port`. Pass that address
+to the matching CLI with `--endpoint`.
 
 ## Find the SpatialAnalyzer Application
 
@@ -203,6 +254,10 @@ Existing packages retain their original runtime requirements:
 | 0.5.3 (Python) | Servers 0.10.0 through 0.13.1. Same operations and inputs as 0.5.2, with more specific [startup and discovery diagnostics](/docs/releases#python-startup-and-discovery-diagnostics). |
 | 0.6.0 (.NET) | Servers 0.10.0 through 0.13.1. Has breaking changes for applications built with 0.5.2. See [Release Status](/docs/releases) before upgrading. |
 | 0.6.0 (JavaScript/TypeScript) | Servers 0.10.0 through 0.13.1. Supports Node.js 20.19 or later in 20.x, 22.13 or later in 22.x, 23.5 or later in 23.x, and 24.x through 26.x. Check [which inputs the server requires](/docs/releases#optional-inputs) before omitting a list. |
+| 0.6.0 (Python) | Server 0.14.0. Requires compatibility 4.0 or a later 4.x revision. Uses object references for the 95 inputs. |
+| 0.7.0 (.NET and JavaScript/TypeScript) | Server 0.14.0. Requires compatibility 4.0 or a later 4.x revision. Uses object references for the 95 inputs. |
+| 0.7.0 (Python) | Server 0.14.0. Requires compatibility 4.1 or a later 4.x revision. Sends [item references](/docs/releases#use-item-references). |
+| 0.8.0 (.NET and JavaScript/TypeScript) | Server 0.14.0. Requires compatibility 4.1 or a later 4.x revision. Sends [item references](/docs/releases#use-item-references). |
 
 Installing a new server does not broaden an old client's compatibility. Keep
 the old distribution installed until applications using it have migrated.
@@ -214,13 +269,15 @@ client line ignores that variable by default. A temporary explicit
 precedence.
 
 Keep each extracted portable distribution complete, including its manifest and
-worker. Use an absolute server path or explicit search root. Use the installer's
-registration rescan for committed custom stores rather than setting a shared
-environment variable.
+worker. [Select it by its absolute server path](#select-an-extracted-zip). Use
+the installer's registration rescan or an explicit search root for committed
+custom stores rather than setting a shared environment variable.
 
 Keep old distributions while older applications depend on them. Rollback means
 selecting a previous compatible installation for that application, or restoring
 its previous client package. It never replaces a running session's distribution.
+Follow [Roll Back Without Replaying Work](/docs/releases#roll-back-without-replaying-work)
+to return to Server 0.13.1 or to an earlier client.
 
 ## Diagnose Selection Without Starting SA
 
