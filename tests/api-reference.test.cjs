@@ -24,7 +24,15 @@ const revision = (family, id, release, target) => {
   return $(`li[id="${pair(release, target)}"]`).closest('section.api-revision');
 };
 
-async function reference() {
+// The release each family's current reference documents, and the first client
+// releases for Server 0.14.0, which still take object references.
+const currentRelease = {grpc: '0.14.0', dotnet: '0.8.0', python: '0.7.0', javascript: '0.8.0'};
+const firstClients = {dotnet: '0.7.0', python: '0.6.0', javascript: '0.7.0'};
+
+// Parsing every release takes minutes, and the tests only read the result.
+let parsedReference;
+const reference = () => (parsedReference ??= parseReference());
+async function parseReference() {
   const {loadReference} = await import('../plugins/api-reference/content.mjs');
   const {contexts, releases, compatibility} = await loadReference(root);
   // Each SA target is read at the newest release that documents it.
@@ -49,7 +57,7 @@ test('SA target roots and release roots serve real HTML instead of a client-reco
       if (url) { clearTimeout(timeout); resolve(url); }
     });
   });
-  for (const route of ['/api/grpc/sa-2026.1.0529.7', '/api/dotnet/sa-2024.1.0508.5/', '/api/grpc/sa-2026.1.0529.7/0.7.0', '/api/grpc/sa-2026.1.0529.7/0.9.0', '/api/grpc/0.7.0/sa-2024.1.0508.5']) {
+  for (const route of ['/api/grpc/sa-2026.1.0529.7', '/api/dotnet/sa-2024.1.0508.5/', '/api/grpc/sa-2026.1.0529.7/0.7.0', '/api/grpc/sa-2026.1.0529.7/0.9.0', '/api/grpc/0.7.0/sa-2024.1.0508.5', '/api/grpc/sa-2024.1.0508.5/0.12.0', '/api/dotnet/sa-2026.1.0529.7/0.7.0', '/api/python/sa-2024.1.0508.5/0.6.0', '/api/javascript/sa-2026.1.0529.7/0.7.0']) {
     const response = await fetch(origin + route);
     assert.equal(response.status, 200, route);
     assert.doesNotMatch(load(await response.text())('h1').text(), /Page Not Found/);
@@ -268,14 +276,23 @@ test('search prefers the release of the reference being read, including release-
   assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current']]);
   assert.equal(searchFilters('/docs/intro', current), undefined);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
-  for (const [family, release] of Object.entries({grpc: '0.12.0', dotnet: '0.6.0', python: '0.5.3', javascript: '0.6.0'})) {
-    for (const target of ['2024.1.0508.5', '2026.1.0529.7']) assert.equal(built[family][target], release, `${family} ${target}`);
+  for (const [family, release] of Object.entries(currentRelease)) {
+    for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      assert.equal(built[family][target], release, `${family} ${target}`);
+      const base = `/api/${family}/sa-${target}`;
+      const scope = (tag) => [[tag, 'docusaurus_tag:docs-catalog-current'], 'sa_target:' + target];
+      assert.deepEqual(searchFilters(base + '/file-operations', built), scope(`docusaurus_tag:docs-${family}-${release}`));
+      const earlier = family === 'grpc' ? ['0.12.0'] : [firstClients[family], family === 'python' ? '0.5.3' : '0.6.0'];
+      for (const previous of earlier) {
+        assert.deepEqual(searchFilters(`${base}/${previous}/file-operations`, built), scope(`api_family_release:${family}-${previous}`));
+      }
+    }
   }
 });
 
 test('shared client history links each release and SA target to its own gRPC contract', () => {
   const id = 'analysis-operations/get-cone-properties';
-  for (const [family, releases] of Object.entries({dotnet: ['0.6.0', '0.5.2'], javascript: ['0.6.0', '0.5.3'], python: ['0.5.3', '0.5.2']})) {
+  for (const [family, releases] of Object.entries({dotnet: ['0.8.0', '0.7.0', '0.6.0', '0.5.2'], javascript: ['0.8.0', '0.7.0', '0.6.0', '0.5.3'], python: ['0.7.0', '0.6.0', '0.5.3', '0.5.2']})) {
     const $ = read(`/api/${family}/${id}`);
     for (const release of releases) {
       const section = revision(family, id, release, '2024.1.0508.5');
@@ -302,11 +319,11 @@ test('LADAR indexes preserve target-specific bookmarks alongside the original gr
   const group = 'instrument-operations-api-ladar';
   const method = 'set-ladar-automeas-point';
   for (const [family, previous, alternate] of [
-    ['dotnet', '0.5.2', 'setladarautomeaspointasync'],
-    ['javascript', '0.5.3', 'setladarautomeaspoint'],
-    ['python', '0.5.2', 'set_ladar_auto_meas_point'],
+    ['dotnet', ['0.7.0', '0.6.0', '0.5.2'], 'setladarautomeaspointasync'],
+    ['javascript', ['0.7.0', '0.6.0', '0.5.3'], 'setladarautomeaspoint'],
+    ['python', ['0.6.0', '0.5.3', '0.5.2'], 'set_ladar_auto_meas_point'],
   ]) {
-    for (const release of ['', previous]) for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    for (const release of ['', ...previous]) for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
       const base = `/api/${family}/sa-${target}`;
       const route = `${base}${release && '/' + release}/${group}`;
       const $ = read(route);
@@ -328,10 +345,10 @@ test('LADAR indexes preserve target-specific bookmarks alongside the original gr
 test('a method from another target never claims the local availability heading', () => {
   const target = '2024.1.0508.5';
   for (const [family, previous, group, method] of [
-    ['grpc', '0.10.2', 'instrument-operations-api-ladar', 'set-ladar-automeas-point'],
-    ['dotnet', '0.5.2', 'relationship-operations', 'extract-geometry-from-point-clouds'],
+    ['grpc', ['0.12.0', '0.10.2'], 'instrument-operations-api-ladar', 'set-ladar-automeas-point'],
+    ['dotnet', ['0.7.0', '0.6.0', '0.5.2'], 'relationship-operations', 'extract-geometry-from-point-clouds'],
   ]) {
-    for (const release of ['', previous]) {
+    for (const release of ['', ...previous]) {
       const route = `/api/${family}/sa-${target}${release && '/' + release}/${group}`;
       const $ = read(route);
       const heading = $(`[id="${method}"]`);
@@ -440,11 +457,26 @@ test('method pages render their contract as an operation panel with highlighted,
   // Copy and expand controls need JavaScript and are added after hydration, so
   // the served page and its search records carry no button text.
   assert.equal($('.api-contract button').length, 0);
-  // Servers 0.13.0 and 0.13.1 share the 0.12.0 wire schema.
-  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.12.0', 'Same Contract 0.13.0 · 0.13.1']);
-  assert.equal($('.api-same-contract').text(), 'Servers 0.13.0 and 0.13.1 serve this same contract; Release Status lists their changes.');
-  assert.equal($('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions');
-  assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.12\.0\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
+  // Server 0.14.0 has its own contract, so its pages name no other server.
+  assert.deepEqual($('.api-applies .sl-chip').toArray().map((n) => $(n).text()), ['SA 2026.1.0529.7', 'Server 0.14.0']);
+  assert.equal($('.api-same-contract').length, 0);
+  assert.match($('#execution-notes').nextUntil('h2').text(), /Server 0\.14\.0\. Choose the SpatialAnalyzer target above;/, 'the released sentence is unchanged');
+  // Servers 0.13.0 and 0.13.1 share the 0.12.0 wire schema, which its release address keeps.
+  for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    for (const id of ['', '/file-operations', '/relationship-operations', '/reporting-operations']) {
+      const route = `/api/grpc/sa-${target}/0.12.0${id}`;
+      const shared = read(route);
+      assert.deepEqual(shared('.api-applies .sl-chip').toArray().map((n) => shared(n).text()), ['SA ' + target, 'Server 0.12.0', 'Same Contract 0.13.0 · 0.13.1'], route);
+      assert.equal(shared('.api-same-contract').text(), 'Servers 0.13.0 and 0.13.1 serve this same contract; Release Status lists their changes.', route);
+      assert.equal(shared('.api-same-contract a').attr('href'), '/docs/releases#documentation-versions', route);
+      if (id) assert.match(shared('article').text(), /Server 0\.12\.0\. Choose the SpatialAnalyzer target above;/, `${route} keeps the released sentence`);
+      const current = read(`/api/grpc/sa-${target}${id}`);
+      assert.deepEqual(current('.api-applies .sl-chip').toArray().map((n) => current(n).text()), ['SA ' + target, 'Server 0.14.0'], route);
+      assert.equal(current('.api-same-contract').length, 0, route);
+    }
+    const entry = revision('grpc', 'file-operations/direct-cad-access', '0.12.0', target).find(`li[id="${pair('0.12.0', target)}"]`);
+    assert.equal(entry.find(`a[href="/api/grpc/sa-${target}/0.12.0/file-operations"]`).text(), 'Group Notes', target);
+  }
   // The earlier Server 0.10.2 reference keeps its historical Same Contract note for Server 0.11.0.
   const previous = read('/api/grpc/sa-2026.1.0529.7/0.10.2/file-operations');
   assert.deepEqual(previous('.api-applies .sl-chip').toArray().map((n) => previous(n).text()), ['SA 2026.1.0529.7', 'Server 0.10.2', 'Same Contract 0.11.0']);
@@ -505,7 +537,7 @@ for (const family of ['dotnet', 'javascript', 'python', 'grpc']) {
       const link = group('article aside a').filter((_, a) => group(a).text() === 'SA ' + t26 + ' reference');
       assert.equal(link.length, 1, base(t24) + ladar);
       assert.equal(link.attr('href'), base(t26) + ladar);
-      if (current && ['dotnet', 'javascript'].includes(family)) {
+      if (current && family !== 'grpc') {
         assert.ok(link.closest('aside').text().includes('client ' + release), family);
         for (const page of [group, read(base(t24) + ellipses)]) {
           assert.ok(page('meta[name="description"]').attr('content').includes(release), family);
@@ -554,8 +586,111 @@ test('release-qualified addresses redirect statically to current references or h
     assert.ok(!existsSync(path.join(root, 'build', `api/${family}/${olderRelease}/sa-${target}/${method}.html`)), 'release-first method aliases are retired');
     const toolbar = read(canonical)('.api-toolbar');
     assert.deepEqual(toolbar.find('.api-version-label').toArray().map((n) => n.children[0].data), ['SpatialAnalyzer', family === 'grpc' ? 'Server Release' : 'Client Release']);
-    for (const base of [`/api/${family}/sa-${target}`, `/api/${family}/sa-${target}/${previousRelease}`, `/api/${family}/sa-${target}/${olderRelease}`]) {
+    const recent = family === 'grpc' ? ['0.12.0'] : [firstClients[family], family === 'python' ? '0.5.3' : '0.6.0'];
+    for (const base of [`/api/${family}/sa-${target}`, ...[previousRelease, olderRelease, ...recent].map((release) => `/api/${family}/sa-${target}/${release}`)]) {
       assert.equal(readFileSync(path.join(root, 'build', base, 'index.html'), 'utf8'), readFileSync(path.join(root, 'build', base + '.html'), 'utf8'));
+    }
+  }
+});
+
+test('the Server 0.14.0 releases add no release-qualified method addresses', () => {
+  const published = JSON.parse(readFileSync(path.join(root, 'plugins/api-reference/targets.json'), 'utf8'));
+  assert.deepEqual(published.compatibilityAddresses, {
+    grpc: ['0.9.0', '0.8.0', '0.7.0', '0.5.1'],
+    dotnet: ['0.4.0', '0.3.0', '0.2.0', '0.1.0'],
+    python: ['0.4.0', '0.3.0', '0.2.0', '0.1.0'],
+    javascript: ['0.4.0', '0.3.0', '0.2.0', '0.1.0'],
+  });
+  assert.deepEqual(published.sameContract, {grpc: {'0.12.0': ['0.13.0', '0.13.1'], '0.10.2': ['0.11.0'], '0.9.0': ['0.9.1', '0.9.2']}});
+  const map = sitemap();
+  const method = 'file-operations/get-working-directory';
+  for (const [family, release] of Object.entries(currentRelease)) {
+    const versions = JSON.parse(readFileSync(path.join(root, family + '_versions.json'), 'utf8'));
+    assert.equal(versions[0], release, family);
+    assert.deepEqual(Object.keys(published.snapshots[family]).sort(), [...versions].sort(), `${family} records a target for every release`);
+    assert.ok(versions.every((version) => published.snapshots[family][version] === '2026.1.0529.7'), family);
+    const added = family === 'grpc' ? [release] : [release, firstClients[family]];
+    assert.deepEqual(versions.slice(0, added.length), added, family);
+    for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      for (const version of added) {
+        assert.ok(!existsSync(path.join(root, 'build', `api/${family}/sa-${target}/${version}/${method}.html`)), `${family} ${version} ${target}`);
+        assert.ok(!existsSync(path.join(root, 'build', `api/${family}/${version}/sa-${target}.html`)), `${family} ${version} ${target}`);
+        assert.equal(revision(family, method, version, target).length, 1, `${family} ${version} ${target} is in the method history`);
+      }
+      // The current release is served at the target's own address only.
+      assert.ok(!existsSync(path.join(root, 'build', `api/${family}/sa-${target}/${release}.html`)), `${family} ${target}`);
+      assert.ok(map.includes(`https://briosa.dev/api/${family}/sa-${target}/${method}</loc>`), `${family} ${target}`);
+    }
+  }
+});
+
+test('the current clients name items in 95 inputs on 90 calls and leave earlier signatures in history', async () => {
+  const {contexts} = await reference();
+  const methods = (family, release, target) => {
+    const ctx = contexts.find((c) => c.family === family && c.release === release && c.target === target);
+    return Object.fromEntries(Object.values(ctx.pages).filter((p) => p.kind === 'method').map((p) => [p.id, p]));
+  };
+  const count = (code, word) => code.match(new RegExp(`\\b${word}\\b`, 'g'))?.length ?? 0;
+  const asObjects = (code) => code.replaceAll('CollectionItemName', 'CollectionObjectName');
+  const fixture = 'instrument-operations/construct-tcp-fixture';
+  const optIn = 'relationship-operations/get-relationship-associated-data';
+  // A method present in both releases whose first block, its signature, differs.
+  const changes = (family, first, current, target) => {
+    const [before, after] = [methods(family, first, target), methods(family, current, target)];
+    assert.deepEqual(Object.keys(after).sort(), Object.keys(before).sort(), `${family} ${target} documents the same methods`);
+    return Object.keys(after).filter((id) => after[id].codes[0] !== before[id].codes[0]).sort();
+  };
+  const signatures = (family, first, target, id) => [
+    read(`/api/${family}/sa-${target}/${id}`)('.api-op pre').first().text(),
+    revision(family, id, first, target).find('.api-revision-contract pre').first().text(),
+  ];
+  for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+    // Each new gRPC field stands beside the object field it can replace.
+    const served = changes('grpc', '0.12.0', '0.14.0', target);
+    assert.ok(served.includes(optIn), target);
+    const calls = served.filter((id) => id !== optIn);
+    assert.equal(calls.length, 90, `gRPC ${target}`);
+    let fields = 0;
+    for (const id of served) {
+      const [now, before] = signatures('grpc', '0.12.0', target, id);
+      const lines = now.split('\n');
+      const kept = before.split('\n');
+      let from = 0;
+      for (const line of kept) {
+        const at = lines.indexOf(line, from);
+        assert.ok(at >= 0, `gRPC ${target} ${id} keeps ${line.trim()}`);
+        from = at + 1;
+      }
+      const added = lines.filter((line) => !kept.includes(line)).map((line) => line.trim());
+      if (id === optIn) {
+        assert.deepEqual(added, ['optional bool allow_partial_results = 2;'], target);
+        continue;
+      }
+      assert.ok(added.length > 0, `gRPC ${target} ${id}`);
+      for (const line of added) assert.match(line, /^(?:optional|repeated) CollectionItemName \w+ = \d+;$/, `gRPC ${target} ${id}`);
+      fields += added.length - (id === fixture ? 1 : 0);
+    }
+    assert.equal(fields, 95, `gRPC ${target} request fields`);
+    for (const [family, first] of Object.entries(firstClients)) {
+      const changed = changes(family, first, currentRelease[family], target);
+      assert.deepEqual(changed, calls, `${family} ${target} changes the calls whose gRPC requests gained item fields`);
+      let inputs = 0;
+      for (const id of changed) {
+        const where = `${family} ${target} ${id}`;
+        const [now, before] = signatures(family, first, target, id);
+        const items = count(now, 'CollectionItemName') - count(before, 'CollectionItemName');
+        assert.ok(items > 0, where);
+        // Names, order, defaults and every other type stay the same.
+        assert.equal(asObjects(now), asObjects(before), where);
+        assert.equal(revision(family, id, currentRelease[family], target).find('.api-revision-contract pre').first().text(), now, where);
+        if (id === fixture) {
+          const result = {dotnet: 'Task<CollectionItemName>', python: '-> CollectionItemName', javascript: 'Promise<CollectionItemName>'}[family];
+          assert.ok(now.includes(result), where);
+          assert.ok(before.includes(asObjects(result)), where);
+        }
+        inputs += items - (id === fixture ? 1 : 0);
+      }
+      assert.equal(inputs, 95, `${family} ${target} inputs`);
     }
   }
 });
