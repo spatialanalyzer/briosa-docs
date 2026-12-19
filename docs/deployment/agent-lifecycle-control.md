@@ -279,13 +279,13 @@ This page intentionally provides **no paste-and-run multi-step script**—see
 requires its own result check and for the exact step sequences.
 
 To list the CLI commands and options offline without contacting a server, run
-`.\Briosa.Cli.exe help`. Its `data.usage` lines include `lifecycle status`, the
+`.\Briosa.Cli.exe help`. In 0.14.0 the `data.usage` lines include `lifecycle status`, the
 `mcp` line with both grants, and all seven SDK and application lifecycle
 commands (the SA `2024.1.0508.5` executable names `SA 2024.1.0508.5` in place
 of `SA 2026.1.0529.7`):
 
 ```text
-  lifecycle status [--endpoint URL] (Server 0.10.0 or later for SA 2026.1.0529.7)
+  lifecycle status [--endpoint URL]
   mcp [--max-inline-bytes N] [--endpoint URL] [--allow sdk-lifecycle] [--allow application-lifecycle]
   lifecycle start-spatial-analyzer-sdk --allow sdk-lifecycle [--deadline-seconds N] [--endpoint URL]
   lifecycle connect-to-spatial-analyzer --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
@@ -294,7 +294,7 @@ of `SA 2026.1.0529.7`):
   lifecycle stop-spatial-analyzer-sdk --allow sdk-lifecycle --expected-sdk-generation N [--deadline-seconds N] [--endpoint URL]
   lifecycle launch-spatial-analyzer --allow application-lifecycle [--start-minimized] [--deadline-seconds N] [--endpoint URL]
   lifecycle close-owned-spatial-analyzer --allow application-lifecycle --expected-application-generation N [--deadline-seconds N] [--endpoint URL]
-Lifecycle changes work with Server 0.10.2 or later for SA 2026.1.0529.7.
+Commands that contact a Briosa server work with Server 0.14.0 or later for SA 2026.1.0529.7.
 ```
 
 ## Compatible Server Versions

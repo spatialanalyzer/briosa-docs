@@ -185,9 +185,10 @@ Policy, readiness and queue-capacity failures occur before field validation
 and carry no validation detail. If the server reports `INTERNAL` with
 diagnostic `request-violation-after-mapping` and disposition **outcome
 unknown**, execution may have started. Follow the returned replay guidance.
-The 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 ignore
-`request_validation`. Direct gRPC callers can read it using the protocol
-artifact from Server 0.10.2 onward. See
+Direct gRPC callers can read `request_validation` when the server supplies it.
+The language clients do not expose this field on their operation errors.
+This includes .NET and JavaScript/TypeScript through 0.8.0 and Python through
+0.7.0. For the wire format available since Server 0.10.2, see
 [Request Validation Details](/api/grpc/sa-2026.1.0529.7/discovery#request-validation-details).
 
 ## The Three Outcomes That Matter

@@ -28,7 +28,8 @@ execution. Connections remain local and use loopback.
 The package name identifies the SA target. The package version identifies
 the client release. Current clients require Server 0.14.0 for the same
 target, as do .NET and JavaScript/TypeScript **0.7.0** and Python **0.6.0**.
-For older applications, these versions work with Servers **0.10.0**,
+
+The following older clients work with Servers **0.10.0**,
 **0.10.1**, **0.10.2**, **0.11.0**, **0.12.0**, **0.13.0** and **0.13.1**.
 
 - .NET **0.5.0** through **0.5.2** and **0.6.0**
@@ -63,14 +64,16 @@ Server 0.14.0 declares compatibility 4.1 on both targets. .NET and
 JavaScript/TypeScript 0.8.0 and Python 0.7.0 send
 [item references](#use-item-references) and require 4.1 or a later 4.x
 revision. They reject a development build that declares 4.0, such as
-`0.14.0-dev.2`.
+`0.14.0-dev.2`. For source builds, use `0.14.0-dev.4` or later. The local
+`0.14.0-dev.3` checkpoint reported 4.1 with only the TCP fixture changes.
 
 .NET and JavaScript/TypeScript 0.7.0 and Python 0.6.0 send object references
 and accept 4.0 or a later 4.x revision. An object reference cannot carry the
 type of an event, a TCP fixture or another item-only type.
 
-JavaScript/TypeScript 0.8.0 also combines every part of a split Protobuf
-reply. Client 0.7.0 could lose points, list entries or error details from one.
+When a Protobuf reply splits a message field across several occurrences,
+JavaScript/TypeScript 0.8.0 merges them. Client 0.7.0 could lose points,
+list entries or error details from such a reply.
 
 A Python application on Server 0.13.1 needs Python 0.5.3 to follow these
 instructions. Python 0.6.0 and 0.7.0 filter out that server before launch,
@@ -127,8 +130,9 @@ In C#, supply `CollectionMachineId.MachineId` in code and in serialized
 input. JavaScript checks machine references before sending a request.
 Optional outer arguments remain optional. A missing required member that
 reaches the server returns `InvalidArgument`, `REQUIRED` and `NotStarted`.
-Follow `request_validation.field_path`. A path like `instruments.instrument_id`
-applies to every entry in the list.
+Direct gRPC callers can read `request_validation.field_path` on a field error.
+The language clients do not expose this field. If the path is
+`instruments.instrument_id`, check every entry in the list.
 
 ### Use Item References
 
@@ -1680,9 +1684,9 @@ introduced the mitigation described in [Known Issue](#known-issue-a-javascript-c
   `caller-restriction-invalid`, `NOT_STARTED`, and `DO_NOT_REPLAY`. **Warning:**
   Server 0.10.1 and earlier silently ignore `briosa-caller-restriction`. Any
   caller that relies on a restriction must first query
-  `DiscoveryService/GetServerInfo` and verify that `compatibility.major` is `3`
-  and `compatibility.revision` is `2` or later (Server 0.10.2 or later), and
-  stop rather than falling back to an unrestricted call. See
+  `DiscoveryService/GetServerInfo`. On major 3 the header requires revision 2
+  or later. Major 4 includes it from revision 0. Stop if discovery fails or you
+  cannot confirm support for the restriction. See
   [Caller Restriction](/docs/deployment/operation-admission#caller-restriction).
 
 Applications using automatic server selection and the packaged worker need no
@@ -1909,15 +1913,15 @@ readiness reporting were tested without licensed SpatialAnalyzer.
 
 ## Server 0.10.0 and Clients 0.5.0
 
-:::warning[Notice: Use Server 0.13.1]
+:::warning[Upgrade Server 0.10.0]
 
 The Server 0.10.0 Windows packages do not include the license notices for the
 third-party components they ship, including files from Microsoft's .NET
-runtime. Server 0.10.1 and later (currently
-[Server 0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1))
-include them under `licenses/` and work with the same client versions. Use
-0.13.1 for new installations and move existing 0.10.0 installations to it. The
-0.10.0 assets are unchanged.
+runtime. Server 0.10.1 and later include them under `licenses/`. If you need
+the 0.5.x clients, move to
+[Server 0.13.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.13.1).
+For new installations, use [Server 0.14.0 and its matching clients](#server-0140).
+The 0.10.0 assets are unchanged.
 
 :::
 

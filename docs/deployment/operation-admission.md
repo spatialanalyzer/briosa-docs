@@ -261,12 +261,15 @@ is not `Silent`.
 :::warning[Older Servers Silently Ignore This Header]
 
 Server 0.10.1 and earlier ignore `briosa-caller-restriction`, so on those
-servers a call runs under the server's configuration alone. Any caller that
-relies on a restriction must first query `DiscoveryService/GetServerInfo` and
-verify that `compatibility.major` is `3` and `compatibility.revision` is `2` or
-later (Server 0.10.2 or later). If live discovery fails or reports an earlier
-revision, stop before sending the restricted call rather than falling back to
-an unrestricted call.
+servers a call runs under the server's configuration alone. Before relying on
+a restriction, query `DiscoveryService/GetServerInfo`. Check the exact target
+and your client's compatibility requirements first. Then read
+`compatibility.major` and `compatibility.revision`. The header works on
+major 3 from revision 2 (Server 0.10.2) and on major 4 from revision 0.
+Server 0.14.0 reports 4.1.
+
+If discovery fails or you cannot confirm support, stop before sending the call.
+Never drop the restriction to get the call through.
 
 :::
 

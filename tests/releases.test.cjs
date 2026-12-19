@@ -1065,6 +1065,28 @@ test('the Python upgrade notes separate wheel verification from the Server 0.13.
   }
 });
 
+test('caller restrictions survive the move to compatibility 4.1', () => {
+  const guide = html('docs/deployment/operation-admission');
+  const warning = guide('#caller-restriction').nextUntil('h2,h3').filter('.alert--warning').text().replace(/\s+/g, ' ');
+  assert.match(warning, /GetServerInfo.*major 3 from revision 2.*major 4 from revision 0/);
+  assert.match(warning, /Server 0\.14\.0 reports 4\.1/);
+  assert.match(warning, /stop before sending the call.*Never drop the restriction/);
+});
+
+test('the upgrade distinguishes gRPC validation details from client errors', () => {
+  for (const route of ['releases', 'concepts/execution-outcomes']) {
+    const text = html('docs/' + route)('article').text().replace(/\s+/g, ' ');
+    assert.match(text, /Direct gRPC callers can read request_validation(?:\.field_path)?[^.]*\. The language clients do not expose/i, route);
+  }
+});
+
+test('lifecycle help quotes the Server 0.14.0 CLI', () => {
+  const guide = html('docs/deployment/agent-lifecycle-control');
+  const usage = guide('pre').filter((_, node) => guide(node).text().includes('lifecycle status [--endpoint URL]')).text();
+  assert.match(usage, /Commands that contact a Briosa server work with Server 0\.14\.0 or later for SA 2026\.1\.0529\.7\./);
+  assert.doesNotMatch(usage, /Server 0\.10\./);
+});
+
 test('the upgrade guide distinguishes changed paths and earlier diagnostics', () => {
   const article = route => html('docs/' + route)('article').text().replace(/\s+/g, ' ');
   const release = article('releases');
