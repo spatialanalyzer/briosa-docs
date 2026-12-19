@@ -9,7 +9,7 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 # Construction Operations / Frames Commands
 
 These entries cover the 18 commands observed under **Construction Operations
-→ Frames** in SA 2026.1.0529.7. Every command is included in Briosa Server 0.13.1;
+→ Frames** in SA 2026.1.0529.7. Every command is included in Briosa Server 0.14.0;
 fixture notes describe validation coverage rather than reduced API commitment.
 
 <p>Choose an SA target to filter command availability. The summary follows the selected target; each command below records its target-specific status.</p>
@@ -87,10 +87,10 @@ fixture notes describe validation coverage rather than reduced API commitment.
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required"><td><a href="#construct-frame---copy-and-make-left-handed">Construct Frame - Copy And Make Left Handed</a></td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — fixture validation required</td></tr>
-<tr data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required" data-target="2024.1.0508.5" hidden>
   <td><a href="#construct-frame---copy-and-make-left-handed">Construct Frame - Copy And Make Left Handed</a></td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — fixture validation required</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Frame - Average of Other Object Frames" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required"><td><a href="#construct-frame---average-of-other-object-frames">Construct Frame - Average of Other Object Frames</a></td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — fixture validation required</td></tr>
 <tr data-command="Construct Frame - Average of Other Object Frames" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
@@ -619,10 +619,10 @@ part of the exact MP binding and is preserved by the server mapping.
   <span className="catalog-target-group">Construction Operations / Frames</span>
   <span className="catalog-target-validation">At Risk — fixture validation required</span>
 </div>
-<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Construction Operations / Frames" data-validation="at-risk-no-2024-runtime-validation">
+<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Construction Operations / Frames" data-validation="at-risk-fixture-validation-required">
   <strong>SA 2024.1.0508.5</strong> <span className="catalog-status catalog-status--current">Current</span>
   <span className="catalog-target-group">Construction Operations / Frames</span>
-  <span className="catalog-target-validation">At Risk — no 2024 runtime validation</span>
+  <span className="catalog-target-validation">At Risk — fixture validation required</span>
 </div>
 </div>
 
@@ -655,10 +655,13 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 | Input | `Frame Name (Optional)` | Collection Object Name | Empty |
 | Input | `Axis to reverse` | Axis Identifier | Empty |
 
-Requests a left-handed copy of a frame. Server 0.13.1 sends the unsigned
-name of the requested axis. On each target the unsigned choices returned
-MP code 2 in the licensed check. The frame reads did not establish which
-axis was reversed. Verify the result before relying on its handedness.
+Requests a left-handed copy of a frame. Servers 0.13.1 and 0.14.0 send the
+unsigned name of the requested axis. Separate [0.13.1 checks](https://github.com/spatialanalyzer/briosa/issues/607)
+on SA 2024.1.0508.5 and SA 2026.1.0529.7 used a disposable fixture on each
+target. Each copy returned MP code 2. The point reads showed that only
+the requested coordinate reversed and that the origin stayed fixed.
+Those readings establish the measured effect on these fixtures. Verify
+the result before relying on its handedness.
 
 ## Construct Frame - Average of Other Object Frames
 

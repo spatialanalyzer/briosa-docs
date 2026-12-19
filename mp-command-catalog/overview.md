@@ -93,11 +93,15 @@ scenario does not by itself make a command intentionally excluded.
 
 ## Released Availability
 
-Released availability reflects Briosa Server **0.13.1** for both SA **2026.1.0529.7** (1,018 Current operations) and SA **2024.1.0508.5** (987 Current operations).
+Released availability reflects Briosa Server **0.14.0** for both SA **2026.1.0529.7** (1,018 Current operations) and SA **2024.1.0508.5** (987 Current operations).
 Browse command groups to find exact MP labels, inputs, outputs, API links,
 and alternatives.
 
-Released server support and client-package publication are separate. The .NET,
-Python, and JavaScript/TypeScript clients are published as package versions
-**0.5.2** (.NET) and **0.5.3** (Python and JavaScript/TypeScript) for each
-exact target. See [Release Status](/docs/releases).
+Match the server and client to the same SA release. With Server **0.14.0**,
+use .NET or JavaScript/TypeScript **0.8.0** or Python **0.7.0** for typed item
+references. Existing applications can keep .NET or JavaScript/TypeScript
+**0.7.0** or Python **0.6.0**. Read the [item migration guidance](/docs/releases#use-item-references)
+before changing how you construct a TCP fixture.
+
+For [Server **0.13.1**](/docs/releases#server-0131), use .NET or
+JavaScript/TypeScript **0.6.0** or Python **0.5.3**.

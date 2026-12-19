@@ -152,10 +152,10 @@ These entries cover the 57 commands observed under **Construction Operations
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture"><td><a href="#construct-points-at-projection-on-surfaces---radial-from-wcf-axis">Construct Points at Projection on Surfaces - Radial from WCF Axis</a></td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — projection fixture</td></tr>
-<tr data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture" data-target="2024.1.0508.5" hidden>
   <td><a href="#construct-points-at-projection-on-surfaces---radial-from-wcf-axis">Construct Points at Projection on Surfaces - Radial from WCF Axis</a></td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — projection fixture</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Points at Projection on Surfaces - Spherical from WCF Origin" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture"><td><a href="#construct-points-at-projection-on-surfaces---spherical-from-wcf-origin">Construct Points at Projection on Surfaces - Spherical from WCF Origin</a></td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — projection fixture</td></tr>
 <tr data-command="Construct Points at Projection on Surfaces - Spherical from WCF Origin" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
@@ -1224,10 +1224,10 @@ Requires Surface and Point lists plus an X, Y, or Z WCF axis. Group name, point 
   <span className="catalog-target-group">Construction Operations / Points and Groups</span>
   <span className="catalog-target-validation">At Risk — projection fixture</span>
 </div>
-<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Construction Operations / Points and Groups" data-validation="at-risk-no-2024-runtime-validation">
+<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Construction Operations / Points and Groups" data-validation="at-risk-projection-fixture">
   <strong>SA 2024.1.0508.5</strong> <span className="catalog-status catalog-status--current">Current</span>
   <span className="catalog-target-group">Construction Operations / Points and Groups</span>
-  <span className="catalog-target-validation">At Risk — no 2024 runtime validation</span>
+  <span className="catalog-target-validation">At Risk — projection fixture</span>
 </div>
 </div>
 
@@ -1255,7 +1255,23 @@ The MP inputs, outputs, and choices match the 2026 counterpart. Its disposition 
 
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · [gRPC inputs and defaults](/api/grpc/sa-2026.1.0529.7/construction-operations-points-and-groups/construct-points-at-projection-on-surfaces---radial-from-wcf-axis)</p>
 
-Requires Surface and Point lists plus an X, Y, or Z WCF axis. Group name, point prefix, and suffix preserve their empty-string MP defaults.
+Supply nonempty surface and point lists and choose X, Y or Z. The group
+name, point prefix and suffix default to empty strings. Server 0.14.0
+passes the unsigned axis name to the radial step. The parallel operation
+keeps its own signed names.
+
+[Probe 61](https://github.com/spatialanalyzer/briosa/issues/614) checked SA
+2024.1.0508.5 and SA 2026.1.0529.7 separately with their 0.14.0-dev.2
+workers. On each target, the harness supplied the unsigned names for
+Z, Y and X. Each projection returned MP code 2 and its immediate point
+read matched the expected radial landing. These worker checks used one
+fixture per target. Licensed validation of the corrected public RPC
+remains pending.
+
+The earlier signed X trials used the worker from the 0.13.1 package
+directly. Both outcomes remain unknown. Check the job for effects.
+Never repeat an interrupted projection to recover its result, even
+after upgrading.
 
 ## Construct Points at Projection on Surfaces - Spherical from WCF Origin
 

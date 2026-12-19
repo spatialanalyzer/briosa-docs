@@ -130,6 +130,6 @@ Collector failure does not change command results.
 
 For complete configuration keys, event IDs, metric names, limits, and measured
 performance evidence, see the
-[SA `2024.1.0508.5` observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2024.1.0508.5/docs/operations/server-observability.md)
+[SA `2024.1.0508.5` observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/server-observability.md)
 or the
-[SA `2026.1.0529.7` observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.13.1/targets/2026.1.0529.7/docs/operations/server-observability.md).
+[SA `2026.1.0529.7` observability reference](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/server-observability.md).

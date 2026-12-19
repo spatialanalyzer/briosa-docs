@@ -13,7 +13,10 @@ high-contrast settings taking priority.
 Control Center is included in [Briosa 0.5.1](https://github.com/spatialanalyzer/briosa/releases/tag/v0.5.1)
 and later Windows server packages. Briosa Installer **0.2.0** and later provide
 the **Open Control Center** action. Get both through [Install Briosa](/install).
-Earlier server packages omit the companion. Server **0.13.1** includes Control Center for both **2024.1.0508.5** and **2026.1.0529.7** and works with all published **0.5.x** clients. Client **0.4.0** keeps using Server **0.9.x**. Select the installed distribution matching your application. Use Control Center from the same package as the server. They share a release version. Control Center 0.10.0 cannot read status from Server 0.10.1 or later (including Server 0.13.1) and shows **Status unavailable**.
+Use Control Center from the same package as your server. Both Server
+**0.14.0** and **0.13.1** include it for SA **2024.1.0508.5** and
+**2026.1.0529.7**. [Match your client to the server](./installation-selection).
+Control Center 0.10.0 shows **Status unavailable** with Server 0.10.1 and later.
 :::
 
 ## Open Control Center
@@ -57,12 +60,17 @@ stale and disables management controls.
 Reopening can recover management of a server that Control Center previously
 started. A matching port or executable name alone never grants ownership.
 
-In Server 0.13.1, when the server refuses to start, the status names the
+In Server 0.13.1 and later, when the server refuses to start, the status names the
 reason (**Server startup failed · invalid configuration** or **Server startup
 failed · endpoint unavailable**) with the next step. A monitor shows the same
 reason for the server it watches. A server from an earlier release records no
 reason, so Control Center shows only that it stopped and where to look. See
 [Startup Refusals](./windows.md#startup-refusals).
+
+In Control Center 0.14.0, a timeout on the status pipe during startup
+triggers another status check within the same 20-second limit. Control
+Center starts the server once. If the process is still running when the
+limit expires, refresh its status before taking further action.
 
 ## Set Up Version Evidence
 
@@ -97,7 +105,7 @@ fallbacks (collapsed by default):
 
 With the managed server stopped, enter the verified version and a short
 non-sensitive evidence reference (each fallback needs both fields or neither),
-then save. In Control Center 0.13.1, a fallback version needs four numeric
+then save. In Control Center 0.13.1 and later, a fallback version needs four numeric
 components, such as `2026.1.0529.7`. Runtime version evidence takes precedence over saved values in both
 directions: a saved value cannot override a runtime mismatch, and a saved value
 naming another release does not block a runtime match.
@@ -165,7 +173,7 @@ References are excluded from worker environments, logs, and support exports.
   Its SDK begins stopped; clients must establish the new runtime generation.
 - **Stop server** shuts down the managed host and worker. SpatialAnalyzer stays open.
 
-In Control Center 0.13.1, a lifecycle action stays tied to the server and SDK
+In Control Center 0.13.1 and later, a lifecycle action stays tied to the server and SDK
 generation shown when you chose it. Control Center refreshes status after an
 interrupted request. A request that times out leaves completion uncertain, so
 review the refreshed status before choosing another action.
