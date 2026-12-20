@@ -81,6 +81,11 @@ module.exports = function apiReference(context) {
       const {compileReference} = await import('./content.mjs');
       return compileReference(context.siteDir);
     },
+    // Rspack records an export for every nested JSON key by default, which for
+    // the page data is over 3 million keys in each of the client and server
+    // bundles. Pages read a data module only by its top-level page paths, so
+    // track just those. This keeps several GB out of the build's peak (#192).
+    configureWebpack: () => ({module: {parser: {json: {exportsDepth: 1}}}}),
     async postBuild({outDir, content}) {
       const write = async (route, html) => {
         const file = path.join(outDir, route.slice(1) + '.html');
