@@ -45,6 +45,18 @@ async function parseReference() {
   return {contexts, releases, compatibility};
 }
 
+// Rspack's production default tracks every nested key of the API page data, which
+// adds several GB to the build's peak memory (#192) without changing its output.
+test('the client and server bundles track only top-level keys of JSON data', () => {
+  const {rspack} = require('@docusaurus/faster');
+  const {applyConfigureWebpack} = require('@docusaurus/core/lib/webpack/configure.js');
+  const {configureWebpack} = require('../plugins/api-reference/index.cjs')({siteDir: root});
+  for (const isServer of [false, true]) {
+    const config = applyConfigureWebpack({configureWebpack, config: {mode: 'production', context: root, entry: './plugins/api-reference/targets.json'}, isServer, configureWebpackUtils: {}});
+    assert.equal(rspack(config).options.module.parser.json.exportsDepth, 1, isServer ? 'server' : 'client');
+  }
+});
+
 test('SA target roots and release roots serve real HTML instead of a client-recovered 404', async (t) => {
   const server = spawn(process.execPath, ['scripts/serve.cjs', '--port', '0'], {cwd: root, stdio: ['ignore', 'pipe', 'pipe']});
   t.after(() => server.kill());
