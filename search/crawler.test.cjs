@@ -633,6 +633,25 @@ test('search prefers the Windows Control Center guide over a matching API identi
   }
 });
 
+test('search prefers the MP Command Catalog landing page to the contributor guide in API references', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const tied = matching([
+    ...guide('docs/contributing/mp-command-catalog'), ...guide('mp-command-catalog'),
+  ], 'MP command catalog');
+  assert.ok(tied.some((r) => r.title === 'Author MP Command Catalog Pages'));
+  const routes = families.flatMap((family) => [
+    `/api/${family}`,
+    ...targets.flatMap((target) => {
+      const base = `/api/${family}/sa-${target}`;
+      return [base, ...earlierReleases(family, target).map((release) => `${base}/${release}`)];
+    }),
+  ]);
+  for (const route of routes) {
+    const [first] = rank(tied, searchFilters(route, builtCurrent));
+    assert.equal(first.url, 'https://briosa.dev/mp-command-catalog', route);
+  }
+});
+
 test('search prefers the method of the selected release and target over guide sections, then the MP Catalog', async () => {
   const {searchFilters} = await import('../src/components/ApiReference/context.ts');
   const records = [
