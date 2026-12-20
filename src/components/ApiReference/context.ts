@@ -164,26 +164,30 @@ export function choices(page: PageData, nav: Navigation, selected: {release?: st
 // addresses, so their release comes from the build's record of each target's
 // current release, never from a URL segment.
 //
-// The clauses add up. A product guide's title reaches the same total as a title
-// in the active reference, so the index's page rank puts the guide first when
-// both match equally well. Guide sections stay below an active method. The MP
-// catalog and release history are indexed by section, so the catalog and an
-// explicitly selected earlier release count beside page titles.
+// A title adds two points to the reference and target preferences (one each).
+// Give product guides the same total so page rank can break a title tie.
+// Catalog commands are sections. Three points keep them beside the active API
+// and put the catalog landing page, which also earns title points, ahead of
+// the authoring guide. Earlier contracts are sections too, so let the selected
+// release earn the title points once.
 export type SearchOptionalFilters = (string | string[])[];
 export function searchFilters(pathname: string, current: Record<string, Record<string, string>> | undefined): SearchOptionalFilters | undefined {
   const match = pathname.match(/^\/api\/(grpc|dotnet|python|javascript)(?:\/sa-([^/]+)(?:\/(\d+\.\d+\.\d+)(?=\/|$))?)?(?:\/|$)/);
   if (!match) return undefined;
   const [, family, target, explicitRelease] = match;
-  const catalog = 'docusaurus_tag:docs-catalog-current';
+  const catalog = 'docusaurus_tag:docs-catalog-current<score=3>';
+  const title = 'type:lvl1<score=2>';
   const guides = 'docusaurus_tag:docs-default-current';
   const releases = current?.[family] ?? {};
-  const currentTags = [...new Set(target ? [releases[target]].filter(Boolean) : Object.values(releases))].map((release) => `docusaurus_tag:docs-${family}-${release}`);
-  const earlier = explicitRelease ? [`api_family_release:${family}-${explicitRelease}`] : [];
-  const reference = [earlier, currentTags, [`api_family:${family}`]].find((tags) => tags.length)!;
+  const active = target ? [releases[target]].filter(Boolean) : Object.values(releases);
+  const earlier = explicitRelease && `api_family_release:${family}-${explicitRelease}`;
+  const reference = earlier ? [earlier] : active.length
+    ? [...new Set(active)].map((release) => `docusaurus_tag:docs-${family}-${release}`)
+    : [`api_family:${family}`];
   return [
     [...reference, catalog],
     ...(target ? [`sa_target:${target}`, `${guides}<score=2>`] : [guides]),
-    ['type:lvl1', catalog, ...earlier],
+    earlier ? [title, `${earlier}<score=2>`] : title,
   ];
 }
 // Links and anchors in pre-rendered reference HTML, for the build's link checker.
