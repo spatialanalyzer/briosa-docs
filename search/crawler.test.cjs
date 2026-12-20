@@ -22,6 +22,68 @@ const run = (route, helpers) => extract({
   $: load(html(route)), url: new URL(`https://briosa.dev/${route}`), helpers,
 });
 
+const families = ['grpc', 'dotnet', 'python', 'javascript'];
+const targets = ['2024.1.0508.5', '2026.1.0529.7'];
+const builtCurrent = JSON.parse(
+  readFileSync(join(__dirname, '..', '.docusaurus', 'globalData.json'), 'utf8'),
+)['briosa-api-reference'].default.current;
+// Product guide headings as the DocSearch helper records them, read from the built page.
+const guide = (route) => {
+  const $ = load(html(route));
+  const page = `https://briosa.dev/${route}`;
+  return extract({$, url: new URL(page), helpers: {
+    docsearch: ({recordProps}) => ['lvl1', 'lvl2', 'lvl3'].flatMap((type, depth) =>
+      $(recordProps[type]).toArray().map((heading, position) => ({
+        type, url: type === 'lvl1' ? page : `${page}#${$(heading).attr('id')}`, url_without_anchor: page,
+        docusaurus_tag: $('meta[name="docsearch:docusaurus_tag"]').attr('content'),
+        hierarchy: {lvl0: recordProps.lvl0.defaultValue, [type]: $(heading).text().trim()},
+        weight: {level: 90 - depth * 10, position},
+      }))),
+  }});
+};
+// Every current and historical record of one command, in all four references.
+const contracts = (command) => families.flatMap((family) => [
+  ...targets.flatMap((target) => run(`api/${family}/sa-${target}/${command}`)),
+  ...run(`api/${family}/${command}`),
+]);
+const earlierReleases = (family, target) => readdirSync(join(__dirname, '..', 'build', 'api', family, `sa-${target}`))
+  .filter((name) => /^\d+\.\d+\.\d+\.html$/.test(name)).map((name) => name.slice(0, -5));
+// Records that hold every word of the query in their title or a spelling. The
+// hosted criteria before `filters` are assumed tied and are not simulated here.
+const words = (value) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+const matching = (records, query) => records.filter((record) => {
+  const own = new Set([record.title, ...record.search_terms].flatMap(words));
+  return words(query).every((word) => own.has(word));
+});
+// Each clause adds the best score among its alternatives. A filter scores one
+// unless it names a score. Any other syntax fails instead of scoring zero.
+const filterScore = (record, optionalFilters = []) => {
+  const score = (filter) => {
+    const syntax = typeof filter === 'string' && filter.match(/^([a-z_]+):([^\s:<>]+)(?:<score=([1-9]\d*)>)?$/);
+    assert.ok(syntax && settings.attributesForFaceting.includes(syntax[1]), `unsupported optional filter: ${JSON.stringify(filter)}`);
+    return [record[syntax[1]]].flat().includes(syntax[2]) ? Number(syntax[3] ?? 1) : 0;
+  };
+  return optionalFilters.reduce((total, clause) => {
+    assert.ok(clause.length, 'empty optional filter clause');
+    return total + Math.max(...[clause].flat().map(score));
+  }, 0);
+};
+// The `filters` and `custom` criteria, then one result per distinct key.
+const rank = (records, optionalFilters) => {
+  const seen = new Set();
+  return records
+    .map((record, index) => ({record, score: filterScore(record, optionalFilters), index}))
+    .sort((a, b) =>
+      (b.score - a.score) ||
+      (b.record.weight.pageRank - a.record.weight.pageRank) ||
+      (b.record.weight.level - a.record.weight.level) ||
+      (a.record.weight.position - b.record.weight.position) ||
+      (a.index - b.index),
+    )
+    .map(({record}) => record)
+    .filter((record) => !seen.has(record.distinct_key) && seen.add(record.distinct_key));
+};
+
 test('crawler template stays compatible with the hosted Algolia editor and ranking rules', () => {
   assert.match(crawlerSource, /^new Crawler\(\{/);
   assert.doesNotMatch(crawlerSource, /\?\./, 'hosted crawler parser rejects optional chaining');
@@ -441,9 +503,6 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
   const searchBarSource = readFileSync(join(__dirname, '..', 'src', 'theme', 'SearchBar', 'index.tsx'), 'utf8');
   const hitsPerPage = Number(searchBarSource.match(/hitsPerPage:\s*(\d+)/)[1]);
   const maxResultsPerGroup = Number(searchBarSource.match(/maxResultsPerGroup=\{(\d+)\}/)[1]);
-  const builtCurrent = JSON.parse(
-    readFileSync(join(__dirname, '..', '.docusaurus', 'globalData.json'), 'utf8'),
-  )['briosa-api-reference'].default.current;
 
   const catalogRoutes = [
     'mp-command-catalog/commands/construction-operations-points-and-groups',
@@ -470,40 +529,8 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
     }
   }
 
-  const filterScore = (record, optionalFilters) => {
-    if (!optionalFilters) return 0;
-    const matchesOne = (expr) => {
-      const [attr, val] = expr.split(':');
-      const v = record[attr];
-      return Array.isArray(v) ? v.includes(val) : v === val;
-    };
-    let score = 0;
-    for (const clause of optionalFilters) {
-      if (Array.isArray(clause)) score += clause.some(matchesOne) ? 1 : 0;
-      else score += matchesOne(clause) ? 1 : 0;
-    }
-    return score;
-  };
-
   const modalGroups = (pathname) => {
-    const optionalFilters = searchFilters(pathname, builtCurrent);
-    const ranked = allRecords
-      .map((record, index) => ({record, score: filterScore(record, optionalFilters), index}))
-      .sort((a, b) =>
-        (b.score - a.score) ||
-        (b.record.weight.pageRank - a.record.weight.pageRank) ||
-        (b.record.weight.level - a.record.weight.level) ||
-        (a.record.weight.position - b.record.weight.position) ||
-        (a.index - b.index),
-      );
-    const seen = new Set();
-    const page = [];
-    for (const entry of ranked) {
-      if (seen.has(entry.record.distinct_key)) continue;
-      seen.add(entry.record.distinct_key);
-      page.push(entry.record);
-      if (page.length === hitsPerPage) break;
-    }
+    const page = rank(allRecords, searchFilters(pathname, builtCurrent)).slice(0, hitsPerPage);
     const groups = new Map();
     for (const record of page) {
       const group = record.hierarchy.lvl0;
@@ -568,5 +595,171 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
     if (group !== '.NET API') {
       assert.ok(records.every((r) => !r.hierarchy.lvl1.includes('Release History')), `${group} leaked 0.4.0 Release History`);
     }
+  }
+});
+
+test('search prefers the Windows Control Center guide over a matching API identifier in every reference', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const command = 'view-control/center-graphics-about-point';
+  const tied = matching([
+    ...contracts(command), ...run('mp-command-catalog/commands/view-control'), ...guide('docs/deployment/control-center'),
+  ], 'control center');
+  assert.ok(tied.some((r) => r.title === 'Open Control Center'), 'a guide section must compete');
+  for (const target of targets) {
+    assert.ok(tied.some((r) => r.type === 'lvl1' && r.api_family === 'grpc' && r.sa_target === target), `${target} identifier must compete`);
+  }
+  const leads = (filters, context) => {
+    const [first] = rank(tied, filters);
+    assert.equal(first.url, 'https://briosa.dev/docs/deployment/control-center', context);
+    assert.equal(first.title, 'Windows Control Center', context);
+  };
+  leads(undefined, 'outside the API references');
+  for (const family of families) {
+    for (const route of [`/api/${family}`, `/api/${family}/${command}`]) {
+      leads(searchFilters(route, builtCurrent), route);
+      leads(searchFilters(route, undefined), `${route} without release metadata`);
+    }
+    for (const target of targets) {
+      const base = `/api/${family}/sa-${target}`;
+      // Family and target preferences alone put the command ahead of the guide.
+      const [reported] = rank(tied, [[`docusaurus_tag:docs-${family}-${currentRelease[family]}`, 'docusaurus_tag:docs-catalog-current'], `sa_target:${target}`]);
+      assert.equal(reported.title, 'Center Graphics About Point', base);
+      leads(searchFilters(`${base}/${command}`, builtCurrent), base);
+      leads(searchFilters(`${base}/${command}`, undefined), `${base} without release metadata`);
+      const earlier = earlierReleases(family, target);
+      assert.ok(earlier.length > 0, base);
+      for (const release of earlier) leads(searchFilters(`${base}/${release}/view-control`, builtCurrent), `${base}/${release}`);
+    }
+  }
+});
+
+test('search prefers the MP Command Catalog landing page to the contributor guide in API references', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const tied = matching([
+    ...guide('docs/contributing/mp-command-catalog'), ...guide('mp-command-catalog'),
+  ], 'MP command catalog');
+  assert.ok(tied.some((r) => r.title === 'Author MP Command Catalog Pages'));
+  const routes = families.flatMap((family) => [
+    `/api/${family}`,
+    ...targets.flatMap((target) => {
+      const base = `/api/${family}/sa-${target}`;
+      return [base, ...earlierReleases(family, target).map((release) => `${base}/${release}`)];
+    }),
+  ]);
+  for (const route of routes) {
+    const [first] = rank(tied, searchFilters(route, builtCurrent));
+    assert.equal(first.url, 'https://briosa.dev/mp-command-catalog', route);
+  }
+});
+
+test('search prefers the method of the selected release and target over guide sections, then the MP Catalog', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const records = [
+    ...guide('docs/getting-started/first-request'), ...guide('docs/deployment/control-center'),
+    ...run('mp-command-catalog/commands/file-operations'), ...run('mp-command-catalog/commands/view-control'),
+    ...contracts('file-operations/get-working-directory'), ...contracts('view-control/center-graphics-about-point'),
+  ];
+  const published = (record, family, release, target) => record.api_family === family
+    && [record.api_release].flat().includes(release) && [record.sa_target].flat().includes(target);
+  assert.ok(matching(records, 'Get Working Directory').some((r) => r.title === 'Call Get Working Directory'), 'a guide section must compete');
+  for (const query of ['Get Working Directory', 'Center Graphics About Point']) {
+    const tied = matching(records, query);
+    for (const family of families) {
+      const familyOnly = rank(tied, searchFilters(`/api/${family}/file-operations`, builtCurrent));
+      assert.equal(familyOnly[0].hierarchy.lvl0, 'MP Catalog', `${family} ${query}`);
+      const method = familyOnly.find((r) => r.api_family);
+      assert.ok(method.api_family === family && method.api_release === currentRelease[family], `${family} ${query}`);
+      for (const target of targets) {
+        const base = `/api/${family}/sa-${target}`;
+        for (const metadata of [builtCurrent, undefined]) {
+          const [first, second] = rank(tied, searchFilters(`${base}/file-operations`, metadata));
+          assert.ok(first.type === 'lvl1' && published(first, family, currentRelease[family], target), `${base} ${query} led by ${first.url}`);
+          if (metadata) assert.equal(second.hierarchy.lvl0, 'MP Catalog', `${base} ${query}`);
+        }
+        for (const release of earlierReleases(family, target)) {
+          const [first, second] = rank(tied, searchFilters(`${base}/${release}/file-operations`, builtCurrent));
+          assert.ok(first.type === 'lvl2' && published(first, family, release, target), `${base}/${release} ${query} led by ${first.url}`);
+          assert.equal(second.hierarchy.lvl0, 'MP Catalog', `${base}/${release} ${query}`);
+        }
+      }
+    }
+  }
+  // Only the gRPC reference publishes this identifier, so every reference leads to it for its own target.
+  const identified = matching(records, 'view_control_center_graphics_about_point');
+  assert.ok(identified.length > 0 && identified.every((r) => r.api_family === 'grpc'));
+  for (const family of families) {
+    for (const target of targets) {
+      const base = `/api/${family}/sa-${target}`;
+      assert.ok(published(rank(identified, searchFilters(base, builtCurrent))[0], 'grpc', currentRelease.grpc, target), base);
+      for (const release of earlierReleases(family, target)) {
+        const own = identified.some((r) => published(r, family, release, target));
+        const [first] = rank(identified, searchFilters(`${base}/${release}`, builtCurrent));
+        assert.ok(published(first, 'grpc', own ? release : currentRelease.grpc, target), `${base}/${release} led by ${first.url}`);
+      }
+    }
+  }
+});
+
+for (const target of targets) {
+  const base = `api/grpc/sa-${target}`;
+
+  test(`search prefers the active gRPC section for a shared heading on SA ${target}`, async () => {
+    const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+    const changes = guide('docs/deployment/cli-and-mcp').find((r) => r.url.endsWith('#changes-in-server-0140'));
+    const overview = run(base).find((r) => r.type === 'lvl2' && r.title === changes?.title);
+    assert.ok(changes && overview);
+    for (const route of ['/api/grpc', `/${base}`]) {
+      const filters = searchFilters(route, builtCurrent);
+      assert.equal(rank([changes, overview], filters)[0].url, overview.url, route);
+    }
+  });
+
+  test(`search prefers the active GetServerInfo reference over a guide paragraph on SA ${target}`, async () => {
+    const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+    const route = 'docs/deployment/health-and-discovery';
+    const page = `https://briosa.dev/${route}`;
+    const $ = load(html(route));
+    const [paragraph] = extract({$, url: new URL(page), helpers: {
+      docsearch: () => [{
+        type: 'content', url: `${page}#behavioral-compatibility`, url_without_anchor: page,
+        docusaurus_tag: $('meta[name="docsearch:docusaurus_tag"]').attr('content'),
+        content: $('#behavioral-compatibility').next('p').text(),
+      }],
+    }});
+    const term = 'GetServerInfoResponse.compatibility';
+    const discovery = run(`${base}/discovery`).find((r) => r.content?.includes(term));
+    assert.ok(discovery && paragraph.content.includes(term));
+    for (const path of ['/api/grpc', `/${base}`]) {
+      const filters = searchFilters(path, builtCurrent);
+      assert.equal(rank([paragraph, discovery], filters)[0].url, discovery.url, path);
+    }
+  });
+}
+
+test('search for lifecycle keeps the active API guide beside the product guide', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const product = guide('docs/deployment/agent-lifecycle-control');
+  for (const family of families) {
+    for (const target of targets) {
+      const base = `api/${family}/sa-${target}`;
+      const tied = matching([...product, ...run(`${base}/lifecycle`)], 'lifecycle');
+      const [first, second] = rank(tied, searchFilters(`/${base}`, builtCurrent));
+      assert.equal(first.url, 'https://briosa.dev/docs/deployment/agent-lifecycle-control');
+      assert.equal(second.url, `https://briosa.dev/${base}/lifecycle`);
+    }
+  }
+});
+
+test('search prefers the best alternative in a clause and the local scorer rejects syntax it does not model', () => {
+  const record = {type: 'lvl1', docusaurus_tag: 'docs-default-current', sa_target: ['2024.1.0508.5', '2026.1.0529.7']};
+  assert.equal(filterScore(record), 0);
+  assert.equal(filterScore(record, ['type:lvl1', 'sa_target:2026.1.0529.7', 'api_family:grpc']), 2);
+  assert.equal(filterScore(record, [['type:lvl1', 'docusaurus_tag:docs-default-current<score=2>']]), 2);
+  assert.equal(filterScore(record, ['docusaurus_tag:docs-default-current<score=2>', ['type:lvl1', 'type:lvl2']]), 3);
+  for (const unsupported of [
+    'type:lvl1<score=0>', 'type:lvl1<score=two>', 'type:lvl1<weight=2>', 'type:lvl1 OR type:lvl2',
+    '-type:lvl1', 'type', 'command_id:overview', '', [], [['type:lvl1']],
+  ]) {
+    assert.throws(() => filterScore(record, [unsupported]), /optional filter/, JSON.stringify(unsupported));
   }
 });

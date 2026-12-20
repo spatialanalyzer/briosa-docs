@@ -281,22 +281,37 @@ test('search prefers the release of the reference being read, including release-
     grpc: {'2024.1.0508.5': '0.9.0', '2026.1.0529.7': '0.9.0'},
     dotnet: {'2024.1.0508.5': '0.5.1', '2026.1.0529.7': '0.5.1'},
   };
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
-  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), [['api_family_release:grpc-0.7.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
-  assert.deepEqual(searchFilters('/api/dotnet/sa-2024.1.0508.5/0.4.0/file-operations', current), [['api_family_release:dotnet-0.4.0', 'docusaurus_tag:docs-catalog-current'], 'sa_target:2024.1.0508.5']);
-  assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), [['docusaurus_tag:docs-grpc-0.9.0', 'docusaurus_tag:docs-catalog-current']]);
-  assert.equal(searchFilters('/docs/intro', current), undefined);
+  const catalog = 'docusaurus_tag:docs-catalog-current<score=3>';
+  const title = 'type:lvl1<score=2>';
+  const guides = 'docusaurus_tag:docs-default-current';
+  const scope = (reference, target) => [[reference, catalog], `sa_target:${target}`, `${guides}<score=2>`, [title, reference]];
+  // Release history is indexed by section, so an earlier release counts beside page titles.
+  const earlierScope = (release, target) => [[release, catalog], `sa_target:${target}`, `${guides}<score=2>`, [title, `${release}<score=2>`]];
+  const familyScope = (...references) => [[...references, catalog], guides, [title, ...references]];
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), scope('docusaurus_tag:docs-grpc-0.9.0', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), scope('docusaurus_tag:docs-grpc-0.9.0', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), earlierScope('api_family_release:grpc-0.7.0', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/dotnet/sa-2024.1.0508.5/0.4.0/file-operations', current), earlierScope('api_family_release:dotnet-0.4.0', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/grpc/file-operations/direct-cad-access', current), familyScope('docusaurus_tag:docs-grpc-0.9.0'));
+  assert.deepEqual(searchFilters('/api/grpc', current), familyScope('docusaurus_tag:docs-grpc-0.9.0'));
+  // SA targets can publish different current releases, and a page can load without release metadata.
+  const split = {python: {'2024.1.0508.5': '0.6.0', '2026.1.0529.7': '0.7.0'}};
+  assert.deepEqual(searchFilters('/api/python/file-operations', split), familyScope('docusaurus_tag:docs-python-0.6.0', 'docusaurus_tag:docs-python-0.7.0'));
+  assert.deepEqual(searchFilters('/api/python/sa-2024.1.0508.5', split), scope('docusaurus_tag:docs-python-0.6.0', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/python/sa-2026.1.0529.7', split), scope('docusaurus_tag:docs-python-0.7.0', '2026.1.0529.7'));
+  assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', split), scope('api_family:grpc', '2024.1.0508.5'));
+  assert.deepEqual(searchFilters('/api/python/sa-2026.1.0529.7', undefined), scope('api_family:python', '2026.1.0529.7'));
+  assert.deepEqual(searchFilters('/api/python', undefined), familyScope('api_family:python'));
+  for (const route of ['/', '/api', '/install', '/docs/intro', '/mp-command-catalog']) assert.equal(searchFilters(route, current), undefined, route);
   const built = JSON.parse(readFileSync(path.join(root, '.docusaurus', 'globalData.json'), 'utf8'))['briosa-api-reference'].default.current;
   for (const [family, release] of Object.entries(currentRelease)) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
       assert.equal(built[family][target], release, `${family} ${target}`);
       const base = `/api/${family}/sa-${target}`;
-      const scope = (tag) => [[tag, 'docusaurus_tag:docs-catalog-current'], 'sa_target:' + target];
-      assert.deepEqual(searchFilters(base + '/file-operations', built), scope(`docusaurus_tag:docs-${family}-${release}`));
+      assert.deepEqual(searchFilters(base + '/file-operations', built), scope(`docusaurus_tag:docs-${family}-${release}`, target));
       const earlier = family === 'grpc' ? ['0.12.0'] : [firstClients[family], family === 'python' ? '0.5.3' : '0.6.0'];
       for (const previous of earlier) {
-        assert.deepEqual(searchFilters(`${base}/${previous}/file-operations`, built), scope(`api_family_release:${family}-${previous}`));
+        assert.deepEqual(searchFilters(`${base}/${previous}/file-operations`, built), earlierScope(`api_family_release:${family}-${previous}`, target));
       }
     }
   }
