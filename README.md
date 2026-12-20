@@ -232,28 +232,29 @@ stylesheet carries the theme toggle artwork so it can paint with the page.
 
 ### Build Memory
 
-The hosted build must finish within 15 minutes and keep its Node processes at
-or below 10,240 MB of resident memory
-([issue #192](https://github.com/spatialanalyzer/briosa-docs/issues/192)). Both
-build workflows sample that total every second and report the peak in the job
-summary. A peak over the budget warns without failing the job. Three settings
-keep the peak down:
+The production build has a [15-minute and 10,240 MB budget](https://github.com/spatialanalyzer/briosa-docs/issues/94).
+Both build workflows sample the combined resident memory of the Node processes
+every second and report the peak in the job summary. Exceeding the memory
+budget produces a warning.
 
 - `plugins/api-reference/index.cjs` limits Rspack's JSON export tracking to
-  top-level keys. By default Rspack tracks every nested key, over 3 million in
-  the API data, in both the client and server bundles. On Windows the limit
-  lowered the peak from 10,940 MB to 8,206 MB with byte-identical output.
+  top-level keys in both bundles. Pages look up their data by path, so the
+  bundler can skip tracking over 3 million nested keys in the API data.
+  In two Windows builds with search disabled and the same dependencies, the
+  peak fell from 10,940 MB to 8,206 MB. All 53,333 output files were identical.
 - `docusaurus.config.ts` turns off Rspack's persistent cache.
-- `scripts/build.mjs` renders with two workers and replaces each one when its
-  heap passes 500 MB. Set `DOCUSAURUS_SSG_WORKER_THREAD_COUNT` or
-  `DOCUSAURUS_SSG_WORKER_THREAD_RECYCLER_MAX_MEMORY` (in bytes) to override it.
+- `scripts/build.mjs` uses up to two rendering workers and replaces a worker
+  when its heap passes 500 MB. Set `DOCUSAURUS_SSG_WORKER_THREAD_COUNT` to
+  change the worker count or `DOCUSAURUS_SSG_WORKER_THREAD_RECYCLER_MAX_MEMORY`
+  to change the threshold in bytes.
 
-To measure locally, delete `build/`, `.docusaurus/`, and `node_modules/.cache/`,
-run `npm run build` with no other build running, and add up the resident memory
-of its Node processes every second. Set `DOCUSAURUS_PERF_LOGGER=true` to log
-the time and JavaScript heap of each phase; the heap figures leave out Rspack's
-native memory. `npm run build` exits with Docusaurus's own exit code, which is
-nonzero when configuration, bundling, rendering, or the link check fails.
+To compare builds locally, start each run in a clean checkout with Node.js 24,
+`npm ci` and the same [search settings](#public-connection-settings). Run
+`npm run build` and sum the resident memory of its Node processes every second.
+Use `DOCUSAURUS_PERF_LOGGER=true` to see the time and JavaScript heap for each
+phase. Heap figures exclude Rspack's native memory. The build script returns
+Docusaurus's exit code, including failures during configuration, bundling,
+rendering and link checks.
 
 ### Rollback
 
