@@ -169,7 +169,9 @@ export function choices(page: PageData, nav: Navigation, selected: {release?: st
 // Catalog commands are sections. Three points keep them beside the active API
 // and put the catalog landing page, which also earns title points, ahead of
 // the authoring guide. Earlier contracts are sections too, so let the selected
-// release earn the title points once.
+// release earn the title points once. For the current reference, a section
+// earns one point in the last group. A title earns two. Only the higher
+// score in each group counts.
 export type SearchOptionalFilters = (string | string[])[];
 export function searchFilters(pathname: string, current: Record<string, Record<string, string>> | undefined): SearchOptionalFilters | undefined {
   const match = pathname.match(/^\/api\/(grpc|dotnet|python|javascript)(?:\/sa-([^/]+)(?:\/(\d+\.\d+\.\d+)(?=\/|$))?)?(?:\/|$)/);
@@ -187,7 +189,7 @@ export function searchFilters(pathname: string, current: Record<string, Record<s
   return [
     [...reference, catalog],
     ...(target ? [`sa_target:${target}`, `${guides}<score=2>`] : [guides]),
-    earlier ? [title, `${earlier}<score=2>`] : title,
+    earlier ? [title, `${earlier}<score=2>`] : [title, ...reference],
   ];
 }
 // Links and anchors in pre-rendered reference HTML, for the build's link checker.

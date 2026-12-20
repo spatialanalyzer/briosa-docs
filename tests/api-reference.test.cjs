@@ -284,10 +284,10 @@ test('search prefers the release of the reference being read, including release-
   const catalog = 'docusaurus_tag:docs-catalog-current<score=3>';
   const title = 'type:lvl1<score=2>';
   const guides = 'docusaurus_tag:docs-default-current';
-  const scope = (reference, target) => [[reference, catalog], `sa_target:${target}`, `${guides}<score=2>`, title];
+  const scope = (reference, target) => [[reference, catalog], `sa_target:${target}`, `${guides}<score=2>`, [title, reference]];
   // Release history is indexed by section, so an earlier release counts beside page titles.
   const earlierScope = (release, target) => [[release, catalog], `sa_target:${target}`, `${guides}<score=2>`, [title, `${release}<score=2>`]];
-  const familyScope = (...references) => [[...references, catalog], guides, title];
+  const familyScope = (...references) => [[...references, catalog], guides, [title, ...references]];
   assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/file-operations/direct-cad-access', current), scope('docusaurus_tag:docs-grpc-0.9.0', '2024.1.0508.5'));
   assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5', current), scope('docusaurus_tag:docs-grpc-0.9.0', '2024.1.0508.5'));
   assert.deepEqual(searchFilters('/api/grpc/sa-2024.1.0508.5/0.7.0/file-operations', current), earlierScope('api_family_release:grpc-0.7.0', '2024.1.0508.5'));

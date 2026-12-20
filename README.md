@@ -122,8 +122,11 @@ equally strong matches without letting body-text mentions outrank exact-title
 product guides. When titles tie, product guides and the active reference earn
 the same preference, so `weight.pageRank` puts the product guide first. For
 example, `lifecycle` can lead to the general guide. Search for `Lifecycle Services`
-or `BriosaClient Lifecycle` to find the corresponding API guide. A guide section
-ranks below a matching method. The catalog landing page outranks its authoring
+or `BriosaClient Lifecycle` to find the corresponding API guide. A matching
+method ranks ahead of a guide section. When two sections match equally,
+the current API reference ranks ahead of the product guide. For example,
+searching for `GetServerInfo` in the gRPC reference leads to Server Discovery
+for the selected SA target. The catalog landing page outranks its authoring
 guide, while individual catalog commands and explicitly selected earlier
 contracts remain visible even though they are indexed as sections.
 `attributeForDistinct` uses `distinct_key` so multi-command
