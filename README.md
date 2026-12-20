@@ -119,7 +119,11 @@ shorter titles rank ahead of longer variants rather than depending on DOM
 heading order. `ranking` places `filters` after `exact` so API contextual
 `optionalFilters` prefer the active API family, SA target, and release on
 equally strong matches without letting body-text mentions outrank exact-title
-product guides. `attributeForDistinct` uses `distinct_key` so multi-command
+product guides. On those matches a product guide title carries the same total
+preference as a title in the active reference, so `weight.pageRank` puts the
+guide first. Guide sections stay below an active method. MP catalog commands and
+an explicitly selected earlier release count beside page titles because their
+records are sections. `attributeForDistinct` uses `distinct_key` so multi-command
 catalog pages and `MP Value Types` retain distinct entries per anchor while
 guides, API methods, and history pages deduplicate to one hit per page.
 
