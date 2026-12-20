@@ -230,6 +230,32 @@ the 25 MiB per-file limit (20 MiB warning budget), and total size against a
 Run the same command after `npm run build` to measure locally. The shared
 stylesheet carries the theme toggle artwork so it can paint with the page.
 
+### Build Memory
+
+The production build has a [15-minute and 10,240 MB budget](https://github.com/spatialanalyzer/briosa-docs/issues/94).
+Both build workflows sample the combined resident memory of the Node processes
+every second and report the peak in the job summary. Exceeding the memory
+budget produces a warning.
+
+- `plugins/api-reference/index.cjs` limits Rspack's JSON export tracking to
+  top-level keys in both bundles. Pages look up their data by path, so the
+  bundler can skip tracking over 3 million nested keys in the API data.
+  In two Windows builds with search disabled and the same dependencies, the
+  peak fell from 10,940 MB to 8,206 MB. All 53,333 output files were identical.
+- `docusaurus.config.ts` turns off Rspack's persistent cache.
+- `scripts/build.mjs` uses up to two rendering workers and replaces a worker
+  when its heap passes 500 MB. Set `DOCUSAURUS_SSG_WORKER_THREAD_COUNT` to
+  change the worker count or `DOCUSAURUS_SSG_WORKER_THREAD_RECYCLER_MAX_MEMORY`
+  to change the threshold in bytes.
+
+To compare builds locally, start each run in a clean checkout with Node.js 24,
+`npm ci` and the same [search settings](#public-connection-settings). Run
+`npm run build` and sum the resident memory of its Node processes every second.
+Use `DOCUSAURUS_PERF_LOGGER=true` to see the time and JavaScript heap for each
+phase. Heap figures exclude Rspack's native memory. The build script returns
+Docusaurus's exit code, including failures during configuration, bundling,
+rendering and link checks.
+
 ### Rollback
 
 Cloudflare Workers retains recent Worker versions, so a bad deployment can be
