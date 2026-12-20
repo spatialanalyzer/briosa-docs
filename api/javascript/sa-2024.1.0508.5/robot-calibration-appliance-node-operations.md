@@ -1,6 +1,6 @@
 ---
 title: Robot Calibration Appliance Node Operations
-description: Released JavaScript and TypeScript 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released JavaScript and TypeScript 0.8.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/javascript/robot-calibration-appliance-node-operations) · [SA 2024.1.0508.5](/api/javascript/sa-2024.1.0508.5/robot-calibration-appliance-node-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 Call `RobotCalibrationApplianceNodeOperations` methods through `briosa.robotCalibrationApplianceNodeOperations.<method>(...)`. [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. A method that takes `BriosaCallOptions` can pass `onMpCompletion` to observe how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -20,7 +20,7 @@ Call `RobotCalibrationApplianceNodeOperations` methods through `briosa.robotCali
 
 ```ts
 export interface AddCalibrationApplianceNodeInput {
-  readonly calibrationApplianceNodeToAdd: CollectionObjectName;
+  readonly calibrationApplianceNodeToAdd: CollectionItemName;
 }
 
 // Member of RobotCalibrationApplianceNodeOperations (briosa.robotCalibrationApplianceNodeOperations.addCalibrationApplianceNode(...))
@@ -42,7 +42,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface DeleteCalibrationApplianceNodeInput {
-  readonly calibrationApplianceNodeToDelete: CollectionObjectName;
+  readonly calibrationApplianceNodeToDelete: CollectionItemName;
 }
 
 // Member of RobotCalibrationApplianceNodeOperations (briosa.robotCalibrationApplianceNodeOperations.deleteCalibrationApplianceNode(...))
@@ -64,7 +64,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface ConnectDisconnectCalibrationApplianceNodeInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly connect?: boolean;
 }
 
@@ -87,7 +87,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeInstrumentInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly instrument: CollectionInstrumentId;
 }
 
@@ -110,7 +110,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeMeasurementProfileInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly measurementProfile?: string;
 }
 
@@ -133,7 +133,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeMeasurementTargetInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly measurementTarget?: string;
 }
 
@@ -156,7 +156,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface EnableDisableCalibrationApplianceNodeInstrumentAutoPointInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly enableInstrumentAutoPoint?: boolean;
 }
 
@@ -179,7 +179,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeInstrumentDwellTimeInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly measurementDwellTime?: number;
 }
 
@@ -208,7 +208,7 @@ Parameter and result notes:
 
 ```ts
 export interface SkipCalibrationApplianceNodeMeasurementInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
 }
 
 // Member of RobotCalibrationApplianceNodeOperations (briosa.robotCalibrationApplianceNodeOperations.skipCalibrationApplianceNodeMeasurement(...))
@@ -230,7 +230,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeMeasurementFrameInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly measurementReferenceFrame: CollectionObjectName;
 }
 
@@ -253,7 +253,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeMeasurementOffsetTransformInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly measurementOffsetTransform: Transform;
 }
 
@@ -276,7 +276,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeMeasurementPointGroupInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly pointGroupName: CollectionObjectName;
 }
 
@@ -299,7 +299,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeCalibrationApplianceIpAddressInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly calibrationApplianceIpAddress?: string;
 }
 
@@ -322,7 +322,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeTrappingNodeIdInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly trappingNodeId?: number;
 }
 
@@ -345,7 +345,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface EnableDisableCalibrationApplianceNodeTrapManagerInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly enable?: boolean;
 }
 
@@ -368,7 +368,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface ClearCalibrationApplianceNodeTrapManagerRequestsInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
 }
 
 // Member of RobotCalibrationApplianceNodeOperations (briosa.robotCalibrationApplianceNodeOperations.clearCalibrationApplianceNodeTrapManagerRequests(...))
@@ -390,7 +390,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeIntegerValueInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly indexOffset?: number;
   readonly integerValue?: number;
 }
@@ -414,7 +414,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetCalibrationApplianceNodeIntegerValueInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly indexOffset?: number;
 }
 
@@ -437,7 +437,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeRealValueInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly indexOffset?: number;
   readonly realValue?: number;
 }
@@ -461,7 +461,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetCalibrationApplianceNodeRealValueInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly indexOffset?: number;
 }
 
@@ -530,7 +530,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface SetCalibrationApplianceNodeDisplayRobotInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly machineId: CollectionMachineId;
 }
 
@@ -553,7 +553,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface UpdateCalibrationApplianceNodeDisplayRobotJointsInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
   readonly enableDisplayRobotJointUpdates?: boolean;
 }
 
@@ -576,7 +576,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```ts
 export interface GetCalibrationApplianceNodeStatusInput {
-  readonly calibrationApplianceNode: CollectionObjectName;
+  readonly calibrationApplianceNode: CollectionItemName;
 }
 
 // Member of RobotCalibrationApplianceNodeOperations (briosa.robotCalibrationApplianceNodeOperations.getCalibrationApplianceNodeStatus(...))
@@ -694,4 +694,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-js/tree/v0.8.0/targets/2024.1.0508.5)

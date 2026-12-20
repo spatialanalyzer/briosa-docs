@@ -9,7 +9,7 @@ description: Reviewed Analysis Operations / Relationship Operations commands and
 <p className="catalog-path">SA 2024.1.0508.5 <span aria-hidden="true">/</span> Analysis Operations <span aria-hidden="true">/</span> Relationship Operations</p>
 
 This group contains 57 reviewed command entries. **Current** means implemented
-in Briosa Server 0.13.1 for this exact target. Runtime readiness and policy still apply. Follow a
+in Briosa Server 0.14.0 for this exact target. Runtime readiness and policy still apply. Follow a
 command link for its exact-target signature, disposition, and version differences.
 
 | MP Command | Status | Validation |
@@ -37,7 +37,7 @@ command link for its exact-target signature, disposition, and version difference
 | [Get Point to Point Relationship Statistics](/mp-command-catalog/commands/relationship-operations#get-point-to-point-relationship-statistics) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Get Points to Objects Relationship Statistics](/mp-command-catalog/commands/relationship-operations#get-points-to-objects-relationship-statistics) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Get Points to Points Relationship Associated Data](/mp-command-catalog/commands/relationship-operations#get-points-to-points-relationship-associated-data) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
-| [Get Relationship Associated Data](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
+| [Get Relationship Associated Data](/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — Relationship fixture |
 | [Make Auto Filter Proximity Settings](/mp-command-catalog/commands/relationship-operations#make-auto-filter-proximity-settings) | <span className="catalog-status catalog-status--excluded">Excluded</span> | Evidence review |
 | [Make Average Point Relationship](/mp-command-catalog/commands/relationship-operations#make-average-point-relationship) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Make Dynamic Circle Relationship](/mp-command-catalog/commands/relationship-operations#make-dynamic-circle-relationship) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |

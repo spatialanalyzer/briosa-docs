@@ -40,19 +40,19 @@ pinned method. Describe such a method in prose, for example
 `FeatureValidator.makeFeatureChecks`, and leave it out of the declaration.
 
 The counts are the blocks that use each form across the seventeen reference
-folders, which have 21,886 blocks in all.
+folders, which have 21,892 blocks in all.
 
 | Form | Example | Blocks |
 | --- | --- | ---: |
 | Group interface: a root, unexported interface whose label names its only method; an overload set repeats that name | `// Member of GdtOperations (briosa.gdtOperations.makeFeatureChecks(...))`<br>`interface GdtOperations { makeFeatureChecks(collection: CollectionName): Promise<void>; }` | 7,170 |
 | Bare member signature, for a client member: a root statement on its own line that parses as one interface member; indentation and a space before `(` are allowed | `stop(): Promise<void>;` | 214 |
 | Package-level function: a root `function`, `export function` or `export declare function` without a body | `export declare function getWorkingDirectory(client: BriosaClient): Promise<string>;` | 9,899 |
-| Data interface: an exported interface whose methods and function-typed properties are not pinned methods | `export interface BriosaServerSnapshot { readonly briosaVersion: string; supports(method: string): boolean; }` | 18,231 |
+| Data interface: an exported interface whose methods and function-typed properties are not pinned methods | `export interface BriosaServerSnapshot { readonly briosaVersion: string; supports(method: string): boolean; }` | 18,233 |
 | Data type: a type alias with no method, call signature or function type | `export type InstallationScope = 'machine' \| 'user' \| 'portable';` | 956 |
 | Value object: an exported constant with no function value | `export const AngularUnits = Object.freeze({ degrees: 'degrees' });` | 962 |
 | Error class: an exported class that extends another, with only properties and getters | `export class BriosaOperationError extends BriosaError { readonly operationId: string; }` | 37 |
 | Enum | `export enum GdtFeatureType { Diameter = "diameter" }` | 1 |
-| Example: imports, statements and local constants; a function value only as a call argument | `await getWorkingDirectory(briosa, { onMpCompletion: ({ state }) => {} });` | 955 |
+| Example: imports, statements and local constants; a function value only as a call argument | `await getWorkingDirectory(briosa, { onMpCompletion: ({ state }) => {} });` | 959 |
 | Placeholder: `...` standing for a value before `,`, `)`, `]` or `}` | `await getLineProperties(briosa, { lineName: ... });` | 371 |
 
 A labelled client interface (`// Member of BriosaClient`) is not a supported

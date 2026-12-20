@@ -17,20 +17,31 @@ This separation lets you keep the control plane available without starting SA,
 restart a failed SDK without restarting Briosa, and leave SpatialAnalyzer open
 when your client exits.
 
-:::note[Clients 0.6.0 and 0.5.3 with Server 0.13.1]
+:::note[Match the Server and Client]
 
-Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
-release. All published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0
-work with Servers 0.10.0 through 0.13.1
-for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
-gRPC from the published protocol artifact. Use Server
-0.13.1 for new installations. Before launch, a 0.5.x or 0.6.0 client checks that
-the installation matches the exact SA target and declares support for this client, and
-rejects Server 0.9.x and earlier. See
-[Release Status](/docs/releases) for package links and validation limits,
-[installation selection](/docs/deployment/installation-selection) for per-application choices,
-and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.
+Choose one row for your exact SpatialAnalyzer release, `2024.1.0508.5` or
+`2026.1.0529.7`. Install the server and the package for your language.
+
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](/docs/releases#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Use the first row for a new application. Its clients send
+[item references](/docs/releases#use-item-references) for 95 inputs and
+require compatibility 4.1 or a later 4.x revision. The clients in the second
+row send object references and accept 4.0 or a later 4.x revision.
+
+The clients check the target and compatibility before launch. A path or
+version pin cannot make a client work with a server outside its row.
+Use the [CLI and MCP server](/docs/deployment/cli-and-mcp) or the gRPC
+protocol artifact from the same server release.
+
+See [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for commands and [installation selection](/docs/deployment/installation-selection)
+for side-by-side installations. Applications on client 0.4.0 need Server 0.9.x
+until they [migrate](/docs/server-0-10-and-client-0-5-migration).
 
 :::
 
@@ -148,7 +159,12 @@ The SA SDK is a separate process and can disappear while Briosa and
 SpatialAnalyzer remain running. Briosa closes MP admission and records an SDK
 incident when it loses the SDK engine, worker, connection, or control channel.
 
-The SDK-state API reports:
+On Server 0.14.0, distinguish an interrupted operation from a later
+refusal on that SDK generation. A `NOT_STARTED` disposition for the later
+call says nothing about the earlier one. Follow the
+[recovery guidance](./execution-outcomes#when-a-worker-retires) before reconnecting.
+
+The SDK-state API reports the following information.
 
 - Which SDK generation failed
 - What caused the loss
@@ -165,7 +181,7 @@ Use the language client's state method to inspect that information:
 | JavaScript/TypeScript | `getSpatialAnalyzerSdkState()` |
 
 An SDK lifecycle call such as Connect or Reconnect can fail because no
-SpatialAnalyzer application was found. In Python 0.5.3, the application state
+SpatialAnalyzer application was found. In Python 0.5.3 and later, the application state
 on that `BriosaSpatialAnalyzerError` is derived from the failure. It shows
 `NOT_RUNNING` with `NONE` ownership and no application generation. Python 0.5.2 could attach an earlier reading
 that still showed a running application. Call `get_spatial_analyzer_state()`

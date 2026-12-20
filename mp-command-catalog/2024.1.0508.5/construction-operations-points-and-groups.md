@@ -9,7 +9,7 @@ description: Reviewed Construction Operations / Points and Groups commands and r
 <p className="catalog-path">SA 2024.1.0508.5 <span aria-hidden="true">/</span> Construction Operations <span aria-hidden="true">/</span> Points and Groups</p>
 
 This group contains 57 reviewed command entries. **Current** means implemented
-in Briosa Server 0.13.1 for this exact target. Runtime readiness and policy still apply. Follow a
+in Briosa Server 0.14.0 for this exact target. Runtime readiness and policy still apply. Follow a
 command link for its exact-target signature, disposition, and version differences.
 
 | MP Command | Status | Validation |
@@ -36,7 +36,7 @@ command link for its exact-target signature, disposition, and version difference
 | [Construct Points at Intersection of Circle and Line](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-intersection-of-circle-and-line) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Points at Intersection of Principle Object Axes and Surfaces](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-intersection-of-principle-object-axes-and-surfaces) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Points at Projection on Surfaces - Parallel to WCF Axis](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---parallel-to-wcf-axis) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
-| [Construct Points at Projection on Surfaces - Radial from WCF Axis](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---radial-from-wcf-axis) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
+| [Construct Points at Projection on Surfaces - Radial from WCF Axis](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---radial-from-wcf-axis) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — projection fixture |
 | [Construct Points at Projection on Surfaces - Spherical from WCF Origin](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---spherical-from-wcf-origin) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Points Auto-Correspond 2 groups Inter-Point Distance](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-auto-correspond-2-groups-inter-point-distance) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Points Auto-Correspond 2 groups Proximity](/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-auto-correspond-2-groups-proximity) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |

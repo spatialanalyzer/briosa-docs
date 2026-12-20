@@ -10,7 +10,7 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 # Reviewed Command Index
 
 Search the reviewed command identities for SpatialAnalyzer 2026.1.0529.7 and
-2024.1.0508.5. Both targets have released Server 0.13.1 distributions.
+2024.1.0508.5. Server 0.14.0 is available for both targets.
 Select an exact target to see its own groups, status, and validation. Filters are
 stored in the page URL so a filtered catalog view can be bookmarked or shared.
 
@@ -3134,11 +3134,11 @@ stored in the page URL so a filtered catalog view can be bookmarked or shared.
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required"><td><Link to="/mp-command-catalog/commands/construction-operations-frames#construct-frame---copy-and-make-left-handed">Construct Frame - Copy And Make Left Handed</Link></td><td>Construction Operations / Frames</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — fixture validation required</td></tr>
-<tr data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Construct Frame - Copy And Make Left Handed" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required" data-target="2024.1.0508.5" hidden>
   <td><Link to="/mp-command-catalog/commands/construction-operations-frames#construct-frame---copy-and-make-left-handed">Construct Frame - Copy And Make Left Handed</Link></td>
   <td>Construction Operations / Frames</td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — fixture validation required</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Frame - Average of Other Object Frames" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-fixture-validation-required"><td><Link to="/mp-command-catalog/commands/construction-operations-frames#construct-frame---average-of-other-object-frames">Construct Frame - Average of Other Object Frames</Link></td><td>Construction Operations / Frames</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — fixture validation required</td></tr>
 <tr data-command="Construct Frame - Average of Other Object Frames" data-group="Construction Operations / Frames" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
@@ -12351,11 +12351,11 @@ stored in the page URL so a filtered catalog view can be bookmarked or shared.
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture"><td><Link to="/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---radial-from-wcf-axis">Construct Points at Projection on Surfaces - Radial from WCF Axis</Link></td><td>Construction Operations / Points and Groups</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — projection fixture</td></tr>
-<tr data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Construct Points at Projection on Surfaces - Radial from WCF Axis" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture" data-target="2024.1.0508.5" hidden>
   <td><Link to="/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---radial-from-wcf-axis">Construct Points at Projection on Surfaces - Radial from WCF Axis</Link></td>
   <td>Construction Operations / Points and Groups</td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — projection fixture</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Construct Points at Projection on Surfaces - Spherical from WCF Origin" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-projection-fixture"><td><Link to="/mp-command-catalog/commands/construction-operations-points-and-groups#construct-points-at-projection-on-surfaces---spherical-from-wcf-origin">Construct Points at Projection on Surfaces - Spherical from WCF Origin</Link></td><td>Construction Operations / Points and Groups</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — projection fixture</td></tr>
 <tr data-command="Construct Points at Projection on Surfaces - Spherical from WCF Origin" data-group="Construction Operations / Points and Groups" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
@@ -13417,11 +13417,11 @@ stored in the page URL so a filtered catalog view can be bookmarked or shared.
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Get Relationship Associated Data" data-group="Relationship Operations" data-status="current" data-validation="at-risk-relationship-fixture"><td><Link to="/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data">Get Relationship Associated Data</Link></td><td>Relationship Operations</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — Relationship fixture</td></tr>
-<tr data-command="Get Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Get Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-relationship-fixture" data-target="2024.1.0508.5" hidden>
   <td><Link to="/mp-command-catalog/commands/relationship-operations#get-relationship-associated-data">Get Relationship Associated Data</Link></td>
   <td>Analysis Operations / Relationship Operations</td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — Relationship fixture</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Set Points to Points Relationship Associated Data" data-group="Relationship Operations" data-status="current" data-validation="at-risk-paired-points-relationship-fixture"><td><Link to="/mp-command-catalog/commands/relationship-operations#set-points-to-points-relationship-associated-data">Set Points to Points Relationship Associated Data</Link></td><td>Relationship Operations</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — paired-Points Relationship fixture</td></tr>
 <tr data-command="Set Points to Points Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>

@@ -81,21 +81,60 @@ values, and the installed SA command inventory.
 See the [gRPC lifecycle API](/api/grpc/sa-2026.1.0529.7/lifecycle) for the operations that move
 between these states.
 
-[Read the source-of-truth health guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md).
+Read the server's health guides for
+[SA 2026](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md)
+and [SA 2024](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2024.1.0508.5/docs/operations/health-and-discovery.md).
 
 ## Version Compatibility {/* #behavioral-compatibility */}
 
-`GetServerInfoResponse.compatibility` reports the compatibility metadata that clients check for the exact target. For either supported SpatialAnalyzer release (`2026.1.0529.7` or `2024.1.0508.5`), all published **0.5.x** clients and .NET and JavaScript/TypeScript **0.6.0** work with Servers **0.10.0** through **0.13.1**, and Client **0.4.0** works with Server **0.9.x** (0.9.0 through 0.9.2).
+Check `GetServerInfoResponse.compatibility` together with the exact SA
+target. The following table applies separately to `2026.1.0529.7` and
+`2024.1.0508.5`. The same client version can mean different things in
+different languages. For example, Python 0.6.0 needs Server 0.14.0, while
+.NET and JavaScript/TypeScript 0.6.0 need an earlier server.
+
+| Server Line | Published Server Releases | .NET | JavaScript/TypeScript | Python |
+| --- | --- | --- | --- | --- |
+| `0.14.x` | `0.14.0` | `0.7.0`, `0.8.0` | `0.7.0`, `0.8.0` | `0.6.0`, `0.7.0` |
+| `0.13.x` | `0.13.0`, `0.13.1` | `0.5.0`–`0.5.2`, `0.6.0` | `0.5.0`–`0.5.3`, `0.6.0` | `0.5.0`–`0.5.3` |
+| `0.12.x` | `0.12.0` | `0.5.0`–`0.5.2`, `0.6.0` | `0.5.0`–`0.5.3`, `0.6.0` | `0.5.0`–`0.5.3` |
+| `0.11.x` | `0.11.0` | `0.5.0`–`0.5.2`, `0.6.0` | `0.5.0`–`0.5.3`, `0.6.0` | `0.5.0`–`0.5.3` |
+| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.0`–`0.5.2`, `0.6.0` | `0.5.0`–`0.5.3`, `0.6.0` | `0.5.0`–`0.5.3` |
+
+Server 0.14.0 declares 4.1. .NET and JavaScript/TypeScript 0.8.0 and Python
+0.7.0 require 4.1 or a later 4.x revision. .NET and JavaScript/TypeScript
+0.7.0 and Python 0.6.0 require 4.0 or a later 4.x revision.
+
+Earlier releases used the following combinations.
 
 | Server Line | Published Server Releases | Compatible First-Party Clients | Published Client Releases | Notes |
 | --- | --- | --- | --- | --- |
-| `0.13.x` | `0.13.0`, `0.13.1` | `0.5.x`, `0.6.0` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript and `0.6.0` for .NET and JavaScript/TypeScript | Current release line. Adds `Briosa.Cli.exe` on SA 2024 (fake-only validation), consistent lifecycle cancellation, long-path awareness on the five Briosa executables, and start-up descriptor initialization. Server `0.13.1` corrects several operation results and inputs and adds startup exit codes |
-| `0.12.x` | `0.12.0` | `0.5.x`, `0.6.0` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript and `0.6.0` for .NET and JavaScript/TypeScript | Earlier compatible release. Includes automatic connected-SA verification on both targets and CLI lifecycle commands on SA 2026 |
-| `0.11.x` | `0.11.0` | `0.5.x`, `0.6.0` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript and `0.6.0` for .NET and JavaScript/TypeScript | Earlier compatible release. Adds `Briosa.Cli.exe` on SA 2026 |
-| `0.10.x` | `0.10.0`, `0.10.1`, `0.10.2` | `0.5.x`, `0.6.0` | `0.5.0` through `0.5.2` in all languages, plus `0.5.3` for Python and JavaScript/TypeScript and `0.6.0` for .NET and JavaScript/TypeScript | Earlier compatible releases |
 | `0.9.x` | `0.9.0`, `0.9.1`, `0.9.2` | `0.4.x` | `0.4.0` | Keep Server `0.9.2` side by side for `0.4.x` clients |
 | `0.7.0`, `0.8.0` | `0.7.0`, `0.8.0` | `0.2.0`, `0.3.0` | `0.2.0`, `0.3.0` | Earlier tested releases |
 | `0.6.1` | `0.6.1` | `0.1.1`, `0.2.0`, `0.3.0` | `0.1.1`, `0.2.0`, `0.3.0` | Client `0.1.1` requires exact Server `0.6.1`; `0.2.0` and `0.3.0` accept it as an exception |
 | `0.6.0` | `0.6.0` | `0.1.0` | `0.1.0` | Client `0.1.0` requires exact Server `0.6.0` |
 
-Before launch, a 0.5.x or 0.6.0 client checks that the installation matches the exact SA target and declares support for this client, rejecting Server 0.9.x and earlier, while clients 0.4.x and earlier reject Server 0.10.x, 0.11.0, 0.12.0, and 0.13.x. Direct gRPC from the published protocol artifact is also supported: Server 0.13.0 keeps the exact `.proto` files and `descriptor/briosa.protoset` from Server 0.12.0, and bindings generated for Server 0.10.2, 0.11.0, or 0.12.0 continue to work with Server 0.13.0. Server 0.13.1 changes only comments in three `.proto` files for each target, so its descriptor checksum differs and existing bindings keep working. A server minor release can keep the same compatible client versions, as Servers 0.11.0, 0.12.0, and 0.13.0 do, or it can require a client upgrade; each release's notes state which client versions work with it. Compatibility metadata does not indicate a product v1 release, and it does not replace build/source identity or version-evidence checks: in Servers 0.12.0 through 0.13.1, the server reads both the activated SDK and connected SpatialAnalyzer versions at run time on a matching station (with optional saved fallbacks only when runtime evidence is unavailable), whereas Servers 0.10.x and 0.11.0 read only the activated SDK at run time and require an operator to confirm the connected SpatialAnalyzer version. See the complete [SA 2026 discovery reference](/api/grpc/sa-2026.1.0529.7/discovery) or [SA 2024 discovery reference](/api/grpc/sa-2024.1.0508.5/discovery).
+The installation check runs before launch. A client that requires 4.0
+rejects a 3.3 server even when you pin its path. A 3.3 client cannot select
+a server that declares 4.0 or 4.1. A client that requires 4.1 also rejects a
+server that declares 4.0. Keep both server lines installed if your
+applications need different contracts. See
+[Installation Selection](./installation-selection).
+
+If you generate gRPC bindings directly, use the
+[protocol artifact](./protocol-artifacts) from the same target and release.
+For Server 0.14.0, regenerate the bindings and explicitly supply required
+nested values, including zero and `false`. Check for compatibility 4.1 or
+later before you send an [item field](/docs/releases#use-item-references).
+The protobuf package stays
+`briosa`. Server 0.13.0 kept the protocol files from Server 0.12.0, and
+0.13.1 changed only comments in three files for each target. Bindings
+generated for 0.10.2, 0.11.0 or 0.12.0 still work with 0.13.1.
+
+Check the server build and both runtime identities separately. Server
+0.12.0 and later read both the activated SDK and connected SpatialAnalyzer
+versions at run time. A saved fallback applies only when an identity is
+unavailable. Servers 0.10.x and 0.11.x read only the activated SDK version
+at run time and require an operator to confirm the connected SpatialAnalyzer
+version. See the [SA 2026 discovery reference](/api/grpc/sa-2026.1.0529.7/discovery)
+or [SA 2024 discovery reference](/api/grpc/sa-2024.1.0508.5/discovery).

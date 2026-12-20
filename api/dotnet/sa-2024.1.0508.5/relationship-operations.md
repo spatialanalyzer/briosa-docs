@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released .NET 0.8.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/relationship-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -51,7 +51,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task GeomRelationshipReuseIgnoredInputPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -66,7 +66,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetGeomRelationshipAutoVectorsResult> GetGeomRelationshipAutoVectorsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -90,7 +90,7 @@ Parameter and result notes:
 
 ```csharp
 public Task<PointName[]> GetGeomRelationshipCardinalPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -105,7 +105,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetGeomRelationshipCriteriaResult> GetGeomRelationshipCriteriaAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         string criteria = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -121,7 +121,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<PointName> GetGeomRelationshipMeasuredAvgPointAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -136,7 +136,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<CollectionObjectName> GetGeomRelationshipMeasuredGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -151,7 +151,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<PointName> GetGeomRelationshipNominalAvgPointAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -166,7 +166,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<CollectionObjectName> GetGeomRelationshipNominalGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -181,7 +181,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetGeomRelationshipPointListResult> GetGeomRelationshipPointListAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -196,7 +196,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<CollectionObjectName> GetGeomRelationshipProjectionPlaneAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -211,7 +211,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetPipeRelationshipCutStatusResult> GetPipeRelationshipCutStatusAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -226,7 +226,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetPipeRelationshipPropertiesResult> GetPipeRelationshipPropertiesAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -241,7 +241,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetPipeRelationshipWeightsResult> GetPipeRelationshipWeightsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -286,7 +286,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetRelationshipProjectionOptionsResult> GetRelationshipProjectionOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -301,7 +301,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<CollectionObjectName> GetRelationshipReportingFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -316,7 +316,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetRelationshipSubSamplingOptionsResult> GetRelationshipSubSamplingOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -331,7 +331,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetRelationshipToleranceScalarTypeResult> GetRelationshipToleranceScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -346,7 +346,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<GetRelationshipToleranceVectorTypeResult> GetRelationshipToleranceVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -361,7 +361,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<string> GetRelationshipTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -376,7 +376,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<double> GetRelationshipWeightingAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -391,7 +391,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task MakePipeFittingRelationshipAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName pipe1ObjectName,
         CollectionObjectName pipe2ObjectName,
         Action<MpCompletion>? onMpCompletion = null,
@@ -408,7 +408,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task MakePipeRelationshipCutAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool pipe1MakeCut,
         bool pipe1CreateFrame,
         CollectionObjectName pipe1FrameName,
@@ -429,7 +429,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task PipeRelationshipForceCutToFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool pipe1ForceCutToFrame,
         CollectionObjectName pipe1FrameName,
         bool pipe2ForceCutToFrame,
@@ -448,7 +448,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipAutoVectorsNominalAvnAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createAutoVectorsAvn,
         PointFilterInputType pointsType,
         Action<MpCompletion>? onMpCompletion = null,
@@ -465,7 +465,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipCardinalPointsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createCardinalPtsWhenFitting = true,
         bool prefixCardinalPtsNameWithRelName = true,
         string cardinalPtsGroupName = "GR-Cardinal Pts",
@@ -483,7 +483,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipCriteriaAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         string criteria = "",
         bool showInReport = true,
         ToleranceScalarOptions toleranceOptions = default,
@@ -503,7 +503,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipMeasuredGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName measuredGeometry,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -536,7 +536,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipNominalGeometryAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool compareToNominal,
         CollectionObjectName nominalGeometry,
         Action<MpCompletion>? onMpCompletion = null,
@@ -553,7 +553,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetGeomRelationshipProjectionPlaneAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool projectToPlane,
         CollectionObjectName projectionPlaneName,
         Action<MpCompletion>? onMpCompletion = null,
@@ -570,7 +570,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetObjectToObjectDirectionRelationshipFitConstraintsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         FitConstraintScalarOptions angleBetweenVectorsFitConstraints = default,
         FitConstraintScalarOptions mutualPerpendicularLengthFitConstraints = default,
         Action<MpCompletion>? onMpCompletion = null,
@@ -604,7 +604,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetPipeRelationshipSegmentPropertiesAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         double pipe1InnerDiameter = 0.000000,
         double pipe1OuterDiameter = 0.000000,
         double pipe1CutBegin = 0.000000,
@@ -650,7 +650,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipAutoVectorsFitAvfAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool createAutoVectorsAvf = false,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -666,7 +666,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipDesiredMeasCountAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         int desiredMeasurementCount = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -698,7 +698,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipFitConstraintsScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         FitConstraintScalarOptions fitConstraintOptions = default,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -714,7 +714,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipOrientationFitConstraintsVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions orientationVectorConstraint,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -745,7 +745,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipPositionFitConstraintsVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions positionVectorConstraint,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -761,7 +761,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipProjectionOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ProjectionOptions projectionOptions,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -777,7 +777,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipReportingFrameAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         CollectionObjectName reportingFrame,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -793,7 +793,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipSubSamplingOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool useEveryIthPoint = false,
         int iValue = 20,
         bool useNoMoreThanNPoints = true,
@@ -812,7 +812,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipToleranceScalarTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceScalarOptions toleranceOptions = default,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -828,7 +828,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipToleranceVectorTypeAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         ToleranceVectorOptions vectorTolerance,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -844,7 +844,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipVoxelCloudDisplayAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         bool enableVoxelCloudDisplay,
         double voxelSize,
         int minPtsCountPerVoxel,
@@ -873,7 +873,7 @@ Parameter and result notes:
 
 ```csharp
 public Task SetRelationshipWeightingAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         double weight = 0.000000,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -1599,10 +1599,10 @@ public Task SetRelationshipAssociatedDataAsync(
 
 **New in .NET 0.5.2.** The client can omit individual lists. Server 0.13.0
 requires all four lists. Each supplied list must contain at least one item.
-For Server 0.13.0, use the original positional order, as in
+With a compatible 0.5.x client on Server 0.13.0, use the original positional order, as in
 `await client.SetRelationshipAssociatedDataAsync(relationship, [point], [group], [cloud], [obj]);`.
 
-With Server 0.13.1, you can supply just the point groups.
+With Server 0.14.0, you can supply just the point groups.
 The client call is `await client.SetRelationshipAssociatedDataAsync(relationship, pointGroups: [group]);`.
 Supply at least one list. Leave out unused arguments or pass `null`.
 An empty list is sent and fails validation. `ignoreEmptyArguments` defaults to `true` and accepts `false`.
@@ -1624,6 +1624,100 @@ public Task<RelationshipAssociatedData> GetRelationshipAssociatedDataAsync(
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+
+**.NET 0.8.0 with Server 0.14.0.** This read is strict.
+If the only failure after the step completes is a list getter refusal, the
+call throws `BriosaOperationException` with kind `OutputRetrievalFailure`. A
+refusal does not show that the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`SdkCallFaulted` even if another getter refuses its output. If the worker
+stops before replying, completion can be unknown. Check the returned replay
+guidance and the current application state. Never retry automatically.
+
+```csharp
+RelationshipAssociatedData data =
+    await client.GetRelationshipAssociatedDataAsync(relationship, cancellationToken: cancellationToken);
+
+foreach (PointName point in data.IndividualPoints)
+{
+    Console.WriteLine($"{point.CollectionName} {point.GroupName} {point.TargetName}");
+}
+
+Console.WriteLine($"{data.PointGroups.Count} point groups");
+```
+
+**Reading the available outputs.** Call `GetRelationshipAssociatedDataWithRetrievalsAsync` to receive one
+record per output. The required `allowPartialResults` argument affects only
+this call. Pass `true` to permit the points-only result. .NET 0.7.0 added
+`GetRelationshipAssociatedDataWithRetrievalsAsync`. The older .NET 0.6.0
+client for Server 0.13.1 has only the strict method.
+
+See the [gRPC contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#get-relationship-associated-data)
+for the licensed observations on this target. The client examples use
+controlled replies.
+
+```csharp
+public Task<RelationshipAssociatedDataWithRetrievals> GetRelationshipAssociatedDataWithRetrievalsAsync(
+        CollectionItemName relationshipName,
+        bool allowPartialResults,
+        Action<MpCompletion>? onMpCompletion = null,
+        CancellationToken cancellationToken = default);
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Pass `true` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```csharp
+RelationshipAssociatedDataWithRetrievals data =
+    await client.GetRelationshipAssociatedDataWithRetrievalsAsync(
+        relationship, allowPartialResults: true, cancellationToken: cancellationToken);
+
+foreach (PointName point in data.IndividualPoints)
+{
+    Console.WriteLine(point.TargetName);
+}
+
+if (data.PointGroups is { } groups)
+{
+    Console.WriteLine($"{groups.Count} point groups");
+}
+else
+{
+    foreach (OutputRetrieval row in data.OutputRetrievals)
+    {
+        Console.WriteLine($"{row.FieldName} {row.State} {row.DiagnosticCode}");
+    }
+}
+```
+
+`PointGroups`, `PointClouds` and `Objects` are `null` when the list was
+not delivered. An empty collection means SpatialAnalyzer returned no entries,
+also after MP code 4. `OutputRetrievals` has one record per output in MP
+order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state `Retrieved`.
+An undelivered list has state `Failed` with the diagnostic code
+`sdk-output-getter-refused`.
+
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `IndividualPoints` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+Passing `false` requires all outputs and still returns the retrieval records.
+
+On Server 0.14.0, discovery reports `FixturePending` for the whole operation,
+including strict reads. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
+
+This client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.8.0/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -1866,4 +1960,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.8.0/targets/2024.1.0508.5)

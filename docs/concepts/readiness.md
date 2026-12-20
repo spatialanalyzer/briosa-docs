@@ -20,9 +20,10 @@ Experiments with SA `2026.1.0529.7` showed that several SDK clients can report
 successful connections while a second client blocks indefinitely during
 `ExecuteStep`.
 
-Servers 0.12.0 through 0.13.1 work with all published `0.5.x` clients on both
-SA `2026.1.0529.7` and SA `2024.1.0508.5`. Client `0.4.0` keeps using
-Server `0.9.x`.
+For both SA targets, use the [matching client](/docs/releases#server-0140).
+Server 0.14.0 advertises compatibility 4.1. The earlier 0.13.1 server
+advertises 3.3. The first-party clients check compatibility before launch.
+Only a running server can check the SDK and application for readiness.
 
 Starting with **Server 0.12.0**, Briosa checks the following conditions
 in order before admitting MP work.

@@ -9,7 +9,7 @@ description: Reviewed Construction Operations / Frames commands and released Bri
 <p className="catalog-path">SA 2024.1.0508.5 <span aria-hidden="true">/</span> Construction Operations <span aria-hidden="true">/</span> Frames</p>
 
 This group contains 18 reviewed command entries. **Current** means implemented
-in Briosa Server 0.13.1 for this exact target. Runtime readiness and policy still apply. Follow a
+in Briosa Server 0.14.0 for this exact target. Runtime readiness and policy still apply. Follow a
 command link for its exact-target signature, disposition, and version differences.
 
 | MP Command | Status | Validation |
@@ -17,7 +17,7 @@ command link for its exact-target signature, disposition, and version difference
 | [Add Surface To Mesh Offset Along Reference Direction](/mp-command-catalog/commands/construction-operations-frames#add-surface-to-mesh-offset-along-reference-direction) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Frame](/mp-command-catalog/commands/construction-operations-frames#construct-frame) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Frame - Average of Other Object Frames](/mp-command-catalog/commands/construction-operations-frames#construct-frame---average-of-other-object-frames) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
-| [Construct Frame - Copy And Make Left Handed](/mp-command-catalog/commands/construction-operations-frames#construct-frame---copy-and-make-left-handed) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
+| [Construct Frame - Copy And Make Left Handed](/mp-command-catalog/commands/construction-operations-frames#construct-frame---copy-and-make-left-handed) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — fixture validation required |
 | [Construct Frame at Robot Link](/mp-command-catalog/commands/construction-operations-frames#construct-frame-at-robot-link) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Frame From Point Measurement Probing Frames](/mp-command-catalog/commands/construction-operations-frames#construct-frame-from-point-measurement-probing-frames) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |
 | [Construct Frame From Transform In World](/mp-command-catalog/commands/construction-operations-frames#construct-frame-from-transform-in-world) | <span className="catalog-status catalog-status--current">Current</span> | At Risk — no 2024 runtime validation |

@@ -1,6 +1,6 @@
 ---
 title: Relationship Operations
-description: Released Python 0.5.3 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released Python 0.7.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/python/relationship-operations) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/relationship-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.5.3**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.7.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The keyword-only `on_mp_completion` observer reports how a successful call's MP command completed; see [MP Completion](./lifecycle.md#mp-completion).
 
@@ -56,7 +56,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def geom_relationship_reuse_ignored_input_points(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> None: ...
@@ -73,7 +73,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_auto_vectors(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetGeomRelationshipAutoVectorsResult: ...
@@ -99,7 +99,7 @@ Parameter and result notes:
 ```python
 async def get_geom_relationship_cardinal_points(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> list[PointName]: ...
@@ -116,7 +116,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_criteria(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         criteria: str = "",
         on_mp_completion: MpCompletionObserver | None = None,
@@ -134,7 +134,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_measured_avg_point(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> PointName: ...
@@ -151,7 +151,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_measured_geometry(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> CollectionObjectName: ...
@@ -168,7 +168,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_nominal_avg_point(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> PointName: ...
@@ -185,7 +185,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_nominal_geometry(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> CollectionObjectName: ...
@@ -202,7 +202,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_point_list(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetGeomRelationshipPointListResult: ...
@@ -219,7 +219,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_geom_relationship_projection_plane(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> CollectionObjectName: ...
@@ -236,7 +236,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_pipe_relationship_cut_status(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetPipeRelationshipCutStatusResult: ...
@@ -253,7 +253,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_pipe_relationship_properties(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetPipeRelationshipPropertiesResult: ...
@@ -270,7 +270,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_pipe_relationship_weights(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetPipeRelationshipWeightsResult: ...
@@ -321,7 +321,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_projection_options(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetRelationshipProjectionOptionsResult: ...
@@ -338,7 +338,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_reporting_frame(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> CollectionObjectName: ...
@@ -355,7 +355,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_sub_sampling_options(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetRelationshipSubSamplingOptionsResult: ...
@@ -372,7 +372,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_tolerance_scalar_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetRelationshipToleranceScalarTypeResult: ...
@@ -389,7 +389,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_tolerance_vector_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> GetRelationshipToleranceVectorTypeResult: ...
@@ -406,7 +406,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> str: ...
@@ -423,7 +423,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def get_relationship_weighting(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> float: ...
@@ -440,7 +440,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def make_pipe_fitting_relationship(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         pipe_1_object_name: CollectionObjectName,
         pipe_2_object_name: CollectionObjectName,
         *,
@@ -459,7 +459,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def make_pipe_relationship_cut(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         pipe_1_make_cut: bool = True,
         pipe_1_create_frame: bool = False,
@@ -482,7 +482,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def pipe_relationship_force_cut_to_frame(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         pipe_1_force_cut_to_frame: bool = True,
         pipe_1_frame_name: CollectionObjectName,
@@ -503,7 +503,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_auto_vectors_nominal_avn(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         create_auto_vectors_avn: bool = False,
         points_type: PointFilterInputType = PointFilterInputType.CARDINAL_POINTS,
@@ -522,7 +522,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_cardinal_points(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         create_cardinal_pts_when_fitting: bool = True,
         prefix_cardinal_pts_name_with_rel_name: bool = True,
@@ -542,7 +542,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_criteria(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         criteria: str = "",
         show_in_report: bool = True,
@@ -564,7 +564,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_measured_geometry(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         measured_geometry: CollectionObjectName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -601,7 +601,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_nominal_geometry(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         compare_to_nominal: bool = True,
         nominal_geometry: CollectionObjectName,
@@ -620,7 +620,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_geom_relationship_projection_plane(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         project_to_plane: bool = True,
         projection_plane_name: CollectionObjectName,
@@ -639,7 +639,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_object_to_object_direction_relationship_fit_constraints(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         angle_between_vectors_fit_constraints: FitConstraintScalarOptions = FitConstraintScalarOptions.DEFAULT,
         mutual_perpendicular_length_fit_constraints: FitConstraintScalarOptions = FitConstraintScalarOptions.DEFAULT,
@@ -677,7 +677,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_pipe_relationship_segment_properties(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         pipe_1_inner_diameter: float = 0.000000,
         pipe_1_outer_diameter: float = 0.000000,
@@ -727,7 +727,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_auto_vectors_fit_avf(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         create_auto_vectors_avf: bool = False,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -745,7 +745,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_desired_meas_count(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         desired_measurement_count: int = 0,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -781,7 +781,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_fit_constraints_scalar_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         fit_constraint_options: FitConstraintScalarOptions = FitConstraintScalarOptions.DEFAULT,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -799,7 +799,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_orientation_fit_constraints_vector_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         orientation_vector_constraint: ToleranceVectorOptions,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -834,7 +834,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_position_fit_constraints_vector_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         position_vector_constraint: ToleranceVectorOptions,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -852,7 +852,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_projection_options(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         projection_options: ProjectionOptions = ProjectionOptions.DEFAULT,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -870,7 +870,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_reporting_frame(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         reporting_frame: CollectionObjectName,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -888,7 +888,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_sub_sampling_options(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         use_every_ith_point: bool = False,
         i_value: int = 20,
@@ -909,7 +909,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_tolerance_scalar_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         tolerance_options: ToleranceScalarOptions = ToleranceScalarOptions.DEFAULT,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -927,7 +927,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_tolerance_vector_type(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         vector_tolerance: ToleranceVectorOptions,
         *,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -945,7 +945,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 ```python
 async def set_relationship_voxel_cloud_display(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         enable_voxel_cloud_display: bool = True,
         voxel_size: float = -1.000000,
@@ -976,7 +976,7 @@ Parameter and result notes:
 ```python
 async def set_relationship_weighting(
         self,
-        relationship_name: CollectionObjectName,
+        relationship_name: CollectionItemName,
         *,
         weight: float = 0.000000,
         on_mp_completion: MpCompletionObserver | None = None,
@@ -1780,10 +1780,10 @@ async def set_relationship_associated_data(
 
 **New in Python 0.5.2.** The client can omit individual lists. Server 0.13.0
 requires all four lists. Each supplied list must contain at least one item.
-For Server 0.13.0, use the original positional order, as in
+With a compatible 0.5.x client on Server 0.13.0, use the original positional order, as in
 `await client.set_relationship_associated_data(relationship, [point], [group], [cloud], [obj])`.
 
-With Server 0.13.1, you can supply just the point groups.
+With Server 0.14.0, you can supply just the point groups.
 The client call is `await client.set_relationship_associated_data(relationship, point_groups=[group])`.
 Supply at least one list. Leave out unused arguments or pass `None`.
 An empty list is sent and fails validation. `ignore_empty_arguments` defaults to `True` and accepts `False`.
@@ -1802,11 +1802,104 @@ async def get_relationship_associated_data(
         self,
         relationship_name: CollectionItemName,
         *,
+        allow_partial_results: Literal[False] | None = None,
         on_mp_completion: MpCompletionObserver | None = None,
     ) -> RelationshipAssociatedData: ...
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+
+**Python 0.7.0 with Server 0.14.0.** This read is strict.
+If the only failure after the step completes is a list getter refusal, the
+call raises `BriosaOperationError` with kind
+`OperationFailureKind.OUTPUT_RETRIEVAL_FAILURE`. A refusal does not show that
+the list is empty.
+
+If the worker reports a per-call SDK getter fault, the failure kind is
+`OperationFailureKind.SDK_CALL_FAULTED` even if another getter refuses its
+output. If the worker stops before replying, completion can be unknown. Check
+the returned replay guidance and the current application state. Never retry
+automatically.
+
+```python
+data = await client.get_relationship_associated_data(relationship)
+for point in data.individual_points:
+    print(point.collection_name, point.group_name, point.target_name)
+print(len(data.point_groups), "point groups")
+```
+
+**Reading the available outputs.** The keyword-only `allow_partial_results` argument affects only this call.
+Omitting it, `None` and `False` keep the strict read and its return type.
+Passing `True` selects the first overload below. A value typed as `bool`
+can select either result. Python 0.6.0 added `allow_partial_results`.
+Python 0.5.3 for Server 0.13.1 has no such keyword.
+
+See the [gRPC contract](/api/grpc/sa-2024.1.0508.5/relationship-operations#get-relationship-associated-data)
+for the licensed observations on this target. The client examples use
+controlled replies.
+
+```python
+async def get_relationship_associated_data(
+        self,
+        relationship_name: CollectionItemName,
+        *,
+        allow_partial_results: Literal[True],
+        on_mp_completion: MpCompletionObserver | None = None,
+    ) -> RelationshipAssociatedDataRead: ...
+
+async def get_relationship_associated_data(
+        self,
+        relationship_name: CollectionItemName,
+        *,
+        allow_partial_results: bool | None,
+        on_mp_completion: MpCompletionObserver | None = None,
+    ) -> RelationshipAssociatedData | RelationshipAssociatedDataRead: ...
+```
+
+The two reads are alternatives. Call one of them. Never repeat a read to
+recover a list. Pass `True` only when the relationship type and the
+individual points are useful without the other three lists.
+
+```python
+data = await client.get_relationship_associated_data(
+    relationship, allow_partial_results=True
+)
+for point in data.individual_points:
+    print(point.target_name)
+if data.point_groups is None:
+    for row in data.output_retrievals:
+        print(row.field_name, row.state, row.diagnostic_code)
+else:
+    print(len(data.point_groups), "point groups")
+```
+
+`RelationshipAssociatedDataRead` holds the same five values and
+`output_retrievals`. Its `point_groups`, `point_clouds` and `objects`
+are `None` when the list was not delivered. An empty tuple means
+SpatialAnalyzer returned no entries, also after MP code 4.
+`output_retrievals` has one row per output in MP order. The fields are
+`relationship_type`, `individual_points`, `point_groups`,
+`point_clouds` and `objects`. A retrieved output has state
+`OutputRetrievalState.RETRIEVED`. An undelivered list has state
+`OutputRetrievalState.FAILED` with the diagnostic code
+`sdk-output-getter-refused`.
+
+The client accepts an incomplete result only after MP code 2. The
+relationship type must be nonblank and `individual_points` must contain at
+least one point. Every point must have a nonblank target name. The points
+come in the order returned with duplicates kept. All three other getters
+must refuse. A single refusal, a malformed output, a getter fault or a
+refusal after MP code 4 still fails.
+
+On Server 0.14.0, discovery reports `fixture_pending` for the whole operation,
+including strict reads. A filter that keeps only
+operations with no recorded gap omits both read modes. Admission is unchanged.
+
+This client rejects Server 0.13.1 and earlier before sending
+the operation. On a raw binary gRPC request, an older server can ignore
+the option and return the strict failure. The client sends no second request.
+
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.7.0/targets/2024.1.0508.5)
 
 ## Set Points to Points Relationship Associated Data {/* #set-points-to-points-relationship-associated-data */}
 
@@ -2071,4 +2164,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.5.3/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/tree/v0.7.0/targets/2024.1.0508.5)

@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations
-description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released .NET 0.8.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/instrument-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/instrument-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -872,7 +872,7 @@ A request that sets `showInterface` to true also needs the [interactive opt-in](
 ```csharp
 public Task<InstrumentBestFitResult> LocateInstrumentBestFitNominalGeometryAsync(
         CollectionInstrumentId instrument,
-        IEnumerable<CollectionObjectName> geometryRelationships,
+        IEnumerable<CollectionItemName> geometryRelationships,
         bool showInterface = false,
         double rmsTolerance = 0.0,
         double maximumAbsoluteTolerance = 0.0,
@@ -2245,7 +2245,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<TcpFixtureUncertainties> CalculateTcpFixtureUncertaintiesAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         IEnumerable<PointName> tcpMeasurements,
         Transform tcpInWorking,
         Action<MpCompletion>? onMpCompletion = null,
@@ -2261,8 +2261,8 @@ The signature records required inputs and language defaults. The gRPC contract r
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** `destructive` · **Duration Class:** `quick`
 
 ```csharp
-public Task<CollectionObjectName> ConstructTcpFixtureAsync(
-        CollectionObjectName requestedTcpFixture,
+public Task<CollectionItemName> ConstructTcpFixtureAsync(
+        CollectionItemName requestedTcpFixture,
         double pointMatchThreshold = 0.0,
         bool replaceExistingTcpFixture = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -2270,6 +2270,8 @@ public Task<CollectionObjectName> ConstructTcpFixtureAsync(
 ```
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
+
+Pass the returned reference to the other TCP fixture methods, because its name can differ from the requested one. A call can fail after construction completes, for example when the fixture comes back without its type. The fixture may then exist. Inspect the job before you continue, and do not repeat the call.
 
 ## Add Nominal Point to TCP Fixture {/* #add-nominal-point-to-tcp-fixture */}
 
@@ -2279,7 +2281,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task AddNominalPointToTcpFixtureAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         string nominalPointName,
         Vector nominalPointLocation,
         double varXx = 0.0,
@@ -2302,7 +2304,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<UncertaintyCovarianceMatrix> GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixAsync(
-        CollectionObjectName tcpFixture,
+        CollectionItemName tcpFixture,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -2950,4 +2952,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.8.0/targets/2024.1.0508.5)

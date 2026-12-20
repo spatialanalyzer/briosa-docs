@@ -14,17 +14,19 @@ For either released exact target you need:
 - A first-party Briosa client, or a gRPC client such as
   [grpcurl](https://github.com/fullstorydev/grpcurl) for the source workflow
 
-Development with the current clients (.NET 0.6.0, Python 0.5.3 and JavaScript/TypeScript 0.6.0) requires the runtime for your language. Use the package for your exact SA target. The self-contained server does not require a separately installed .NET runtime.
+For Server 0.14.0, install the client for your exact SA release and the runtime
+for your application.
 
 | Client | Runtime |
 | --- | --- |
-| .NET 0.6.0 | .NET 10 on Windows x64 |
-| Python 0.5.3 | Python 3.10 or later |
-| JavaScript/TypeScript 0.6.0 | Node.js 20.19 or later in 20.x, 22.13 or later in 22.x, 23.5 or later in 23.x, and 24.x through 26.x |
+| .NET 0.7.0 and 0.8.0 | .NET 10 on Windows x64 |
+| Python 0.6.0 and 0.7.0 | Python 3.10 or later |
+| JavaScript/TypeScript 0.7.0 and 0.8.0 | Node.js 20.19 or later in 20.x, 22.13 or later in 22.x, 23.5 or later in 23.x, and 24.x through 26.x |
 
-JavaScript/TypeScript 0.6.0 leaves out Node.js 21.x, 22.0 through 22.12, 23.0
-through 23.4, and 27 or later. JavaScript/TypeScript 0.5.3 accepts Node.js
-20.19.0 or later and remains installable for those versions. See
+Choose the later version in each row for a new application.
+JavaScript/TypeScript 0.7.0 and 0.8.0 leave out Node.js 21.x, 22.0 through
+22.12, 23.0 through 23.4, and 27 or later. The earlier JavaScript/TypeScript 0.5.3 accepts
+Node.js 20.19.0 or later and needs a Server in the 0.10.0 to 0.13.1 line. See
 [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
 for the installation commands and upgrade cautions.
 

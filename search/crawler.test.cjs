@@ -12,6 +12,11 @@ vm.runInNewContext(crawlerSource, {
 });
 const extract = config.actions[0].recordExtractor;
 const settings = config.initialIndexSettings.YOUR_INDEX_NAME;
+const currentRelease = Object.fromEntries(
+  ['grpc', 'dotnet', 'python', 'javascript'].map((family) => [
+    family, JSON.parse(readFileSync(join(__dirname, '..', `${family}_versions.json`), 'utf8'))[0],
+  ]),
+);
 const html = (route) => readFileSync(join(__dirname, '..', 'build', `${route}.html`), 'utf8');
 const run = (route, helpers) => extract({
   $: load(html(route)), url: new URL(`https://briosa.dev/${route}`), helpers,
@@ -159,7 +164,7 @@ test('the command index preserves one disposition per command and exact target',
       assert.ok(row.attr('hidden') !== undefined, href);
     }
   }
-  // Servers 0.10.0 through 0.13.1 register 987 SA 2024 operations; Server 0.10.0 retired nine.
+  // Servers 0.10.0 through 0.14.0 register 987 SA 2024 operations. Server 0.10.0 retired nine.
   assert.equal(statuses2024.current, 987);
   assert.equal(statuses2024.excluded, 179);
   assert.equal(statuses2024.uncommitted, 42);
@@ -212,7 +217,7 @@ test('product guides and landing pages use DocSearch selectors with page-level d
 test('API methods emit one clean contract record per target with real code spellings and no boilerplate spam', () => {
   for (const family of ['grpc', 'dotnet', 'python', 'javascript']) {
     for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
-      const release = {grpc: '0.12.0', dotnet: '0.6.0', python: '0.5.3', javascript: '0.6.0'}[family];
+      const release = currentRelease[family];
       const previous = family === 'grpc' ? '0.9.0' : '0.4.0';
       const route = `api/${family}/sa-${target}/construction-operations-points-and-groups/construct-a-point-in-working-coordinates`;
       const records = run(route);
@@ -296,6 +301,28 @@ test('API history records stay findable by release and SA target while ranking s
   assert.ok(records.some((record) => record.sa_target.includes('2024.1.0508.5') && record.api_release.includes('0.7.0') && record.api_family_release.includes('grpc-0.7.0')));
   const ids = records.map((record) => record.objectID);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('TCP fixture search keeps the item and earlier object signatures in separate revisions', () => {
+  for (const [family, item, object] of [
+    ['grpc', '0.14.0', '0.12.0'],
+    ['dotnet', '0.8.0', '0.7.0'],
+    ['javascript', '0.8.0', '0.7.0'],
+    ['python', '0.7.0', '0.6.0'],
+  ]) {
+    const history = run(`api/${family}/instrument-operations/construct-tcp-fixture`);
+    for (const target of ['2024.1.0508.5', '2026.1.0529.7']) {
+      const revision = (version) => {
+        const matches = history.filter((r) => r.sa_target.includes(target)
+          && r.api_family_release.includes(`${family}-${version}`));
+        assert.equal(matches.length, 1, `${family} ${version} ${target}`);
+        return matches[0].content;
+      };
+      assert.match(revision(item), /CollectionItemName/);
+      assert.match(revision(object), /CollectionObjectName/);
+      assert.doesNotMatch(revision(object), /CollectionItemName/);
+    }
+  }
 });
 
 test('language-scoped identifier extraction covers declare functions, nested C# generics, and avoids Python call noise', () => {
@@ -499,7 +526,7 @@ test('modal grouping for "construct a" surfaces MP Catalog and current APIs from
   const grpc2026 = modalGroups('/api/grpc/sa-2026.1.0529.7/file-operations/direct-cad-access');
   assert.equal([...grpc2026.keys()][0], 'gRPC API');
   assert.equal(grpc2026.get('gRPC API').length, maxResultsPerGroup);
-  assert.ok(grpc2026.get('gRPC API').every((r) => r.sa_target === '2026.1.0529.7' && r.api_release === '0.12.0'));
+  assert.ok(grpc2026.get('gRPC API').every((r) => r.sa_target === '2026.1.0529.7' && r.api_release === currentRelease.grpc));
   assert.ok(grpc2026.has('MP Catalog'), 'current API route must still surface MP Catalog in modal');
   assert.equal(grpc2026.get('MP Catalog').length, maxResultsPerGroup);
   assert.ok(grpc2026.get('MP Catalog').some((r) => r.title === 'Construct a Point in Working Coordinates'));

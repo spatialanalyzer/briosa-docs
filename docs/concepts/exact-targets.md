@@ -119,7 +119,7 @@ is unavailable (for example, unrecognized version text). On **Servers 0.10.x and
 0.11.0**, the server reads only the activated SDK at run time, and an operator
 must confirm the connected SpatialAnalyzer version before MP commands can run
 (see the
-[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
+[health and discovery guide](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable)).
 
 When the activated SA SDK version or the connected SpatialAnalyzer version is
 missing or does not match the server's exact target:
@@ -146,12 +146,19 @@ the release-specific implementation behind the client library.
 
 ## Released Targets
 
-Server 0.13.1 and the current clients (.NET 0.6.0, Python 0.5.3 and JavaScript/TypeScript 0.6.0) are released separately for SpatialAnalyzer `2024.1.0508.5` and `2026.1.0529.7`. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1. Client 0.4.0 keeps using Server 0.9.x. Use the [SA 2024 reference](/api/grpc/sa-2024.1.0508.5) or [SA 2026 reference](/api/grpc). The SA 2026
-[version-specific MP Command Catalog](/mp-command-catalog/2026.1.0529.7/overview)
-shows the commands identified for that release and which ones Briosa currently
-supports.
+For SA `2024.1.0508.5` and `2026.1.0529.7`, pair Server 0.14.0 with .NET
+0.8.0, Python 0.7.0 or JavaScript/TypeScript 0.8.0 in a new application.
+.NET 0.7.0, Python 0.6.0 and JavaScript/TypeScript 0.7.0 also work with it
+and send object references. If you keep Server 0.13.1, use .NET 0.6.0, Python 0.5.3 or JavaScript/TypeScript 0.6.0.
+Client 0.4.0 keeps using Server 0.9.x. See [installation selection](/docs/deployment/installation-selection)
+to maintain separate application environments.
+
+| SA Release | gRPC Reference | MP Command Catalog |
+| --- | --- | --- |
+| 2024.1.0508.5 | [SA 2024 API](/api/grpc/sa-2024.1.0508.5) | [SA 2024 commands](/mp-command-catalog/2024.1.0508.5/overview) |
+| 2026.1.0529.7 | [SA 2026 API](/api/grpc/sa-2026.1.0529.7) | [SA 2026 commands](/mp-command-catalog/2026.1.0529.7/overview) |
 
 For the underlying readiness checks, see
 [Readiness is more than connection](./readiness). The authoritative target
 implementation lives in the
-[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.13.0/targets).
+[Briosa server repository](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets).

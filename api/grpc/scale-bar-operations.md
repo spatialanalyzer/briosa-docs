@@ -1,6 +1,6 @@
 ---
 title: Scale Bar Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/scale-bar-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/scale-bar-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -22,7 +22,8 @@ This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other 
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `scale_bar_name` | `optional CollectionObjectName` | Scale Bar Name | Required |
+| Request | 1 | `scale_bar_name` | `optional CollectionObjectName` | Scale Bar Name | Exactly one of `scale_bar_name` and `scale_bar_item` |
+| Request | 2 | `scale_bar_item` | `optional CollectionItemName` | Scale Bar Name | Exactly one of `scale_bar_name` and `scale_bar_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -30,6 +31,7 @@ rpc DeleteScaleBar(DeleteScaleBarRequest) returns (DeleteScaleBarResult);
 
 message DeleteScaleBarRequest {
   optional CollectionObjectName scale_bar_name = 1;
+  optional CollectionItemName scale_bar_item = 2;
 }
 
 message DeleteScaleBarResult {
@@ -47,7 +49,8 @@ message DeleteScaleBarResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `scale_bar_name` | `optional CollectionObjectName` | Scale Bar Name | Required |
+| Request | 1 | `scale_bar_name` | `optional CollectionObjectName` | Scale Bar Name | Exactly one of `scale_bar_name` and `scale_bar_item` |
+| Request | 2 | `scale_bar_item` | `optional CollectionItemName` | Scale Bar Name | Exactly one of `scale_bar_name` and `scale_bar_item` |
 | Result | 1 | `nominal_length` | `optional double` | Nominal Length | — |
 | Result | 2 | `actual_length` | `optional double` | Actual Length | — |
 | Result | 3 | `deviation` | `optional double` | Deviation | — |
@@ -58,6 +61,7 @@ rpc GetScaleBarStats(GetScaleBarStatsRequest) returns (GetScaleBarStatsResult);
 
 message GetScaleBarStatsRequest {
   optional CollectionObjectName scale_bar_name = 1;
+  optional CollectionItemName scale_bar_item = 2;
 }
 
 message GetScaleBarStatsResult {
@@ -139,4 +143,4 @@ message SetInwardPositiveNormalResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

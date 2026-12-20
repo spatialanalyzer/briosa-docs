@@ -18,27 +18,31 @@ Before continuing, install and license the supported SpatialAnalyzer release,
 close competing SA and SDK instances, and complete the
 [startup prerequisites](./prerequisites).
 
-:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
+:::note[Match the Server and Client]
 
-Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
-release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
-for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
-gRPC from the published protocol artifact. Use Server
-0.13.1 for new installations. On both targets, you can also inspect a running
-server from the command line or a local Model Context Protocol (MCP) host with
-[`Briosa.Cli.exe`](/docs/deployment/cli-and-mcp). CLI and MCP validation on
-SA `2024.1.0508.5` used fakes. No licensed CLI or MCP check has run against
-signed Server 0.13.0 or 0.13.1 on either target.
+Choose one row for your exact SpatialAnalyzer release, `2024.1.0508.5` or
+`2026.1.0529.7`. Install the server and the package for your language.
 
-Before launch, clients 0.5.x and 0.6.0 check that
-the installation matches the exact SA target and declares support for the client, and
-reject Server 0.9.x and earlier. Before you move an application from 0.5.x
-to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
-[Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client). See
-[Release Status](/docs/releases) for package links and validation limits,
-[installation selection](/docs/deployment/installation-selection) for per-application choices,
-and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](/docs/releases#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Use the first row for a new application. Its clients send
+[item references](/docs/releases#use-item-references) for 95 inputs and
+require compatibility 4.1 or a later 4.x revision. The clients in the second
+row send object references and accept 4.0 or a later 4.x revision.
+
+The clients check the target and compatibility before launch. A path or
+version pin cannot make a client work with a server outside its row.
+Use the [CLI and MCP server](/docs/deployment/cli-and-mcp) or the gRPC
+protocol artifact from the same server release.
+
+See [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for commands and [installation selection](/docs/deployment/installation-selection)
+for side-by-side installations. Applications on client 0.4.0 need Server 0.9.x
+until they [migrate](/docs/server-0-10-and-client-0-5-migration).
 
 :::
 

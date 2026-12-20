@@ -1,6 +1,6 @@
 ---
 title: Robot Calibration Appliance Node Operations
-description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released .NET 0.8.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/robot-calibration-appliance-node-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/robot-calibration-appliance-node-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -20,7 +20,7 @@ This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target sel
 
 ```csharp
 public Task AddCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNodeToAdd,
+        CollectionItemName calibrationApplianceNodeToAdd,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -35,7 +35,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task DeleteCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNodeToDelete,
+        CollectionItemName calibrationApplianceNodeToDelete,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -50,7 +50,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task ConnectDisconnectCalibrationApplianceNodeAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool connect = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -66,7 +66,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeInstrumentAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionInstrumentId instrument,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -82,7 +82,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeMeasurementProfileAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string measurementProfile = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -98,7 +98,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeMeasurementTargetAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string measurementTarget = "",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -114,7 +114,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task EnableDisableCalibrationApplianceNodeInstrumentAutoPointAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enableInstrumentAutoPoint = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -130,7 +130,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeInstrumentDwellTimeAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         double measurementDwellTime = 0.0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -152,7 +152,7 @@ Parameter and result notes:
 
 ```csharp
 public Task SkipCalibrationApplianceNodeMeasurementAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -167,7 +167,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeMeasurementFrameAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionObjectName measurementReferenceFrame,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -183,7 +183,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeMeasurementOffsetTransformAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Transform measurementOffsetTransform,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -199,7 +199,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeMeasurementPointGroupAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionObjectName pointGroupName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -215,7 +215,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeCalibrationApplianceIpAddressAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         string calibrationApplianceIpAddress = "0.0.0.0",
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -231,7 +231,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeTrappingNodeIdAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int trappingNodeId = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -247,7 +247,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task EnableDisableCalibrationApplianceNodeTrapManagerAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enable = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -263,7 +263,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task ClearCalibrationApplianceNodeTrapManagerRequestsAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -278,7 +278,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeIntegerValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         int integerValue = 0,
         Action<MpCompletion>? onMpCompletion = null,
@@ -295,7 +295,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<int> GetCalibrationApplianceNodeIntegerValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -311,7 +311,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeRealValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         double realValue = 0.0,
         Action<MpCompletion>? onMpCompletion = null,
@@ -328,7 +328,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<double> GetCalibrationApplianceNodeRealValueAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         int indexOffset = 0,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -381,7 +381,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetCalibrationApplianceNodeDisplayRobotAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         CollectionMachineId machineId,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -397,7 +397,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task UpdateCalibrationApplianceNodeDisplayRobotJointsAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         bool enableDisplayRobotJointUpdates = true,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -413,7 +413,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task<CalibrationApplianceNodeStatus> GetCalibrationApplianceNodeStatusAsync(
-        CollectionObjectName calibrationApplianceNode,
+        CollectionItemName calibrationApplianceNode,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -524,4 +524,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.8.0/targets/2024.1.0508.5)

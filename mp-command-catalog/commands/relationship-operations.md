@@ -10,7 +10,7 @@ import CatalogFilter from '@site/src/components/CatalogFilter';
 
 These entries document Relationship Operations for SA 2026.1.0529.7.
 The MP Editor group paths and canonical command identities are preserved.
-Current entries are included in Briosa Server 0.13.1. Runtime policy and readiness
+Current entries are included in Briosa Server 0.14.0. Runtime policy and readiness
 still apply. Documentation-only identities retain their SDK limitations.
 
 On both targets, Server 0.13.1 sends an empty string when a gRPC request
@@ -1017,11 +1017,11 @@ passes through on either version.
   <td>At Risk — no 2024 runtime validation</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Get Relationship Associated Data" data-group="Relationship Operations" data-status="current" data-validation="at-risk-relationship-fixture"><td><a href="#get-relationship-associated-data">Get Relationship Associated Data</a></td><td>Relationship Operations</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — Relationship fixture</td></tr>
-<tr data-command="Get Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
+<tr data-command="Get Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-relationship-fixture" data-target="2024.1.0508.5" hidden>
   <td><a href="#get-relationship-associated-data">Get Relationship Associated Data</a></td>
   <td>Analysis Operations / Relationship Operations</td>
   <td><span className="catalog-status catalog-status--current">Current</span></td>
-  <td>At Risk — no 2024 runtime validation</td>
+  <td>At Risk — Relationship fixture</td>
 </tr>
 <tr data-target="2026.1.0529.7" data-command="Set Points to Points Relationship Associated Data" data-group="Relationship Operations" data-status="current" data-validation="at-risk-paired-points-relationship-fixture"><td><a href="#set-points-to-points-relationship-associated-data">Set Points to Points Relationship Associated Data</a></td><td>Relationship Operations</td><td><span className="catalog-status catalog-status--current">Current</span></td><td>At Risk — paired-Points Relationship fixture</td></tr>
 <tr data-command="Set Points to Points Relationship Associated Data" data-group="Analysis Operations / Relationship Operations" data-status="current" data-validation="at-risk-no-2024-runtime-validation" data-target="2024.1.0508.5" hidden>
@@ -6586,7 +6586,7 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 | Input | `Objects` | Collection Object Name Ref List | Empty |
 | Input | `Ignore Empty Arguments?` | Boolean | true |
 
-On either target, Server 0.13.1 accepts one or more association lists.
+On either target, Servers 0.13.1 and 0.14.0 accept one or more association lists.
 Each supplied list must contain at least one entry. The server skips
 the setter for each omitted list. The checks did not establish whether
 SpatialAnalyzer keeps or clears those associations. Server 0.13.0 requires
@@ -6603,10 +6603,10 @@ rejected that combination.
   <span className="catalog-target-group">Relationship Operations</span>
   <span className="catalog-target-validation">At Risk — Relationship fixture</span>
 </div>
-<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Analysis Operations / Relationship Operations" data-validation="at-risk-no-2024-runtime-validation">
+<div className="catalog-target-context" data-target="2024.1.0508.5" data-status="current" data-group="Analysis Operations / Relationship Operations" data-validation="at-risk-relationship-fixture">
   <strong>SA 2024.1.0508.5</strong> <span className="catalog-status catalog-status--current">Current</span>
   <span className="catalog-target-group">Analysis Operations / Relationship Operations</span>
-  <span className="catalog-target-validation">At Risk — no 2024 runtime validation</span>
+  <span className="catalog-target-validation">At Risk — Relationship fixture</span>
 </div>
 </div>
 
@@ -6637,10 +6637,21 @@ Collection-object inputs use the [2024 collection/name binding](/mp-command-cata
 <p className="catalog-reference-scope">SA 2026.1.0529.7 · See the gRPC reference below for required inputs and defaults.</p>
 
 Returns the relationship type, individual points, point groups, point clouds
-and objects. On a new plane fit on each target, the worker received the
-type and points, but the three other list getters refused the read. For
-that outcome the public call reports `DataLoss` and returns no partial
-result. The refusal does not establish that those lists are empty.
+and objects. A refused getter gives `DataLoss` with no result on Server
+0.13.x and on a strict read in 0.14.0.
+
+On Server 0.14.0, set `allow_partial_results` to `true` for one read if
+you can use incomplete data. The accepted incomplete result requires MP
+code 2, a nonblank type, individual points with target names and refusals
+for all three other lists. Inspect the five retrieval rows. A refused list
+is unavailable. A retrieved list with no entries is empty. Preserve order
+and duplicates. Do not repeat the read to obtain missing data.
+
+[Separate licensed checks](https://github.com/spatialanalyzer/briosa/issues/616)
+on SA 2024.1.0508.5 and SA 2026.1.0529.7 confirmed this pattern on one
+new plane fit per target with Server 0.14.0-dev.2. Generated gRPC, CLI
+and MCP each read the relationship once. These observations leave other
+relationship shapes and the final release package unverified.
 
 **API References:** [gRPC](/api/grpc/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [.NET](/api/dotnet/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [Python](/api/python/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data) · [JavaScript and TypeScript](/api/javascript/sa-2026.1.0529.7/relationship-operations/get-relationship-associated-data)
 
@@ -6990,7 +7001,7 @@ per-face limit and uses `InspAutoFilteredCloud` with Face IDs as suffixes.
 Extracts geometry from a Point Cloud. Supply **Geometry Type** and a
 nonempty **Seed Points** list. The MP editor shows Circle and an empty
 list, but the gRPC request requires both inputs. On SA 2026.1.0529.7,
-Server 0.13.1 lets you omit **Bounding Points**. Supply at least one
+Servers 0.13.1 and 0.14.0 let you omit **Bounding Points**. Supply at least one
 point if you include that list. Server 0.13.0 requires it. This operation
 is unavailable on SA 2024.1.0508.5.
 

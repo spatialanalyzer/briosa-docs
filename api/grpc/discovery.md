@@ -1,6 +1,6 @@
 ---
 title: Server Discovery
-description: Server 0.12.0 identity, compatibility, readiness, admission, and capability RPCs for SA 2026.1.0529.7.
+description: Server 0.14.0 identity, compatibility, readiness, admission, and capability RPCs for SA 2026.1.0529.7.
 ---
 
 # Server Discovery
@@ -11,10 +11,31 @@ description: Server 0.12.0 identity, compatibility, readiness, admission, and ca
 
 ## Compatibility and Runtime Identity
 
-Clients 0.5.x work with Servers 0.10.0 through 0.13.1 for the same exact
-target. Client 0.4.0 works with Server 0.9.x. Clients 0.5.x reject Server
-0.9.x and earlier. Clients 0.4.x and earlier reject Servers 0.10.0 through
-0.13.1. Direct gRPC from the published protocol artifact is also supported. Introduced in Server 0.7.0, `GetServerInfoResponse.compatibility` reports the running server's declaration for its exact SA target, independently of its product version and source revision. Servers 0.12.0, 0.13.0 and 0.13.1 report `major` `3` and `revision` `3` (up from `revision` `2` in Servers 0.10.2 and 0.11.0). Before launch, clients check the installation metadata. Matching server-client compatibility does not bypass exact SA/SDK identity, ownership, runtime admission, or readiness checks. An unavailable runtime identity must not be inferred from the configured target.
+Check `GetServerInfoResponse.compatibility` separately from `version` and
+the configured SA target. The first number is the required major. A higher
+revision on a different major never qualifies.
+
+| Server | Major | Revision | Compatible .NET and JavaScript | Compatible Python |
+| --- | --- | --- | --- | --- |
+| 0.14.0 | 4 | 1 | 0.8.0 and 0.7.0 | 0.7.0 and 0.6.0 |
+| 0.12.0, 0.13.0 and 0.13.1 | 3 | 3 | 0.6.0 | 0.5.3 |
+
+.NET 0.8.0, JavaScript and TypeScript 0.8.0 and Python 0.7.0 require
+revision 1 or later, because they send the item fields that revision 1
+added. .NET 0.7.0, JavaScript and TypeScript 0.7.0 and Python 0.6.0 accept
+revision 0 or later of major 4 and use object references for those inputs.
+Development build
+`0.14.0-dev.2` declares 4.0.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
+
+Clients check installation metadata before launch and check the running server
+at discovery. A match still requires the exact SA target, the correct SDK,
+a ready connection and permission to run the operation. Never infer a missing
+runtime identity from the configured target. Server 0.14.0 retains the major 3
+features for caller restrictions, denial details and lifecycle bounds.
+Servers 0.10.2 and 0.11.0 used 3.2. Client 0.4.0 used Server 0.9.x.
 
 Starting with Server 0.12.0 on both targets, `connected_spatial_analyzer_identity` on a matching station normally reports `RUNTIME_IDENTITY_EVIDENCE_SOURCE_RUNTIME_VERIFICATION` and `RUNTIME_IDENTITY_MATCH_STATE_EXACT_MATCH` (with `connected_spatial_analyzer_version_state` set to `VERIFIED_MATCH`) from the server's `Make a System String` (`SA Version`) readiness probe (currently **Provisional**; raw probe text is discarded inside the worker and never published or logged). Runtime verification takes precedence over any configured operator attestation in both directions; an operator attestation applies only when runtime evidence is unavailable (for example, unrecognized probe text, which logs event `1204` `ConnectedSaVersionUnrecognized`). Earlier servers (`0.10.x` and `0.11.0`) reported `OPERATOR_ATTESTATION` and `OPERATOR_ATTESTED_MATCH`.
 
@@ -50,6 +71,13 @@ By default the response lists only admitted operations. Set `include_denied` to 
 Each `OperationRequestOption` in `request_options` names a request field that turns on operator UI (`INTERACTIVE_UI`) or leaves work running after the call returns (`BACKGROUND_WORK`), the `condition` and `enabling_enum_values` that turn it on, and what `omission` does. Its `admission` and `policy_denial` describe what the active policy decides for a request that turns on that option alone, with every other option inactive; the server decides an actual request with all of its options together. The description never permits anything, and a client must not pre-validate a request from it. Each operation page in this reference shows the profiles that admit it, its risk flags, and its duration class, and [Operation Admission](/docs/deployment/operation-admission) explains the profiles and the interactive opt-in.
 
 ## Policy Denial Details
+
+If the server admits a call but the caller narrows its permissions, inspect
+`OperationError.policy_denial` on the refused call. A
+`POLICY_DENIAL_RULE_CALLER_PROFILE` decision identifies
+`caller_admission_profile`. A `POLICY_DENIAL_RULE_CALLER_FLAG` decision
+identifies `caller_denied_flag`. Both refer to the caller's restriction.
+Neither changes the server profile or the discovery fingerprint.
 
 From Server 0.10.1, `PolicyDenialDetails` in `briosa/operation_outcomes.proto` describes a policy denial without request values. Discovery sets it on a denied capability and a denied request option, and the server sets `OperationError.policy_denial` in the `briosa-operation-error-bin` trailer on every `POLICY_DENIED` failure and on no other kind. Server 0.10.2 adds `POLICY_DENIAL_RULE_CALLER_PROFILE` (`6`), `POLICY_DENIAL_RULE_CALLER_FLAG` (`7`), `caller_admission_profile` (field `5`), and `caller_denied_flag` (field `6`) for calls narrowed by the `briosa-caller-restriction` request header; discovery never reports a `CALLER_` rule or the caller fields. Status codes, failure kinds, dispositions, guidance, diagnostic codes for server denials, and `policy_fingerprint` are unchanged. Server 0.10.0 does not send `PolicyDenialDetails`, and clients built for Server 0.10.0 ignore it.
 
@@ -193,6 +221,14 @@ operation cannot carry out on the target, such as `json_file.embedded_file`
 set to `true` in `GenerateGeneralMeshRequest`. Servers 0.12.0 and 0.13.0 did
 not make these checks before dispatch. The enum values and message fields are
 unchanged.
+
+Server 0.14.0 checks each typed item input before dispatch. Supply exactly
+one encoding of a required reference. Sending both fails validation. An
+explicit `ITEM_TYPE_UNSPECIFIED` or an undefined number fails
+`SUPPORTED_CHOICE` on that field's `item_type`, such as
+`relationship_item.item_type`. A blank `item_name` in a single reference
+fails `NOT_BLANK`. See
+[Collection Item References](./value-types.md#collection-item-references).
 
 ## Released Contract
 
@@ -653,4 +689,4 @@ enum OperationEffect {
 
 ```
 
-[Released Discovery Source](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/proto/briosa/discovery.proto) · [Version Coordinates](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/proto/briosa/version_coordinates.proto) · [Operation Outcomes](https://github.com/spatialanalyzer/briosa/blob/v0.12.0/targets/2026.1.0529.7/proto/briosa/operation_outcomes.proto)
+[Released Discovery Source](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/proto/briosa/discovery.proto) · [Version Coordinates](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/proto/briosa/version_coordinates.proto) · [Operation Outcomes](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/proto/briosa/operation_outcomes.proto)

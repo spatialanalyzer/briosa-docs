@@ -1,6 +1,6 @@
 ---
 title: View Control
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/view-control) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/view-control)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -307,7 +307,7 @@ Parameter and result notes:
 | --- | --- |
 | `object_names` | An empty selection clears all highlights. |
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Highlight Point {/* #highlight-point */}
 
@@ -400,7 +400,7 @@ Parameter and result notes:
 | --- | --- |
 | `relationships` | An empty selection clears all highlights. |
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Load Ribbon Bar from XML File {/* #load-ribbon-bar-from-xml-file */}
 
@@ -1391,13 +1391,15 @@ message ShowHideRelationshipReportResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Required |
+| Request | 1 | `relationship_name` | `optional CollectionObjectName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
 | Request | 2 | `show_relationship_watch` | `optional bool` | Show Relationship Watch | false |
-| Request | 3 | `relationship_watch_window_properties` | `optional CollectionObjectName` | Relationship Watch Window Properties | Required |
+| Request | 3 | `relationship_watch_window_properties` | `optional CollectionObjectName` | Relationship Watch Window Properties | Exactly one of `relationship_watch_window_properties` and `relationship_watch_window_properties_item` |
 | Request | 4 | `window_top_left_x_position` | `optional int32` | Window Top Left X Position | 0 |
 | Request | 5 | `window_top_left_y_position` | `optional int32` | Window Top Left Y Position | 0 |
 | Request | 6 | `window_width` | `optional int32` | Window Width | 0 |
 | Request | 7 | `window_height` | `optional int32` | Window Height | 0 |
+| Request | 8 | `relationship_item` | `optional CollectionItemName` | Relationship Name | Exactly one of `relationship_name` and `relationship_item` |
+| Request | 9 | `relationship_watch_window_properties_item` | `optional CollectionItemName` | Relationship Watch Window Properties | Exactly one of `relationship_watch_window_properties` and `relationship_watch_window_properties_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -1411,6 +1413,8 @@ message ShowHideRelationshipWatchRequest {
   optional int32 window_top_left_y_position = 5;
   optional int32 window_width = 6;
   optional int32 window_height = 7;
+  optional CollectionItemName relationship_item = 8;
+  optional CollectionItemName relationship_watch_window_properties_item = 9;
 }
 
 message ShowHideRelationshipWatchResult {
@@ -1418,4 +1422,4 @@ message ShowHideRelationshipWatchResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

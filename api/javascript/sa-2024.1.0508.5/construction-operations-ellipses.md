@@ -1,6 +1,6 @@
 ---
 title: Construction Operations / Ellipses
-description: Briosa 0.6.0 JavaScript and TypeScript API for the selected ellipse-construction MP command.
+description: Briosa 0.8.0 JavaScript and TypeScript API for the selected ellipse-construction MP command.
 toc_max_heading_level: 2
 ---
 

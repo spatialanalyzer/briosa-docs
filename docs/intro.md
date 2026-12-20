@@ -139,30 +139,31 @@ the form each application expects. Briosa owns the SDK sequence, checks the MP
 result, retrieves the output, and translates failures into the selected
 client's documented error model.
 
-:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
+:::note[Match the Server and Client]
 
-Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
-release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
-for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
-gRPC from the published protocol artifact. Use Server
-0.13.1 for new installations. It reads the connected SpatialAnalyzer version
-automatically on both targets and ships `Briosa.Cli.exe`. This command-line
-interface (CLI) and local Model Context Protocol (MCP) server supports read-only
-session inspection and opt-in lifecycle controls. The SA `2024.1.0508.5`
-package first included these controls in Server 0.13.0, with validation against
-fakes only. One licensed SA `2026.1.0529.7` station exercised core paths on
-signed Server 0.12.0. No licensed CLI or MCP check has run against the
-signed Server 0.13.0 or 0.13.1 packages on either target.
-Before launch, clients 0.5.x and 0.6.0 check
-that the installation matches the exact SA target and declares support for the
-client, and reject Server 0.9.x and earlier. Before you move an application
-from 0.5.x to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
-[Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client). See
-[Release Status](/docs/releases) for package links and validation limits,
-[Briosa CLI and MCP Server](/docs/deployment/cli-and-mcp) for `Briosa.Cli.exe`,
-[installation selection](/docs/deployment/installation-selection) for per-application choices,
-and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.
+Choose one row for your exact SpatialAnalyzer release, `2024.1.0508.5` or
+`2026.1.0529.7`. Install the server and the package for your language.
+
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](/docs/releases#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Use the first row for a new application. Its clients send
+[item references](/docs/releases#use-item-references) for 95 inputs and
+require compatibility 4.1 or a later 4.x revision. The clients in the second
+row send object references and accept 4.0 or a later 4.x revision.
+
+The clients check the target and compatibility before launch. A path or
+version pin cannot make a client work with a server outside its row.
+Use the [CLI and MCP server](/docs/deployment/cli-and-mcp) or the gRPC
+protocol artifact from the same server release.
+
+See [Install the Exact-Target Client](/docs/getting-started/run-the-server#install-the-exact-target-client)
+for commands and [installation selection](/docs/deployment/installation-selection)
+for side-by-side installations. Applications on client 0.4.0 need Server 0.9.x
+until they [migrate](/docs/server-0-10-and-client-0-5-migration).
 
 :::
 
@@ -224,7 +225,7 @@ commands Briosa currently supports. It shows which commands are Current, Next,
 Undecided, Uncommitted, Excluded, or unavailable through the SDK, along with
 the rationale and recommended alternatives where applicable.
 
-Briosa Server 0.13.1 provides independent distributions for SpatialAnalyzer
+Briosa Server 0.14.0 provides independent distributions for SpatialAnalyzer
 `2024.1.0508.5` and `2026.1.0529.7`. See the
 [gRPC API reference](/api/grpc) and [MP Command Catalog](/mp-command-catalog)
 for released operations, runtime admission rules, and validation qualifications.
@@ -239,5 +240,5 @@ for released operations, runtime admission rules, and validation qualifications.
 
 The committed API contracts and operation registry in the
 [Briosa server repository](https://github.com/spatialanalyzer/briosa) define
-the currently implemented API. The server reference identifies its released product version. Client references
-remain explicitly unreleased until their packages are published.
+the currently implemented API. Each [API reference](/docs/releases#documentation-versions)
+identifies its own product version and keeps the earlier contracts available.

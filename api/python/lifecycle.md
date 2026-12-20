@@ -87,10 +87,10 @@ covers the server's default worst case of about 100 seconds for a start that
 launches SpatialAnalyzer, with a 20-second margin. An explicit value, including
 `120.0`, is always used as given.
 
-With Server 0.10.1 or later, a budget you omit
-follows the server's own settings: once the client has verified the server, the
-budget becomes the server's startup allowance for the selected phases plus 20
-seconds, counted from the start of `start()`, and never less than two minutes.
+A budget you omit follows the server's own settings. Once the client has
+verified the server, the budget becomes the server's startup allowance for the
+selected phases plus 20 seconds, counted from the start of `start()`, and never
+less than two minutes.
 Only constructing `BriosaStartOptions` itself without passing `startup_timeout`
 omits it. `dataclasses.replace()` passes every field's current value, so its
 result has an explicit budget, and a subclass of `BriosaStartOptions` always
@@ -98,11 +98,11 @@ uses its own `startup_timeout`. Once the server has published lifecycle bounds,
 the client also checks the deadline and cancellation before each startup
 request, including when you set the budget yourself. If startup fails after the
 client takes ownership of the session, MP commands are admitted again only
-after `stop()` and a new successful `start()`. With Server 0.10.0, which
-publishes no allowance, the budget stays two minutes: if you raise that
-server's `Briosa:Worker:StartupTimeout`, `Briosa:Worker:ReadinessProbeTimeout`,
-or `Briosa:SpatialAnalyzer:ApplicationStartupTimeout`, raise the startup budget
-too.
+after `stop()` and a new successful `start()`. If the server publishes no
+allowance, the budget stays at two minutes. Set a longer timeout yourself if
+you raise that server's `Briosa:Worker:StartupTimeout`,
+`Briosa:Worker:ReadinessProbeTimeout` or
+`Briosa:SpatialAnalyzer:ApplicationStartupTimeout`.
 
 On Python 3.10, you can catch a startup-budget expiry as either
 `BriosaStartupError` or `asyncio.TimeoutError`, so an existing timeout handler
@@ -321,7 +321,7 @@ retries them. gRPC rarely delivers them: cancelling the awaiting task raises
 An SDK lifecycle call that fails with kind `APPLICATION_NOT_FOUND` or
 `APPLICATION_AMBIGUOUS` raises `BriosaSpatialAnalyzerError` with the matching
 kind. The SDK failure identifies the kind of error without giving the current
-application state. Client 0.5.3 derives the error's `state` from the failure kind.
+application state. The client derives the error's `state` from the failure kind.
 
 | SDK Failure Kind | `state.application_state` |
 | --- | --- |
@@ -332,7 +332,7 @@ In both cases `ownership` is `NONE`, `application_generation` is `None`,
 `state_revision` is `0` and `state.diagnostic_code` is `None`. Read the
 diagnostic from the exception's own `diagnostic_code`.
 
-On Servers 0.13.0 and 0.13.1, a busy SDK lifecycle lock can cause
+On Server 0.14.0, a busy SDK lifecycle lock can cause
 Connect and Reconnect to fail with `sdk-lifecycle-transition-in-progress` before
 the server checks the SDK generation. Once the request acquires the lock,
 the server checks the SDK generation before reading application state. A
@@ -361,7 +361,7 @@ gone away.
 
 ### After an Abandoned Lifecycle Call
 
-Server 0.10.x finishes a start, connection, reconnection, or
+The server finishes a start, connection, reconnection, or
 recovery it has accepted under its own bounds, even after the caller stops
 waiting through a `timeout`, the startup budget, or task cancellation.
 
@@ -507,6 +507,8 @@ class PolicyDenialDetails:
     denied_flag: OperationRiskFlag | None = None
     admission_profile: str | None = None
     request_option_field: str | None = None
+    caller_admission_profile: str | None = None
+    caller_denied_flag: OperationRiskFlag | None = None
 
 
 class PolicyDenialRule(StrEnum):
@@ -516,6 +518,8 @@ class PolicyDenialRule(StrEnum):
     OVERRIDE = "override"
     EXCLUSIVE = "exclusive"
     UNREVIEWED = "unreviewed"
+    CALLER_PROFILE = "caller_profile"
+    CALLER_FLAG = "caller_flag"
     UNKNOWN = "unknown"
 
 
@@ -594,10 +598,10 @@ class OperationAdmission(StrEnum):
   operations remain, and a denied call fails with `POLICY_DENIED` and
   `NOT_STARTED`.
 
-Client 0.5.1 also reads what Server 0.10.1 adds to discovery. Server 0.10.0
-sends none of it, and each value below is then `None` or `UNKNOWN`. The fields
-that 0.5.1 added are keyword-only and stay out of `repr()`, equality, and
-hashing; `dataclasses.fields()`, `astuple()`, and `asdict()` include them.
+The snapshot and capability listing also include the details below. A value
+the server does not send is `None` or `UNKNOWN`. The fields that Client 0.5.1
+added are keyword-only and stay out of `repr()`, equality, and hashing.
+`dataclasses.fields()`, `astuple()`, and `asdict()` include them.
 
 - `lifecycle_bounds` holds the server's published lifecycle wait allowances,
   each a `timedelta`, or `None` when the server reported it absent or zero:
@@ -628,7 +632,8 @@ hashing; `dataclasses.fields()`, `astuple()`, and `asdict()` include them.
   the `rule`, the `denied_flag` of a flag denial (`UNKNOWN` for a flag this
   client doesn't know), the `admission_profile` of a profile denial, and the
   `request_option_field` the server attributed the denial to. It holds names
-  only, never a request value, and it never changes `admission`.
+  only, never a request value, and it never changes `admission`. A denied call
+  can also report a [caller restriction](#caller-restrictions).
 
 A rule, effect, condition, or omission that this client doesn't recognize is
 `UNKNOWN`. It is metadata only: it never admits anything and never fails
@@ -638,6 +643,27 @@ MP admission needs both the SDK state and the client's latest snapshot to
 report readiness. When the startup did not connect the SDK, or after an
 abandoned lifecycle call, call `get_server_snapshot()` once the connection
 succeeds.
+
+### Caller Restrictions
+
+A caller can restrict an individual request further than the server's policy.
+This client reads the resulting denial details and never sends a restriction
+itself. Discovery describes server policy only.
+
+| `rule` | Detail to Read |
+| --- | --- |
+| `CALLER_PROFILE` | `caller_admission_profile` names the profile the caller required. |
+| `CALLER_FLAG` | `caller_denied_flag` names the risk flag the caller denied. An unfamiliar flag is `UNKNOWN`. |
+
+Both fields are `None` when the server did not send them.
+`request_option_field` names the request option involved, if there is one.
+`admission_profile` and `denied_flag` continue to describe the server's own
+policy.
+
+The two fields take part in `repr()`, `astuple()`, equality and hashing.
+`PolicyDenialDetails` values pickled with Clients 0.5.1 through 0.5.3 load with
+both set to `None`. If you pickled a slotted frozen subclass of this type, load
+it with the client version that wrote it.
 
 ## MP Completion
 
@@ -684,6 +710,12 @@ reports no completion. If `on_mp_completion` raises an exception, that
 exception reaches the caller unchanged. The command has already completed.
 The client skips output mapping and never repeats the command.
 
+[`get_relationship_associated_data`](./relationship-operations.md#get-relationship-associated-data)
+has one exception for MP code 2. With `allow_partial_results=True`, it can
+return the relationship type and individual points when the other three lists
+are refused. The observer then receives `SUCCEEDED` with code 2. MP code 4
+still requires every output.
+
 After code 4, the call fails when an output can't be retrieved, and
 `BriosaOperationError.failure.mp_execution` keeps `PARTIAL_SUCCESS` with
 code 4:
@@ -696,6 +728,33 @@ Both have disposition `COMPLETED` and replay guidance `DO_NOT_REPLAY`.
 `mp_execution.output_retrievals` gives each output's state as the server
 reports it. It doesn't always identify the getter: an undeliverable result, or
 a getter fault without per-output evidence, marks every output `FAILED`.
+
+### Returned References and Completed Failures
+
+From Client 0.7.0, a single object or item that a method returns must have a
+nonblank collection and name, a type defined for this target and consistent
+retrieval details. This includes `focused_item` in a successful trapping
+status read. A stored variable can hold an explicit `ANY`. A reporting frame
+must have a concrete type. A successful reply that breaks this rule raises
+`BriosaProtocolError` after the valid completion reaches `on_mp_completion`.
+The command ran, and the client never repeats it.
+
+`construct_tcp_fixture` can fail in three ways after its MP step completes.
+
+| Case | Exception | `on_mp_completion` |
+| --- | --- | --- |
+| A successful reply holds a missing or incomplete item, an unknown type or a result in the older object form | `BriosaProtocolError` | Called first |
+| SpatialAnalyzer returns the fixture without its type | `BriosaOperationError` with `failure.kind` `OUTPUT_RETRIEVAL_FAILURE` | Not called |
+| Client 0.6.0 sent an object reference and the result is a TCP fixture | `BriosaOperationError` with `failure.diagnostic_code` `result-mapping-failed` | Not called |
+
+The server reports both typed failures as `DATA_LOSS`. Their
+`failure.execution_disposition` is `ExecutionDisposition.COMPLETED`, their
+`failure.replay_guidance` is `ReplayGuidance.DO_NOT_REPLAY` and
+`failure.mp_execution` keeps the completion. The fixture may already exist.
+Inspect the job before you act, and never call `construct_tcp_fixture` again
+to get the reference, even after you upgrade or roll back the client or
+server. Other failures can report `STARTED_OUTCOME_UNKNOWN`, so check both
+fields first.
 
 ## Operation Errors
 
@@ -844,11 +903,12 @@ Task cancellation stays `asyncio.CancelledError`.
   `Briosa:SpatialAnalyzer:InteractionMode` to `Silent`; the default is
   `Unchanged`. SpatialAnalyzer keeps the mode across restarts and has no getter
   for it, and the client never sets it.
-- **Policy denials.** A `POLICY_DENIED` failure fails with `NOT_STARTED`. With
-  Server 0.10.1 or later, `OperationFailure.policy_denial` says which policy step denied
-  the call; see [Server Snapshot and Capabilities](#server-snapshot-and-capabilities).
-  It is `None` for every other kind and with Server 0.10.0, and it never
-  changes the failure's kind, disposition, or guidance.
+- **Policy denials.** A `POLICY_DENIED` failure fails with `NOT_STARTED`.
+  `OperationFailure.policy_denial` identifies the server rule or
+  [caller restriction](#caller-restrictions) that denied the call. See
+  [Server Snapshot and Capabilities](#server-snapshot-and-capabilities).
+  It is `None` for every other kind and when the server sends no detail. It
+  never changes the failure's kind, disposition, or guidance.
 
   ```python
   try:
@@ -862,8 +922,50 @@ Task cancellation stays `asyncio.CancelledError`.
 - **Rejected arguments.** An argument you leave unset is never sent as an empty
   value, 0, or false, and the client doesn't pre-validate empty values. The
   server rejects them before dispatch with `VALIDATION` and `NOT_STARTED`.
+  Check `failure.diagnostic_code` for `request-validation-failed`.
+  `OperationFailure` does not include the field path.
 - **No automatic replay.** The client never retries an MP operation; follow
   the failure's replay guidance.
+
+### SDK Recovery and Earlier Calls
+
+A timeout or worker failure can leave an SDK generation that needs
+replacement. While its `recovery_state` is `RECOVERY_AVAILABLE`, Server 0.14.0
+refuses later admitted MP calls before dispatch. The exception's `failure`
+carries these details.
+
+| Field | Value |
+| --- | --- |
+| `kind` | `WORKER_UNAVAILABLE` |
+| `diagnostic_code` | `sdk-recovery-required` |
+| `execution_disposition` | `NOT_STARTED` |
+| `recovery_guidance` | `WORKER_REPLACEMENT` |
+| `replay_guidance` | `MAY_REPLAY` |
+
+**These details describe the refused call only.** The call that was
+interrupted earlier keeps its own exception, which can report
+`STARTED_OUTCOME_UNKNOWN` and different replay guidance. Reconcile that call
+against the current job before you decide whether to repeat it.
+
+1. Call `get_spatial_analyzer_sdk_state()` and check `recovery_state` and
+   `last_incident`.
+2. If the state is `RECOVERY_AVAILABLE`, the application that owns the
+   lifecycle can call
+   [`recover_spatial_analyzer_sdk()`](./recover-spatial-analyzer-sdk.md) with
+   `SpatialAnalyzerSdkRecoveryMode.REPLACE_WITHOUT_REPLAY`.
+3. Connect the replacement with
+   [`connect_to_spatial_analyzer()`](./connect-to-spatial-analyzer.md). It
+   starts disconnected, and calls sent before it is ready are refused with
+   `WAIT_FOR_READINESS`.
+
+Waiting does not restore a retired generation. Recovery never replays an
+earlier command, and the client repeats neither call. `last_incident` still
+describes the earlier failure after the replacement starts.
+
+With `OPERATOR_ACTION_REQUIRED`, a refused call reports
+`OPERATOR_INTERVENTION_REQUIRED`. Inspect the station before requesting any
+lifecycle change. A generation that is stopped or disconnected without a
+fault reports `WAIT_FOR_READINESS`.
 
 ## Complete Example
 

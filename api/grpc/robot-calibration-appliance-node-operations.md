@@ -1,6 +1,6 @@
 ---
 title: Robot Calibration Appliance Node Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/robot-calibration-appliance-node-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/robot-calibration-appliance-node-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -22,7 +22,8 @@ This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other 
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node_to_add` | `optional CollectionObjectName` | Calibration Appliance Node to Add | Required |
+| Request | 1 | `calibration_appliance_node_to_add` | `optional CollectionObjectName` | Calibration Appliance Node to Add | Exactly one of `calibration_appliance_node_to_add` and `calibration_appliance_node_to_add_item` |
+| Request | 2 | `calibration_appliance_node_to_add_item` | `optional CollectionItemName` | Calibration Appliance Node to Add | Exactly one of `calibration_appliance_node_to_add` and `calibration_appliance_node_to_add_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -30,6 +31,7 @@ rpc AddCalibrationApplianceNode(AddCalibrationApplianceNodeRequest) returns (Add
 
 message AddCalibrationApplianceNodeRequest {
   optional CollectionObjectName calibration_appliance_node_to_add = 1;
+  optional CollectionItemName calibration_appliance_node_to_add_item = 2;
 }
 
 message AddCalibrationApplianceNodeResult {
@@ -47,7 +49,8 @@ message AddCalibrationApplianceNodeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node_to_delete` | `optional CollectionObjectName` | Calibration Appliance Node to Delete | Required |
+| Request | 1 | `calibration_appliance_node_to_delete` | `optional CollectionObjectName` | Calibration Appliance Node to Delete | Exactly one of `calibration_appliance_node_to_delete` and `calibration_appliance_node_to_delete_item` |
+| Request | 2 | `calibration_appliance_node_to_delete_item` | `optional CollectionItemName` | Calibration Appliance Node to Delete | Exactly one of `calibration_appliance_node_to_delete` and `calibration_appliance_node_to_delete_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -55,6 +58,7 @@ rpc DeleteCalibrationApplianceNode(DeleteCalibrationApplianceNodeRequest) return
 
 message DeleteCalibrationApplianceNodeRequest {
   optional CollectionObjectName calibration_appliance_node_to_delete = 1;
+  optional CollectionItemName calibration_appliance_node_to_delete_item = 2;
 }
 
 message DeleteCalibrationApplianceNodeResult {
@@ -72,8 +76,9 @@ message DeleteCalibrationApplianceNodeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `connect` | `optional bool` | Connect(TRUE) or Disconnect(FALSE)? | true |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -82,6 +87,7 @@ rpc ConnectDisconnectCalibrationApplianceNode(ConnectDisconnectCalibrationApplia
 message ConnectDisconnectCalibrationApplianceNodeRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional bool connect = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message ConnectDisconnectCalibrationApplianceNodeResult {
@@ -99,8 +105,9 @@ message ConnectDisconnectCalibrationApplianceNodeResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `instrument` | `optional CollectionInstrumentId` | Instrument ID | Required |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -109,6 +116,7 @@ rpc SetCalibrationApplianceNodeInstrument(SetCalibrationApplianceNodeInstrumentR
 message SetCalibrationApplianceNodeInstrumentRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional CollectionInstrumentId instrument = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeInstrumentResult {
@@ -126,8 +134,9 @@ message SetCalibrationApplianceNodeInstrumentResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `measurement_profile` | `optional string` | Measurement Profile | Empty |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -136,6 +145,7 @@ rpc SetCalibrationApplianceNodeMeasurementProfile(SetCalibrationApplianceNodeMea
 message SetCalibrationApplianceNodeMeasurementProfileRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional string measurement_profile = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeMeasurementProfileResult {
@@ -153,8 +163,9 @@ message SetCalibrationApplianceNodeMeasurementProfileResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `measurement_target` | `optional string` | Measurement Target | Empty |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -163,6 +174,7 @@ rpc SetCalibrationApplianceNodeMeasurementTarget(SetCalibrationApplianceNodeMeas
 message SetCalibrationApplianceNodeMeasurementTargetRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional string measurement_target = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeMeasurementTargetResult {
@@ -180,8 +192,9 @@ message SetCalibrationApplianceNodeMeasurementTargetResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `enable_instrument_auto_point` | `optional bool` | Enable Instrument Auto Point? | true |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -190,6 +203,7 @@ rpc EnableDisableCalibrationApplianceNodeInstrumentAutoPoint(EnableDisableCalibr
 message EnableDisableCalibrationApplianceNodeInstrumentAutoPointRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional bool enable_instrument_auto_point = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message EnableDisableCalibrationApplianceNodeInstrumentAutoPointResult {
@@ -207,8 +221,9 @@ message EnableDisableCalibrationApplianceNodeInstrumentAutoPointResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `measurement_dwell_time` | `optional double` | Measurement Dwell Time (Seconds) | 0.000000 |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -217,6 +232,7 @@ rpc SetCalibrationApplianceNodeInstrumentDwellTime(SetCalibrationApplianceNodeIn
 message SetCalibrationApplianceNodeInstrumentDwellTimeRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional double measurement_dwell_time = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeInstrumentDwellTimeResult {
@@ -240,7 +256,8 @@ Parameter and result notes:
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
+| Request | 2 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -248,6 +265,7 @@ rpc SkipCalibrationApplianceNodeMeasurement(SkipCalibrationApplianceNodeMeasurem
 
 message SkipCalibrationApplianceNodeMeasurementRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
+  optional CollectionItemName calibration_appliance_node_item = 2;
 }
 
 message SkipCalibrationApplianceNodeMeasurementResult {
@@ -265,8 +283,9 @@ message SkipCalibrationApplianceNodeMeasurementResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `measurement_reference_frame` | `optional CollectionObjectName` | Measurement Reference Frame | Required |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -275,6 +294,7 @@ rpc SetCalibrationApplianceNodeMeasurementFrame(SetCalibrationApplianceNodeMeasu
 message SetCalibrationApplianceNodeMeasurementFrameRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional CollectionObjectName measurement_reference_frame = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeMeasurementFrameResult {
@@ -292,8 +312,9 @@ message SetCalibrationApplianceNodeMeasurementFrameResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `measurement_offset_transform` | `optional Transform` | Measurement Offset Transform | Required |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -302,6 +323,7 @@ rpc SetCalibrationApplianceNodeMeasurementOffsetTransform(SetCalibrationApplianc
 message SetCalibrationApplianceNodeMeasurementOffsetTransformRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional Transform measurement_offset_transform = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeMeasurementOffsetTransformResult {
@@ -319,8 +341,9 @@ message SetCalibrationApplianceNodeMeasurementOffsetTransformResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `point_group_name` | `optional CollectionObjectName` | Point Group Name | Required |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -329,6 +352,7 @@ rpc SetCalibrationApplianceNodeMeasurementPointGroup(SetCalibrationApplianceNode
 message SetCalibrationApplianceNodeMeasurementPointGroupRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional CollectionObjectName point_group_name = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeMeasurementPointGroupResult {
@@ -346,8 +370,9 @@ message SetCalibrationApplianceNodeMeasurementPointGroupResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `calibration_appliance_ip_address` | `optional string` | Calibration Appliance IP Address | 0.0.0.0 |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -356,6 +381,7 @@ rpc SetCalibrationApplianceNodeCalibrationApplianceIpAddress(SetCalibrationAppli
 message SetCalibrationApplianceNodeCalibrationApplianceIpAddressRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional string calibration_appliance_ip_address = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeCalibrationApplianceIpAddressResult {
@@ -373,8 +399,9 @@ message SetCalibrationApplianceNodeCalibrationApplianceIpAddressResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `trapping_node_id` | `optional int32` | Trapping Node ID | 0 |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -383,6 +410,7 @@ rpc SetCalibrationApplianceNodeTrappingNodeId(SetCalibrationApplianceNodeTrappin
 message SetCalibrationApplianceNodeTrappingNodeIdRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional int32 trapping_node_id = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeTrappingNodeIdResult {
@@ -400,8 +428,9 @@ message SetCalibrationApplianceNodeTrappingNodeIdResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `enable` | `optional bool` | Enable(TRUE), Disable(FALSE)? | true |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -410,6 +439,7 @@ rpc EnableDisableCalibrationApplianceNodeTrapManager(EnableDisableCalibrationApp
 message EnableDisableCalibrationApplianceNodeTrapManagerRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional bool enable = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message EnableDisableCalibrationApplianceNodeTrapManagerResult {
@@ -427,7 +457,8 @@ message EnableDisableCalibrationApplianceNodeTrapManagerResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
+| Request | 2 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -435,6 +466,7 @@ rpc ClearCalibrationApplianceNodeTrapManagerRequests(ClearCalibrationApplianceNo
 
 message ClearCalibrationApplianceNodeTrapManagerRequestsRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
+  optional CollectionItemName calibration_appliance_node_item = 2;
 }
 
 message ClearCalibrationApplianceNodeTrapManagerRequestsResult {
@@ -452,9 +484,10 @@ message ClearCalibrationApplianceNodeTrapManagerRequestsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `index_offset` | `optional int32` | Index Offset | 0 |
 | Request | 3 | `integer_value` | `optional int32` | Integer Value | 0 |
+| Request | 4 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -464,6 +497,7 @@ message SetCalibrationApplianceNodeIntegerValueRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional int32 index_offset = 2;
   optional int32 integer_value = 3;
+  optional CollectionItemName calibration_appliance_node_item = 4;
 }
 
 message SetCalibrationApplianceNodeIntegerValueResult {
@@ -481,8 +515,9 @@ message SetCalibrationApplianceNodeIntegerValueResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `index_offset` | `optional int32` | Index Offset | 0 |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1 | `integer_value` | `optional int32` | Integer Value | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -492,6 +527,7 @@ rpc GetCalibrationApplianceNodeIntegerValue(GetCalibrationApplianceNodeIntegerVa
 message GetCalibrationApplianceNodeIntegerValueRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional int32 index_offset = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message GetCalibrationApplianceNodeIntegerValueResult {
@@ -510,9 +546,10 @@ message GetCalibrationApplianceNodeIntegerValueResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `index_offset` | `optional int32` | Index Offset | 0 |
 | Request | 3 | `real_value` | `optional double` | Real Value | 0.000000 |
+| Request | 4 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -522,6 +559,7 @@ message SetCalibrationApplianceNodeRealValueRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional int32 index_offset = 2;
   optional double real_value = 3;
+  optional CollectionItemName calibration_appliance_node_item = 4;
 }
 
 message SetCalibrationApplianceNodeRealValueResult {
@@ -539,8 +577,9 @@ message SetCalibrationApplianceNodeRealValueResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `index_offset` | `optional int32` | Index Offset | 0 |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1 | `real_value` | `optional double` | Real Value | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -550,6 +589,7 @@ rpc GetCalibrationApplianceNodeRealValue(GetCalibrationApplianceNodeRealValueReq
 message GetCalibrationApplianceNodeRealValueRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional int32 index_offset = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message GetCalibrationApplianceNodeRealValueResult {
@@ -624,8 +664,9 @@ message GetCalibrationApplianceNodeDataResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `machine_id` | `optional CollectionMachineId` | Machine ID | Required |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -634,6 +675,7 @@ rpc SetCalibrationApplianceNodeDisplayRobot(SetCalibrationApplianceNodeDisplayRo
 message SetCalibrationApplianceNodeDisplayRobotRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional CollectionMachineId machine_id = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message SetCalibrationApplianceNodeDisplayRobotResult {
@@ -651,8 +693,9 @@ message SetCalibrationApplianceNodeDisplayRobotResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Request | 2 | `enable_display_robot_joint_updates` | `optional bool` | Enable Display Robot Joint Updates? | true |
+| Request | 3 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -661,6 +704,7 @@ rpc UpdateCalibrationApplianceNodeDisplayRobotJoints(UpdateCalibrationApplianceN
 message UpdateCalibrationApplianceNodeDisplayRobotJointsRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
   optional bool enable_display_robot_joint_updates = 2;
+  optional CollectionItemName calibration_appliance_node_item = 3;
 }
 
 message UpdateCalibrationApplianceNodeDisplayRobotJointsResult {
@@ -678,7 +722,8 @@ message UpdateCalibrationApplianceNodeDisplayRobotJointsResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Required |
+| Request | 1 | `calibration_appliance_node` | `optional CollectionObjectName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
+| Request | 2 | `calibration_appliance_node_item` | `optional CollectionItemName` | Calibration Appliance Node | Exactly one of `calibration_appliance_node` and `calibration_appliance_node_item` |
 | Result | 1 | `instrument_connected` | `optional bool` | Instrument Connected? | — |
 | Result | 2 | `calibration_appliance_connected` | `optional bool` | Calibration Appliance Connected? | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
@@ -688,6 +733,7 @@ rpc GetCalibrationApplianceNodeStatus(GetCalibrationApplianceNodeStatusRequest) 
 
 message GetCalibrationApplianceNodeStatusRequest {
   optional CollectionObjectName calibration_appliance_node = 1;
+  optional CollectionItemName calibration_appliance_node_item = 2;
 }
 
 message GetCalibrationApplianceNodeStatusResult {
@@ -701,4 +747,4 @@ message GetCalibrationApplianceNodeStatusResult {
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

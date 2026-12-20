@@ -17,21 +17,31 @@ The Briosa server, SDK, and SpatialAnalyzer application still have independent
 lifecycles. Direct gRPC users can start and control each resource separately,
 and client applications can diagnose or recover the SDK without restarting SA.
 
-:::note[Clients 0.5.3 and 0.6.0 with Server 0.13.1]
+:::note[Match the Server and Client]
 
-Client packages are available for SA 2024.1.0508.5 and SA 2026.1.0529.7.
-Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0 for your exact SA
-release. All published 0.5.x and 0.6.0 clients work with Servers 0.10.0 through 0.13.1
-for that target. Client 0.4.0 works with Server 0.9.x. You can also use direct
-gRPC from the published protocol artifact. Use Server
-0.13.1 for new installations. Before launch, clients 0.5.x and 0.6.0 check that
-the installation matches the exact SA target and declares support for the client, and
-reject Server 0.9.x and earlier. Before you move an application from 0.5.x
-to .NET 0.6.0 or JavaScript/TypeScript 0.6.0, read the cautions under
-[Install the Exact-Target Client](#install-the-exact-target-client). See
-[Release Status](/docs/releases) for package links and validation limits,
-[installation selection](/docs/deployment/installation-selection) for per-application choices,
-and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-client-0-5-migration) to upgrade from client 0.4.0.
+Choose one row for your exact SpatialAnalyzer release, `2024.1.0508.5` or
+`2026.1.0529.7`. Install the server and the package for your language.
+
+| Server | Compatibility | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.8.0 | 0.7.0 | 0.8.0 |
+| [0.14.0](/docs/releases#server-0140) | 4.1 | 0.7.0 | 0.6.0 | 0.7.0 |
+| [0.13.1](/docs/releases#server-0131) | 3.3 | 0.6.0 | 0.5.3 | 0.6.0 |
+
+Use the first row for a new application. Its clients send
+[item references](/docs/releases#use-item-references) for 95 inputs and
+require compatibility 4.1 or a later 4.x revision. The clients in the second
+row send object references and accept 4.0 or a later 4.x revision.
+
+The clients check the target and compatibility before launch. A path or
+version pin cannot make a client work with a server outside its row.
+Use the [CLI and MCP server](/docs/deployment/cli-and-mcp) or the gRPC
+protocol artifact from the same server release.
+
+See [Install the Exact-Target Client](#install-the-exact-target-client)
+for commands and [installation selection](/docs/deployment/installation-selection)
+for side-by-side installations. Applications on client 0.4.0 need Server 0.9.x
+until they [migrate](/docs/server-0-10-and-client-0-5-migration).
 
 :::
 
@@ -43,8 +53,8 @@ and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-clien
   workstation
 - Close competing SDK clients and SpatialAnalyzer instances
 - Confirm version evidence only when required by your server release:
-  - **Servers 0.12.0 through 0.13.1 (SA `2026.1.0529.7` and `2024.1.0508.5`):** On
-    both targets, Servers 0.12.0 through 0.13.1 read the connected SpatialAnalyzer
+  - **Servers 0.12.0 through 0.14.0 (SA `2026.1.0529.7` and `2024.1.0508.5`):** On
+    both targets, Servers 0.12.0 through 0.14.0 read the connected SpatialAnalyzer
     version at run time (using
     `Make a System String` with `SA Version`, which remains **Provisional**
     until the vendor confirms the text format and its meaning) after
@@ -54,9 +64,9 @@ and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-clien
     its version is read at run time). If the server cannot read the activated
     SDK version and that fallback is left empty, Connect returns
     `runtime-identity-not-ready` even on a matching installation. Runtime
-    evidence takes precedence over any saved value: if the server reads a
-    different release, it refuses Connect even when a matching value was saved;
-    if it cannot recognize the version text, it requires an independently
+    evidence takes precedence over any saved value. If the server reads a
+    different release it refuses Connect even when a matching value was saved.
+    If it cannot recognize the version text, it requires an independently
     verified matching version and an evidence reference.
   - **Servers 0.10.x and 0.11.x:** Those earlier servers do not read the
     connected SpatialAnalyzer version at run time, so a clean station does not
@@ -71,7 +81,7 @@ and the [Server 0.10 and Client 0.5 migration guide](/docs/server-0-10-and-clien
   See
   [Control Center version evidence](../deployment/control-center#set-up-version-evidence)
   and the
-  [server identity configuration guide](https://github.com/spatialanalyzer/briosa/blob/v0.13.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable).
+  [server identity configuration guide](https://github.com/spatialanalyzer/briosa/blob/v0.14.0/targets/2026.1.0529.7/docs/operations/health-and-discovery.md#operator-attestation-when-runtime-evidence-is-unavailable).
 - Install the Briosa client package for your programming language
 
 SpatialAnalyzer remains separate software. Briosa does not install it, include
@@ -83,11 +93,23 @@ Each first-party client distribution identifies the exact SpatialAnalyzer
 release it supports. The package version remains an independent Briosa client
 version; it is not the SpatialAnalyzer version.
 
-Use Server **0.13.1** for the same exact target as your client. You can select
-compatible server updates without rebuilding the application. Keep each SA
-target in its own application environment.
+The commands below install clients for **Server 0.14.0**. Keep each SA
+target in its own application environment. Check the version at the end of
+the command and change it to match your server and references.
 
-With Server 0.13.1, the current .NET, Python and JavaScript/TypeScript
+| Server | References Your Application Sends | .NET | Python | JavaScript/TypeScript |
+| --- | --- | --- | --- | --- |
+| 0.14.0 | Item | `--version 0.8.0` | `==0.7.0` | `@0.8.0` |
+| 0.14.0 | Object | `--version 0.7.0` | `==0.6.0` | `@0.7.0` |
+| 0.13.1 | Object | `--version 0.6.0` | `==0.5.3` | `@0.6.0` |
+
+Choose item references for a new application. They change 95 inputs on 90
+methods to `CollectionItemName`, and TCP fixture construction returns one.
+Review [Use Item References](/docs/releases#use-item-references) before you
+move an existing application. Keep the servers in separate directories.
+Check the selected installation before changing an application.
+
+With Server 0.14.0 or the matching versions for 0.13.1, all three
 clients can omit unused lists for **Set Relationship Associated Data** on
 both targets and the bounding points for **Extract Geometry From Point
 Clouds** on SA 2026. That operation exists in the SA 2026 packages only.
@@ -101,16 +123,21 @@ See [Optional Inputs](/docs/releases#optional-inputs).
   <TabItem value="dotnet" label=".NET (C#)" default>
 
 ```powershell
-dotnet add package Briosa.2026.1.0529.7 --version 0.6.0
+dotnet add package Briosa.2026.1.0529.7 --version 0.8.0
 ```
 
-For SA 2024, use `dotnet add package Briosa.2024.1.0508.5 --version 0.6.0`.
+For SA 2024, use `dotnet add package Briosa.2024.1.0508.5 --version 0.8.0`.
 
 The package targets .NET 10 on Windows x64. The assembly has the same
 exact-target identity, while C# source continues to use the stable `Briosa`
 namespace.
 
-Client 0.6.0 has breaking changes for applications built with Client 0.5.2.
+Rebuild with 0.8.0. Change the [95 affected inputs](/docs/releases#use-item-references)
+to `CollectionItemName`. Supply `CollectionMachineId.MachineId` even when its
+value is zero, including in serialized input. Supply every coordinate and
+set `WorldTransform.ScaleFactor` to `1.0` for unit scale.
+
+If upgrading from 0.5.2, also account for the changes in Client 0.6.0.
 It changes the signatures of `CreatePictureCalloutAsync` and
 `LrApdisActivateMcmCalibrationAsync`, the defaults of five optional arguments
 and how a `Vector` is built. Rebuild every application and library that calls
@@ -120,49 +147,53 @@ omitting one of the five arguments leaves its field out of the request, so
 pass the earlier value explicitly to keep sending it. A `Vector` needs `X`,
 `Y` and `Z`. Review
 [Client and Installer Updates](/docs/releases#client-and-installer-updates)
-before you upgrade. To stay on Client 0.5.2 for now, keep `--version 0.5.2`
-in the command.
+before you upgrade. To stay on Client 0.5.2, keep `--version 0.5.2` and
+a compatible older server such as 0.13.1.
 
   </TabItem>
   <TabItem value="python" label="Python">
 
 ```powershell
-python -m pip install briosa-2026-1-0529-7==0.5.3
+python -m pip install briosa-2026-1-0529-7==0.7.0
 ```
 
-For SA 2024, use `python -m pip install briosa-2024-1-0508-5==0.5.3`.
+For SA 2024, use `python -m pip install briosa-2024-1-0508-5==0.7.0`.
 
 The distribution is target-specific, while Python source continues to use
 `import briosa`. Use separate virtual environments for different SA targets.
 
-Python 0.5.2 corrected [eight enum choices](/docs/releases#python-enum-corrections)
-that 0.5.0 and 0.5.1 could send incorrectly, and 0.5.3 keeps those
-corrections. Review earlier results before deciding whether to repeat an
+Python 0.7.0 keeps the [eight enum corrections](/docs/releases#python-enum-corrections)
+from 0.5.2. Versions 0.5.0 and 0.5.1 could send those choices incorrectly.
+Review earlier results before deciding whether to repeat an
 affected operation. Version 0.5.3 also reports
 [startup and discovery failures](/docs/releases#python-startup-and-discovery-diagnostics)
-in more detail.
+in more detail. Change the [95 affected inputs](/docs/releases#use-item-references)
+to `CollectionItemName`. From 0.6.0, check list annotations and supply each required
+member of a nested value, including zero coordinates and false flags.
 
   </TabItem>
   <TabItem value="typescript" label="JavaScript / TypeScript">
 
 ```powershell
-npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.6.0
+npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2026.1.0529.7@0.8.0
 ```
 
 For SA 2024, use
-`npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2024.1.0508.5@0.6.0`.
+`npm install --save-exact briosa@npm:@spatialanalyzer/briosa-2024.1.0508.5@0.8.0`.
 
 The `--save-exact` option records the exact release in `package.json`. The
 npm alias installs the target package under the name `briosa`, so application
 code imports from `'briosa'`.
 
-Client 0.6.0 supports Node.js 20.19 or later in 20.x, 22.13 or later in 22.x,
+Client 0.8.0 supports Node.js 20.19 or later in 20.x, 22.13 or later in 22.x,
 23.5 or later in 23.x, and 24.x through 26.x. Its `engines.node` range is
 `^20.19.0 || ^22.13.0 || >=23.5.0 <27`. On a Node.js version outside that
 range, `npm install` prints an `EBADENGINE` warning. With npm's
 `engine-strict` setting turned on, the install stops with an `EBADENGINE`
-error. Client 0.5.3 accepts Node.js 20.19.0 or later and remains installable
-with `@0.5.3` at the end of the command.
+error. To keep Client 0.5.3 on Node.js 20.19.0 or later, use `@0.5.3` at
+the end of the command and a matching server such as 0.13.1. Client 0.8.0
+throws a local `TypeError` if a required machine reference member is missing
+or one of the [95 affected inputs](/docs/releases#use-item-references) still uses object fields.
 
 ES modules import from `'briosa'` as they did with Client 0.5.x. CommonJS
 modules can load the client with `require('briosa')` or with
@@ -174,7 +205,7 @@ same ES module build. In a CommonJS TypeScript file, TypeScript 6.0.3 accepts
 TypeScript 6.0.3 or set `skipLibCheck` to `true` on 5.6.3. See
 [JavaScript Module Loading](/docs/releases#javascript-module-loading).
 
-Version 0.6.0 keeps the larger HTTP/2 receive window introduced in 0.5.2.
+Version 0.8.0 keeps the larger HTTP/2 receive window introduced in 0.5.2.
 A call can [still receive no reply after a large response](/docs/releases#known-issue-a-javascript-call-can-occasionally-receive-no-reply).
 
   </TabItem>

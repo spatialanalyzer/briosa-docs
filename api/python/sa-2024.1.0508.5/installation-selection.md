@@ -1,13 +1,13 @@
 ---
 title: Installation Selection and Discovery
-description: Client 0.5.3 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
+description: Client 0.7.0 server selectors, inert discovery, selection reports, and startup failures for SA 2024.1.0508.5.
 ---
 
 # Installation Selection and Discovery
 
 [SA 2026.1.0529.7](/api/python/installation-selection) · [SA 2024.1.0508.5](/api/python/sa-2024.1.0508.5/installation-selection)
 
-These APIs are released in client **0.5.3**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
+These APIs are documented for client **0.7.0**. Import them from the same exact-target package as the client. Discovery reads local installation evidence without launching the server, SDK, or SpatialAnalyzer. It does not prove runtime readiness.
 
 ## Discovery and Resolution
 
@@ -28,12 +28,39 @@ Set `server_selection` on `BriosaStartOptions`; its default is `BriosaServerSele
 
 Without constraints the client considers all three scopes, excludes prereleases, and chooses the highest compatible stable release. Exclusion and search-root lists default to empty. Prerelease and legacy environment override flags default to false. An invalid explicit selection fails without fallback. Search roots identify package stores containing the committed products layout, not arbitrary executable directories. Elevated automatic selection only admits protected machine installations.
 
-Clients 0.5.0 through 0.5.3 work with Servers 0.10.0, 0.10.1, 0.10.2,
-0.11.0, 0.12.0, 0.13.0 and 0.13.1 for their exact SA target. Before launch, the client checks that the installation matches the exact SA target and declares support for this client. A version number alone does not make an installation eligible. For server releases after 0.10.0, a patch update keeps the same clients working. A minor update may require a client upgrade. Incompatible servers, including Server 0.9.x and earlier (and the earlier Server 0.6.1 legacy exception), are rejected before launch. Keep client 0.4.0 for applications that must run against Server 0.9.x. Generated artifacts are pinned to the protocol checkpoint `0.10.1-dev.1`, whose protobuf files are identical to the Server 0.10.1 release. Runtime selection uses the installation's compatibility declaration.
+Client 0.7.0 requires Server 0.14.0 with compatibility 4.1 or a later revision
+of 4 for its exact SA target. Before launch, the client checks that the
+installation matches the target and declares support for this client. It
+checks the running server again during discovery. An explicit version,
+installation ID or executable path must pass the same checks. Server
+`0.14.0-dev.2`, which declares 4.0, and Servers 0.13.1 and earlier fail
+selection with `server-installation-incompatible`.
 
-On a fresh start, automatic selection chooses Server 0.13.1 when it is the
-newest eligible installation. An explicit version or executable path takes
-precedence and must still pass the same compatibility checks.
+| Client | Compatible Servers |
+| --- | --- |
+| 0.7.0 | 0.14.0 |
+| 0.6.0 | 0.14.0 and `0.14.0-dev.2` |
+| 0.5.0 through 0.5.3 | 0.10.0, 0.10.1, 0.10.2, 0.11.0, 0.12.0, 0.13.0 and 0.13.1 |
+| 0.4.0 | 0.9.x |
+
+Client 0.6.0 accepts revision 0 or later of compatibility major 4.
+Its `CollectionObjectName` inputs cannot name an event, a TCP fixture or another item-only type.
+
+The servers install side by side, so applications on different client versions
+can share a machine. A patch update to the server keeps the same clients
+working. A minor update may require a client upgrade. A version number alone
+does not make an installation eligible.
+
+On a fresh start, automatic selection removes incompatible installations and
+then chooses the newest stable release that remains. If Servers 0.13.1 and
+0.14.0 are both installed, Client 0.7.0 selects 0.14.0. Prerelease servers
+such as `0.14.0-dev.4` need `allow_prerelease=True`, even when you pin the
+version or path. Generated artifacts use the protocol checkpoint
+`0.14.0-dev.4`. Runtime selection uses the installation's compatibility
+declaration.
+A local `0.14.0-dev.3` checkpoint declares 4.1 with only the TCP fixture
+changes. A revision check cannot detect that, so use
+`0.14.0-dev.4` or a later build of the final sources.
 
 An `executable_path` pin always has `portable` scope, including a path
 inside a package store. Include `"portable"` in `allowed_scopes` to allow it.
@@ -115,7 +142,7 @@ returns the same code as `diagnostic_code`.
 The client reads an `executable_path` pin before it applies
 `allowed_scopes`, so a missing executable reports
 `server-installation-invalid` whatever the scopes are. When the pin is valid
-and `allowed_scopes` excludes `portable`, Client 0.5.3 adds guidance to the
+and `allowed_scopes` excludes `portable`, the client adds guidance to the
 error message. The message says that a path pin requires `portable` and
 suggests `installation_id` for a store installation. It contains no path,
 and `diagnostic_code` stays `server-installation-incompatible`. A stale
@@ -160,13 +187,15 @@ replies, it raises `BriosaStartupError` with the following diagnostic.
 | Any other, or unavailable | `server-process-exited` |
 
 Clients 0.5.0 through 0.5.2 report `server-process-exited` for every early
-exit they detect, including Server 0.13.1 exit codes 2 and 3. If your code
-handles `server-process-exited`, handle the two new codes as well.
+exit they detect, including Server 0.13.1 exit codes 2 and 3. If you upgrade
+from one of them and your code handles `server-process-exited`, handle the two
+new codes as well.
 
 Server 0.13.1 exits with code 2 for invalid configuration and with code 3
 when it cannot bind its endpoint. Servers 0.10.0 through 0.13.0 use code 2
 only for invalid logging or telemetry settings and never use code 3. A busy
-port can therefore produce `server-process-exited` with those servers. A
+port can therefore produce `server-process-exited` with those servers. Server
+0.14.0 uses the same codes as Server 0.13.1. A
 [logging override](./start.md#server-logging) that conflicts with the
 server's own limits is one cause of code 2.
 
@@ -192,7 +221,7 @@ transport failure while the SDK starts can raise `BriosaTransportError`.
 ```python
 from briosa import BriosaServerSelection, discover_installations
 
-report = discover_installations(BriosaServerSelection(minimum_version="0.10.1"))
+report = discover_installations(BriosaServerSelection(minimum_version="0.14.0"))
 for diagnostic in report.diagnostics:
     print(diagnostic.code)
 if report.selected is not None:
@@ -203,4 +232,4 @@ else:
 
 Diagnostic paths are explicitly requested local data. Avoid publishing them in logs or support reports. See [Installation Selection](/docs/deployment/installation-selection) and [Diagnostics](/docs/deployment/diagnostics) for deployment guidance.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-py/blob/v0.5.3/targets/2024.1.0508.5/src/briosa/installation_models.py)
+[Released Source](https://github.com/spatialanalyzer/briosa-py/blob/v0.7.0/targets/2024.1.0508.5/src/briosa/installation_models.py)

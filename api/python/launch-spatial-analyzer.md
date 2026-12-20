@@ -84,6 +84,6 @@ launching again, and treat `application-lifecycle-transition-in-progress` as
 "refresh and retry later".
 
 If the later `connect_to_spatial_analyzer()` call reports
-`APPLICATION_NOT_FOUND`, Client 0.5.3 raises `BriosaSpatialAnalyzerError`
+`APPLICATION_NOT_FOUND`, Client 0.7.0 raises `BriosaSpatialAnalyzerError`
 with a [state derived from the failure](./lifecycle.md#application-state-on-sdk-application-errors).
 Call `get_spatial_analyzer_state()` before launching again.

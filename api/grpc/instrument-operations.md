@@ -1,6 +1,6 @@
 ---
 title: Instrument Operations
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/instrument-operations) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/instrument-operations)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -1498,7 +1498,7 @@ A request that sets `show_interface` to true also needs the [interactive opt-in]
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
 | Request | 1 | `instrument` | `optional CollectionInstrumentId` | Instrument ID | Required |
-| Request | 2 | `geometry_relationships` | `repeated CollectionObjectName` | Geometry Relationships | Required |
+| Request | 2 | `geometry_relationships` | `repeated CollectionObjectName` | Geometry Relationships | Entries in exactly one of `geometry_relationships` and `geometry_relationship_items` |
 | Request | 3 | `show_interface` | `optional bool` | Show Interface | false |
 | Request | 4 | `rms_tolerance` | `optional double` | RMS Tolerance (0.0 for none) | 0.000000 |
 | Request | 5 | `maximum_absolute_tolerance` | `optional double` | Maximum Absolute Tolerance (0.0 for none) | 0.000000 |
@@ -1512,6 +1512,7 @@ A request that sets `show_interface` to true also needs the [interactive opt-in]
 | Request | 13 | `lock_degrees_of_freedom` | `optional bool` | Lock Degrees of Freedom | false |
 | Request | 14 | `generate_event` | `optional bool` | Generate Event | false |
 | Request | 15 | `csv_report` | `optional FileReference` | File Path for CSV Text Report (requires Show Interface = TRUE) | Omitted |
+| Request | 16 | `geometry_relationship_items` | `repeated CollectionItemName` | Geometry Relationships | Entries in exactly one of `geometry_relationships` and `geometry_relationship_items` |
 | Result | 1 | `transform_in_working` | `optional Transform` | Transform in Working | — |
 | Result | 2 | `optimum_transform` | `optional WorldTransform` | Optimum Transform | — |
 | Result | 3 | `rms_deviation` | `optional double` | RMS Deviation | — |
@@ -1540,6 +1541,7 @@ message LocateInstrumentBestFitNominalGeometryRequest {
   optional bool lock_degrees_of_freedom = 13;
   optional bool generate_event = 14;
   optional FileReference csv_report = 15;
+  repeated CollectionItemName geometry_relationship_items = 16;
 }
 
 message LocateInstrumentBestFitNominalGeometryResult {
@@ -1553,6 +1555,12 @@ message LocateInstrumentBestFitNominalGeometryResult {
   MpExecutionDetails execution = 1000;
 }
 ```
+
+Parameter and result notes:
+
+| Member | Meaning |
+| --- | --- |
+| `geometry_relationship_items` | Entries keep their order and individual item types. |
 
 ## Get Instrument Transform {/* #get-instrument-transform */}
 
@@ -3205,7 +3213,7 @@ message AutoMeasureBatchOfFeaturesResult {
 }
 ```
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.13.1/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)
 
 ## Auto-Correspond Closest Point {/* #auto-correspond-closest-point */}
 
@@ -4118,9 +4126,10 @@ message CreateNewDynamicReferenceResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Required |
+| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
 | Request | 2 | `tcp_in_working` | `optional Transform` | TCP In Working Frame | Required |
 | Request | 3 | `tcp_measurements` | `repeated PointName` | TCP Measurements | Required |
+| Request | 4 | `tcp_fixture_item` | `optional CollectionItemName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
 | Result | 1 | `uncertainties` | `optional TcpFixtureUncertainties` | Result Notes | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -4131,6 +4140,7 @@ message CalculateTcpFixtureUncertaintiesRequest {
   optional CollectionObjectName tcp_fixture = 1;
   optional Transform tcp_in_working = 2;
   repeated PointName tcp_measurements = 3;
+  optional CollectionItemName tcp_fixture_item = 4;
 }
 
 message CalculateTcpFixtureUncertaintiesResult {
@@ -4149,10 +4159,12 @@ message CalculateTcpFixtureUncertaintiesResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `requested_tcp_fixture` | `optional CollectionObjectName` | Requested TCP Fixture | Required |
+| Request | 1 | `requested_tcp_fixture` | `optional CollectionObjectName` | Requested TCP Fixture | Exactly one of `requested_tcp_fixture` and `requested_tcp_fixture_item` |
 | Request | 2 | `point_match_threshold` | `optional double` | Point Match Threshold | 0.000000 |
 | Request | 3 | `replace_existing_tcp_fixture` | `optional bool` | Replace Existing TCP Fixture | false |
+| Request | 4 | `requested_tcp_fixture_item` | `optional CollectionItemName` | Requested TCP Fixture | Exactly one of `requested_tcp_fixture` and `requested_tcp_fixture_item` |
 | Result | 1 | `resulting_tcp_fixture` | `optional CollectionObjectName` | Resulting TCP Fixture | — |
+| Result | 2 | `resulting_tcp_fixture_item` | `optional CollectionItemName` | Resulting TCP Fixture | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -4162,13 +4174,25 @@ message ConstructTcpFixtureRequest {
   optional CollectionObjectName requested_tcp_fixture = 1;
   optional double point_match_threshold = 2;
   optional bool replace_existing_tcp_fixture = 3;
+  optional CollectionItemName requested_tcp_fixture_item = 4;
 }
 
 message ConstructTcpFixtureResult {
   optional CollectionObjectName resulting_tcp_fixture = 1;
+  optional CollectionItemName resulting_tcp_fixture_item = 2;
   MpExecutionDetails execution = 1000;
 }
 ```
+
+Parameter and result notes:
+
+| Member | Meaning |
+| --- | --- |
+| `requested_tcp_fixture_item` | Use `ITEM_TYPE_TCP_FIXTURE`. No `ObjectType` represents a TCP fixture. |
+| `resulting_tcp_fixture_item` | Returned for a request that uses `requested_tcp_fixture_item`. Pass it to the other TCP fixture calls, because the resulting name can differ from the requested one. |
+| `resulting_tcp_fixture` | Returned for a request that uses `requested_tcp_fixture`, and only when the actual type has an object representation. A `TCP Fixture` result ends in `DATA_LOSS` with `result-mapping-failed`. |
+
+A result without a type also ends in `DATA_LOSS`. In both cases the step has completed and the fixture may exist. Inspect the job before you continue. Never replay the call, even after a client or server upgrade.
 
 ## Add Nominal Point to TCP Fixture {/* #add-nominal-point-to-tcp-fixture */}
 
@@ -4180,7 +4204,7 @@ message ConstructTcpFixtureResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Required |
+| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
 | Request | 2 | `nominal_point_name` | `optional string` | Nominal Point Name | Empty |
 | Request | 3 | `nominal_point_location` | `optional Vector` | Nominal Point Location | Required |
 | Request | 4 | `var_xx` | `optional double` | Var XX | 0.000000 |
@@ -4189,6 +4213,7 @@ message ConstructTcpFixtureResult {
 | Request | 7 | `covar_xy` | `optional double` | CoVar XY | 0.000000 |
 | Request | 8 | `covar_xz` | `optional double` | CoVar XZ | 0.000000 |
 | Request | 9 | `covar_yz` | `optional double` | CoVar YZ | 0.000000 |
+| Request | 10 | `tcp_fixture_item` | `optional CollectionItemName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
 ```proto
@@ -4204,6 +4229,7 @@ message AddNominalPointToTcpFixtureRequest {
   optional double covar_xy = 7;
   optional double covar_xz = 8;
   optional double covar_yz = 9;
+  optional CollectionItemName tcp_fixture_item = 10;
 }
 
 message AddNominalPointToTcpFixtureResult {
@@ -4221,7 +4247,8 @@ message AddNominalPointToTcpFixtureResult {
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
-| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Required |
+| Request | 1 | `tcp_fixture` | `optional CollectionObjectName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
+| Request | 2 | `tcp_fixture_item` | `optional CollectionItemName` | TCP Fixture | Exactly one of `tcp_fixture` and `tcp_fixture_item` |
 | Result | 1 | `covariance_matrix` | `optional UncertaintyCovarianceMatrix` | Covar Row 6 | — |
 | Result | 1000 | `execution` | `MpExecutionDetails` | Execution Details | — |
 
@@ -4230,6 +4257,7 @@ rpc GetLastSolvedTcpFixtureUncertaintyCovarianceMatrix(GetLastSolvedTcpFixtureUn
 
 message GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixRequest {
   optional CollectionObjectName tcp_fixture = 1;
+  optional CollectionItemName tcp_fixture_item = 2;
 }
 
 message GetLastSolvedTcpFixtureUncertaintyCovarianceMatrixResult {
@@ -4406,4 +4434,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

@@ -274,13 +274,14 @@ npm run docusaurus docs:version:python <python-package-version>
 npm run docusaurus docs:version:javascript <javascript-package-version>
 ```
 
-Current defaults are Server **0.12.0** (the same schemas are served by Servers
-**0.13.0** and **0.13.1**), .NET and JavaScript clients **0.6.0**, and Python
-client **0.5.3**. The schema-identical Servers 0.9.1 and 0.9.2 (same as 0.9.0), 0.11.0
-(same as 0.10.2), and 0.13.0 and 0.13.1 (same as 0.12.0) have no separate API
-snapshots, and
-JavaScript client 0.5.1, whose API equals 0.5.2's, has none either. Working `api/`
-content is not published until snapshotted. The custom API plugin delegates
+Current defaults are Server **0.14.0**, .NET and JavaScript clients **0.8.0**,
+and Python client **0.7.0**. The first clients for Server 0.14.0 were .NET and
+JavaScript **0.7.0** and Python **0.6.0**, and each has its own snapshot. The
+Server **0.12.0** snapshot also covers Servers **0.13.0** and **0.13.1**, which
+serve the same schemas. The 0.10.2 snapshot covers Server 0.11.0, and the 0.9.0
+snapshot covers Servers 0.9.1 and 0.9.2. JavaScript client 0.5.1 uses the 0.5.2
+snapshot because their APIs are equal. Working `api/` content is not published
+until snapshotted. The custom API plugin delegates
 these commands to Docusaurus's snapshot implementation and records the
 snapshot's default SA target in `plugins/api-reference/targets.json`.
 Set `workingDefault` there before cutting a release for a new target; never

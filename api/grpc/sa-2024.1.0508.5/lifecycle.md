@@ -36,6 +36,21 @@ This operation is absent from the released SA 2024.1.0508.5 API. See the [SA 202
 
 This operation is absent from the released SA 2024.1.0508.5 API. See the [SA 2026 reference](/api/grpc/lifecycle#spatialanalyzer-sdk-service) for that target’s contract.
 
+## Recovery After Worker Loss
+
+On Server 0.14.0, inspect `GetSpatialAnalyzerSdkState` and use the generation
+from that observation. A refusal of a later call has its own disposition.
+
+| SDK State | Guidance for a Later Refusal |
+| --- | --- |
+| `RECOVERY_AVAILABLE` | `sdk-recovery-required` with `WORKER_REPLACEMENT`. The lifecycle owner can request [recovery](./recover-spatial-analyzer-sdk.md), then reconnect. |
+| `OPERATOR_ACTION_REQUIRED` | `OPERATOR_INTERVENTION_REQUIRED`. Inspect the station before any cleanup. |
+| Never started, stopped or disconnected | `WAIT_FOR_READINESS`. Start or connect the SDK as appropriate. |
+
+`NOT_STARTED` and `MAY_REPLAY` describe only the refused call. An earlier
+call can still have `STARTED_OUTCOME_UNKNOWN`. Never replay it automatically.
+Even successful recovery leaves that outcome unknown.
+
 ## SDK State Shape
 
 Every successful SDK lifecycle RPC returns `SpatialAnalyzerSdkLifecycleState`:

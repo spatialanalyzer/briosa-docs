@@ -1,6 +1,6 @@
 ---
 title: Reporting Operations
-description: Released .NET 0.6.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
+description: Released .NET 0.8.0 operations, exact signatures, and defaults for SA 2024.1.0508.5.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/dotnet/reporting-operations) · [SA 2024.1.0508.5](/api/dotnet/sa-2024.1.0508.5/reporting-operations)
 
-This reference covers **SA 2024.1.0508.5**, client **0.6.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2024.1.0508.5**, client **0.8.0**. Use the target selector to check which commands and inputs each release supports. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation. The optional `onMpCompletion` observer reports how a successful call's MP command completed; see [MP Command Outcomes](./lifecycle.md#mp-command-outcomes).
 
@@ -121,8 +121,8 @@ A request that sets `showReport` to true also needs the [interactive opt-in](/do
 
 ```csharp
 public Task AddItemToSaReportAtLocationAsync(
-        CollectionObjectName reportName,
-        CollectionObjectName itemName,
+        CollectionItemName reportName,
+        CollectionItemName itemName,
         int pageNumber = 0,
         double horizontalLocation = 1.000000,
         double verticalLocation = 1.000000,
@@ -191,8 +191,8 @@ A request that sets `showReport` to true also needs the [interactive opt-in](/do
 
 ```csharp
 public Task AppendItemsToSaReportAsync(
-        CollectionObjectName reportName,
-        IEnumerable<CollectionObjectName> itemsToReport,
+        CollectionItemName reportName,
+        IEnumerable<CollectionItemName> itemsToReport,
         bool showReport = false,
         bool beginOnNewPage = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -285,7 +285,7 @@ A request that sets `showReport` to true also needs the [interactive opt-in](/do
 ```csharp
 public Task CombineSaReportsAsync(
         IEnumerable<CollectionItemName> saReportsToCombine,
-        CollectionObjectName outputSaReportName,
+        CollectionItemName outputSaReportName,
         bool showReport = false,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -362,7 +362,7 @@ Parameter and result notes:
 
 ```csharp
 public Task DeleteChartAsync(
-        CollectionObjectName chartName,
+        CollectionItemName chartName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -422,7 +422,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task DeleteSaReportAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -437,7 +437,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task DeleteSaReportTemplateAsync(
-        CollectionObjectName reportTemplateName,
+        CollectionItemName reportTemplateName,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -486,7 +486,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task GenerateUpdateTemplatedReportAsync(
-        CollectionObjectName reportTemplate,
+        CollectionItemName reportTemplate,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -596,8 +596,8 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task MakeNewSaReportAsync(
-        CollectionObjectName newSaReportName,
-        CollectionObjectName? saReportTemplate = null,
+        CollectionItemName newSaReportName,
+        CollectionItemName? saReportTemplate = null,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
 ```
@@ -608,7 +608,7 @@ Parameter and result notes:
 
 | Member | Meaning |
 | --- | --- |
-| `saReportTemplate` | Omit this argument or pass `null` to leave the template unset. Servers 0.13.0 and 0.13.1 accept `await client.MakeNewSaReportAsync(report);`. |
+| `saReportTemplate` | Omit this argument or pass `null` to leave the template unset. Server 0.14.0 accepts `await client.MakeNewSaReportAsync(report);`. |
 
 ## Make Utility Chart {/* #make-utility-chart */}
 
@@ -713,7 +713,7 @@ A request that sets `showFile` to true also needs the [interactive opt-in](/docs
 
 ```csharp
 public Task OutputSaReportToExcelAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         FileReference fileName,
         bool showFile = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -732,7 +732,7 @@ A request that sets `showPdf` to true also needs the [interactive opt-in](/docs/
 
 ```csharp
 public Task OutputSaReportToPdfAsync(
-        CollectionObjectName reportName,
+        CollectionItemName reportName,
         FileReference fileName,
         bool showPdf = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -749,7 +749,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task QuickReportAsync(
-        CollectionObjectName itemName,
+        CollectionItemName itemName,
         string reportName = "",
         bool openReport = false,
         Action<MpCompletion>? onMpCompletion = null,
@@ -1034,7 +1034,7 @@ The signature records required inputs and language defaults. The gRPC contract r
 
 ```csharp
 public Task SetRelationshipReportOptionsAsync(
-        CollectionObjectName relationshipName,
+        CollectionItemName relationshipName,
         PointDeltaReportOptions reportOptions,
         Action<MpCompletion>? onMpCompletion = null,
         CancellationToken cancellationToken = default);
@@ -1152,4 +1152,4 @@ public Task SetVectorGroupReportOptionsAsync(
 
 The signature records required inputs and language defaults. The gRPC contract records exact MP argument and output bindings.
 
-[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.6.0/targets/2024.1.0508.5)
+[Released Source](https://github.com/spatialanalyzer/briosa-dotnet/tree/v0.8.0/targets/2024.1.0508.5)

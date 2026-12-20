@@ -1,6 +1,6 @@
 ---
 title: Construction Operations / Points and Groups
-description: Released grpc 0.12.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
+description: Released grpc 0.14.0 operations, exact signatures, and defaults for SA 2026.1.0529.7.
 toc_max_heading_level: 2
 ---
 
@@ -8,7 +8,7 @@ toc_max_heading_level: 2
 
 [SA 2026.1.0529.7](/api/grpc/construction-operations-points-and-groups) · [SA 2024.1.0508.5](/api/grpc/sa-2024.1.0508.5/construction-operations-points-and-groups)
 
-This reference covers **SA 2026.1.0529.7**, Server **0.12.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
+This reference covers **SA 2026.1.0529.7**, Server **0.14.0**. Choose the other exact target in the sidebar; command availability and input choices differ. Runtime policy and readiness still apply. Implementation does not establish licensed execution of every operation. Follow the linked catalog qualifications, including hardware, fixture, and interactive requirements.
 
 [MP Value Types](./value-types.md) defines the referenced types and exact-target choices. Caller cancellation does not prove that in-flight SA work stopped. Never automatically replay an uncertain operation.
 
@@ -644,6 +644,14 @@ message ConstructPointsAtProjectionOnSurfacesParallelToWcfAxisResult {
 `/briosa.ConstructionOperations/ConstructPointsAtProjectionOnSurfacesRadialFromWcfAxis` · Operation ID: `construction_operations.construct_points_at_projection_on_surfaces_radial_from_wcf_axis`
 
 **[Admission Profiles](/docs/deployment/operation-admission):** `standard`, `device`, `full` · **Risk Flags:** none · **Duration Class:** `quick`
+
+Use the same `WcfAxis` choices as before. In Server 0.14.0 this operation
+sends `X Axis`, `Y Axis` or `Z Axis` to the SDK. Parallel projection keeps
+its signed names. On SA `2026.1.0529.7`, [probe 61](https://github.com/spatialanalyzer/briosa/issues/614)
+verified each destination using the development worker directly.
+The corrected public RPC still needs a licensed check. If a projection
+was interrupted, inspect the job before taking further action. Never
+repeat the call to recover its result, even after an upgrade.
 
 | Message | Field | Name | Type | MP Argument | Briosa Default |
 | --- | ---: | --- | --- | --- | --- |
@@ -1676,4 +1684,4 @@ Use the exact operation entries above and [MP Value Types](./value-types.md). Th
 
 Use the exact operation entries above and [MP Value Types](./value-types.md). This retained grouping anchor preserves existing bookmarks.
 
-[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.12.0/targets/2026.1.0529.7)
+[Released Source](https://github.com/spatialanalyzer/briosa/tree/v0.14.0/targets/2026.1.0529.7)

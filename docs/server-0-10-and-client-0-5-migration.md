@@ -12,7 +12,7 @@ narrower, some request defaults changed, nine operations are gone, and inputs
 the server always required became required in the 0.5.0 signatures. Most
 breaks surface as compile or type errors rather than at run time.
 
-:::note[Use Server 0.13.1 and the Current Clients]
+:::note[Choose the matching client for Server 0.13.1]
 
 Server 0.13.1 is a compatible update to Servers 0.10.0 through 0.13.0 and works
 with the same client versions (including automatic runtime verification of the
@@ -21,16 +21,16 @@ and its local MCP server with opt-in lifecycle commands in both target packages
 from 0.13.0, consistent lifecycle caller-cancellation reporting, long-path
 awareness on the five Briosa executables, and start-up protocol descriptor
 initialization).
-Use it for new installations and move existing 0.10.0 installations to it: the
-Server 0.10.0 Windows packages do not include the license notices for the
+For applications that need these client versions, upgrade from Server
+0.10.0 to 0.13.1. The Server 0.10.0 Windows packages omit the notices for
 third-party components they ship, and Server 0.10.1 and later include them under
 `licenses/`. Install .NET 0.6.0, Python 0.5.3, or JavaScript/TypeScript 0.6.0.
 .NET 0.6.0 has breaking changes for applications built with 0.5.2, and
 JavaScript/TypeScript 0.6.0 accepts fewer Node.js versions than 0.5.x. See
 [Release Status](/docs/releases) before you install either. Review the [Python enum corrections](/docs/releases#python-enum-corrections)
 before repeating earlier work. With Server 0.13.1, .NET 0.5.2 and 0.6.0, Python
-0.5.2 and later, and JavaScript/TypeScript 0.6.0 can omit unused relationship lists and the SA 2026 bounding
-points. Server 0.13.0
+0.5.2 and 0.5.3, and JavaScript/TypeScript 0.6.0 can omit unused
+relationship lists and the SA 2026 bounding points. Server 0.13.0
 and earlier compatible servers still require all four relationship
 lists and the SA 2026 bounding points. See [Optional Inputs](/docs/releases#optional-inputs),
 the [Server 0.13.1 release notes](/docs/releases#server-0131)
@@ -38,14 +38,18 @@ and the [Server 0.13.0 release notes](/docs/releases#server-0130).
 
 :::
 
-The current API references document Server 0.12.0 (same protobuf and public API
-schemas in Servers 0.13.0 and 0.13.1), .NET and JavaScript/TypeScript client
-0.6.0, and Python client 0.5.3.
-Each method's history page keeps
-the Server 0.10.2 (same schemas in Server 0.11.0), Server 0.10.1, Server 0.10.0,
-and client 0.5.0 versions, and the Server
-0.9.0 and client 0.4.0 versions. Each
-client's own migration notes give the language-specific changes:
+For new applications, see the [Server 0.14.0 migration guide](/docs/releases#server-0140).
+The current API references cover that server, .NET and
+JavaScript/TypeScript 0.8.0 and Python 0.7.0. .NET and
+JavaScript/TypeScript 0.7.0 and Python 0.6.0 also work with it. All of these
+clients reject Server 0.13.1 before launch, even if you specify its path.
+
+For the examples below, use the Server 0.12.0 reference in each method's
+history. Servers 0.13.0 and 0.13.1 use the same protobuf and public API
+schemas. Select .NET or JavaScript/TypeScript 0.6.0 or Python 0.5.3 in
+the client history. Earlier versions remain available there too.
+
+See the migration notes for
 [.NET](https://github.com/spatialanalyzer/briosa-dotnet/blob/main/docs/client-0.5-migration.md),
 [Python](https://github.com/spatialanalyzer/briosa-py/blob/main/targets/2026.1.0529.7/README.md#upgrading-to-050-server-010x),
 and [JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/main/docs/client-0.5-migration.md).
@@ -53,12 +57,9 @@ and [JavaScript/TypeScript](https://github.com/spatialanalyzer/briosa-js/blob/ma
 ## Upgrade the Client and Server Together
 
 All published 0.5.x clients and .NET and JavaScript/TypeScript 0.6.0 work with
-Servers 0.10.0 through 0.13.1, and Client 0.4.0 works with Server 0.9.x. Before
-launch, a 0.5.x or 0.6.0 client
-checks that the installation matches the exact SA target and declares support
-for this client; it rejects Server 0.9.x and earlier. Client 0.4.0 checks for a
-Server 0.9.x-compatible installation and rejects Server 0.10.x, 0.11.0, 0.12.0,
-and 0.13.x.
+Servers 0.10.0 through 0.13.1. Those clients check the exact SA target
+and compatibility before launch and reject Server 0.9.x and earlier.
+Client 0.4.0 requires Server 0.9.x and rejects Server 0.10.0 and later.
 Install Server 0.13.1 beside 0.9.2 for each exact target, and keep 0.9.2 until
 every application that uses client 0.4.0 has migrated. A server minor release
 can keep the same compatible client versions, as Servers 0.11.0, 0.12.0, and
@@ -186,7 +187,7 @@ explicitly empty nominal object name is sent blank, and an empty
   `true`, SpatialAnalyzer ignores them.
 
 **Check the server version before omitting lists.** In .NET 0.5.2 and 0.6.0, in
-Python 0.5.2 and later, and in JavaScript/TypeScript 0.6.0,
+Python 0.5.2 and 0.5.3, and in JavaScript/TypeScript 0.6.0,
 the signatures allow you to leave out individual lists for Set Relationship
 Associated Data and the bounding points for Extract Geometry From Point Clouds
 on SA 2026. Server 0.13.1 accepts those omissions when you supply at least
