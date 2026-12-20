@@ -700,6 +700,56 @@ test('search prefers the method of the selected release and target over guide se
   }
 });
 
+for (const target of targets) {
+  const base = `api/grpc/sa-${target}`;
+
+  test(`search prefers the active gRPC section for a shared heading on SA ${target}`, async () => {
+    const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+    const changes = guide('docs/deployment/cli-and-mcp').find((r) => r.url.endsWith('#changes-in-server-0140'));
+    const overview = run(base).find((r) => r.type === 'lvl2' && r.title === changes?.title);
+    assert.ok(changes && overview);
+    for (const route of ['/api/grpc', `/${base}`]) {
+      const filters = searchFilters(route, builtCurrent);
+      assert.equal(rank([changes, overview], filters)[0].url, overview.url, route);
+    }
+  });
+
+  test(`search prefers the active GetServerInfo reference over a guide paragraph on SA ${target}`, async () => {
+    const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+    const route = 'docs/deployment/health-and-discovery';
+    const page = `https://briosa.dev/${route}`;
+    const $ = load(html(route));
+    const [paragraph] = extract({$, url: new URL(page), helpers: {
+      docsearch: () => [{
+        type: 'content', url: `${page}#behavioral-compatibility`, url_without_anchor: page,
+        docusaurus_tag: $('meta[name="docsearch:docusaurus_tag"]').attr('content'),
+        content: $('#behavioral-compatibility').next('p').text(),
+      }],
+    }});
+    const term = 'GetServerInfoResponse.compatibility';
+    const discovery = run(`${base}/discovery`).find((r) => r.content?.includes(term));
+    assert.ok(discovery && paragraph.content.includes(term));
+    for (const path of ['/api/grpc', `/${base}`]) {
+      const filters = searchFilters(path, builtCurrent);
+      assert.equal(rank([paragraph, discovery], filters)[0].url, discovery.url, path);
+    }
+  });
+}
+
+test('search for lifecycle keeps the active API guide beside the product guide', async () => {
+  const {searchFilters} = await import('../src/components/ApiReference/context.ts');
+  const product = guide('docs/deployment/agent-lifecycle-control');
+  for (const family of families) {
+    for (const target of targets) {
+      const base = `api/${family}/sa-${target}`;
+      const tied = matching([...product, ...run(`${base}/lifecycle`)], 'lifecycle');
+      const [first, second] = rank(tied, searchFilters(`/${base}`, builtCurrent));
+      assert.equal(first.url, 'https://briosa.dev/docs/deployment/agent-lifecycle-control');
+      assert.equal(second.url, `https://briosa.dev/${base}/lifecycle`);
+    }
+  }
+});
+
 test('search prefers the best alternative in a clause and the local scorer rejects syntax it does not model', () => {
   const record = {type: 'lvl1', docusaurus_tag: 'docs-default-current', sa_target: ['2024.1.0508.5', '2026.1.0529.7']};
   assert.equal(filterScore(record), 0);
